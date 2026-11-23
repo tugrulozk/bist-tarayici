@@ -1710,7 +1710,9 @@ def destek_ozellikleri(df, df4, fiyat, ana, simdi):
                 # bölgenin oluştuğu/içinde dolaşılan günler sayılmaz
                 bagimsiz = [o for o in olaylar if o[0] >= 1 and kg[o[0] - 1] > ust * 1.01]
                 oz["test_n"] = len(bagimsiz)
-                oz["alt_kapanis"] = int((kg < alt).sum())      # son ~120 günde kapanışı bölgenin altında olan gün sayısı (bölge kırılmış mı?)
+                oz["alt_kapanis"] = int((kg < alt).sum())      # (eski, gevşek tanım: 23 Kasım'da sinyallerin %86'sında >=1, ayırt etmiyor; rapor artık kirik_test kullanır)
+                # kirik_test: bağımsız testlerden kaçının ardından (test günü ve sonraki 5 gün) kapanış bölgenin altına indi = o test başarısız oldu
+                oz["kirik_test"] = sum(1 for o in bagimsiz if (kg[o[0]:o[-1] + 6] < alt).any())
                 if bagimsiz:
                     son_i = bagimsiz[-1][-1]
                     sonra = yuk[son_i + 1:son_i + 6]
@@ -1731,6 +1733,7 @@ def piyasa_baglami(fiyatlar, gunluk, simdi, tur):
     """BAGLAM: genişlik (her tur, eldeki anlık fiyatlardan) ve BIST100 gün içi değişimi (3 turda bir)."""
     try:
         artan = toplam = 0
+        degisimler = []
         for sem, (f, _) in fiyatlar.items():
             d = gunluk.get(sem)
             if d is None:
@@ -1738,9 +1741,13 @@ def piyasa_baglami(fiyatlar, gunluk, simdi, tur):
             gecmis, _ = _tamam_gunler(d, simdi.date())
             if len(gecmis):
                 toplam += 1
-                artan += 1 if f > float(gecmis["Close"].iloc[-1]) else 0
+                onceki = float(gecmis["Close"].iloc[-1])
+                artan += 1 if f > onceki else 0
+                if onceki > 0:
+                    degisimler.append((f / onceki - 1) * 100)
         if toplam >= 50:
             BAGLAM["genislik"] = artan / toplam
+            BAGLAM["ort_degisim"] = float(np.median(degisimler))   # KONTROL GRUBU: taranan tüm hisselerin dünkü kapanışa göre medyan değişimi
     except Exception as e:
         print(f"  genişlik hesabı hatası ({type(e).__name__})")
     if tur % 3 == 1:
@@ -1907,8 +1914,8 @@ def baglam_satirlari(a):
                 else:
                     t += f" (sonuncusundan sonra 5 günde bölgenin %{_t(oz['son_tepki'], 1)} üstüne çıktı)"
             parca.append(t)
-    if oz.get("alt_kapanis"):
-        parca.append(f"⚠️ son 120 günde {oz['alt_kapanis']} gün bölgenin altında kapandı")
+    if oz.get("kirik_test"):
+        parca.append(f"⚠️ {oz['test_n']} testin {oz['kirik_test']}'inde bölge altında kapanış oldu (bölge kırılmış)")
     if parca:
         out.append("🧱 Bölge geçmişi: " + " · ".join(parca))
     return out
@@ -2165,6 +2172,13 @@ def tara_calistir():
             # 2) güncel fiyatlar ve hızlı eleme
             fiyatlar = anlik_fiyatlar(kuyruk)
             piyasa_baglami(fiyatlar, gunluk, simdi, tur)
+            if BAGLAM.get("ort_degisim") is not None:
+                sinyaller.setdefault("kontrol", {})[f"{simdi:%Y-%m-%d}"] = round(BAGLAM["ort_degisim"], 3)   # günün son değeri ≈ gün sonu (rapor kontrol grubu için)
+                if tur % 3 == 1:
+                    try:
+                        sinyal_yaz(sinyaller)
+                    except Exception as e:
+                        print(f"  kontrol değeri yazılamadı ({type(e).__name__})")
             simdi_t = time.time()
             adaylar = []
             for s in kuyruk:
@@ -2573,8 +2587,8 @@ def bolge_satirlari(olcumlu):
                   ("bölge daha önce test edilmiş", lambda k: (oz_(k, "test_n") or 0) >= 1),
                   ("mesaj anında fiyat zaten bölgede", lambda k: k.get("destek_ust") is not None and float(k["fiyat"]) <= float(k["destek_ust"]) * 1.001),
                   ("mesaj anında fiyat bölgenin üstünde", lambda k: k.get("destek_ust") is not None and float(k["fiyat"]) > float(k["destek_ust"]) * 1.001),
-                  ("bölge son 120 günde kapanışla kırılmış", lambda k: (oz_(k, "alt_kapanis") or 0) >= 1),
-                  ("bölge kırılmamış", lambda k: oz_(k, "alt_kapanis") == 0),
+                  ("geçmiş testlerde bölge kırılmış (≥1 test sonrası altta kapanış)", lambda k: (oz_(k, "kirik_test") or 0) >= 1),
+                  ("geçmiş testlerde bölge hep tutmuş", lambda k: (oz_(k, "test_n") or 0) >= 1 and oz_(k, "kirik_test") == 0),
                   ("son testte bölgenin üstüne çıkamamış", lambda k: oz_(k, "son_tepki") is not None and oz_(k, "son_tepki") < 0),
                   ("son testte bölgenin üstüne çıkmış", lambda k: oz_(k, "son_tepki") is not None and oz_(k, "son_tepki") >= 0),
                   (f"piyasa genişliği ≥ %{int(GENISLIK_ESIK * 100)}", lambda k: bag_(k, "genislik") is not None and bag_(k, "genislik") >= GENISLIK_ESIK),
@@ -2626,7 +2640,7 @@ def takip_getiri_satirlari(olcumlu):
     return sat
 
 
-def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None):
+def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None, kontrol_son=None):
     """olcumlu: sonucu hesaplanmış ilk sinyaller. Telegram'a gidecek metin satırları (liste)."""
     n = len(olcumlu)
     if n == 0:
@@ -2650,6 +2664,13 @@ def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=Non
         ortg = sum(k["sonuc"]["endeks_yuzde"] for k in ev) / len(ev)
         sat.append(f"🆚 Aynı saatlerde BIST100 ort {_yz(ortg)}% · hisse − endeks farkı ort {_yz(sum(fark) / len(fark))}% · "
                    f"endeksi geçen {sum(1 for x in fark if x > 0)}/{len(ev)}")
+    if kontrol_son is not None:
+        kv = [(k["sonuc"]["kapanis_yuzde"], kontrol_son - (k.get("bag") or {})["ort_degisim"]) for k in olcumlu if (k.get("bag") or {}).get("ort_degisim") is not None]
+        if kv:
+            ks = sum(a for a, _ in kv) / len(kv)
+            kk = sum(b for _, b in kv) / len(kv)
+            sat.append(f"🧪 KONTROL: taranan tüm hisselerin medyanı aynı saatlerde ort {_yz(kk)}% · sinyal hisseleri ort {_yz(ks)}% · fark {_yz(ks - kk)}% · "
+                       f"kontrolü geçen {sum(1 for a, b in kv if a > b)}/{len(kv)} (sinyal hissesi 'rastgele hisse'den iyi mi?)")
     if eksik:
         sat.append(f"⚠️ {eksik} sinyal için fiyat verisi alınamadı, hesaba katılmadı")
     if not all(k["sonuc"]["tam_gun"] for k in olcumlu):
@@ -2757,7 +2778,7 @@ def rapor_calistir(hedef=None, gonder=True):
             if not ilk:
                 metin = [f"📊 GÜN SONU RAPORU – {etiket}", "Bu gün için kayıtlı sinyal yok (bot çalışmadı ya da hiç mesaj atılmadı)."]
             else:
-                metin = rapor_metni(olcumlu, etiket, True, eksik=len(ilk) - len(olcumlu), endeks=endeks)
+                metin = rapor_metni(olcumlu, etiket, True, eksik=len(ilk) - len(olcumlu), endeks=endeks, kontrol_son=(sd.get("kontrol") or {}).get(gun))
             print("\n".join(metin))
             if gonder:
                 telegram_parcali(metin)
