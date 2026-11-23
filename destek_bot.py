@@ -32,6 +32,11 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+try:
+    import ileri_olcum            # ortak modül (sinyal sonrası 1/3/5 gün ölçümü); dosya depoda yoksa bot yine çalışır, yalnız bu bölüm olmaz
+except Exception:
+    ileri_olcum = None
+
 logging.getLogger("yfinance").setLevel(logging.CRITICAL)   # "possibly delisted" gibi Yahoo uyarıları günlüğü doldurmasın (bot veri alamayan hisseleri kendisi sayıp listeler)
 
 PIVOT_N = 4          # bir dip/tepe sayılması için solunda ve sağında bakılan mum sayısı
@@ -2744,6 +2749,34 @@ def telegram_parcali(satirlar):
     return tamam
 
 
+ILERI_GUN = 14   # ileri ölçüm için kaç takvim günü geriye bakılır
+
+
+def ileri_isle_destek(sd, bugun):
+    """Önceki günlerdeki ilk sinyallerin ertesi gün açılış/12:00/kapanış, 3. ve 5. gün getirilerini (hisse ve BIST100) doldurur,
+    ilgili satırları döndürür. Sinyal günü getirisi (sinyal fiyatından gün sonuna) 'toplam' satırı içindir."""
+    if ileri_olcum is None:
+        return []
+    sinir = str(pd.Timestamp(bugun).date() - pd.Timedelta(days=ILERI_GUN))
+    ilk = [k for k in sd["kayitlar"] if k.get("n") == 1 and sinir <= k["gun"] < bugun]
+    bekleyen = [k for k in ilk if ileri_olcum.eksik_mi(k.get("ileri"))]
+    if bekleyen:
+        sonuc = ileri_olcum.ileri_hesapla([(k["sembol"], k["gun"]) for k in bekleyen], _simdi())
+        for k in bekleyen:
+            r = sonuc.get((k["sembol"], k["gun"]))
+            if r:
+                k["ileri"] = ileri_olcum.birlestir(k.get("ileri"), r)
+    olcumlu = [k for k in ilk if k.get("ileri")]
+    kap = lambda k: (k.get("sonuc") or {}).get("kapanis_yuzde")
+    cift = lambda grup: [(k["ileri"], kap(k)) for k in grup]
+    gruplar = [("hepsi", cift(olcumlu)),
+               ("📐 ana destekte yükselen trend çizgisi VAR", cift([k for k in olcumlu if "Yükselen trend" in k.get("araclar", [])])),
+               ("   yükselen trend çizgisi YOK", cift([k for k in olcumlu if "Yükselen trend" not in k.get("araclar", [])])),
+               ("⏰ sabah sinyalleri (12:00 öncesi)", cift([k for k in olcumlu if k["saat"] < "12:00"])),
+               ("⏰ 12:00 sonrası sinyaller", cift([k for k in olcumlu if k["saat"] >= "12:00"]))]
+    return ileri_olcum.ileri_satirlari(gruplar)
+
+
 def rapor_calistir(hedef=None, gonder=True):
     """hedef: None -> bugün; 'toplu' -> kayıtlı tüm günlerin özeti; 'YYYY-MM-DD' -> o gün. Ölçülen sonuçlar kayda yazılır."""
     sd = sinyal_oku()
@@ -2782,6 +2815,15 @@ def rapor_calistir(hedef=None, gonder=True):
             print("\n".join(metin))
             if gonder:
                 telegram_parcali(metin)
+    if hedef != "toplu":
+        try:
+            ileri_satirlar = ileri_isle_destek(sd, bugun)
+            if ileri_satirlar:
+                print("\n".join(ileri_satirlar))
+                if gonder:
+                    telegram_parcali(ileri_satirlar)
+        except Exception as e:
+            print(f"İleri ölçüm yapılamadı ({type(e).__name__}: {e})")
     sinyal_yaz(sd)
     if hedef == "toplu":
         olcumlu = [k for k in sd["kayitlar"] if k["n"] == 1 and k.get("sonuc")]

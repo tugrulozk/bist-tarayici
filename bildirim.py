@@ -42,6 +42,11 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+try:
+    import ileri_olcum            # ortak modül (sinyal sonrası 1/3/5 gün ölçümü); dosya depoda yoksa bot yine çalışır, yalnız bu bölüm olmaz
+except Exception:
+    ileri_olcum = None
+
 TR = ZoneInfo("Europe/Istanbul")
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -1644,6 +1649,36 @@ def geri_test_satirlari(liste):
     return sat
 
 
+ILERI_GUN = 14   # ileri ölçüm için kaç takvim günü geriye bakılır
+
+
+def ileri_isle(simdi, bugun):
+    """Geçmiş kırılım kayıtlarının (önceki günler) ertesi gün açılış/12:00/kapanış, 3. ve 5. gün getirilerini (hisse ve BIST100) doldurur
+    ve ilgili satırları döndürür. Kayıtların tarihi geçmişte olmalı; boş kalan ufuklar sonraki raporlarda tamamlanır."""
+    if ileri_olcum is None:
+        return []
+    liste = gecmis_oku()
+    sinir = str(bugun - dt.timedelta(days=ILERI_GUN))
+    bekleyen = [k for k in liste if k.get("tur") in ("g", "h", "x") and sinir <= k.get("tarih", "") < str(bugun)
+                and ileri_olcum.eksik_mi(k.get("ileri"))]
+    if bekleyen:
+        sonuc = ileri_olcum.ileri_hesapla([(k["sembol"], k["tarih"]) for k in bekleyen], simdi)
+        for k in bekleyen:
+            r = sonuc.get((k["sembol"], k["tarih"]))
+            if r:
+                k["ileri"] = ileri_olcum.birlestir(k.get("ileri"), r)
+        gecmis_dosyasi().write_text(json.dumps(liste[-GECMIS_SINIR:], ensure_ascii=False), encoding="utf-8")
+    olcumlu = [k for k in liste if k.get("tur") in ("g", "h", "x") and k.get("ileri")]
+    cift = lambda grup: [(k["ileri"], k.get("kap")) for k in grup]
+    gruplar = [("🚀🔸🚫 hepsi", cift(olcumlu)),
+               ("🚀 düşen trend kırılımı", cift([k for k in olcumlu if k["tur"] == "g"])),
+               ("🔸 hacimsiz kırılım", cift([k for k in olcumlu if k["tur"] == "h"])),
+               ("🚫 elenen kırılım", cift([k for k in olcumlu if k["tur"] == "x"])),
+               ("⏰ sabah sinyalleri (12:00 öncesi)", cift([k for k in olcumlu if k.get("saat", "") < "12:00"])),
+               ("⏰ 12:00 sonrası sinyaller", cift([k for k in olcumlu if k.get("saat", "") >= "12:00"]))]
+    return ileri_olcum.ileri_satirlari(gruplar)
+
+
 def rapor_calistir(simdi, bugun):
     kayitlar = kayit_oku(str(bugun))
     if not kayitlar:
@@ -1728,6 +1763,12 @@ def rapor_calistir(simdi, bugun):
                 telegram_gonder("\n".join(parca))
     except Exception as e:
         print(f"Özellik analizi gönderilemedi ({type(e).__name__}: {e})")
+    try:
+        ileri_satirlar = ileri_isle(simdi, bugun)
+        if ileri_satirlar:
+            telegram_gonder("\n".join(ileri_satirlar)[:3900])
+    except Exception as e:
+        print(f"İleri ölçüm gönderilemedi ({type(e).__name__}: {e})")
     if not ok:
         print("Rapor mesajı gönderilemedi.")
         sys.exit(1)
