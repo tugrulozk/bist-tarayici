@@ -1,6 +1,6 @@
 name: Destek Tara
 
-# Zincirleme sürüm (z1-28Kas):
+# Zincirleme sürüm (z2-28Kas; raporlar ayrıca raporlar/ klasörüne yazılır):
 # - Sabah "tara" modunu bir kez elle başlatırsın.
 # - Çalışma 5,2 saat sınırına gelip kapanınca, seans bitmediyse bir sonrakini KENDİSİ başlatır (zincir).
 # - Gün sonu raporu eskisi gibi seans bitince botun içinde gönderilir.
@@ -22,7 +22,7 @@ on:
         default: "false"
 
 permissions:
-  contents: read
+  contents: write         # raporları raporlar/ klasörüne yazabilmek için
   actions: write          # zincir: bir sonraki çalışmayı başlatabilmek için
 
 concurrency:
@@ -54,7 +54,23 @@ jobs:
           HISSELER: ${{ inputs.hisseler }}
           ZORLA: ${{ inputs.zorla }}
           MOD: ${{ inputs.mod }}
+          RAPOR_KAYDET: "1"
         run: python destek_bot.py ${MOD:-tara}
+      - name: Raporu depoya kaydet (raporlar/ klasörü)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d raporlar ] && [ -n "$(git status --porcelain raporlar)" ]; then
+            git config user.name "bist-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add raporlar
+            git commit -q -m "Rapor: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M') destek"
+            for i in 1 2 3 4 5; do
+              if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Rapor depoya yazıldı."; break; fi
+              echo "Gönderilemedi, tekrar deneniyor ($i)"; sleep $((i * 5))
+            done
+          else
+            echo "Kaydedilecek rapor yok."
+          fi
       - name: Durum onbellegini kaydet (is elle durdurulsa bile)
         if: always()
         uses: actions/cache/save@v4

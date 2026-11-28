@@ -1,6 +1,6 @@
 name: BIST bildirim
 
-# Zincirleme sürüm (z1-28Kas):
+# Zincirleme sürüm (z2-28Kas; raporlar ayrıca raporlar/ klasörüne yazılır):
 # - Sabah "dongu" modunu bir kez elle başlatırsın.
 # - Her çalışma kapanırken, seans bitmediyse bir sonrakini KENDİSİ başlatır (zincir).
 # - Seans bitince gün sonu raporu aynı çalışmanın içinde gönderilir (18:40 zamanlayıcısı yok).
@@ -23,7 +23,7 @@ on:
           - baglanti
 
 permissions:
-  contents: read
+  contents: write         # raporları raporlar/ klasörüne yazabilmek için
   actions: write          # zincir: bir sonraki çalışmayı başlatabilmek için
 
 # Bütün "dongu" çalışmaları tek sırada: üst üste binmez, biri bitmeden diğeri başlamaz.
@@ -63,6 +63,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MOD: ${{ github.event.inputs.mod }}
           DONGU_ARA: "5"
+          RAPOR_KAYDET: "1"
         run: python bildirim.py
       - name: Seans bittiyse gün sonu raporu (veri gecikmesi için 18:40'ı bekler)
         if: ${{ !cancelled() && github.event.inputs.mod == 'dongu' }}
@@ -70,6 +71,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MOD: rapor
+          RAPOR_KAYDET: "1"
         run: |
           read GUN DK <<< "$(TZ=Europe/Istanbul date '+%u %H%M')"
           DK=$((10#$DK))
@@ -81,6 +83,21 @@ jobs:
             python bildirim.py
           else
             echo "Seans bitmedi, rapor yok."
+          fi
+      - name: Raporu depoya kaydet (raporlar/ klasörü)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d raporlar ] && [ -n "$(git status --porcelain raporlar)" ]; then
+            git config user.name "bist-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add raporlar
+            git commit -q -m "Rapor: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M') kırılım"
+            for i in 1 2 3 4 5; do
+              if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Rapor depoya yazıldı."; break; fi
+              echo "Gönderilemedi, tekrar deneniyor ($i)"; sleep $((i * 5))
+            done
+          else
+            echo "Kaydedilecek rapor yok."
           fi
       - name: Kaydı sakla (iş elle durdurulsa bile)
         if: always()
