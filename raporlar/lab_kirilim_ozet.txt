@@ -1,0 +1,90 @@
+🧪 LABORATUVAR · kırılım botu (lab-k1) · 2025-01-22 – 2026-11-27
+Likit sinyal: 15036 (tüm sinyal 15669) · 540 hisse · maliyet varsayımı %0.3 gidiş-dönüş
+Ölçüler: gün = girişten aynı gün kapanışına; k1/k3/k5 = sinyal günü KAPANIŞINDAN N. gün kapanışına, tüm hisselerin medyanına göre fark.
+t-değeri gün bazında: |t| ≥ 2 kabaca 'şans eseri olma ihtimali düşük'.
+
+== AYNI GÜN (girişten kapanışa, BIST100'e göre) ==
+  hepsi: n=14954 (459 gün) · ort +6034,35% · gün bazlı ort +5555,12% (t=+1,4) · pozitif %34
+  🚀 hacim+yeşil: n=9872 (456 gün) · ort +9140,82% · gün bazlı ort +7214,86% (t=+1,4) · pozitif %34
+  🔸 hacimsiz+yeşil: n=3918 (438 gün) · ort -0,12% · gün bazlı ort -0,13% (t=-0,2) · pozitif %33
+  🚫 elenen: n=1164 (349 gün) · ort -0,02% · gün bazlı ort -0,46% (t=-0,7) · pozitif %34
+  sabah mumu (08-12): n=8184 (454 gün) · ort -0,23% · gün bazlı ort -0,06% (t=-0,2) · pozitif %35
+  öğle mumu (12-16): n=4148 (438 gün) · ort +10794,67% · gün bazlı ort +6816,02% (t=+1,0) · pozitif %34
+  akşam mumu (16-): n=2622 (424 gün) · ort +17339,17% · gün bazlı ort +9747,61% (t=+1,0) · pozitif %31
+  endeks 50 ve 200 günlüğün üstünde: n=7438 (235 gün) · ort -0,02% · gün bazlı ort +0,06% (t=+0,2) · pozitif %33
+  endeks ikisinin de altında: n=3726 (123 gün) · ort +24218,49% · gün bazlı ort +20730,24% (t=+1,4) · pozitif %36
+  göreli güç 6 ay > +10 puan: n=2615 (439 gün) · ort -0,96% · gün bazlı ort -0,32% (t=-0,5) · pozitif %35
+  göreli güç 6 ay < −10 puan: n=8657 (453 gün) · ort +10424,11% · gün bazlı ort +11617,97% (t=+1,4) · pozitif %34
+  52 hafta zirvesine %10 yakın: n=739 (318 gün) · ort -1,83% · gün bazlı ort -1,76% (t=-11,1) · pozitif %27
+  52 hafta zirvesinin %30+ altında: n=8373 (455 gün) · ort +10777,69% · gün bazlı ort +8043,04% (t=+1,4) · pozitif %35
+  MACD var: n=4695 (441 gün) · ort +9683,59% · gün bazlı ort +6873,32% (t=+1,0) · pozitif %35
+  MACD yok: n=10259 (455 gün) · ort +4364,30% · gün bazlı ort +3514,29% (t=+1,0) · pozitif %33
+  WaveTrend var: n=7284 (454 gün) · ort +6241,41% · gün bazlı ort +3337,98% (t=+1,0) · pozitif %35
+  WaveTrend yok: n=7670 (452 gün) · ort +5837,72% · gün bazlı ort +4953,02% (t=+1,0) · pozitif %33
+
+== ERTESİ GÜN (tüm hisselere göre) ==
+  hepsi: n=14994 (461 gün) · ort +0,37% · gün bazlı ort +0,37% (t=+8,4) · pozitif %50
+  🚀 hacim+yeşil: n=9892 (458 gün) · ort +0,37% · gün bazlı ort +0,38% (t=+7,4) · pozitif %50
+  🔸 hacimsiz+yeşil: n=3934 (440 gün) · ort +0,38% · gün bazlı ort +0,39% (t=+6,6) · pozitif %51
+  🚫 elenen: n=1168 (350 gün) · ort +0,38% · gün bazlı ort +0,40% (t=+3,6) · pozitif %52
+  sabah mumu (08-12): n=8216 (456 gün) · ort +0,34% · gün bazlı ort +0,34% (t=+4,8) · pozitif %50
+  öğle mumu (12-16): n=4155 (440 gün) · ort +0,46% · gün bazlı ort +0,48% (t=+7,0) · pozitif %52
+  akşam mumu (16-): n=2623 (425 gün) · ort +0,33% · gün bazlı ort +0,35% (t=+3,9) · pozitif %49
+  endeks 50 ve 200 günlüğün üstünde: n=7445 (236 gün) · ort +0,34% · gün bazlı ort +0,42% (t=+7,7) · pozitif %49
+  endeks ikisinin de altında: n=3684 (122 gün) · ort +0,41% · gün bazlı ort +0,37% (t=+3,9) · pozitif %51
+  göreli güç 6 ay > +10 puan: n=2618 (440 gün) · ort +0,53% · gün bazlı ort +0,74% (t=+7,8) · pozitif %52
+  göreli güç 6 ay < −10 puan: n=8642 (454 gün) · ort +0,34% · gün bazlı ort +0,29% (t=+5,0) · pozitif %50
+  52 hafta zirvesine %10 yakın: n=743 (320 gün) · ort +0,55% · gün bazlı ort +0,59% (t=+4,0) · pozitif %52
+  52 hafta zirvesinin %30+ altında: n=8376 (457 gün) · ort +0,36% · gün bazlı ort +0,34% (t=+5,3) · pozitif %49
+  MACD var: n=4721 (442 gün) · ort +0,47% · gün bazlı ort +0,41% (t=+5,5) · pozitif %51
+  MACD yok: n=10273 (457 gün) · ort +0,33% · gün bazlı ort +0,31% (t=+5,9) · pozitif %50
+  WaveTrend var: n=7309 (456 gün) · ort +0,39% · gün bazlı ort +0,35% (t=+5,7) · pozitif %50
+  WaveTrend yok: n=7685 (454 gün) · ort +0,35% · gün bazlı ort +0,42% (t=+6,5) · pozitif %51
+
+== 3. GÜN (tüm hisselere göre) ==
+  hepsi: n=14958 (459 gün) · ort +0,63% · gün bazlı ort +0,70% (t=+8,4) · pozitif %50
+  🚀 hacim+yeşil: n=9872 (456 gün) · ort +0,62% · gün bazlı ort +0,73% (t=+7,1) · pozitif %50
+  🔸 hacimsiz+yeşil: n=3921 (439 gün) · ort +0,63% · gün bazlı ort +0,64% (t=+6,0) · pozitif %52
+  🚫 elenen: n=1165 (348 gün) · ort +0,74% · gün bazlı ort +0,76% (t=+3,6) · pozitif %51
+  sabah mumu (08-12): n=8194 (454 gün) · ort +0,58% · gün bazlı ort +0,62% (t=+4,7) · pozitif %50
+  öğle mumu (12-16): n=4142 (438 gün) · ort +0,80% · gün bazlı ort +0,99% (t=+7,2) · pozitif %51
+  akşam mumu (16-): n=2622 (424 gün) · ort +0,55% · gün bazlı ort +0,58% (t=+3,4) · pozitif %49
+  endeks 50 ve 200 günlüğün üstünde: n=7445 (236 gün) · ort +0,62% · gün bazlı ort +0,74% (t=+8,8) · pozitif %49
+  endeks ikisinin de altında: n=3648 (120 gün) · ort +0,59% · gün bazlı ort +0,50% (t=+2,8) · pozitif %50
+  göreli güç 6 ay > +10 puan: n=2617 (439 gün) · ort +0,94% · gün bazlı ort +1,30% (t=+7,0) · pozitif %53
+  göreli güç 6 ay < −10 puan: n=8619 (452 gün) · ort +0,56% · gün bazlı ort +0,53% (t=+4,9) · pozitif %49
+  52 hafta zirvesine %10 yakın: n=743 (320 gün) · ort +0,86% · gün bazlı ort +0,83% (t=+3,7) · pozitif %53
+  52 hafta zirvesinin %30+ altında: n=8341 (455 gün) · ort +0,57% · gün bazlı ort +0,68% (t=+5,7) · pozitif %48
+  MACD var: n=4706 (440 gün) · ort +0,79% · gün bazlı ort +0,71% (t=+5,6) · pozitif %51
+  MACD yok: n=10252 (455 gün) · ort +0,56% · gün bazlı ort +0,59% (t=+6,7) · pozitif %50
+  WaveTrend var: n=7292 (454 gün) · ort +0,71% · gün bazlı ort +0,66% (t=+6,3) · pozitif %51
+  WaveTrend yok: n=7666 (452 gün) · ort +0,56% · gün bazlı ort +0,82% (t=+5,7) · pozitif %50
+
+== 5. GÜN (tüm hisselere göre) ==
+  hepsi: n=14926 (457 gün) · ort +0,83% · gün bazlı ort +0,94% (t=+8,4) · pozitif %50
+  🚀 hacim+yeşil: n=9854 (454 gün) · ort +0,81% · gün bazlı ort +0,99% (t=+7,5) · pozitif %49
+  🔸 hacimsiz+yeşil: n=3910 (437 gün) · ort +0,84% · gün bazlı ort +0,88% (t=+5,2) · pozitif %53
+  🚫 elenen: n=1162 (347 gün) · ort +1,00% · gün bazlı ort +0,71% (t=+2,8) · pozitif %51
+  sabah mumu (08-12): n=8176 (452 gün) · ort +0,79% · gün bazlı ort +0,97% (t=+4,9) · pozitif %50
+  öğle mumu (12-16): n=4135 (436 gün) · ort +1,03% · gün bazlı ort +1,33% (t=+6,7) · pozitif %51
+  akşam mumu (16-): n=2615 (422 gün) · ort +0,66% · gün bazlı ort +0,71% (t=+3,5) · pozitif %50
+  endeks 50 ve 200 günlüğün üstünde: n=7445 (236 gün) · ort +0,85% · gün bazlı ort +0,98% (t=+8,1) · pozitif %50
+  endeks ikisinin de altında: n=3616 (118 gün) · ort +0,71% · gün bazlı ort +0,66% (t=+2,7) · pozitif %50
+  göreli güç 6 ay > +10 puan: n=2608 (437 gün) · ort +1,24% · gün bazlı ort +1,73% (t=+6,5) · pozitif %53
+  göreli güç 6 ay < −10 puan: n=8603 (450 gün) · ort +0,77% · gün bazlı ort +0,81% (t=+5,8) · pozitif %49
+  52 hafta zirvesine %10 yakın: n=743 (320 gün) · ort +1,48% · gün bazlı ort +1,33% (t=+4,1) · pozitif %55
+  52 hafta zirvesinin %30+ altında: n=8319 (453 gün) · ort +0,69% · gün bazlı ort +0,82% (t=+5,2) · pozitif %48
+  MACD var: n=4691 (438 gün) · ort +0,98% · gün bazlı ort +0,94% (t=+5,6) · pozitif %51
+  MACD yok: n=10235 (453 gün) · ort +0,77% · gün bazlı ort +0,82% (t=+6,6) · pozitif %50
+  WaveTrend var: n=7274 (452 gün) · ort +0,97% · gün bazlı ort +0,97% (t=+7,0) · pozitif %51
+  WaveTrend yok: n=7652 (450 gün) · ort +0,70% · gün bazlı ort +0,98% (t=+5,1) · pozitif %49
+
+== ZAMAN BÖLMESİ (ertesi gün, tüm hisselere göre): ilk yarı < 2025-12-25 ≤ ikinci yarı ==
+  ilk yarı  · hepsi: n=7504 (231 gün) · ort +0,39% · gün bazlı ort +0,33% (t=+5,3) · pozitif %50
+  ikinci y. · hepsi: n=7490 (230 gün) · ort +0,36% · gün bazlı ort +0,41% (t=+6,5) · pozitif %50
+  ilk yarı  · 🚀 hacim+yeşil: n=5220 (228 gün) · ort +0,40% · gün bazlı ort +0,38% (t=+5,7) · pozitif %50
+  ikinci y. · 🚀 hacim+yeşil: n=4672 (230 gün) · ort +0,33% · gün bazlı ort +0,38% (t=+4,8) · pozitif %50
+  ilk yarı  · 🔸 hacimsiz+yeşil: n=1740 (222 gün) · ort +0,34% · gün bazlı ort +0,29% (t=+3,4) · pozitif %52
+  ikinci y. · 🔸 hacimsiz+yeşil: n=2194 (218 gün) · ort +0,41% · gün bazlı ort +0,50% (t=+5,9) · pozitif %51
+  ilk yarı  · 🚫 elenen: n=544 (169 gün) · ort +0,39% · gün bazlı ort +0,38% (t=+2,3) · pozitif %50
+  ikinci y. · 🚫 elenen: n=624 (181 gün) · ort +0,38% · gün bazlı ort +0,42% (t=+2,7) · pozitif %54
