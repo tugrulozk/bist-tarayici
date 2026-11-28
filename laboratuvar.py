@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""🧪 Geriye dönük test laboratuvarı – kırılım botu (lab-k1, 28 Kasım 2026).
+"""🧪 Geriye dönük test laboratuvarı – kırılım botu (lab-k2, 28 Kasım 2026).
+
+lab-k2 değişiklikleri: (1) saatlik veri günlük veriye göre düzeltilir (bedelsiz/bölünme uyuşmazlığı giderildi),
+(2) karşılaştırma için kırılımsız "plasebo": aynı gün, aynı göreli güç grubundaki BÜTÜN hisseler (kırılım bir şey katıyor mu?),
+(3) tüm hisselerin medyanı yerine eşit ağırlıklı ORTALAMASI da hesaplanır (medyan, tek tek hisseleri olduğundan iyi gösterebilir),
+(4) stoplu çıkış denemesi: kırılan çizginin %0,5 altında 4 saatlik kapanışta çık, en fazla 10 gün tut.
 
 Ne yapar: hisseler.txt'deki hisselerin son ~2 yıllık SAATLİK verisinden canlı botla AYNI 4 saatlik mumları kurar
 (08-12 / 12-16 / 16-kapanış) ve canlı botun AYNI fonksiyonlarıyla (bildirim.py: trend_kirilimi, donus_teyidi, macd_teyidi...)
@@ -29,11 +34,13 @@ import yfinance as yf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bildirim as B          # canlı botun kendisi: kurallar birebir aynı kalsın diye
 
-LAB_SURUM = "lab-k1"
+LAB_SURUM = "lab-k2"
 CIKTI = "lab"
 LIKIDITE_MIN = 5e6
 MALIYET = 0.3                 # gidiş-dönüş komisyon + kayma varsayımı (%); özet raporda net getiri için
-UFUK_GUN = (1, 3, 5, 10)      # sinyal gününün kapanışından sonraki N. işlem günü kapanışı
+UFUK_GUN = (1, 3, 5, 10)
+STOP_ALTI = 0.5               # stoplu çıkış: kırılan çizginin % kaç altı (canlı botun STOP_ALTI'si)
+TUT_GUN = 10                  # stoplu çıkışta en fazla tutma (işlem günü)      # sinyal gününün kapanışından sonraki N. işlem günü kapanışı
 
 # Kapanmış mumda arıyoruz: aktif mum eşiği (%0,5) yerine kapanmış mum eşiği (%0,2) kullanılır.
 B.KIRILIM_AKTIF = B.KIRILIM_KAPANMIS
@@ -63,6 +70,25 @@ def indir(sembol, aralik):
             pass
         time.sleep(2 * (deneme + 1))
     return None
+
+
+def saatlik_duzelt(h, g):
+    """Yahoo günlük veriyi bedelsiz/bölünmeye göre düzeltiyor, saatliği her zaman düzeltmiyor. Her gün için
+    çarpan = günlük kapanış / o günün son saatlik kapanışı; saatlik OHLC bu çarpanla çarpılır (hacim bölünür).
+    Çarpan 1'e yakınsa (±%2) dokunulmaz (normal kapanış farkı)."""
+    gk = g["Close"].copy()
+    gk.index = gk.index.normalize().tz_localize(None)
+    gk = gk[~gk.index.duplicated(keep="last")]
+    gun = h.index.tz_localize(None).normalize()
+    son = h["Close"].groupby(gun).last()
+    carpan = (gk.reindex(son.index) / son)
+    carpan = carpan.where((carpan - 1).abs() > 0.02, 1.0).ffill().fillna(1.0)
+    c = pd.Series(gun, index=h.index).map(carpan).to_numpy()
+    h = h.copy()
+    for a in ("Open", "High", "Low", "Close"):
+        h[a] = h[a].to_numpy() * c
+    h["Volume"] = h["Volume"].to_numpy() / c
+    return h
 
 
 def gunluk_ozellikler(g, xu):
@@ -104,7 +130,10 @@ def hisse_tara(sembol, xu_gun, rejim):
     h = indir(sembol, "60m")
     g = indir(sembol, "1d")
     if h is None or g is None or len(h) < 300 or len(g) < 260:
-        return None, None
+        return None, None, None
+    h = saatlik_duzelt(h, g)
+    if h is None or len(h) < 300:
+        return None, None, None
     d4 = B.dort_saatlik_eski(h)
     oz = gunluk_ozellikler(g, xu_gun)
     oz = oz[~oz.index.duplicated(keep="last")]
@@ -158,8 +187,35 @@ def hisse_tara(sembol, xu_gun, rejim):
                 if i + n < len(kap):
                     k[f"r_k{n}"] = (float(kap.iloc[i + n]) / k["giris"] - 1) * 100       # girişten N. gün kapanışına
                     k[f"s_k{n}"] = (float(kap.iloc[i + n]) / gk - 1) * 100               # sinyal günü kapanışından N. gün kapanışına
+        # stoplu çıkış: kırılan çizginin %0,5 altında 4 saatlik KAPANIŞ olursa o kapanışta çık; yoksa 10. işlem günü sonunda çık
+        stop = k["cizgi"] * (1 - STOP_ALTI / 100)
+        gun_list = [x.tz_localize(None).normalize() for x in d4.index[t + 1:]]
+        bitis_gunu = None
+        sonraki = sorted({x for x in gun_list if x > gun})
+        if len(sonraki) >= TUT_GUN:
+            bitis_gunu = sonraki[TUT_GUN - 1]
+        cikis, neden, kac = None, None, 0
+        for j in range(t + 1, len(d4)):
+            kac += 1
+            gj = gun_list[j - t - 1]
+            if cl[j] < stop:
+                cikis, neden = cl[j], "stop"
+                break
+            if bitis_gunu is not None and gj >= bitis_gunu and (j + 1 == len(d4) or gun_list[j - t] > gj):
+                cikis, neden = cl[j], "sure"
+                break
+        if cikis is not None:
+            k["r_stop"] = (cikis / k["giris"] - 1) * 100
+            k["stop_neden"] = neden
+            k["stop_mum"] = kac
         kayitlar.append(k)
-    return (pd.DataFrame(kayitlar) if kayitlar else pd.DataFrame()), kap.rename(sembol)
+    return (pd.DataFrame(kayitlar) if kayitlar else pd.DataFrame()), kap.rename(sembol), tutar_serisi(g, sembol)
+
+
+def tutar_serisi(g, sembol):
+    t = (g["Close"] * g["Volume"]).copy()
+    t.index = t.index.normalize().tz_localize(None)
+    return t[~t.index.duplicated(keep="last")].rename(sembol)
 
 
 def parca_calistir(parca, parca_sayi):
@@ -175,15 +231,17 @@ def parca_calistir(parca, parca_sayi):
         xk.index = xk.index.normalize().tz_localize(None)
         xk.rename("XU100").to_csv(os.path.join(CIKTI, "xu100_gun.csv.gz"))
         B.dort_saatlik_eski(xu_h)["Close"].rename("XU100").to_csv(os.path.join(CIKTI, "xu100_4s.csv.gz"))
-    tablolar, kapanislar, t0 = [], [], time.time()
+    tablolar, kapanislar, tutarlar, t0 = [], [], [], time.time()
     for n, s in enumerate(benim, 1):
         try:
-            sin, kap = hisse_tara(s, xu_g, rejim)
+            sin, kap, tut = hisse_tara(s, xu_g, rejim)
         except Exception as e:
             print(f"  {s}: hata ({type(e).__name__}: {str(e)[:80]})")
             continue
         if kap is not None:
             kapanislar.append(kap)
+        if tut is not None:
+            tutarlar.append(tut)
         if sin is not None and len(sin):
             tablolar.append(sin)
         if n % 10 == 0:
@@ -192,6 +250,8 @@ def parca_calistir(parca, parca_sayi):
     sin.to_csv(os.path.join(CIKTI, f"sinyaller_{parca}.csv.gz"), index=False)
     if kapanislar:
         pd.concat(kapanislar, axis=1).to_csv(os.path.join(CIKTI, f"gunluk_{parca}.csv.gz"))
+    if tutarlar:
+        pd.concat(tutarlar, axis=1).to_csv(os.path.join(CIKTI, f"tutar_{parca}.csv.gz"))
     print(f"Bitti: {len(sin)} sinyal, {len(kapanislar)} hisse verisi, {time.time() - t0:.0f} sn")
 
 
@@ -200,81 +260,133 @@ def _yz(x, n=2):
     return "—" if x is None or not np.isfinite(x) else f"{x:+.{n}f}".replace(".", ",")
 
 
-def grup_satiri(ad, d, kolon):
-    """Gün bazında ortalama (aynı günün sinyalleri birbirinden bağımsız değil): önce her günün ortalaması, sonra günlerin
-    ortalaması ve t-değeri. |t| >= 2 kabaca 'şans eseri olma ihtimali düşük' demektir."""
-    d = d[d[kolon].notna()]
-    if len(d) < 20:
+def gun_bazli(seri, gunler):
+    """Aynı günün sinyalleri bağımsız değil: önce gün ortalaması, sonra günlerin ortalaması ve t-değeri."""
+    v = pd.DataFrame({"g": gunler, "v": seri}).dropna()
+    if len(v) < 20:
+        return None
+    gm = v.groupby("g")["v"].mean()
+    if len(gm) < 3 or gm.std(ddof=1) == 0:
+        return None
+    return len(v), len(gm), gm.mean(), gm.mean() / (gm.std(ddof=1) / np.sqrt(len(gm))), (v["v"] > 0).mean() * 100
+
+
+def satir(ad, d, kolon, poz=True):
+    r = gun_bazli(d[kolon], d["gun"]) if len(d) else None
+    if r is None:
         return f"{ad}: n={len(d)} (az)"
-    gunluk = d.groupby("gun")[kolon].mean()
-    ort = gunluk.mean()
-    t = ort / (gunluk.std(ddof=1) / np.sqrt(len(gunluk))) if len(gunluk) > 2 and gunluk.std(ddof=1) > 0 else np.nan
-    kazanan = (d[kolon] > 0).mean() * 100
-    return (f"{ad}: n={len(d)} ({len(gunluk)} gün) · ort {_yz(d[kolon].mean())}% · gün bazlı ort {_yz(ort)}% (t={_yz(t, 1)})"
-            f" · pozitif %{kazanan:.0f}")
+    ek = f" · pozitif %{r[4]:.0f}" if poz else ""
+    return f"{ad}: n={r[0]} ({r[1]} gün) · {_yz(r[2])}% (t={_yz(r[3], 1)}){ek}"
 
 
 def birlestir():
     os.makedirs("raporlar", exist_ok=True)
+    oku = lambda desen: [pd.read_csv(f, index_col=0, parse_dates=True) for f in sorted(glob.glob(os.path.join(CIKTI, desen)))]
     sin = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(CIKTI, "sinyaller_*.csv.gz")))
                      if os.path.getsize(f) > 30], ignore_index=True)
-    kap = pd.concat([pd.read_csv(f, index_col=0, parse_dates=True) for f in sorted(glob.glob(os.path.join(CIKTI, "gunluk_*.csv.gz")))], axis=1)
-    kap = kap.sort_index()
+    kap = pd.concat(oku("gunluk_*.csv.gz"), axis=1).sort_index()
+    tut = pd.concat(oku("tutar_*.csv.gz"), axis=1).sort_index().reindex(kap.index)
     xu = pd.read_csv(os.path.join(CIKTI, "xu100_gun.csv.gz"), index_col=0, parse_dates=True)["XU100"].sort_index()
+    xu = xu[~xu.index.duplicated(keep="last")].reindex(kap.index).ffill()
     xu4 = pd.read_csv(os.path.join(CIKTI, "xu100_4s.csv.gz"), index_col=0)["XU100"]
     xu4.index = pd.to_datetime(xu4.index, utc=True).tz_convert("Europe/Istanbul")
-    # tüm hisselerin medyanı: sinyal günü kapanışından N. gün kapanışına
-    gun_idx = kap.index
-    medyan = {}
-    for n in UFUK_GUN:
-        medyan[n] = (kap.shift(-n) / kap - 1).median(axis=1) * 100
-    xu = xu.reindex(gun_idx)
-    sin["gun_dt"] = pd.to_datetime(sin["gun"])
-    for n in UFUK_GUN:
-        sin[f"m_k{n}"] = sin["gun_dt"].map(medyan[n])
-        sin[f"x_k{n}"] = sin["gun_dt"].map((xu.shift(-n) / xu - 1) * 100)
-        sin[f"fm_k{n}"] = sin[f"s_k{n}"] - sin[f"m_k{n}"]          # sinyal günü kapanışından sonra: hisse − tüm hisseler medyanı
-        sin[f"fx_k{n}"] = sin[f"s_k{n}"] - sin[f"x_k{n}"]          # hisse − BIST100
-    # aynı gün içi: girişten gün kapanışına, endeks aynı aralıkta
-    zaman = pd.to_datetime(sin["zaman"], utc=True).dt.tz_convert("Europe/Istanbul")
     xu4 = xu4[~xu4.index.duplicated(keep="last")]
-    xg = xu4.reindex(pd.DatetimeIndex(zaman)).to_numpy()
-    sin["x_gun"] = (sin["gun_dt"].map(xu).to_numpy() / xg - 1) * 100
-    sin["fx_gun"] = sin["r_gun"] - sin["x_gun"]
-    # likidite filtresi (canlı bot gibi)
+
+    # --- bütün hisse-günler (plasebo): likidite, göreli güç, ileri getiriler
+    likit = tut.rolling(20, min_periods=10).mean().shift(1) >= LIKIDITE_MIN
+    xg = (xu.shift(1) / xu.shift(127) - 1) * 100
+    gg = (kap.shift(1) / kap.shift(127) - 1) * 100
+    gg = gg.sub(xg, axis=0)
+    grup = pd.DataFrame(np.where(gg >= 10, "guclu", np.where(gg <= -10, "zayif", "notr")), index=kap.index, columns=kap.columns)
+    grup = grup.where(gg.notna())
+    ileri = {}
+    for n in UFUK_GUN:
+        f = (kap.shift(-n) / kap - 1) * 100
+        f = f.where(f.abs() < 10.5 * n + 1)                      # veri hatası uçları
+        ileri[n] = f.where(likit)
+    plasebo = {}                                                  # (n, grup) -> gün bazlı ortalama seri
+    for n in UFUK_GUN:
+        plasebo[(n, "hepsi")] = ileri[n].mean(axis=1)            # eşit ağırlıklı ortalama (tüm likit hisseler)
+        for gr in ("guclu", "notr", "zayif"):
+            plasebo[(n, gr)] = ileri[n].where(grup == gr).mean(axis=1)
+
+    # --- sinyaller
+    sin["gun_dt"] = pd.to_datetime(sin["gun"])
     sin["likit"] = sin["likidite"].fillna(0) >= LIKIDITE_MIN
+    sin["grup"] = np.where(sin["gg126"] >= 10, "guclu", np.where(sin["gg126"] <= -10, "zayif", "notr"))
+    sin.loc[sin["gg126"].isna(), "grup"] = None
+    for n in UFUK_GUN:
+        sin.loc[sin[f"s_k{n}"].abs() >= 10.5 * n + 1, f"s_k{n}"] = np.nan
+        sin[f"e_k{n}"] = sin["gun_dt"].map(plasebo[(n, "hepsi")])                    # tüm hisselerin eşit ağırlıklı ortalaması
+        sin[f"fe_k{n}"] = sin[f"s_k{n}"] - sin[f"e_k{n}"]
+        pg = [plasebo[(n, g)].get(d, np.nan) if isinstance(g, str) else np.nan for g, d in zip(sin["grup"], sin["gun_dt"])]
+        sin[f"p_k{n}"] = pg                                                             # aynı gün, aynı göreli güç grubu, kırılımsız
+        sin[f"fp_k{n}"] = sin[f"s_k{n}"] - sin[f"p_k{n}"]
+        sin[f"x_k{n}"] = sin["gun_dt"].map((xu.shift(-n) / xu - 1) * 100)
+    zaman = pd.to_datetime(sin["zaman"], utc=True).dt.tz_convert("Europe/Istanbul")
+    sin["x_gun"] = (sin["gun_dt"].map(xu).to_numpy() / xu4.reindex(pd.DatetimeIndex(zaman)).to_numpy() - 1) * 100
+    sin.loc[sin["r_gun"].abs() > 21, "r_gun"] = np.nan
+    sin["fx_gun"] = sin["r_gun"] - sin["x_gun"]
+    if "r_stop" in sin:
+        sin.loc[sin["r_stop"].abs() > 120, "r_stop"] = np.nan
+        sin["r_k10_giris"] = sin.get("r_k10")
     sin = sin.drop(columns=["gun_dt"])
     sin.to_csv(os.path.join("raporlar", "lab_kirilim_sinyaller.csv.gz"), index=False)
 
     d = sin[sin["likit"]].copy()
-    bas, son = d["gun"].min(), d["gun"].max()
-    orta = sorted(d["gun"].unique())[len(d["gun"].unique()) // 2] if len(d) else None
-    s = [f"🧪 LABORATUVAR · kırılım botu ({LAB_SURUM}) · {bas} – {son}",
-         f"Likit sinyal: {len(d)} (tüm sinyal {len(sin)}) · {d['sembol'].nunique()} hisse · maliyet varsayımı %{MALIYET} gidiş-dönüş",
-         "Ölçüler: gün = girişten aynı gün kapanışına; k1/k3/k5 = sinyal günü KAPANIŞINDAN N. gün kapanışına, tüm hisselerin medyanına göre fark.",
-         "t-değeri gün bazında: |t| ≥ 2 kabaca 'şans eseri olma ihtimali düşük'.", ""]
-    gruplar = [("hepsi", d), ("🚀 hacim+yeşil", d[d.kademe == "guclu"]), ("🔸 hacimsiz+yeşil", d[d.kademe == "hacimsiz"]),
-               ("🚫 elenen", d[d.kademe == "elenen"]),
-               ("sabah mumu (08-12)", d[d.mum == 8]), ("öğle mumu (12-16)", d[d.mum == 12]), ("akşam mumu (16-)", d[d.mum == 16]),
-               ("endeks 50 ve 200 günlüğün üstünde", d[(d.x_sma50_ust == True) & (d.x_sma200_ust == True)]),
-               ("endeks ikisinin de altında", d[(d.x_sma50_ust == False) & (d.x_sma200_ust == False)]),
-               ("göreli güç 6 ay > +10 puan", d[d.gg126 > 10]), ("göreli güç 6 ay < −10 puan", d[d.gg126 < -10]),
-               ("52 hafta zirvesine %10 yakın", d[d.zirve52 >= 0.9]), ("52 hafta zirvesinin %30+ altında", d[d.zirve52 < 0.7]),
-               ("MACD var", d[d.macd == True]), ("MACD yok", d[d.macd == False]),
-               ("WaveTrend var", d[d.wt == True]), ("WaveTrend yok", d[d.wt == False])]
-    for baslik, kolon in (("AYNI GÜN (girişten kapanışa, BIST100'e göre)", "fx_gun"),
-                          ("ERTESİ GÜN (tüm hisselere göre)", "fm_k1"),
-                          ("3. GÜN (tüm hisselere göre)", "fm_k3"),
-                          ("5. GÜN (tüm hisselere göre)", "fm_k5")):
-        s.append(f"== {baslik} ==")
-        for ad, g in gruplar:
-            s.append("  " + grup_satiri(ad, g, kolon))
+    gunler = sorted(d["gun"].unique())
+    orta = gunler[len(gunler) // 2] if gunler else None
+    G = [("hepsi", d), ("💪 güçlü hisse (GG6ay ≥ +10)", d[d.grup == "guclu"]), ("nötr", d[d.grup == "notr"]),
+         ("⚠️ zayıf hisse (GG6ay ≤ −10)", d[d.grup == "zayif"])]
+    s = [f"🧪 LABORATUVAR · kırılım botu ({LAB_SURUM}) · {gunler[0] if gunler else '?'} – {gunler[-1] if gunler else '?'}",
+         f"Likit sinyal: {len(d)} (tüm {len(sin)}) · {d['sembol'].nunique()} hisse · maliyet varsayımı %{MALIYET} gidiş-dönüş (aşağıdaki sayılardan düşülmedi)",
+         "Getiriler: sinyal günü KAPANIŞINDAN N. gün kapanışına (%). t-değeri gün bazında; |t| ≥ 2 kabaca 'şans eseri değil'.", ""]
+    s.append("== A) MUTLAK GETİRİ (al-tut, maliyet hariç) ==")
+    for ad, g in G:
+        s.append("  " + " | ".join([ad] + [f"{n}g: " + (lambda r: "—" if r is None else f"{_yz(r[2])}% (t={_yz(r[3], 1)})")(gun_bazli(g[f"s_k{n}"], g["gun"])) for n in UFUK_GUN]))
+    s.append("")
+    s.append("== B) KIRILIM BİR ŞEY KATIYOR MU? (sinyal − aynı gün aynı gruptaki BÜTÜN likit hisselerin ortalaması) ==")
+    s.append("   Pozitif ve t ≥ 2 ise kırılım, sadece 'o gruptaki hisseyi almak'tan daha iyi demektir.")
+    for ad, g in G[1:]:
+        s.append("  " + " | ".join([ad] + [f"{n}g: " + (lambda r: "—" if r is None else f"{_yz(r[2])} (t={_yz(r[3], 1)})")(gun_bazli(g[f"fp_k{n}"], g["gun"])) for n in UFUK_GUN]))
+    s.append("  Karşılaştırma için plasebo (kırılım şartı yok) gruplarının kendisi, tüm likit hisselere göre (5 gün):")
+    for gr, ad in (("guclu", "güçlü"), ("notr", "nötr"), ("zayif", "zayıf")):
+        fark = (plasebo[(5, gr)] - plasebo[(5, "hepsi")]).dropna()
+        if len(fark) > 3:
+            s.append(f"    {ad} hisseler (kırılımsız) − tüm hisseler: {_yz(fark.mean())}% (t={_yz(fark.mean() / (fark.std(ddof=1) / np.sqrt(len(fark))), 1)}, {len(fark)} gün)")
+    s.append("")
+    s.append("== C) TÜM HİSSELERİN EŞİT AĞIRLIKLI ORTALAMASINA GÖRE (5 gün) ==")
+    G2 = G + [("🚀 hacim+yeşil", d[d.kademe == "guclu"]), ("🔸 hacimsiz+yeşil", d[d.kademe == "hacimsiz"]), ("🚫 elenen", d[d.kademe == "elenen"]),
+              ("sabah mumu (08-12)", d[d.mum == 8]), ("öğle mumu (12-16)", d[d.mum == 12]), ("akşam mumu (16-)", d[d.mum == 16]),
+              ("endeks 50 ve 200 günlüğün üstünde", d[(d.x_sma50_ust == True) & (d.x_sma200_ust == True)]),
+              ("endeks ikisinin de altında", d[(d.x_sma50_ust == False) & (d.x_sma200_ust == False)]),
+              ("hisse 200 günlüğün üstünde", d[d.sma200_ust == True]), ("52 hafta zirvesine %10 yakın", d[d.zirve52 >= 0.9]),
+              ("💪 güçlü + öğle mumu", d[(d.grup == "guclu") & (d.mum == 12)]),
+              ("💪 güçlü + endeks ortalamaların üstünde", d[(d.grup == "guclu") & (d.x_sma50_ust == True) & (d.x_sma200_ust == True)])]
+    for ad, g in G2:
+        s.append("  " + satir(ad, g, "fe_k5"))
+    s.append("")
+    if "r_stop" in d:
+        s.append(f"== D) ÇIKIŞ KURALI (girişten; stop = kırılan çizginin %{STOP_ALTI} altında 4 saatlik kapanış, en çok {TUT_GUN} gün) ==")
+        for ad, g in G:
+            g2 = g[g["r_stop"].notna() & g["r_k10"].notna()]
+            if len(g2) < 20:
+                continue
+            sr = gun_bazli(g2["r_stop"], g2["gun"])
+            tr = gun_bazli(g2["r_k10"], g2["gun"])
+            oran = (g2["stop_neden"] == "stop").mean() * 100
+            s.append(f"  {ad}: stoplu {_yz(sr[2])}% (t={_yz(sr[3], 1)}, kârda %{sr[4]:.0f}) · stopsuz 10 gün {_yz(tr[2])}% (kârda %{tr[4]:.0f})"
+                     f" · stop olan %{oran:.0f} · ort. tutma {g2['stop_mum'].mean() / 3:.1f} gün")
         s.append("")
     if orta:
-        s.append(f"== ZAMAN BÖLMESİ (ertesi gün, tüm hisselere göre): ilk yarı < {orta} ≤ ikinci yarı ==")
-        for ad, g in gruplar[:4]:
-            s.append("  ilk yarı  · " + grup_satiri(ad, g[g.gun < orta], "fm_k1"))
-            s.append("  ikinci y. · " + grup_satiri(ad, g[g.gun >= orta], "fm_k1"))
+        s.append(f"== E) ZAMAN BÖLMESİ (5 gün, mutlak / kırılımın katkısı): ilk yarı < {orta} ≤ ikinci yarı ==")
+        for ad, g in G:
+            for yari, gy in (("1", g[g.gun < orta]), ("2", g[g.gun >= orta])):
+                s.append(f"  [{yari}] " + satir(ad + " · mutlak", gy, "s_k5") + " || " + satir("katkı", gy, "fp_k5", poz=False))
+        s.append("")
+    s.append("== F) AYNI GÜN (girişten gün kapanışına, BIST100'e göre; saatlik veri düzeltildi) ==")
+    for ad, g in G2[:10]:
+        s.append("  " + satir(ad, g, "fx_gun"))
     metin = "\n".join(s)
     print(metin)
     with open(os.path.join("raporlar", "lab_kirilim_ozet.txt"), "w", encoding="utf-8") as f:
@@ -287,16 +399,7 @@ if __name__ == "__main__":
         metin = birlestir()
         if os.environ.get("TELEGRAM_TOKEN"):           # kısa haber: tam sonuç depoda, Claude oradan okur
             satirlar = metin.split("\n")
-            kisa, bolum = satirlar[:2], ""
-            for x in satirlar:
-                if x.startswith("== AYNI GÜN"):
-                    bolum = "Aynı gün"
-                elif x.startswith("== ERTESİ GÜN"):
-                    bolum = "Ertesi gün"
-                elif x.startswith("=="):
-                    bolum = ""
-                elif bolum and x.strip().startswith("hepsi:"):
-                    kisa.append(f"{bolum} · " + x.strip())
+            kisa = satirlar[:2] + [x.strip() for x in satirlar if x.strip().startswith(("hepsi |", "💪 güçlü hisse (GG6ay ≥ +10) |"))][:2]
             B.telegram_gonder("\n".join(["✅ Laboratuvar bitti."] + kisa +
                                          ["Ayrıntılar depoda (raporlar/lab_kirilim_ozet.txt). Claude'a \"laboratuvar sonuçlarına bak\" demen yeterli."]))
     else:
