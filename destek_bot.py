@@ -1109,8 +1109,35 @@ def seans_oncesi(simdi):
     return simdi.weekday() < 5 and 8 * 60 + 30 <= dk < 9 * 60 + 55
 
 
+RAPOR_KAYIT = {"yol": None}   # 28 Kas: rapor metni depoya da yazılır (raporlar/), iş akışı commit eder. Ortam: RAPOR_KAYDET=1
+
+
+def rapor_kaydi_baslat(etiket, ek):
+    """Bu çalışmada gönderilecek rapor mesajlarını raporlar/<etiket>_<ek>.txt dosyasına da yaz (dosya baştan yazılır)."""
+    if os.environ.get("RAPOR_KAYDET", "").strip() != "1":
+        return
+    try:
+        os.makedirs("raporlar", exist_ok=True)
+        yol = os.path.join("raporlar", f"{etiket}_{ek}.txt")
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write("")
+        RAPOR_KAYIT["yol"] = yol
+    except Exception as e:
+        print(f"Rapor dosyası açılamadı ({type(e).__name__})")
+
+
+def rapor_kaydina_ekle(metin):
+    if RAPOR_KAYIT["yol"]:
+        try:
+            with open(RAPOR_KAYIT["yol"], "a", encoding="utf-8") as f:
+                f.write(metin.rstrip() + "\n\n")
+        except Exception:
+            pass
+
+
 def telegram_gonder(metin):
     """Mesajı yollar. Başarılıysa True. Token hiçbir yere yazdırılmaz."""
+    rapor_kaydina_ekle(metin)
     token = os.environ.get("DESTEK_TELEGRAM_TOKEN", "").strip()
     sohbet = os.environ.get("DESTEK_TELEGRAM_SOHBET", "").strip()
     if not token or not sohbet:
@@ -2796,6 +2823,8 @@ def rapor_calistir(hedef=None, gonder=True):
     """hedef: None -> bugün; 'toplu' -> kayıtlı tüm günlerin özeti; 'YYYY-MM-DD' -> o gün. Ölçülen sonuçlar kayda yazılır."""
     sd = sinyal_oku()
     bugun = _simdi().strftime("%Y-%m-%d")
+    if gonder:
+        rapor_kaydi_baslat("toplu" if hedef == "toplu" else (hedef or bugun), "destek")
     if hedef == "toplu":
         gunler = sorted({k["gun"] for k in sd["kayitlar"] if k["n"] == 1})
     else:

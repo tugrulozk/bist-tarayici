@@ -9,15 +9,20 @@ bir-iki günde görünüyorsa o raporlar yanıltıcı olur. Bu modül, sinyal g�
     k1  : ertesi gün kapanışı
     k3  : 3. işlem günü kapanışı
     k5  : 5. işlem günü kapanışı
-Endekse göre fark = hisse − BIST100 (aynı aralık). Sonuç kayda yazılır; veri gelmemiş ufuklar boş kalır ve sonraki raporlarda tamamlanır.
+Endekse göre fark = hisse − BIST100 (aynı aralık).
+28 Kasım: ayrıca "tüm hisselere göre fark" = hisse − hisseler.txt'deki bütün hisselerin aynı aralıktaki MEDYAN getirisi
+(m-önekli anahtarlar). BIST100 büyük şirketlerdir; sinyallerin çoğu küçük/orta hisse olduğundan asıl adil kıyas budur. Sonuç kayda yazılır; veri gelmemiş ufuklar boş kalır ve sonraki raporlarda tamamlanır.
 Dikkat: Yahoo'ya geliştirme ortamından erişilemediği için bu modül gerçek veride denenmedi (yalnız sentetik veriyle).
 """
+import os
+import re
 import time
 
 import numpy as np
 import pandas as pd
 import yfinance as yf
 
+EVREN_MEDYAN = True   # tüm hisselerin medyanıyla kıyas (rapor 1-2 dk uzar). False yapılırsa yalnız BIST100 kıyası kalır.
 ACILIS_SURUM = 2   # 2: açılış = ilk saatlik mumun açılışı (28 Kasım). Eski kayıtlar bir kez yeniden ölçülür (Yahoo ~1 ay geriye verir).
 UFUKLAR = (("a", "ertesi gün açılış"), ("s12", "ertesi gün 12:00"), ("k1", "ertesi gün kapanış"), ("k3", "3. gün kapanış"), ("k5", "5. gün kapanış"))
 
@@ -105,15 +110,52 @@ def _getiriler(dg, hs, tarih, simdi):
     return cikti
 
 
+def evren_listesi():
+    """hisseler.txt'deki bütün kodlar (iki botun taradığı evren)."""
+    try:
+        yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hisseler.txt")
+        with open(yol, encoding="utf-8") as f:
+            metin = "\n".join(x for x in f.read().splitlines() if not x.strip().startswith("#"))
+        return sorted({x.strip().upper().replace(".IS", "") for x in re.split(r"[\s,;]+", metin) if x.strip()})
+    except Exception:
+        return []
+
+
+def _evren_medyanlari(gun, saat, tarihler, simdi):
+    """{tarih: {a, s12, k1, k3, k5}}: o tarihten sonraki ufuklarda evrendeki bütün hisselerin MEDYAN getirisi (en az 50 hisse)."""
+    sonuc = {}
+    for t in tarihler:
+        topla = {k: [] for k, _ in UFUKLAR}
+        for s, dg in gun.items():
+            if s == "XU100":
+                continue
+            g = _getiriler(dg, saat.get(s), t, simdi)
+            for k, v in g.items():
+                if v is not None and np.isfinite(v) and abs(v) < 60:     # bölünme/veri hatası gibi uçları at
+                    topla[k].append(v)
+        sonuc[t] = {k: (float(np.median(v)) if len(v) >= 50 else None) for k, v in topla.items()}
+    return sonuc
+
+
 def ileri_hesapla(istekler, simdi):
-    """istekler: [(sembol, 'YYYY-MM-DD')]. Dönüş: {(sembol, tarih_str): {a, s12, k1, k3, k5, ea, es12, ek1, ek3, ek5}}
-    (e-önekli değerler BIST100). Veri gelmeyen ufuk None. Yahoo alınamazsa boş sözlük."""
+    """istekler: [(sembol, 'YYYY-MM-DD')]. Dönüş: {(sembol, tarih_str): {a, s12, k1, k3, k5, ea..., ma...}}
+    (e-önekli değerler BIST100, m-önekli değerler tüm hisselerin medyanı). Veri gelmeyen ufuk None. Yahoo alınamazsa boş sözlük."""
     istekler = [(s, t) for s, t in istekler if s and t]
     if not istekler:
         return {}
-    semboller = sorted({s for s, _ in istekler} | {"XU100"})
+    evren = evren_listesi() if EVREN_MEDYAN else []
+    semboller = sorted({s for s, _ in istekler} | {"XU100"} | set(evren))
     gun = _indir(semboller, "1d", "1mo")
     saat = _indir(semboller, "60m", "1mo")
+    medyan = {}
+    if evren:
+        tarihler = set()
+        for _, t in istekler:
+            try:
+                tarihler.add(pd.Timestamp(t).date())
+            except Exception:
+                pass
+        medyan = _evren_medyanlari({s: gun[s] for s in evren if s in gun}, saat, sorted(tarihler), simdi)
     sonuc = {}
     for s, t in set(istekler):
         try:
@@ -127,6 +169,8 @@ def ileri_hesapla(istekler, simdi):
         r = dict(h)
         for k, v in e.items():
             r["e" + k] = v
+        for k, v in (medyan.get(tarih) or {}).items():
+            r["m" + k] = v
         r["av"] = ACILIS_SURUM
         sonuc[(s, t)] = r
     return sonuc
@@ -150,7 +194,9 @@ def birlestir(eski, yeni):
 
 def eksik_mi(ileri):
     """Kayıtta henüz dolmamış ufuk var mı (ya da açılış eski yöntemle mi ölçülmüş)?"""
-    return not ileri or ileri.get("av") != ACILIS_SURUM or any(ileri.get(k) is None for k, _ in UFUKLAR)
+    if not ileri or ileri.get("av") != ACILIS_SURUM:
+        return True
+    return any(ileri.get(k) is None or (EVREN_MEDYAN and ileri.get("m" + k) is None) for k, _ in UFUKLAR)
 
 
 def _ort(x):
@@ -163,7 +209,8 @@ def _yz(x, n=1):
 
 def ileri_satirlari(gruplar):
     """gruplar: [(ad, [(ileri_sözlüğü, sinyal_günü_getirisi_% veya None), ...]), ...]. Telegram satırları (liste)."""
-    sat = ["⏭ ERTESİ GÜNLER (sinyal günü KAPANIŞINDAN sonrası; fark = hisse − BIST100; bilgi amaçlı, örnek az olabilir)"]
+    sat = ["⏭ ERTESİ GÜNLER (sinyal günü KAPANIŞINDAN sonrası; endeks farkı = hisse − BIST100; "
+           "tüm hisselere göre = hisse − bütün hisselerin medyanı; bilgi amaçlı, örnek az olabilir)"]
     toplam_n = 0
     for ad, liste in gruplar:
         liste = [(i, k) for i, k in liste if i]
@@ -177,6 +224,9 @@ def ileri_satirlari(gruplar):
             h = [a for a, _ in v]
             ef = [a - b for a, b in v if b is not None]
             ek = f" · endeksten fark {_yz(_ort(ef))}%" if ef else ""
+            mf = [i[anahtar] - i["m" + anahtar] for i, _ in liste if i.get(anahtar) is not None and i.get("m" + anahtar) is not None]
+            if mf:
+                ek += f" · tüm hisselere göre {_yz(_ort(mf))}% (geçen {sum(1 for x in mf if x > 0)}/{len(mf)})"
             sat.append(f"  {etiket} (n={len(v)}): ort {_yz(_ort(h))}%{ek} · artıda {sum(1 for x in h if x > 0)}/{len(v)}")
         t = [k + i["k1"] for i, k in liste if k is not None and i.get("k1") is not None]
         if t:

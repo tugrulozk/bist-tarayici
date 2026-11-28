@@ -1694,6 +1694,7 @@ def ileri_isle(simdi, bugun):
 
 
 def rapor_calistir(simdi, bugun):
+    rapor_kaydi_baslat(str(bugun), "kirilim")
     kayitlar = kayit_oku(str(bugun))
     if not kayitlar:
         print(f"{bugun} için bildirilmiş sinyal kaydı yok, rapor gönderilmedi.")
@@ -1788,7 +1789,34 @@ def rapor_calistir(simdi, bugun):
         sys.exit(1)
 
 
+RAPOR_KAYIT = {"yol": None}   # 28 Kas: rapor metni depoya da yazılır (raporlar/), iş akışı commit eder. Ortam: RAPOR_KAYDET=1
+
+
+def rapor_kaydi_baslat(etiket, ek):
+    """Bu çalışmada gönderilecek rapor mesajlarını raporlar/<etiket>_<ek>.txt dosyasına da yaz (dosya baştan yazılır)."""
+    if os.environ.get("RAPOR_KAYDET", "").strip() != "1":
+        return
+    try:
+        os.makedirs("raporlar", exist_ok=True)
+        yol = os.path.join("raporlar", f"{etiket}_{ek}.txt")
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write("")
+        RAPOR_KAYIT["yol"] = yol
+    except Exception as e:
+        print(f"Rapor dosyası açılamadı ({type(e).__name__})")
+
+
+def rapor_kaydina_ekle(metin):
+    if RAPOR_KAYIT["yol"]:
+        try:
+            with open(RAPOR_KAYIT["yol"], "a", encoding="utf-8") as f:
+                f.write(metin.rstrip() + "\n\n")
+        except Exception:
+            pass
+
+
 def telegram_gonder(metin):
+    rapor_kaydina_ekle(metin)
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
     veri = urllib.parse.urlencode(
         {"chat_id": CHAT_ID, "text": metin, "disable_web_page_preview": "true"}).encode()
