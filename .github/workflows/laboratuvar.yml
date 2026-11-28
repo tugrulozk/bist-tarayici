@@ -1,12 +1,20 @@
 name: Laboratuvar
 
-# 🧪 Geriye dönük test (lab-k1, 28 Kasım): kırılım kuralını son ~2 yılın verisinde dener.
-# Elle başlatılır (Run workflow). Hisseler 10 parçaya bölünüp aynı anda taranır (~10-20 dk),
-# sonra sonuçlar birleştirilir: özet Telegram'a (kırılım odası) gider, tablo ve özet depoya yazılır
-# (raporlar/lab_kirilim_ozet.txt ve raporlar/lab_kirilim_sinyaller.csv.gz). Canlı botları etkilemez.
+# 🧪 Geriye dönük test (28-29 Kasım). Elle başlatılır (Run workflow) ve hangi botun test edileceği seçilir:
+#   kirilim -> laboratuvar.py (kırılım botu, 10 parça, ~15-20 dk) -> raporlar/lab_kirilim_ozet.txt (+ sinyaller.csv.gz)
+#   destek  -> laboratuvar_destek.py (destek botu, 20 parça, ~30-45 dk) -> raporlar/lab_destek_ozet.txt (+ sinyaller.csv.gz)
+# Parçalar aynı anda taranır, sonra birleştirilir; kısa "bitti" mesajı ilgili Telegram odasına gider. Canlı botları etkilemez.
 
 on:
   workflow_dispatch:
+    inputs:
+      bot:
+        description: "Hangi bot test edilsin?"
+        type: choice
+        default: kirilim
+        options:
+          - kirilim
+          - destek
 
 permissions:
   contents: write
@@ -18,11 +26,11 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
-        parca: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        parca: ${{ fromJSON(inputs.bot == 'destek' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]' || '[0,1,2,3,4,5,6,7,8,9]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,8 +40,10 @@ jobs:
       - name: Parçayı tara
         env:
           PARCA: ${{ matrix.parca }}
-          PARCA_SAYI: "10"
-        run: python laboratuvar.py
+          PARCA_SAYI: ${{ inputs.bot == 'destek' && '20' || '10' }}
+          BOT: ${{ inputs.bot }}
+        run: |
+          if [ "$BOT" = "destek" ]; then python laboratuvar_destek.py; else python laboratuvar.py; fi
       - uses: actions/upload-artifact@v4
         with:
           name: lab-${{ matrix.parca }}
@@ -59,16 +69,22 @@ jobs:
       - name: Birleştir ve özetle
         env:
           BIRLESTIR: "1"
+          BOT: ${{ inputs.bot }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python laboratuvar.py
+          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
+          DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
+        run: |
+          if [ "$BOT" = "destek" ]; then python laboratuvar_destek.py; else python laboratuvar.py; fi
       - name: Sonuçları depoya kaydet
         run: |
           git config user.name "bist-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add raporlar
-          git commit -q -m "Laboratuvar: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          git commit -q -m "Laboratuvar ($BOT): $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
           for i in 1 2 3 4 5; do
             if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
             sleep $((i * 5))
           done
+        env:
+          BOT: ${{ inputs.bot }}
