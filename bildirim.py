@@ -860,6 +860,52 @@ def gunluk_durum(df, fiyat):
     return dict(tur="yok")
 
 
+GG_GOSTER = True          # 28 Kas: mesajda 6 aylık göreli güç satırı (laboratuvar: güçlü hisselerdeki kırılımlar belirgin şekilde daha iyi)
+GG_ESIK = 10.0            # endeksten en az bu kadar puan iyi = güçlü (✅), bu kadar kötü = zayıf (⚠️)
+GG_GUN = 126              # ~6 ay işlem günü
+GG_ONBELLEK = {}          # sembol -> (gün, değer)
+_XU_GUNLUK = {"gun": None, "seri": None}
+
+
+def _onceki_kapanislar(df, bugun):
+    k = df["Close"].dropna()
+    return k[[x.date() < bugun for x in k.index]]
+
+
+def goreli_guc(sembol, bugun):
+    """Son ~6 ay (dünkü kapanışa kadar, 126 işlem günü): hisse getirisi − BIST100 getirisi (puan). Günde bir kez hesaplanır.
+    Laboratuvardaki gg126 ile aynı tanım."""
+    e = GG_ONBELLEK.get(sembol)
+    if e and e[0] == bugun:
+        return e[1]
+    deger = None
+    try:
+        if _XU_GUNLUK["gun"] != bugun:
+            x = veri_cek_gunluk("XU100")
+            _XU_GUNLUK.update(gun=bugun, seri=None if x is None else _onceki_kapanislar(x, bugun))
+        xs = _XU_GUNLUK["seri"]
+        d = veri_cek_gunluk(sembol)
+        if xs is not None and d is not None:
+            ks = _onceki_kapanislar(d, bugun)
+            if len(ks) > GG_GUN and len(xs) > GG_GUN:
+                deger = ((ks.iloc[-1] / ks.iloc[-1 - GG_GUN] - 1) - (xs.iloc[-1] / xs.iloc[-1 - GG_GUN] - 1)) * 100
+    except Exception as ex:
+        print(f"Göreli güç hesaplanamadı: {sembol} ({type(ex).__name__})")
+    GG_ONBELLEK[sembol] = (bugun, deger)
+    return deger
+
+
+def goreli_satiri(r):
+    g = (r.get("ozellik") or {}).get("gg126")
+    if g is None:
+        return ""
+    if g >= GG_ESIK:
+        return f"💪 Göreli güç (6 ay): endeksten {sayi(g, 0, True)} puan ✅ güçlü hisse (testte bu grubun kırılımları belirgin şekilde daha iyi)\n"
+    if g <= -GG_ESIK:
+        return f"⚠️ Göreli güç (6 ay): endeksten {sayi(g, 0, True)} puan · zayıf hisse (testte bu grubun kırılımları ortalamada kazandırmadı)\n"
+    return f"Göreli güç (6 ay): endeksten {sayi(g, 0, True)} puan · nötr\n"
+
+
 def gunluk_bilgi(sembol, fiyat):
     """gunluk_durum + kısa süreli önbellek (döngü modunda aynı hisse her taramada yeniden çekilmesin)."""
     simdi = time.time()
@@ -972,6 +1018,10 @@ def analiz(sembol, bugun):
         tr_r = None
     if tr_r and DONUK_MAX < 1.0 and DONUK[sembol] > DONUK_MAX:           # nan ise filtre uygulanmaz
         tr_r = None
+    if GG_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
+        g = goreli_guc(sembol, bugun)
+        if g is not None:
+            tr_r.setdefault("ozellik", {})["gg126"] = round(float(g), 1)
     if GUNLUK_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
         try:
             tr_r["gunluk_cizgi"] = gunluk_bilgi(sembol, float(df["Close"].iloc[-1]))
@@ -1110,6 +1160,7 @@ def blok_trend(r, yildiz):
         f"{kirilim_mum_satiri(r)}"
         f"Teyit {r['teyit']}/{TEYIT_TOPLAM} {r['isaret']}"
         f"{'  · eksik: ' + ', '.join(r['eksik']) if r['eksik'] else ''}\n"
+        f"{goreli_satiri(r)}"
         f"{kama_satiri(r)}"
         f"{gunluk_satiri(r)}"
         f"{sikisma_satiri(r)}"
@@ -1540,6 +1591,9 @@ def ozellik_satirlari(gecmis):
     blok("🔬 Özelliğe göre (bildirilen + elenen):", (
         (f"hacim ≥ {RVOL_ESIK:g}x (saatine göre)", lambda k: oz(k, "rvol") is not None and oz(k, "rvol") >= RVOL_ESIK),
         (f"hacim < {RVOL_ESIK:g}x", lambda k: oz(k, "rvol") is not None and oz(k, "rvol") < RVOL_ESIK),
+        (f"💪 göreli güç 6 ay ≥ +{GG_ESIK:g} (güçlü)", lambda k: oz(k, "gg126") is not None and oz(k, "gg126") >= GG_ESIK),
+        ("göreli güç 6 ay nötr", lambda k: oz(k, "gg126") is not None and -GG_ESIK < oz(k, "gg126") < GG_ESIK),
+        (f"göreli güç 6 ay ≤ −{GG_ESIK:g} (zayıf)", lambda k: oz(k, "gg126") is not None and oz(k, "gg126") <= -GG_ESIK),
         ("hisse endeksten güçlü (gün içi)", lambda k: oz(k, "alfa_gun") is not None and oz(k, "alfa_gun") > 0),
         ("hisse endeksten zayıf", lambda k: oz(k, "alfa_gun") is not None and oz(k, "alfa_gun") <= 0),
         (f"kapanış mum üst %{int((1 - KAP_KONUM_ESIK) * 100)}'inde", lambda k: oz(k, "kapkonum") is not None and oz(k, "kapkonum") >= KAP_KONUM_ESIK),
@@ -1688,6 +1742,8 @@ def ileri_isle(simdi, bugun):
                ("🚀 düşen trend kırılımı", cift([k for k in olcumlu if k["tur"] == "g"])),
                ("🔸 hacimsiz kırılım", cift([k for k in olcumlu if k["tur"] == "h"])),
                ("🚫 elenen kırılım", cift([k for k in olcumlu if k["tur"] == "x"])),
+               ("💪 güçlü hisse (göreli güç 6 ay ≥ +10)", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or -999) >= GG_ESIK])),
+               ("⚠️ zayıf hisse (göreli güç 6 ay ≤ −10)", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or 999) <= -GG_ESIK])),
                ("⏰ sabah sinyalleri (12:00 öncesi)", cift([k for k in olcumlu if k.get("saat", "") < "12:00"])),
                ("⏰ 12:00 sonrası sinyaller", cift([k for k in olcumlu if k.get("saat", "") >= "12:00"]))]
     return ileri_olcum.ileri_satirlari(gruplar)
