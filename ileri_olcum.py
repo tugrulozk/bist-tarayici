@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+ACILIS_SURUM = 2   # 2: açılış = ilk saatlik mumun açılışı (28 Kasım). Eski kayıtlar bir kez yeniden ölçülür (Yahoo ~1 ay geriye verir).
 UFUKLAR = (("a", "ertesi gün açılış"), ("s12", "ertesi gün 12:00"), ("k1", "ertesi gün kapanış"), ("k3", "3. gün kapanış"), ("k5", "5. gün kapanış"))
 
 
@@ -82,14 +83,22 @@ def _getiriler(dg, hs, tarih, simdi):
     sonra = [j for j in range(i + 1, len(dg)) if _tamam(gunler[j], simdi)]
     if sonra:
         j1 = sonra[0]
-        cikti["a"] = (float(dg["Open"].iloc[j1]) / ref - 1) * 100
+        acilis = float(dg["Open"].iloc[j1])
         cikti["k1"] = (float(dg["Close"].iloc[j1]) / ref - 1) * 100
         if hs is not None and len(hs):
             hg = np.array([x.date() for x in hs.index])
             hh = np.array([x.hour for x in hs.index])
+            # Açılış: Yahoo'nun GÜNLÜK açılışı (özellikle XU100'de) çoğu zaman önceki kapanışa eşit geliyor ve "ertesi gün açılış"
+            # ölçüsünü %0,0'a çekiyordu. Varsa o günün ilk saatlik mumunun açılışı kullanılır (28 Kasım düzeltmesi).
+            ilk = np.flatnonzero(hg == gunler[j1])
+            if len(ilk):
+                o = float(hs["Open"].iloc[int(ilk[0])])
+                if o > 0:
+                    acilis = o
             m = np.flatnonzero((hg == gunler[j1]) & (hh == 11))
             if len(m):
                 cikti["s12"] = (float(hs["Close"].iloc[int(m[0])]) / ref - 1) * 100
+        cikti["a"] = (acilis / ref - 1) * 100
     for n, anahtar in ((3, "k3"), (5, "k5")):
         if len(sonra) >= n:
             cikti[anahtar] = (float(dg["Close"].iloc[sonra[n - 1]]) / ref - 1) * 100
@@ -118,22 +127,30 @@ def ileri_hesapla(istekler, simdi):
         r = dict(h)
         for k, v in e.items():
             r["e" + k] = v
+        r["av"] = ACILIS_SURUM
         sonuc[(s, t)] = r
     return sonuc
 
 
 def birlestir(eski, yeni):
-    """Kayıttaki ileri sözlüğüne yeni gelen (None olmayan) değerleri ekler; eski dolu değer değişmez."""
+    """Kayıttaki ileri sözlüğüne yeni gelen (None olmayan) değerleri ekler; eski dolu değer değişmez.
+    İstisna: açılış ölçüsü eski yöntemle (günlük açılış) yazılmışsa yeni yöntemle gelen değer üstüne yazılır."""
     r = dict(eski or {})
-    for k, v in (yeni or {}).items():
+    yeni = dict(yeni or {})
+    if yeni.pop("av", None) == ACILIS_SURUM and r.get("av") != ACILIS_SURUM:
+        for k in ("a", "ea"):
+            if yeni.get(k) is not None:
+                r[k] = round(float(yeni[k]), 2)
+        r["av"] = ACILIS_SURUM
+    for k, v in yeni.items():
         if v is not None and r.get(k) is None:
             r[k] = round(float(v), 2)
     return r
 
 
 def eksik_mi(ileri):
-    """Kayıtta henüz dolmamış ufuk var mı?"""
-    return not ileri or any(ileri.get(k) is None for k, _ in UFUKLAR)
+    """Kayıtta henüz dolmamış ufuk var mı (ya da açılış eski yöntemle mi ölçülmüş)?"""
+    return not ileri or ileri.get("av") != ACILIS_SURUM or any(ileri.get(k) is None for k, _ in UFUKLAR)
 
 
 def _ort(x):
