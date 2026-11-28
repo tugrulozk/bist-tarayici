@@ -1,0 +1,99 @@
+🧪 LABORATUVAR · destek botu (lab-d1, kurallar v4-28Kas) · 2025-06-12 – 2026-11-27
+Sinyal: 44121 · 532 hisse · 369 gün (günde ort. 119.6) · maliyet varsayımı %0.3 gidiş-dönüş (sayılardan düşülmedi)
+Getiriler: sinyal günü KAPANIŞINDAN N. gün kapanışına (%). t-değeri gün bazında; |t| ≥ 2 kabaca 'şans eseri değil'.
+
+== A) MUTLAK GETİRİ (al-tut, maliyet hariç) ==
+  hepsi (n=44121) | 1g: +0,00% (t=+0,0) | 3g: +0,08% (t=+0,6) | 5g: +0,17% (t=+0,9) | 10g: +0,35% (t=+1,2)
+  💪 güçlü hisse (GG6ay ≥ +10) (n=15296) | 1g: -0,04% (t=-0,5) | 3g: +0,04% (t=+0,3) | 5g: +0,28% (t=+1,4) | 10g: +0,63% (t=+2,0)
+  nötr (n=12590) | 1g: -0,00% (t=-0,0) | 3g: +0,09% (t=+0,7) | 5g: +0,15% (t=+0,8) | 10g: +0,15% (t=+0,5)
+  ⚠️ zayıf hisse (GG6ay ≤ −10) (n=16116) | 1g: +0,12% (t=+1,3) | 3g: +0,18% (t=+1,0) | 5g: +0,26% (t=+1,1) | 10g: +0,31% (t=+0,9)
+
+== B) DESTEK BİR ŞEY KATIYOR MU? Sinyal − aynı gün AYNI KADAR DÜŞMÜŞ/YÜKSELMİŞ bütün likit hisselerin ortalaması ==
+   (Destek sinyalleri düşüş günlerinde gelir; 'düşen hisse ertesi gün tepki verir' etkisini ayırmak için.)
+  hepsi | 1g: +0,06 (t=+3,1) | 3g: +0,21 (t=+4,6) | 5g: +0,27 (t=+4,6) | 10g: +0,30 (t=+3,7)
+  💪 güçlü hisse (GG6ay ≥ +10) | 1g: +0,10 (t=+2,9) | 3g: +0,31 (t=+4,3) | 5g: +0,55 (t=+5,6) | 10g: +0,80 (t=+5,6)
+  nötr | 1g: +0,02 (t=+0,5) | 3g: +0,13 (t=+1,7) | 5g: +0,13 (t=+1,5) | 10g: -0,03 (t=-0,2)
+  ⚠️ zayıf hisse (GG6ay ≤ −10) | 1g: +0,10 (t=+2,0) | 3g: +0,13 (t=+1,7) | 5g: +0,13 (t=+1,4) | 10g: -0,03 (t=-0,2)
+  Sinyal gününün getirisine göre dağılım ve katkı (5 gün):
+    gün ≤−5%: n=2871 (354 gün) · +1,50% (t=+4,3) · pozitif %54
+    gün −5…−3%: n=5042 (356 gün) · +0,37% (t=+2,0) · pozitif %46
+    gün −3…−1,5%: n=8553 (364 gün) · +0,38% (t=+3,6) · pozitif %46
+    gün −1,5…−0,5%: n=8028 (363 gün) · +0,09% (t=+1,0) · pozitif %44
+    gün −0,5…+0,5%: n=8133 (364 gün) · +0,00% (t=+0,0) · pozitif %44
+    gün +0,5…+2%: n=6704 (363 gün) · +0,08% (t=+0,7) · pozitif %43
+    gün >+2%: n=4639 (358 gün) · +0,33% (t=+1,8) · pozitif %45
+
+== C) AYNI GÜN AYNI GÖRELİ GÜÇ GRUBUNA GÖRE (sinyal − o gruptaki bütün likit hisseler) ==
+  💪 güçlü hisse (GG6ay ≥ +10) | 1g: -0,05 (t=-1,7) | 3g: +0,03 (t=+0,4) | 5g: +0,14 (t=+1,6) | 10g: +0,16 (t=+1,2)
+  nötr | 1g: +0,01 (t=+0,3) | 3g: +0,16 (t=+2,6) | 5g: +0,21 (t=+2,8) | 10g: +0,14 (t=+1,4)
+  ⚠️ zayıf hisse (GG6ay ≤ −10) | 1g: +0,14 (t=+2,7) | 3g: +0,26 (t=+3,2) | 5g: +0,37 (t=+3,4) | 10g: +0,41 (t=+2,6)
+
+== D) ARAÇ VE ÖZELLİK GRUPLARI (5 gün: tüm hisselere göre fe · aynı kadar düşmüşlere göre fk) ==
+  hepsi: n=43970 (364 gün) · +0,26% (t=+3,8) · pozitif %45 || fk: n=43970 (364 gün) · +0,27% (t=+4,6)
+  💪 güçlü hisse (GG6ay ≥ +10): n=15200 (363 gün) · +0,37% (t=+3,4) · pozitif %48 || fk: n=15200 (363 gün) · +0,55% (t=+5,6)
+  nötr: n=12549 (363 gün) · +0,24% (t=+2,4) · pozitif %47 || fk: n=12549 (363 gün) · +0,13% (t=+1,5)
+  ⚠️ zayıf hisse (GG6ay ≤ −10): n=16102 (346 gün) · +0,23% (t=+2,0) · pozitif %42 || fk: n=16102 (346 gün) · +0,13% (t=+1,4)
+  🧱 yatay destek var: n=9607 (364 gün) · +0,26% (t=+2,6) · pozitif %44 || fk: n=9607 (364 gün) · +0,14% (t=+1,5)
+  📐 yükselen trend var: n=15970 (364 gün) · +0,16% (t=+1,7) · pozitif %45 || fk: n=15970 (364 gün) · +0,14% (t=+1,8)
+  〰️ EMA200 var: n=5901 (364 gün) · +0,27% (t=+2,4) · pozitif %46 || fk: n=5901 (364 gün) · +0,20% (t=+2,0)
+  🌊 NW alt bant var: n=6658 (353 gün) · +0,52% (t=+2,9) · pozitif %47 || fk: n=6658 (353 gün) · +0,91% (t=+5,2)
+  🟦 SMC blok var: n=8640 (364 gün) · +0,15% (t=+1,3) · pozitif %46 || fk: n=8640 (364 gün) · +0,21% (t=+1,9)
+  📦 hacim düğümü var: n=13323 (364 gün) · +0,37% (t=+4,0) · pozitif %45 || fk: n=13323 (364 gün) · +0,31% (t=+3,7)
+  tek araç: n=28650 (364 gün) · +0,26% (t=+3,5) · pozitif %45 || fk: n=28650 (364 gün) · +0,27% (t=+4,1)
+  2 araç kesişimi: n=11489 (364 gün) · +0,42% (t=+4,5) · pozitif %46 || fk: n=11489 (364 gün) · +0,39% (t=+4,6)
+  3+ araç kesişimi: n=2710 (345 gün) · +0,06% (t=+0,3) · pozitif %45 || fk: n=2710 (345 gün) · -0,02% (t=-0,1)
+  teyit yok: n=26897 (364 gün) · +0,24% (t=+3,1) · pozitif %45 || fk: n=26897 (364 gün) · +0,23% (t=+3,5)
+  1 teyit: n=11918 (364 gün) · +0,30% (t=+2,9) · pozitif %46 || fk: n=11918 (364 gün) · +0,29% (t=+3,3)
+  2+ teyit: n=5155 (360 gün) · +0,41% (t=+2,3) · pozitif %46 || fk: n=5155 (360 gün) · +0,62% (t=+3,3)
+  desteğe değdi/içinde (kademe 3): n=33846 (364 gün) · +0,28% (t=+4,0) · pozitif %45 || fk: n=33846 (364 gün) · +0,25% (t=+4,2)
+  henüz yaklaşıyor (kademe 0-2): n=10124 (364 gün) · +0,16% (t=+1,4) · pozitif %46 || fk: n=10124 (364 gün) · +0,34% (t=+2,9)
+  〰️ EMA200 tetik (bağımsız): n=5215 (363 gün) · +0,18% (t=+1,3) · pozitif %46 || fk: n=5215 (363 gün) · +0,16% (t=+1,3)
+  🌊 NW tetik (bağımsız): n=9370 (359 gün) · -0,00% (t=-0,0) · pozitif %46 || fk: n=9370 (359 gün) · +0,61% (t=+3,4)
+  🟦 SMC tetik (bağımsız): n=9680 (364 gün) · +0,14% (t=+1,2) · pozitif %46 || fk: n=9680 (364 gün) · +0,19% (t=+1,8)
+  sabah (11-12 kapanışı): n=33309 (364 gün) · +0,33% (t=+4,4) · pozitif %46 || fk: n=33309 (364 gün) · +0,29% (t=+4,6)
+  öğle (13-16): n=8119 (364 gün) · -0,01% (t=-0,1) · pozitif %45 || fk: n=8119 (364 gün) · +0,14% (t=+1,2)
+  akşam (17-18): n=2542 (357 gün) · +0,10% (t=+0,5) · pozitif %45 || fk: n=2542 (357 gün) · +0,33% (t=+1,6)
+  hızlı düşüş (3 günde ≤ −5): n=6745 (363 gün) · -0,35% (t=-1,8) · pozitif %45 || fk: n=6745 (363 gün) · +0,32% (t=+1,7)
+  3+ kırmızı gün: n=6168 (357 gün) · +0,23% (t=+1,6) · pozitif %45 || fk: n=6168 (357 gün) · +0,23% (t=+1,6)
+  geniş bölge (> %3): n=2685 (358 gün) · +0,13% (t=+0,7) · pozitif %45 || fk: n=2685 (358 gün) · +0,13% (t=+0,8)
+  sinyal günü ≤ −3%: n=7913 (363 gün) · -0,73% (t=-3,6) · pozitif %44 || fk: n=7913 (363 gün) · +0,76% (t=+4,2)
+  endeks 50 ve 200 günlüğün üstünde: n=28449 (212 gün) · +0,07% (t=+1,5) · pozitif %44 || fk: n=28449 (212 gün) · +0,15% (t=+3,2)
+  endeks ikisinin de altında: n=2590 (53 gün) · +1,01% (t=+2,7) · pozitif %59 || fk: n=2590 (53 gün) · +0,80% (t=+2,4)
+  52 hafta zirvesine %10 yakın: n=6782 (361 gün) · +0,37% (t=+2,3) · pozitif %50 || fk: n=6782 (361 gün) · +0,60% (t=+3,6)
+  💪 güçlü + 2+ araç: n=4213 (363 gün) · +0,58% (t=+3,6) · pozitif %49 || fk: n=4213 (363 gün) · +0,64% (t=+4,2)
+  💪 güçlü + 🧱 yatay: n=1345 (306 gün) · +0,53% (t=+1,9) · pozitif %50 || fk: n=1345 (306 gün) · +0,47% (t=+1,6)
+
+== E) GİRİŞ SONRASI (sinyal fiyatından; saatlik mumlarla, en çok 5 gün) ==
+  hepsi: ±%1 önce tepki %46 / önce bozuldu %51 (aynı mum %3) · bölge stopu: tepki %55 / bozuldu %43 · ort. stop uzaklığı %-1,8 · girişten gün kapanışı -0,22%
+  💪 güçlü hisse (GG6ay ≥ +10): ±%1 önce tepki %45 / önce bozuldu %50 (aynı mum %5) · bölge stopu: tepki %56 / bozuldu %41 · ort. stop uzaklığı %-1,9 · girişten gün kapanışı -0,13%
+  nötr: ±%1 önce tepki %46 / önce bozuldu %52 (aynı mum %2) · bölge stopu: tepki %55 / bozuldu %43 · ort. stop uzaklığı %-1,7 · girişten gün kapanışı -0,26%
+  ⚠️ zayıf hisse (GG6ay ≤ −10): ±%1 önce tepki %46 / önce bozuldu %52 (aynı mum %2) · bölge stopu: tepki %55 / bozuldu %44 · ort. stop uzaklığı %-1,7 · girişten gün kapanışı -0,27%
+  🧱 yatay destek var: ±%1 önce tepki %46 / önce bozuldu %52 (aynı mum %2) · bölge stopu: tepki %54 / bozuldu %45 · ort. stop uzaklığı %-1,6 · girişten gün kapanışı -0,24%
+  📐 yükselen trend var: ±%1 önce tepki %46 / önce bozuldu %52 (aynı mum %2) · bölge stopu: tepki %52 / bozuldu %47 · ort. stop uzaklığı %-1,4 · girişten gün kapanışı -0,22%
+  〰️ EMA200 var: ±%1 önce tepki %46 / önce bozuldu %52 (aynı mum %2) · bölge stopu: tepki %50 / bozuldu %48 · ort. stop uzaklığı %-1,4 · girişten gün kapanışı -0,23%
+  🌊 NW alt bant var: ±%1 önce tepki %45 / önce bozuldu %49 (aynı mum %6) · bölge stopu: tepki %57 / bozuldu %39 · ort. stop uzaklığı %-2,1 · girişten gün kapanışı -0,13%
+  🟦 SMC blok var: ±%1 önce tepki %46 / önce bozuldu %51 (aynı mum %2) · bölge stopu: tepki %61 / bozuldu %38 · ort. stop uzaklığı %-2,2 · girişten gün kapanışı -0,26%
+  📦 hacim düğümü var: ±%1 önce tepki %46 / önce bozuldu %51 (aynı mum %3) · bölge stopu: tepki %53 / bozuldu %45 · ort. stop uzaklığı %-1,6 · girişten gün kapanışı -0,23%
+
+== F) ÇIKIŞ KURALI (girişten; stop = bölge altının %0.3 altında 4 saatlik kapanış, en çok 10 gün) ==
+  hepsi: stoplu +0,39% (t=+3,0, kârda %23) · stopsuz 10 gün +0,30% (kârda %48) · stop olan %75 · ort. tutma 4.6 gün
+  💪 güçlü hisse (GG6ay ≥ +10): stoplu +0,77% (t=+5,2, kârda %22) · stopsuz 10 gün +0,72% (kârda %48) · stop olan %76 · ort. tutma 4.5 gün
+  nötr: stoplu +0,16% (t=+1,1, kârda %24) · stopsuz 10 gün -0,01% (kârda %49) · stop olan %74 · ort. tutma 4.7 gün
+  ⚠️ zayıf hisse (GG6ay ≤ −10): stoplu +0,31% (t=+2,0, kârda %23) · stopsuz 10 gün +0,12% (kârda %48) · stop olan %75 · ort. tutma 4.6 gün
+  🧱 yatay destek var: stoplu +0,27% (t=+2,0, kârda %24) · stopsuz 10 gün +0,13% (kârda %51) · stop olan %74 · ort. tutma 4.6 gün
+  📐 yükselen trend var: stoplu +0,36% (t=+2,6, kârda %21) · stopsuz 10 gün +0,20% (kârda %50) · stop olan %77 · ort. tutma 4.3 gün
+  〰️ EMA200 var: stoplu +0,21% (t=+1,5, kârda %20) · stopsuz 10 gün +0,09% (kârda %46) · stop olan %79 · ort. tutma 4.1 gün
+  🌊 NW alt bant var: stoplu +0,79% (t=+3,7, kârda %22) · stopsuz 10 gün +0,73% (kârda %48) · stop olan %76 · ort. tutma 4.4 gün
+  🟦 SMC blok var: stoplu +0,42% (t=+2,3, kârda %27) · stopsuz 10 gün +0,34% (kârda %49) · stop olan %70 · ort. tutma 5.2 gün
+  📦 hacim düğümü var: stoplu +0,45% (t=+3,1, kârda %22) · stopsuz 10 gün +0,55% (kârda %48) · stop olan %76 · ort. tutma 4.5 gün
+
+== G) ZAMAN BÖLMESİ (5 gün, mutlak / aynı kadar düşmüşlere göre): ilk yarı < 2026-03-03 ≤ ikinci yarı ==
+  [1] hepsi · mutlak: n=24862 (184 gün) · +0,87% (t=+3,6) · pozitif %51 || fk: n=24862 (184 gün) · +0,08% (t=+1,9)
+  [2] hepsi · mutlak: n=19108 (180 gün) · -0,53% (t=-1,8) · pozitif %44 || fk: n=19108 (180 gün) · +0,47% (t=+4,2)
+  [1] 💪 güçlü hisse (GG6ay ≥ +10) · mutlak: n=9004 (183 gün) · +0,84% (t=+3,5) · pozitif %50 || fk: n=9004 (183 gün) · +0,20% (t=+2,0)
+  [2] 💪 güçlü hisse (GG6ay ≥ +10) · mutlak: n=6196 (180 gün) · -0,28% (t=-0,9) · pozitif %46 || fk: n=6196 (180 gün) · +0,91% (t=+5,5)
+  [1] nötr · mutlak: n=7883 (183 gün) · +1,07% (t=+4,4) · pozitif %53 || fk: n=7883 (183 gün) · +0,21% (t=+2,6)
+  [2] nötr · mutlak: n=4666 (180 gün) · -0,78% (t=-2,7) · pozitif %42 || fk: n=4666 (180 gün) · +0,06% (t=+0,4)
+  [1] ⚠️ zayıf hisse (GG6ay ≤ −10) · mutlak: n=7856 (183 gün) · +0,79% (t=+3,0) · pozitif %50 || fk: n=7856 (183 gün) · -0,08% (t=-0,9)
+  [2] ⚠️ zayıf hisse (GG6ay ≤ −10) · mutlak: n=8246 (163 gün) · -0,33% (t=-0,8) · pozitif %45 || fk: n=8246 (163 gün) · +0,38% (t=+2,2)
+
