@@ -1,35 +1,44 @@
 name: BIST bildirim
 
+# Zincirleme sürüm (z1-28Kas):
+# - Sabah "dongu" modunu bir kez elle başlatırsın.
+# - Her çalışma kapanırken, seans bitmediyse bir sonrakini KENDİSİ başlatır (zincir).
+# - Seans bitince gün sonu raporu aynı çalışmanın içinde gönderilir (18:40 zamanlayıcısı yok).
+# - Elle iptal edersen (Cancel) zincir devam etmez.
+# - Bir çalışma çok erken (15 dk içinde) çökerse zincir durur ve Telegram'a uyarı gelir.
+# GitHub zamanlayıcısı (schedule) saatlerce gecikebildiği için kaldırıldı.
+
 on:
-  schedule:
-    - cron: "50 6 * * 1-5"    # TR 09:50 sabah dongusu (14:00'e kadar, her 5 dk tarar)
-    - cron: "20 7 * * 1-5"    # TR 10:20 yedek (09:50 gec kalir/atlanirsa; sira bekler, ust uste binmez)
-    - cron: "50 7 * * 1-5"    # TR 10:50 yedek
-    - cron: "55 10 * * 1-5"   # TR 13:55 ogleden sonra dongusu (18:10'a kadar)
-    - cron: "40 15 * * 1-5"   # TR 18:40 gun sonu raporu
   workflow_dispatch:
     inputs:
       mod:
         description: "Çalışma modu"
         type: choice
-        default: bildirim
+        default: dongu
         options:
-          - baglanti
+          - dongu
+          - rapor
           - deneme
           - bildirim
-          - rapor
-          - dongu
+          - baglanti
 
-# Zamanlanmis calismalar birbirini beklesin (ust uste binmesin); elle baslatilanlar beklemesin
+permissions:
+  contents: read
+  actions: write          # zincir: bir sonraki çalışmayı başlatabilmek için
+
+# Bütün "dongu" çalışmaları tek sırada: üst üste binmez, biri bitmeden diğeri başlamaz.
+# Diğer modlar (rapor, deneme...) beklemeden ayrı çalışır.
 concurrency:
-  group: ${{ github.event_name == 'schedule' && 'bist-tarama' || format('bist-elle-{0}', github.run_id) }}
+  group: ${{ github.event.inputs.mod == 'dongu' && 'bist-dongu' || format('bist-elle-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
     steps:
+      - name: Başlangıç zamanını not et
+        run: echo "BASLANGIC=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -37,7 +46,7 @@ jobs:
       - name: Kütüphaneleri kur
         run: pip install yfinance pandas numpy
       - name: Önceki bildirim kaydını getir
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: durum
           key: bildirilen-${{ github.run_id }}
@@ -45,17 +54,59 @@ jobs:
             bildirilen-
       - name: Döngü bitiş saatini belirle
         run: |
-          case "${{ github.event.schedule }}" in
-            "50 6 * * 1-5"|"20 7 * * 1-5"|"50 7 * * 1-5") BIT="14:00" ;;
-            "55 10 * * 1-5") BIT="18:10" ;;
-            *) BIT=$(python3 -c "import datetime as d, zoneinfo; tz=zoneinfo.ZoneInfo('Europe/Istanbul'); n=d.datetime.now(tz); s=min(n+d.timedelta(minutes=290), n.replace(hour=18,minute=10,second=0,microsecond=0)); print(s.strftime('%H:%M'))") ;;
-          esac
+          BIT=$(python3 -c "import datetime as d, zoneinfo; tz=zoneinfo.ZoneInfo('Europe/Istanbul'); n=d.datetime.now(tz); s=min(n+d.timedelta(minutes=290), n.replace(hour=18,minute=10,second=0,microsecond=0)); print(s.strftime('%H:%M'))")
           echo "DONGU_BITIS=$BIT" >> "$GITHUB_ENV"
           echo "Döngü bitiş saati: $BIT"
       - name: Tara ve bildir
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          MOD: ${{ github.event.inputs.mod || (github.event.schedule == '40 15 * * 1-5' && 'rapor') || 'dongu' }}
+          MOD: ${{ github.event.inputs.mod }}
           DONGU_ARA: "5"
         run: python bildirim.py
+      - name: Seans bittiyse gün sonu raporu (veri gecikmesi için 18:40'ı bekler)
+        if: ${{ !cancelled() && github.event.inputs.mod == 'dongu' }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MOD: rapor
+        run: |
+          read GUN DK <<< "$(TZ=Europe/Istanbul date '+%u %H%M')"
+          DK=$((10#$DK))
+          if [ "$GUN" -le 5 ] && [ "$DK" -ge 1805 ]; then
+            if [ "$DK" -lt 1840 ]; then
+              BEKLE=$(( ( (18*60+40) - ( (DK/100)*60 + DK%100 ) ) * 60 ))
+              echo "Rapor için $BEKLE sn bekleniyor (18:40)..."; sleep "$BEKLE"
+            fi
+            python bildirim.py
+          else
+            echo "Seans bitmedi, rapor yok."
+          fi
+      - name: Kaydı sakla (iş elle durdurulsa bile)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: durum
+          key: bildirilen-${{ github.run_id }}
+      - name: Zincir - seans sürüyorsa bir sonraki çalışmayı başlat
+        if: ${{ !cancelled() && github.event.inputs.mod == 'dongu' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          read GUN DK <<< "$(TZ=Europe/Istanbul date '+%u %H%M')"
+          DK=$((10#$DK))
+          SURE=$(( ( $(date +%s) - BASLANGIC ) / 60 ))
+          echo "Gün=$GUN saat=$DK çalışma süresi=${SURE} dk"
+          if [ "$GUN" -gt 5 ] || [ "$DK" -ge 1805 ]; then
+            echo "Seans bitti ya da hafta sonu: zincir burada biter."
+          elif [ "$SURE" -lt 15 ]; then
+            echo "Çalışma 15 dakikadan kısa sürdü: hata olabilir, zincir durduruldu."
+            curl -s "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ Kırılım botu erken kapandı ve zincir durdu. GitHub > Actions > BIST bildirim > Run workflow (dongu) ile yeniden başlatın." > /dev/null
+          else
+            gh workflow run bildirim.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mod=dongu
+            echo "Bir sonraki çalışma başlatıldı."
+          fi

@@ -1,9 +1,14 @@
 name: Destek Tara
 
+# Zincirleme sürüm (z1-28Kas):
+# - Sabah "tara" modunu bir kez elle başlatırsın.
+# - Çalışma 5,2 saat sınırına gelip kapanınca, seans bitmediyse bir sonrakini KENDİSİ başlatır (zincir).
+# - Gün sonu raporu eskisi gibi seans bitince botun içinde gönderilir.
+# - Elle iptal edersen (Cancel) zincir devam etmez.
+# - Bir çalışma çok erken (15 dk içinde) çökerse zincir durur ve Telegram'a uyarı gelir.
+# GitHub zamanlayıcısı (schedule) saatlerce gecikebildiği için kaldırıldı.
+
 on:
-  schedule:
-    - cron: "0 6 * * 1-5"
-    - cron: "0 11 * * 1-5"
   workflow_dispatch:
     inputs:
       mod:
@@ -16,6 +21,10 @@ on:
         description: "true yazarsan seans saati dışında tek tur çalışır"
         default: "false"
 
+permissions:
+  contents: read
+  actions: write          # zincir: bir sonraki çalışmayı başlatabilmek için
+
 concurrency:
   group: destek-tara
   cancel-in-progress: false
@@ -25,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Başlangıç zamanını not et
+        run: echo "BASLANGIC=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -50,3 +61,25 @@ jobs:
         with:
           path: durum_destek
           key: destek-durum-${{ github.run_id }}
+      - name: Zincir - seans sürüyorsa bir sonraki çalışmayı başlat
+        if: ${{ !cancelled() && (inputs.mod == '' || inputs.mod == 'tara') && inputs.zorla != 'true' && inputs.hisseler == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
+          DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
+        run: |
+          read GUN DK <<< "$(TZ=Europe/Istanbul date '+%u %H%M')"
+          DK=$((10#$DK))
+          SURE=$(( ( $(date +%s) - BASLANGIC ) / 60 ))
+          echo "Gün=$GUN saat=$DK çalışma süresi=${SURE} dk"
+          if [ "$GUN" -gt 5 ] || [ "$DK" -ge 1805 ]; then
+            echo "Seans bitti ya da hafta sonu: zincir burada biter."
+          elif [ "$SURE" -lt 15 ]; then
+            echo "Çalışma 15 dakikadan kısa sürdü: hata olabilir, zincir durduruldu."
+            curl -s "https://api.telegram.org/bot${DESTEK_TELEGRAM_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${DESTEK_TELEGRAM_SOHBET}" \
+              --data-urlencode "text=⚠️ Destek botu erken kapandı ve zincir durdu. GitHub > Actions > Destek Tara > Run workflow (tara) ile yeniden başlatın." > /dev/null
+          else
+            gh workflow run destek-tara.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mod=tara
+            echo "Bir sonraki çalışma başlatıldı."
+          fi
