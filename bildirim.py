@@ -10,6 +10,7 @@ Sabit kurallar:
 - Kırılım: kapanmış mum çizginin en az %0,2 üstünde kapanmış ya da aktif mum %0,5 üstünde, ve fiyat hâlâ çizgi üstünde
 - Dönüş teyidi: 6 şart (yeşil mum, hacim, dip korunması, fiyat KAMA üstünde, MACD ve Wave Trend yukarı kesişimi son 5 mumda);
   k5 (28 Kas): 🚀 = hacim + yeşil mum, 🔸 = hacim yok ama yeşil mum var; 🔒📈🔵🌊 yalnız bilgi (karara girmez)
+  k6 (28 Kas): zayıf hisse (6 ay göreli güç ≤ −10 puan) kırılımları bildirilmez (laboratuvar sonucu)
 - Fiyatın hâlâ altında kaldığı başka geçerli çizgi varsa mesaja uyarı satırı eklenir
 - Aynı mesajdaki hisseler en çok teyide göre sıralanır, ilki ⭐ ile işaretlenir
 - Aşırı satış tepkisi (🔻): app.py'deki beş göstergeli tarama, ekran görüntüsündeki ayarlarla
@@ -130,7 +131,7 @@ GENISLIK_ESIK = 0.5     # taranan hisselerin günlük değişimi pozitif olanlar
 TEYIT_ADLARI = (("🟢", "yeşil mum"), ("🔒", "dip korundu"), ("📊", "hacim"), ("📈", "KAMA üstü"), ("🔵", "MACD"), ("🌊", "WaveTrend"))
 GUNLUK_DEG = {}         # sembol -> günlük değişim (%); analiz() doldurur
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
-KURAL_SURUMU = "k5-28Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
+KURAL_SURUMU = "k6-28Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
 DIRENC_PERIYOT = "6mo"  # 4 saatlik düşen çizgi direnci için saatlik mum geçmişi (yalnızca sinyal veren hisselere çekilir)
 # app.py'deki "Gelişmiş ayarlar" varsayılanları
@@ -862,6 +863,8 @@ def gunluk_durum(df, fiyat):
 
 GG_GOSTER = True          # 28 Kas: mesajda 6 aylık göreli güç satırı (laboratuvar: güçlü hisselerdeki kırılımlar belirgin şekilde daha iyi)
 GG_ESIK = 10.0            # endeksten en az bu kadar puan iyi = güçlü (✅), bu kadar kötü = zayıf (⚠️)
+GG_FILTRE = True          # k6 (28 Kas): zayıf hisse (göreli güç ≤ −GG_ESIK) kırılımı BİLDİRİLMEZ; "elenen" (eleme=zayif) kaydedilir,
+                          # raporda ayrıca ölçülür. Laboratuvar (2 yıl): zayıf hisselerdeki kırılımlar maliyetten sonra kazandırmadı.
 GG_GUN = 126              # ~6 ay işlem günü
 GG_ONBELLEK = {}          # sembol -> (gün, değer)
 _XU_GUNLUK = {"gun": None, "seri": None}
@@ -1022,6 +1025,9 @@ def analiz(sembol, bugun):
         g = goreli_guc(sembol, bugun)
         if g is not None:
             tr_r.setdefault("ozellik", {})["gg126"] = round(float(g), 1)
+            if GG_FILTRE and g <= -GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+                tr_r["kademe"] = "elenen"        # bildirilmez; kaydedilir, raporda "zayıf hisse nedeniyle elenen" ayrı ölçülür
+                tr_r["eleme"] = "zayif"
     if GUNLUK_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
         try:
             tr_r["gunluk_cizgi"] = gunluk_bilgi(sembol, float(df["Close"].iloc[-1]))
@@ -1282,7 +1288,8 @@ def mesaj_parcalari(bolumler, simdi, onek="", ek_satir="", baslik=None, alt=None
     if ek_satir:
         ust += "\n" + ek_satir
     if alt is None:
-        alt = ("⚠️ Veri ~15 dk gecikmeli. Aktif mumda sinyal, mum kapanınca kaybolabilir. "
+        alt = (giris_hatirlatmasi(simdi) +
+               "⚠️ Veri ~15 dk gecikmeli. Aktif mumda sinyal, mum kapanınca kaybolabilir. "
                "Girmeden önce grafiği ve Midas'taki güncel fiyatı kontrol et.")
     parcalar, mevcut, anahtarlar = [], ust + "\n", []
     for tur, ad, bloklar in bolumler:
@@ -1295,6 +1302,21 @@ def mesaj_parcalari(bolumler, simdi, onek="", ek_satir="", baslik=None, alt=None
             anahtarlar.append((tur, sembol))
     parcalar.append(((mevcut + alt).strip(), anahtarlar))
     return parcalar
+
+
+def giris_hatirlatmasi(simdi):
+    """Günün İLK kırılım mesajına bir kez eklenen hatırlatma (her mesajda değil; kullanıcı isteği, 28 Kas)."""
+    yol = DURUM_DOSYASI.parent / "giris_hatirlatma.txt"
+    bugun = f"{simdi:%Y-%m-%d}"
+    try:
+        if yol.exists() and yol.read_text(encoding="utf-8").strip() == bugun:
+            return ""
+        yol.parent.mkdir(exist_ok=True)
+        yol.write_text(bugun, encoding="utf-8")
+    except Exception:
+        pass
+    return ("⏱ Günün hatırlatması: testte (2 yıl) kırılım anında almak, gün sonuna kadar beklemekten ortalama %0,3 kötü çıktı. "
+            "Acele etme.\n")
 
 
 SABAH_ETIKET = True   # k5: 10:00-12:00 sinyallerine uyarı satırı (karar A, 25 Kas). Rapor zaten saate göre ayrı ölçüyor.
@@ -1610,6 +1632,7 @@ def ozellik_satirlari(gecmis):
         ciftler.append((f"{simge} {ad} yok", lambda k, s=simge: bool(k.get("isaret")) and s not in k["isaret"]))
     blok("✔️ Tek tek teyit (hangisi işe yarıyor):", ciftler)
     blok("🌐 Endeks filtresi:", ((f"endeks nedeniyle elenen (BIST100 ≤ %{ENDEKS_ESIK:g})", lambda k: k.get("eleme") == "endeks"),))
+    blok("💪 Göreli güç filtresi:", ((f"zayıf hisse nedeniyle elenen (göreli güç 6 ay ≤ −{GG_ESIK:g})", lambda k: k.get("eleme") == "zayif"),))
     return out
 
 
