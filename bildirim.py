@@ -9,7 +9,7 @@ Sabit kurallar:
 - Düşen trend çizgisi kırılımı (🚀): en az 3 temas, eğim %3, temas yakınlığı %0,5
 - Kırılım: kapanmış mum çizginin en az %0,2 üstünde kapanmış ya da aktif mum %0,5 üstünde, ve fiyat hâlâ çizgi üstünde
 - Dönüş teyidi: 6 şart (yeşil mum, hacim, dip korunması, fiyat KAMA üstünde, MACD ve Wave Trend yukarı kesişimi son 5 mumda);
-  🚀 = hacim + 🟢🔵🌊'dan en az biri (k4: 🔒 ve 📈 karara girmez), 🔸 = hacim yok ama 🟢🔵🌊'nın üçü de var
+  k5 (28 Kas): 🚀 = hacim + yeşil mum, 🔸 = hacim yok ama yeşil mum var; 🔒📈🔵🌊 yalnız bilgi (karara girmez)
 - Fiyatın hâlâ altında kaldığı başka geçerli çizgi varsa mesaja uyarı satırı eklenir
 - Aynı mesajdaki hisseler en çok teyide göre sıralanır, ilki ⭐ ile işaretlenir
 - Aşırı satış tepkisi (🔻): app.py'deki beş göstergeli tarama, ekran görüntüsündeki ayarlarla
@@ -46,6 +46,10 @@ try:
     import ileri_olcum            # ortak modül (sinyal sonrası 1/3/5 gün ölçümü); dosya depoda yoksa bot yine çalışır, yalnız bu bölüm olmaz
 except Exception:
     ileri_olcum = None
+try:
+    import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
+except Exception:
+    nabiz = None
 
 TR = ZoneInfo("Europe/Istanbul")
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
@@ -65,10 +69,10 @@ MIN_MUM = 110 if ZAMAN_DILIMI == "4s" else 270   # saatlikte 270 (app.py ile ayn
 # Alti teyit: 🟢 yesil mum, 📊 hacim, 🔒 dip korunmus, 📈 fiyat KAMA'nin ustunde,
 #             🔵 MACD (mavi cizgi kirmiziyi yukari kesti), 🌊 Wave Trend (yesil cizgi kirmiziyi yukari kesti)
 TEYIT_TOPLAM = 6
-SAYILAN_TEYIT = ("🟢", "📊", "🔵", "🌊")   # k4: KARAR icin sayilan teyitler. 🔒 (dip korundu) ve 📈 (KAMA ustu) neredeyse hep "var" oldugundan
+SAYILAN_TEYIT = ("🟢", "📊")   # k5 (28 Kas): 🔵 MACD ve 🌊 WaveTrend de karardan çıktı (varken sonuç daha kötüydü; kayıt/mesajda kalır). k4: KARAR icin sayilan teyitler. 🔒 (dip korundu) ve 📈 (KAMA ustu) neredeyse hep "var" oldugundan
                                            # sonucu ayirmiyordu: kayit/mesaj/rapor icin tutulur ama 🚀/🔸 kararinda SAYILMAZ
-MIN_TEYIT = 2          # 🚀 icin SAYILAN 4 teyitten (🟢📊🔵🌊) en az 2'si VE hacim (📊) sartlarin icinde
-MIN_TEYIT_HACIMSIZ = 3  # 🔸 (hacimsiz kirilim) icin: hacim disindaki sayilan 3 teyidin (🟢🔵🌊) hepsi sart
+MIN_TEYIT = 2          # k5: 🚀 = hacim (📊) + yeşil mum (🟢)
+MIN_TEYIT_HACIMSIZ = 1  # k5: 🔸 (hacimsiz kirilim) = hacim yok ama yeşil mum (🟢) var (kullanıcı hacimsizleri de görmek istiyor)
 TEYIT_SON_N = 3 if ZAMAN_DILIMI == "4s" else 5   # MACD ve Wave Trend kesisimi icin bakilan son mum sayisi (bolge sarti yok); 4 saatlikte 3 mum = yaklasik 1 islem gunu
 KIRILIM_KAPANMIS = 0.2  # KAPANMIS mum cizginin en az % kac ustunde kapanmali
 KIRILIM_AKTIF = 0.5     # AKTIF (son, kapanmamis) mum cizginin en az % kac ustunde olmali
@@ -126,7 +130,7 @@ GENISLIK_ESIK = 0.5     # taranan hisselerin günlük değişimi pozitif olanlar
 TEYIT_ADLARI = (("🟢", "yeşil mum"), ("🔒", "dip korundu"), ("📊", "hacim"), ("📈", "KAMA üstü"), ("🔵", "MACD"), ("🌊", "WaveTrend"))
 GUNLUK_DEG = {}         # sembol -> günlük değişim (%); analiz() doldurur
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
-KURAL_SURUMU = "k4-21Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
+KURAL_SURUMU = "k5-28Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
 DIRENC_PERIYOT = "6mo"  # 4 saatlik düşen çizgi direnci için saatlik mum geçmişi (yalnızca sinyal veren hisselere çekilir)
 # app.py'deki "Gelişmiş ayarlar" varsayılanları
@@ -698,7 +702,7 @@ def kirilim_ozellikleri(df, geri):
 
 
 def guclu_kirilim(df, sembol, tr):
-    """Kırılım olmuş. Hacim + en az MIN_TEYIT teyit varsa 🚀 (guclu); hacimsiz ama 5/6 varsa 🔸 (hacimsiz);
+    """Kırılım olmuş. k5: hacim + yeşil mum varsa 🚀 (guclu); hacim yok ama yeşil mum varsa 🔸 (hacimsiz);
     teyit yetmiyorsa kademe "elenen" (bildirilmez, gün sonu raporunda ayrıca ölçülür)."""
     teyit_n, isaret = donus_teyidi(df)
     kama_kesti, kama_ustunde, kama_son = kama_kesisimi(df)
@@ -996,8 +1000,7 @@ def sayi(x, n=2, isaretli=False):
 
 
 def eksik_sartlar(isaret):
-    adlar = (("🟢", "yeşil mum"), ("📊", "hacim"),
-             ("🔵", "MACD kesişimi"), ("🌊", "Wave Trend kesişimi"))   # k4: 🔒/📈 karara girmediği için "eksik" listesinde yok
+    adlar = (("🟢", "yeşil mum"), ("📊", "hacim"))   # k5: yalnız karara giren teyitler "eksik" sayılır (🔒📈🔵🌊 bilgi amaçlı)
     return [ad for sim, ad in adlar if sim not in isaret]
 
 
@@ -1243,6 +1246,16 @@ def mesaj_parcalari(bolumler, simdi, onek="", ek_satir="", baslik=None, alt=None
     return parcalar
 
 
+SABAH_ETIKET = True   # k5: 10:00-12:00 sinyallerine uyarı satırı (karar A, 25 Kas). Rapor zaten saate göre ayrı ölçüyor.
+
+
+def sabah_satiri(simdi):
+    if SABAH_ETIKET and simdi.hour * 60 + simdi.minute < 12 * 60:
+        return ("⚠️ SABAH SİNYALİ (10:00-12:00): geçmişte belirgin şekilde zayıf "
+                "(çoğu kırdığı seviyenin altına geri döndü). Öğleden sonrakilerden daha temkinli bak.")
+    return ""
+
+
 def gonder(bolumler, simdi, onek="", ek_satir=""):
     """Mesajı yollar. Dönüş: (başarıyla giden (tur, sembol) kümesi, hata_var_mı)."""
     gitti, hata = set(), False
@@ -1283,7 +1296,8 @@ def kayit_yap(tur, r, simdi):
                 oz["alfa_gun"] = round(float(r["gunluk"]) - BAGLAM["endeks"], 2)   # hisse - endeks (gün içi, sinyal anında)
         if oz:
             ek["oz"] = oz
-        bag = {a: round(v, 2) for a, v in (("endeks", BAGLAM.get("endeks")), ("genislik", BAGLAM.get("genislik"))) if v is not None}
+        bag = {a: round(v, 2) for a, v in (("endeks", BAGLAM.get("endeks")), ("genislik", BAGLAM.get("genislik")),
+                                            ("medyan", BAGLAM.get("medyan"))) if v is not None}
         if bag:
             ek["bag"] = bag
         if r.get("eleme"):
@@ -1959,7 +1973,10 @@ def main(mod=None):
     degs = [v for v in GUNLUK_DEG.values() if v == v]
     if len(degs) >= 50:
         BAGLAM["genislik"] = sum(1 for v in degs if v > 0) / len(degs)
+        BAGLAM["medyan"] = float(np.median(degs))        # taranan tüm hisselerin medyan günlük değişimi (küçük/orta hisse ölçüsü)
     print("Bağlam:", {a: round(v, 2) for a, v in BAGLAM.items()})
+    if mod == "bildirim" and nabiz is not None:
+        nabiz.nabiz_isle(DURUM_DOSYASI.parent, simdi, BAGLAM.get("endeks"), BAGLAM.get("medyan"), BAGLAM.get("genislik"), telegram_gonder)
 
     if sayac["veri_yok"] > 0.5 * len(semboller):
         print("Hisselerin yarısından fazlasının verisi alınamadı (Yahoo erişim sorunu olabilir).")
@@ -2031,7 +2048,7 @@ def main(mod=None):
     if not (yeni_g or yeni_h or yeni_e or yeni_a):
         return
 
-    gitti, hata = gonder(bolumleri_kur(yeni_g, yeni_h, yeni_e, yeni_a), simdi)
+    gitti, hata = gonder(bolumleri_kur(yeni_g, yeni_h, yeni_e, yeni_a), simdi, ek_satir=sabah_satiri(simdi))
     g_gitti |= {s for t, s in gitti if t == "g"}
     h_gitti |= {s for t, s in gitti if t == "h"}
     e_gitti |= {s for t, s in gitti if t == "e"}

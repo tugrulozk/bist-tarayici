@@ -36,6 +36,10 @@ try:
     import ileri_olcum            # ortak modül (sinyal sonrası 1/3/5 gün ölçümü); dosya depoda yoksa bot yine çalışır, yalnız bu bölüm olmaz
 except Exception:
     ileri_olcum = None
+try:
+    import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
+except Exception:
+    nabiz = None
 
 logging.getLogger("yfinance").setLevel(logging.CRITICAL)   # "possibly delisted" gibi Yahoo uyarıları günlüğü doldurmasın (bot veri alamayan hisseleri kendisi sayıp listeler)
 
@@ -1926,6 +1930,9 @@ def baglam_satirlari(a):
     return out
 
 
+SABAH_ETIKET = True   # v4 (28 Kas): 10:00-12:00 mesajlarına uyarı satırı (karar A, 25 Kas). Rapor zaten saate göre ayrı ölçüyor.
+
+
 def mesaj_olustur(a, guncelleme=None):
     """Kısa biçim: üstte en önemli bilgi (ana destek, kopuş seviyesi, teyit), altta ayrıntı.
     guncelleme: None (ilk mesaj) ya da dict(n=2, degisim=[...]) (aynı hisse için güncelleme)."""
@@ -1938,6 +1945,12 @@ def mesaj_olustur(a, guncelleme=None):
         satirlar = [f"{bas} – {a['sembol']} {son}", "Değişiklik: " + " · ".join(guncelleme["degisim"])]
     else:
         satirlar = [f"📍 {a['sembol']} {son}"]
+    try:
+        _sa = _simdi()
+        if SABAH_ETIKET and _sa.hour * 60 + _sa.minute < 12 * 60:
+            satirlar.append("⚠️ Sabah sinyali (10:00-12:00): sonraki günlerde geçmişte daha zayıf çıktı; temkinli bak")
+    except Exception:
+        pass
     ana = a.get("ana")
     if ana:
         konum = "fiyat bölgenin içinde" if ana["mesafe"] == 0 else f"fiyat %{_t(ana['mesafe'], 1)} üstünde"
@@ -2177,6 +2190,8 @@ def tara_calistir():
             # 2) güncel fiyatlar ve hızlı eleme
             fiyatlar = anlik_fiyatlar(kuyruk)
             piyasa_baglami(fiyatlar, gunluk, simdi, tur)
+            if nabiz is not None and not zorla:
+                nabiz.nabiz_isle("durum_destek", simdi, BAGLAM.get("endeks"), BAGLAM.get("ort_degisim"), BAGLAM.get("genislik"), telegram_gonder)
             if BAGLAM.get("ort_degisim") is not None:
                 sinyaller.setdefault("kontrol", {})[f"{simdi:%Y-%m-%d}"] = round(BAGLAM["ort_degisim"], 3)   # günün son değeri ≈ gün sonu (rapor kontrol grubu için)
                 if tur % 3 == 1:
@@ -2320,7 +2335,7 @@ HIZLI_DUSUS = -5.0          # son 3 günde bu kadar % ya da daha fazla düşüş
 KIRMIZI_SERI = 3            # art arda bu kadar kırmızı gün (⚠️, rapor grubu)
 GENIS_BOLGE = 3.0           # bölge genişliği % olarak bundan büyükse ⚠️ (rapor grubu)
 BAGLAM = {}                 # endeks: BIST100 gün içi %, genislik: artıda hisse oranı (0-1); tara_calistir() günceller
-KURAL_SURUMU = "v3-18Kas"   # kuralları değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar 'eski' sayılır)
+KURAL_SURUMU = "v4-28Kas"   # kuralları değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar 'eski' sayılır)
 BOLGE_TEPKI = 1.0          # bölge girişi için 'tepki' eşiği: girişten en az bu kadar % yükselme
 SABIT_HEDEF = 1.0          # adil ölçü: bölge genişliğinden bağımsız, girişe göre +%1 hedef / -%1 stop (dar bölge ve geniş bölge aynı ölçüyle kıyaslansın)
 SABIT_STOP = 1.0
