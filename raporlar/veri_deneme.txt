@@ -1,0 +1,117 @@
+Veri deneme raporu — 2026-11-29
+🔎 Veri denemesi bitti: 8 çalıştı, 2 hata (kap_liste, kap_hisse)
+
+
+=== KAP 1: şirket listesi ===
+KAP şirket sayısı: 0 (hisse kodu olan: 0)
+❌ HATA (1.6 sn): RuntimeError: şirket listesi boş geldi
+   RuntimeError: şirket listesi boş geldi
+
+=== KAP 2: hisse bazında son 30 gün (konu + özet) ===
+❌ HATA (1.0 sn): CompanyNotFoundError: Company not found in KAP member list: 'ASELS'
+   kap_client.exceptions.CompanyNotFoundError: Company not found in KAP member list: 'ASELS'
+
+=== KAP 3: tüm şirketler tek gün + en sık konular ===
+Tüm şirketler 2026-11-27: 310 bildirim
+     88  Pay Bazında Devre Kesici Bildirimi
+     39  Özel Durum Açıklaması (Genel)
+     31  Payların Geri Alınmasına İlişkin Bildirim
+     26  Pay Alım Satım Bildirimi
+     22  Şirket Genel Bilgi Formu
+     10  Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)
+      9  Kredi Derecelendirmesi
+      6  Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)
+      5  BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu
+      5  Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim
+      4  Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim
+      4  Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi
+      4  Genel Kurul İşlemlerine İlişkin Bildirim
+      4  Temerrüt İşlemi
+      3  Kurumsal Yönetim Bilgi Formu (Güncelleme) - Yönetim Kurulu-2
+      3  İhraç Belgesi
+      3  Pazar Değişikliği
+      3  Kurumsal Yönetim Bilgi Formu (Güncelleme) - Yönetim Kurulu-1
+      3  İhraç Tavanına İlişkin Bildirim
+      3  Yeni İş İlişkisi
+      3  Bağımsız Denetim Kuruluşunun Belirlenmesi
+      3  Genel Kurul Bildirimi
+      2  Finansal Duran Varlık Edinimi
+      2  Likidite Sağlayıcılık Kapsamındaki İşlemler
+      2  Kar Payı Dağıtım İşlemlerine İlişkin Bildirim
+      2  Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi
+      2  Kamuyu Aydınlatma Platformu Duyurusu
+      1  Hak Kullanım Süreç İptal Bildirimi
+      1  Sermaye Artırımından Elde Edilecek - Edilen Fonun Kullanımına İlişkin Rapor
+      1  İzahname-Özet (SPK Tarafından Onaylanan)
+✅ çalıştı (0.7 sn)
+
+=== KAP 4: geçmiş tarih (Ocak 2025) ===
+Geçmiş tarih 2025-01-15: 265 bildirim (laboratuvar için geçmişe gidilebiliyor mu?)
+   15.01.2025 23:20 | MARTI | Kar Payı Dağıtım İşlemlerine İlişkin Bildirim
+   15.01.2025 23:15 | MARTI | Genel Kurul İşlemlerine İlişkin Bildirim
+   15.01.2025 22:58 | ARMGD | Şirket Genel Bilgi Formu
+   15.01.2025 22:58 | TKFEN | Payların Geri Alınmasına İlişkin Bildirim
+   15.01.2025 22:57 | ARMGD | İzahname (SPK Tarafından Onaylanan)
+✅ çalıştı (0.6 sn)
+
+=== KAP 5: uzun aralık sınırı (7/30/90 gün) ===
+Tüm şirketler son 7 gün: 1724 bildirim
+Tüm şirketler son 30 gün: 2000 bildirim
+Tüm şirketler son 90 gün: 2000 bildirim
+✅ çalıştı (9.9 sn)
+
+=== borsapy 1: F/K, PD/DD, piyasa değeri, sektör ===
+ASELS: {'market_cap': 1513920000000, 'pe_ratio': 31.2, 'pb_ratio': 4.5, 'sektor': 'TEKNOLOJİ', 'FD/FAVÖK': 22.4}
+THYAO: {'market_cap': 433320000000, 'pe_ratio': 3.0, 'pb_ratio': 0.4, 'sektor': 'ULAŞTIRMA VE DEPOLAMA', 'FD/FAVÖK': 5.9}
+ETILR: {'market_cap': 1314000000, 'pe_ratio': None, 'pb_ratio': 2.8, 'sektor': 'OTELLER VE LOKANTALAR', 'FD/FAVÖK': 8.9}
+✅ çalıştı (22.0 sn)
+
+=== borsapy 2: bilanço takvimi (KAP) ===
+ASELS beklenen bildirim takvimi (9 satır):
+   01.01.2027 | 11.03.2027 | Finansal Rapor | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Sorumluluk Beyanı (Konsolide) | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Faaliyet Raporu (Konsolide) | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Sürdürülebilirlik Uyum Raporu | Yıllık | 2026
+THYAO beklenen bildirim takvimi (9 satır):
+   01.01.2027 | 11.03.2027 | Finansal Rapor | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Sorumluluk Beyanı (Konsolide) | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Faaliyet Raporu (Konsolide) | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Sürdürülebilirlik Uyum Raporu | Yıllık | 2026
+ETILR beklenen bildirim takvimi (9 satır):
+   01.01.2027 | 11.03.2027 | Finansal Rapor | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Sorumluluk Beyanı (Konsolide) | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Faaliyet Raporu (Konsolide) | Yıllık | 2026
+   01.01.2027 | 11.03.2027 | Kurumsal Yönetim Uyum Raporu | Yıllık | 2026
+✅ çalıştı (4.6 sn)
+
+=== borsapy 3: çeyreklik gelir tablosu (İş Yatırım) ===
+ASELS çeyreklik gelir tablosu: 43 satır × 4 dönem; dönemler: ['2026Q2', '2026Q1', '2025Q4', '2025Q3']
+   Satış Gelirleri: 88494252000.0, 34305800000.0, 224324124596.0, 117890283000.0
+   SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI: 14449834000.0, 5549453000.0, 37192885506.0, 15032916000.0
+   DÖNEM KARI (ZARARI): 14449834000.0, 5549453000.0, 37192885506.0, 15032916000.0
+THYAO çeyreklik gelir tablosu: 43 satır × 4 dönem; dönemler: ['2026Q2', '2026Q1', '2025Q4', '2025Q3']
+   Satış Gelirleri: 585069000000.0, 257961000000.0, 1187816196737.0, 690825000000.0
+   SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI: 18766000000.0, 9856000000.0, 146839766848.0, 80951000000.0
+   DÖNEM KARI (ZARARI): 18766000000.0, 9856000000.0, 146839766848.0, 80951000000.0
+ETILR çeyreklik gelir tablosu: 43 satır × 4 dönem; dönemler: ['2026Q2', '2026Q1', '2025Q4', '2025Q3']
+   Satış Gelirleri: 1617122596.0, 754523165.0, 2640942537.0, 2418750786.0
+   SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI/ZARARI: -90763708.0, -38865072.0, 14151515.0, -17989749.0
+   DÖNEM KARI (ZARARI): -90763708.0, -38865072.0, 14151515.0, -17989749.0
+✅ çalıştı (4.5 sn)
+
+=== borsapy 4: analist hedef fiyat ===
+ASELS analist hedef: {'current': 0.0, 'low': 341.0, 'high': 594.0, 'mean': 505.18, 'median': 467.5, 'numberOfAnalysts': 21}
+THYAO analist hedef: {'current': 0.0, 'low': 300.0, 'high': 508.5, 'mean': 436.57, 'median': 404.25, 'numberOfAnalysts': 19}
+ETILR analist hedef: {'current': 0.0, 'low': 0.0, 'high': 0.0, 'mean': 0.0, 'median': 0.0, 'numberOfAnalysts': None}
+✅ çalıştı (6.0 sn)
+
+=== borsapy 5: KAP haber listesi ===
+ASELS borsapy haber: 20 satır
+   26.11.2026 17:21:15 | Pay Mali Hak Kullanım İşlemi - Nakit Ödeme | https://www.kap.org.tr/tr/Bildirim/1703014
+   24.11.2026 09:06:06 | BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu | https://www.kap.org.tr/tr/Bildirim/1701632
+   23.11.2026 16:50:37 | Hak Kullanımı | https://www.kap.org.tr/tr/Bildirim/1701388
+   23.11.2026 15:32:55 | Pay Bazında Devre Kesici Bildirimi | https://www.kap.org.tr/tr/Bildirim/1701314
+   19.11.2026 23:33:44 | SPK İşlem Yasağı Nedeniyle Pay Duyurusu | https://www.kap.org.tr/tr/Bildirim/1700461
+✅ çalıştı (0.9 sn)
+
+🔎 Veri denemesi bitti: 8 çalıştı, 2 hata (kap_liste, kap_hisse)
