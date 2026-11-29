@@ -1,0 +1,42 @@
+name: Veri Deneme
+
+# 🔎 KAP ve temel veri kaynaklarına GitHub'dan ulaşılabiliyor mu? (29 Kasım 2026)
+# Elle başlatılır (Run workflow), ~2-5 dk. Canlı botları etkilemez.
+# Sonuç: raporlar/veri_deneme.txt + kırılım odasına kısa "bitti" mesajı.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veri-deneme
+  cancel-in-progress: false
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install kap-client borsapy requests
+      - name: Kaynakları dene
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python veri_deneme.py
+      - name: Sonucu depoya kaydet
+        if: ${{ always() }}
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar
+          git commit -q -m "Veri deneme: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
+            sleep $((i * 5))
+          done
