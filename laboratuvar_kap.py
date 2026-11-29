@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-🧪📰 KAP laboratuvarı (lab-kap1, 29 Kasım 2026) — canlı botlara DOKUNMAZ.
+🧪📰 KAP laboratuvarı (lab-kap2, 29 Kasım 2026 gece) — canlı botlara DOKUNMAZ.
 
 Ne yapar:
   1) KAP'tan son ~2 yılın TÜM bildirimlerini gün gün çeker (tek sorguda tüm şirketler; günlük ~300).
@@ -68,29 +68,48 @@ def kap_gun_cek(gun):
         except Exception as e:  # noqa: BLE001
             hata = e
             time.sleep(3 * (deneme + 1))
+    # oturumu yenile (KAP bir süre engellemiş olabilir)
+    try:
+        _KAP.__exit__(None, None, None)
+    except Exception:  # noqa: BLE001
+        pass
+    _KAP = Kap(timeout=60)
+    _KAP.__enter__()
     raise hata
 
 
 def kap_hepsi(bas, bit):
-    satirlar, hatali, dolu = [], [], []
-    gun = bas
-    while gun <= bit:
-        try:
-            r = kap_gun_cek(gun)
-            if len(r) >= 2000:
-                dolu.append(str(gun))
-            for x in r:
-                satirlar.append({
-                    "yayin": x.get("publishDate"),
-                    "kodlar": x.get("stockCodes") or "",
-                    "konu": x.get("subject") or "",
-                    "ozet": (x.get("summary") or "").strip()[:300],
-                    "sinif": x.get("disclosureClass") or "",
-                })
-        except Exception as e:  # noqa: BLE001
-            hatali.append(f"{gun} ({type(e).__name__})")
-        gun += dt.timedelta(days=1)
-        time.sleep(0.15)
+    satirlar, dolu = [], []
+    gunler = [bas + dt.timedelta(days=i) for i in range((bit - bas).days + 1)]
+    bekleyen = list(gunler)
+    t0 = time.time()
+    for tur_no, bekle in enumerate((0, 60, 180, 300)):
+        if not bekleyen:
+            break
+        if bekle:
+            print(f"  {len(bekleyen)} gün başarısız; {bekle} sn bekleyip tekrar ({tur_no}. tekrar)", flush=True)
+            time.sleep(bekle)
+        kalan = []
+        for i, gun in enumerate(bekleyen):
+            try:
+                r = kap_gun_cek(gun)
+                if len(r) >= 2000:
+                    dolu.append(str(gun))
+                for x in r:
+                    satirlar.append({
+                        "yayin": x.get("publishDate"),
+                        "kodlar": x.get("stockCodes") or "",
+                        "konu": x.get("subject") or "",
+                        "ozet": (x.get("summary") or "").strip()[:300],
+                        "sinif": x.get("disclosureClass") or "",
+                    })
+            except Exception:  # noqa: BLE001
+                kalan.append(gun)
+            if (i + 1) % 50 == 0:
+                print(f"  KAP: {i + 1}/{len(bekleyen)} gün · {len(satirlar)} bildirim · başarısız {len(kalan)} · {time.time() - t0:.0f} sn", flush=True)
+            time.sleep(0.15)
+        bekleyen = kalan
+    hatali = [str(g) for g in bekleyen]
     df = pd.DataFrame(satirlar)
     if len(df):
         df["zaman"] = pd.to_datetime(df["yayin"], dayfirst=True, errors="coerce", format="mixed").astype("datetime64[ns]")
@@ -133,6 +152,10 @@ def tur_bul(konu, ozet):
         if "bedelli" in o or "rüçhan" in o:
             return "bedelli", ""
         return "sermaye_diger", ""
+    if "olağan dışı fiyat" in k or "olağandışı fiyat" in k:
+        return "olagandisi", ""
+    if "ihale süreci" in k:
+        return "ihale", ""
     if "spk işlem yasağı" in k:
         return "spk_islem_yasagi", ""
     if "kar payı" in k or "kâr payı" in k:
@@ -248,6 +271,7 @@ def olay_olc(ol, C, R1, F, lik, bench1, benchF):
         ol[f"m_k{n}"] = al(F[n])
         ol[f"f_k{n}"] = ol[f"m_k{n}"] - ol["r"].map(benchF[n]).to_numpy()
     ol["gun"] = ol["r"].dt.strftime("%Y-%m-%d")
+    ol["tepki_ani"] = (ol["r"] + pd.Timedelta(hours=18, minutes=15)).astype("datetime64[ns]")   # tepki ancak bu andan sonra bilinir
     return ol
 
 
@@ -293,12 +317,14 @@ def sinyal_oku(yol):
     return s.reset_index(drop=True)
 
 
-def birlestir(s, ol, tur, ad_ek="", filtre=None):
-    """Her sinyal için: bilgi anından ÖNCE yayımlanmış son <tur> olayının yaşı (gün) + o olayın tepki farkı."""
-    e = ol[ol["tur"] == tur]
+def birlestir(s, ol, tur, ad_ek="", filtre=None, anahtar="zaman"):
+    """Her sinyal için: bilgi anından ÖNCE bilinen son <tur> olayının yaşı (gün) + o olayın tepki farkı.
+    anahtar="zaman": haberin yayın anı (haberin VARLIĞI için) · "tepki_ani": tepki günü kapanışı (TEPKİYE göre ayırırken).
+    tur=None -> tüm türler."""
+    e = ol if tur is None else ol[ol["tur"] == tur]
     if filtre is not None:
         e = e[filtre(e)]
-    e = e[["hisse", "zaman", "tepki_fark"]].astype({"zaman": "datetime64[ns]"}).sort_values("zaman").rename(columns={"hisse": "sembol", "zaman": "o_zaman", "tepki_fark": "o_tepki"})
+    e = e[["hisse", anahtar, "tepki_fark"]].astype({anahtar: "datetime64[ns]"}).sort_values(anahtar).rename(columns={"hisse": "sembol", anahtar: "o_zaman", "tepki_fark": "o_tepki"})
     s = s.assign(bilgi_ani=s["bilgi_ani"].astype("datetime64[ns]"))
     s2 = s.sort_values("bilgi_ani")
     m = pd.merge_asof(s2, e, left_on="bilgi_ani", right_on="o_zaman", by="sembol", direction="backward", allow_exact_matches=False)
@@ -315,6 +341,46 @@ def plasebo_yap(ol, tohum=7):
     hisseler = ol["hisse"].unique()
     p["hisse"] = rng.choice(hisseler, size=len(p))
     return p
+
+
+MAT = {}
+
+
+def kotu_haber_raporu(s, ol, on_ek):
+    """Son ~10 işlem gününde sert düşüş (tüm hisselere göre ≤ −%3'lük bir gün) KAP haberiyle mi, habersiz mi?
+    Haber tepkisi yalnız tepki günü kapanışından sonra bilinmiş sayılır (anahtar=tepki_ani)."""
+    if "R1" not in MAT:
+        return
+    D = MAT["R1"].sub(MAT["bench1"], axis=0)
+    dmin = D.rolling(10, min_periods=3).min().shift(1)            # sinyal gününden ÖNCEKİ 10 işlem günü
+    dmax = D.rolling(10, min_periods=3).max().shift(1)
+    ri = dmin.index.get_indexer(pd.DatetimeIndex(s["gun_dt"]))
+    ci = dmin.columns.get_indexer(s["sembol"])
+    ok = (ri >= 0) & (ci >= 0)
+    mn = np.full(len(s), np.nan)
+    mx = np.full(len(s), np.nan)
+    mn[ok] = dmin.to_numpy()[ri[ok], ci[ok]]
+    mx[ok] = dmax.to_numpy()[ri[ok], ci[ok]]
+    haber_turu = ~ol["tur"].isin(["devre_kesici", "olagandisi"])
+    yas_k, _ = birlestir(s, ol, None, filtre=lambda e: haber_turu.reindex(e.index) & (e["tepki_fark"] <= -GUCLU_TEPKI), anahtar="tepki_ani")
+    yas_i, _ = birlestir(s, ol, None, filtre=lambda e: haber_turu.reindex(e.index) & (e["tepki_fark"] >= GUCLU_TEPKI), anahtar="tepki_ani")
+    kotu = (yas_k <= 14).to_numpy()
+    iyi = (yas_i <= 14).to_numpy()
+    sert = mn <= -GUCLU_TEPKI
+    yuk = mx >= GUCLU_TEPKI
+    orta = s["gun_dt"].min() + (s["gun_dt"].max() - s["gun_dt"].min()) / 2
+    yaz(f"  {on_ek}— son 10 işlem günü: sert düşüş/yükseliş (tüm hisselere göre ±%3 gün) × KAP haberi —")
+    for etiket, kosul in (("sert düşüş + KÖTÜ HABER", sert & kotu), ("sert düşüş, haber YOK", sert & ~kotu),
+                          ("sert düşüş yok", ~sert & ~np.isnan(mn)), ("sert yükseliş + İYİ HABER", yuk & iyi),
+                          ("sert yükseliş, haber YOK", yuk & ~iyi)):
+        g = s[kosul]
+        if len(g) < 20:
+            yaz(f"  {on_ek}{etiket}: n={len(g)} (az)")
+            continue
+        a, b = g[g["gun_dt"] < orta], g[g["gun_dt"] >= orta]
+        kotu5 = (g["s_k5"] < -5).mean() * 100
+        yaz(f"  {on_ek}{etiket}: n={len(g)} · 5g {kisa(g, 's_k5')} · fark {kisa(g, 'fe_k5')} · 10g {kisa(g, 's_k10')} · "
+            f"−%5'ten kötü %{kotu5:.0f} · yarılar fark {kisa(a, 'fe_k5')} / {kisa(b, 'fe_k5')}")
 
 
 def sinyal_raporu(ad, s, ol):
@@ -355,7 +421,7 @@ def sinyal_raporu(ad, s, ol):
     g = s[yas <= 30]
     yaz(f"  içeriden ALIM son 30g: n={len(g)} · 5g {kisa(g, 's_k5')} · fark {kisa(g, 'fe_k5')} · 10g {kisa(g, 's_k10')}")
     # bilanço sonrası tepkiye göre (son 14 takvim günü içinde açıklanmış bilanço)
-    yas, tep = birlestir(s, ol, "bilanco")
+    yas, tep = birlestir(s, ol, "bilanco", anahtar="tepki_ani")
     yakin = yas <= 14
     for etiket, kosul in (("bilanço sonrası GÜÇLÜ OLUMLU tepki", tep >= GUCLU_TEPKI), ("bilanço sonrası olumsuz tepki", tep <= -GUCLU_TEPKI),
                           ("bilanço sonrası nötr tepki", tep.abs() < GUCLU_TEPKI)):
@@ -369,6 +435,7 @@ def sinyal_raporu(ad, s, ol):
     for etiket, g in (("önümüzdeki 7g bilanço VAR", s[ileri]), ("önümüzdeki 7g bilanço yok", s[~ileri])):
         sd = g["s_k5"].std()
         yaz(f"  {etiket}: n={len(g)} · 5g {kisa(g, 's_k5')} · 5g oynaklık (std) {_yz(sd, 1)} · −%5'ten kötü oranı %{(g['s_k5'] < -5).mean() * 100:.0f}")
+    kotu_haber_raporu(s, ol, "")
     # güçlü hisseler içinde en önemli birkaç tür
     if "grup" in s:
         gs = s[s["grup"] == "guclu"]
@@ -379,7 +446,14 @@ def sinyal_raporu(ad, s, ol):
             yas, _ = birlestir(gs, ol, tur)
             g = gs[yas <= 30]
             if len(g) >= 20:
-                yaz(f"  [💪 güçlü] {tur} son 30g: n={len(g)} · 5g {kisa(g, 's_k5')} · fark {kisa(g, 'fe_k5')}")
+                pv = []
+                for p in pl:
+                    py, _ = birlestir(gs, p, tur)
+                    r = gun_bazli(gs.loc[py <= 30, "fe_k5"], gs.loc[py <= 30, "gun"])
+                    if r is not None:
+                        pv.append(_yz(r[2]))
+                yaz(f"  [💪 güçlü] {tur} son 30g: n={len(g)} · 5g {kisa(g, 's_k5')} · fark {kisa(g, 'fe_k5')} · 🎲 {' / '.join(pv)}")
+        kotu_haber_raporu(gs, ol, "[💪 güçlü] ")
 
 
 # ------------------------------------------------------------------ ana akış
@@ -387,7 +461,7 @@ def main(kap_fonk=None, fiyat_fonk=None, bugun=None, sembol_dosya="hisseler.txt"
     t0 = time.time()
     bugun = bugun or dt.date.today()
     semboller = sorted(set(open(sembol_dosya, encoding="utf-8").read().split()))
-    yaz(f"KAP laboratuvarı (lab-kap1) — {bugun} · {len(semboller)} hisse · {BAS_TARIH} → {bugun}")
+    yaz(f"KAP laboratuvarı (lab-kap2) — {bugun} · {len(semboller)} hisse · {BAS_TARIH} → {bugun}")
 
     global kap_gun_cek
     if kap_fonk is not None:
@@ -407,6 +481,7 @@ def main(kap_fonk=None, fiyat_fonk=None, bugun=None, sembol_dosya="hisseler.txt"
     C, V = (fiyat_fonk or fiyat_indir)(semboller)
     yaz(f"Fiyat: {C.shape[1]} hisse × {C.shape[0]} gün ({time.time() - t0:.0f} sn)")
     R1, F, lik, bench1, benchF = matrisler(C, V)
+    MAT.update(R1=R1, bench1=bench1)
     ol = olay_olc(ol, C, R1, F, lik, bench1, benchF)
     ol = ol[ol["likit"]]
     orta = ol["r"].min() + (ol["r"].max() - ol["r"].min()) / 2
