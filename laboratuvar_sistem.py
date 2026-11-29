@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-🧪💼 Sistem simülatörü (lab-s1b, 30 Kasım 2026) — canlı botlara DOKUNMAZ.
+🧪💼 Sistem simülatörü (lab-s2, 30 Kasım 2026) — canlı botlara DOKUNMAZ.
 
 Soru: Sinyalleri GERÇEK bir portföyle işleseydik para kazanır mıydık? Ortalama getiri değil; giriş + çıkış kuralı +
 aynı anda kaç hisse + maliyet + en kötü dönem.
@@ -41,6 +41,8 @@ MALIYET = 0.0015            # tek yön
 K_LISTE = (5, 10)
 LIK_MIN = 10e6              # momentum portföyü için önceki 20 gün ort. işlem tutarı (TL)
 SATIRLAR = []
+KILIT = True                # 30 Kas (lab-s2): tavan kilitli kapanışta alış dolmaz (aday atlanır); taban kilitli kapanışta satış dolmaz (ertesi gün açılış)
+KILIT_ESIK = 0.095          # BIST günlük limit ±%10 (fiyat adımı yuvarlaması için %9,5)
 PLASEBO_N = 20                          # her strateji için rastgele seçim tekrarı
 PLASEBO_KURALLAR = ("T10", "T20", "IZ8", "ATR1", "ATR1.5", "ATR2", "ATR2-T10")
 
@@ -107,6 +109,7 @@ def simule(adaylar, O, H, L, C, ATR, K, kural, bas, bit):
     ci = {s: i for i, s in enumerate(C.columns)}
     gi = {g: i for i, g in enumerate(C.index)}
     nakit, poz, islem, deger = 1.0, {}, [], []
+    sayac = {"tavan_atla": 0, "taban_bekle": 0}
     for g in gunler:
         t = gi[g]
         # 1) açık pozisyonlar: çıkış kontrolü
@@ -118,8 +121,14 @@ def simule(adaylar, O, H, L, C, ATR, K, kural, bas, bit):
                 continue                                         # o gün işlem yok: tut
             onceki = p["son"]
             cikis = None
+            kilit = KILIT and onceki and c <= onceki * (1 - KILIT_ESIK) and not np.isnan(lo) and c <= lo * 1.001
             if onceki and abs(c / onceki - 1) > 0.25:            # veri hatası (bedelsiz/bölünme düzeltilmemiş): önceki kapanıştan çık
                 cikis, neden = onceki, "veri"
+            elif p.get("bekle"):                                 # dün taban kilidi yüzünden satılamadı: bugün açılıştan (bugün de kilitse bekle)
+                if kilit and not np.isnan(h) and h <= onceki * (1 - KILIT_ESIK) * 1.002:
+                    sayac["taban_bekle"] += 1
+                else:
+                    cikis, neden = (o if not np.isnan(o) else c), p["bekle"]
             else:
                 p["gun"] += 1
                 if p.get("stop") is not None:
@@ -135,6 +144,9 @@ def simule(adaylar, O, H, L, C, ATR, K, kural, bas, bit):
                         cikis, neden = c, "iz"
                 if cikis is None and p["gun"] >= kural["gun"]:
                     cikis, neden = c, "sure"
+                if cikis is not None and kilit and neden != "hedef":  # gün taban kilitli kapandı: satış emri dolmaz -> ertesi gün açılış
+                    p["bekle"], cikis = neden, None
+                    sayac["taban_bekle"] += 1
             if cikis is not None:
                 nakit += p["adet"] * cikis * (1 - MALIYET)
                 islem.append(dict(sembol=s, giris_gun=p["giris_gun"], cikis_gun=g, getiri=(cikis * (1 - MALIYET)) / (p["giris"] * (1 + MALIYET)) - 1,
@@ -154,6 +166,10 @@ def simule(adaylar, O, H, L, C, ATR, K, kural, bas, bit):
             c = Cn[t, j]
             if np.isnan(c) or c <= 0:
                 continue
+            pc, hh = (Cn[t - 1, j] if t > 0 else np.nan), Hn[t, j]
+            if KILIT and not np.isnan(pc) and c >= pc * (1 + KILIT_ESIK) and not np.isnan(hh) and c >= hh * 0.999:
+                sayac["tavan_atla"] += 1                         # tavan kilitli kapanış: satıcı yok, alış dolmaz -> sıradaki aday
+                continue
             tutar = min(toplam / K, nakit)
             if tutar <= toplam * 0.02:
                 break
@@ -171,6 +187,7 @@ def simule(adaylar, O, H, L, C, ATR, K, kural, bas, bit):
             poz[s] = p
         deger.append((g, nakit + sum(p["adet"] * p["son"] for p in poz.values()), len(poz)))
     seri = pd.DataFrame(deger, columns=["gun", "deger", "n"]).set_index("gun")
+    seri.attrs.update(sayac)
     return seri, pd.DataFrame(islem)
 
 
@@ -248,6 +265,8 @@ def satir(ad, seri, isl, xu_seri, orta):
         kaz = isl[isl["getiri"] > 0]["getiri"].mean() * 100
         kay = isl[isl["getiri"] <= 0]["getiri"].mean() * 100
         ek = f" · işlem {len(isl)} · kazanan %{(isl['getiri'] > 0).mean() * 100:.0f} (ort {_yz(kaz)} / {_yz(kay)}) · ort {isl['gun'].mean():.0f}g"
+    if seri.attrs.get("tavan_atla") or seri.attrs.get("taban_bekle"):
+        ek += f" · 🔒 tavanda alınamayan {seri.attrs.get('tavan_atla', 0)} · tabanda satılamayan gün {seri.attrs.get('taban_bekle', 0)}"
     return (f"  {ad:<26} toplam %{_yz(m['top'])} · BIST100'e fark {_yz(m['top'] - x['top'])} · en büyük düşüş %{_yz(m['dd'])} · "
             f"Sharpe {_yz(m['sharpe'], 2)} · yatırımda %{m['maruz']:.0f}{ek} · yarılar fark {_yz(fa)} / {_yz(fb)}")
 
@@ -301,7 +320,7 @@ def main(veri_fonk=None):
     xu_df = veri.pop("XU100.IS", None)
     O, H, L, C, V, ATR = matrisle(veri)
     XU = xu_df["Close"].reindex(C.index).ffill() if xu_df is not None else C.mean(axis=1)
-    yaz(f"Sistem simülatörü (lab-s1b: dar ATR stopları eklendi) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
+    yaz(f"Sistem simülatörü (lab-s2: dar ATR stopları + tavan/taban kilidi {'AÇIK' if KILIT else 'kapalı'}) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
 
     lik = (V.rolling(20, min_periods=10).mean().shift(1) >= 5e6)
     gg_mat = ((C / C.shift(126) - 1).sub((XU / XU.shift(126) - 1), axis=0) * 100).shift(1)
