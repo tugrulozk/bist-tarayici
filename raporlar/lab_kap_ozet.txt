@@ -1,281 +1,311 @@
-KAP laboratuvarı (lab-kap1) — 2026-11-29 · 582 hisse · 2024-12-01 → 2026-11-29
-KAP: 154666 bildirim · hatalı gün 60 · 2000 sınırına dayanan gün 0 (3695 sn)
-  hatalı günler: 2025-03-11 (KapError), 2025-03-12 (KapError), 2025-03-13 (KapError), 2025-03-14 (KapError), 2025-03-15 (KapError), 2025-03-16 (KapError), 2025-03-17 (KapError), 2025-03-18 (KapError), 2025-03-19 (KapError), 2025-03-20 (KapError), 2025-06-29 (KapError), 2025-06-30 (KapError), 2025-07-01 (KapError), 2025-07-02 (KapError), 2025-07-03 (KapError), 2025-07-04 (KapError), 2025-07-05 (KapError), 2025-07-06 (KapError), 2025-07-07 (KapError), 2025-07-08 (KapError)
-Sınıflanan olay: 54069 · hisse kodu bulunamayan: {'ozel_durum': 5262, 'tedbir': 635, 'iceriden': 4204, 'kar_payi': 208, 'sermaye_diger': 176, 'kredi_notu': 1328, 'devre_kesici': 1144, 'bedelli': 62, 'bedelsiz': 70, 'yeni_is': 68, 'haber_soylenti': 10, 'bilanco': 2421, 'spk_islem_yasagi': 52, 'birlesme': 78, 'yakin_izleme': 14, 'varlik_edinimi': 27, 'geri_alim': 74, 'tahsisli': 24, 'geri_alim_bitti': 1, 'pazar_degisikligi': 1}
-Fiyat: 582 hisse × 542 gün (3712 sn)
+KAP laboratuvarı (lab-kap2) — 2026-11-29 · 582 hisse · 2024-12-01 → 2026-11-29
+KAP: 167734 bildirim · hatalı gün 0 · 2000 sınırına dayanan gün 0 (4453 sn)
+Sınıflanan olay: 59719 · hisse kodu bulunamayan: {'ozel_durum': 5716, 'tedbir': 688, 'iceriden': 4615, 'kar_payi': 222, 'sermaye_diger': 191, 'kredi_notu': 1410, 'devre_kesici': 1260, 'olagandisi': 27, 'bedelli': 68, 'bedelsiz': 74, 'yeni_is': 71, 'ihale': 31, 'haber_soylenti': 13, 'bilanco': 2587, 'spk_islem_yasagi': 57, 'birlesme': 80, 'yakin_izleme': 16, 'varlik_edinimi': 28, 'geri_alim': 88, 'tahsisli': 24, 'geri_alim_bitti': 1, 'pazar_degisikligi': 1}
+Fiyat: 582 hisse × 542 gün (4470 sn)
 
 ━━━ 1) HABER SONRASI (olay çalışması) — tüm hisselere göre FARK, % ━━━
   tepki = tepki günü (haber fiyatlanırken) · sonra Ng = tepki günü kapanışından N gün (haberi görüp girseydin)
-  devre_kesici: n=20348 (455 gün) · tepki -3,53 (t=-70,8) · sonra 1g -0,53 (t=-11,2) · 3g -0,91 (t=-11,1) · 5g -0,98 (t=-9,0) · 10g -0,96 (t=-6,0)
-  devre_kesici · yalnız ilk (30g): n=3760 (431 gün) · tepki -3,24 (t=-25,9) · sonra 1g -0,55 (t=-4,9) · 3g -0,97 (t=-5,6) · 5g -1,07 (t=-5,0) · 10g -0,87 (t=-2,5)
-      yarılar 5g: -1,02 (t=-6,7) / -0,94 (t=-6,0) · 10g: -0,83 (t=-4,0) / -1,09 (t=-4,4) · mutlak 10g -0,72 (t=-2,2)
-  devre_kesici · güçlü olumlu tepki: n=1245 (372 gün) · tepki +6,87 (t=+71,5) · sonra 1g +0,97 (t=+4,2) · 3g -0,29 (t=-0,7) · 5g +0,36 (t=+0,7) · 10g +1,22 (t=+1,5)
-  devre_kesici · güçlü olumsuz tepki: n=10728 (455 gün) · tepki -6,01 (t=-138,7) · sonra 1g -0,81 (t=-13,6) · 3g -1,27 (t=-11,7) · 5g -1,41 (t=-10,4) · 10g -1,63 (t=-7,8)
-  ozel_durum: n=10769 (461 gün) · tepki +0,18 (t=+4,8) · sonra 1g -0,07 (t=-2,1) · 3g -0,12 (t=-1,9) · 5g -0,22 (t=-2,7) · 10g -0,32 (t=-2,5)
-  ozel_durum · yalnız ilk (30g): n=3703 (459 gün) · tepki +0,31 (t=+4,8) · sonra 1g +0,01 (t=+0,1) · 3g +0,15 (t=+1,3) · 5g -0,00 (t=-0,0) · 10g -0,02 (t=-0,1)
-      yarılar 5g: -0,20 (t=-1,8) / -0,23 (t=-2,1) · 10g: -0,15 (t=-0,9) / -0,49 (t=-2,5) · mutlak 10g -0,10 (t=-0,3)
-  ozel_durum · güçlü olumlu tepki: n=1642 (443 gün) · tepki +6,12 (t=+77,6) · sonra 1g +0,51 (t=+3,5) · 3g +0,28 (t=+1,2) · 5g +0,53 (t=+1,8) · 10g +0,90 (t=+2,0)
-  ozel_durum · güçlü olumsuz tepki: n=1314 (415 gün) · tepki -5,54 (t=-64,0) · sonra 1g -1,25 (t=-8,5) · 3g -2,15 (t=-7,6) · 5g -2,88 (t=-7,6) · 10g -4,33 (t=-8,5)
-  geri_alim: n=5206 (457 gün) · tepki +0,27 (t=+4,2) · sonra 1g +0,15 (t=+2,6) · 3g +0,35 (t=+3,3) · 5g +0,51 (t=+3,4) · 10g +1,15 (t=+5,1)
-  geri_alim · yalnız ilk (30g): n=518 (241 gün) · tepki +0,56 (t=+2,4) · sonra 1g +0,18 (t=+1,0) · 3g +0,23 (t=+0,7) · 5g +0,46 (t=+1,0) · 10g +0,15 (t=+0,2)
-      yarılar 5g: +0,38 (t=+2,7) / +0,65 (t=+2,4) · 10g: +0,88 (t=+4,2) / +1,43 (t=+3,6) · mutlak 10g +1,40 (t=+4,4)
-  geri_alim · güçlü olumlu tepki: n=805 (287 gün) · tepki +5,63 (t=+49,7) · sonra 1g +0,62 (t=+3,2) · 3g +0,49 (t=+1,5) · 5g +0,62 (t=+1,4) · 10g +2,28 (t=+2,8)
-  geri_alim · güçlü olumsuz tepki: n=485 (215 gün) · tepki -5,22 (t=-42,6) · sonra 1g -0,56 (t=-2,4) · 3g -0,98 (t=-2,2) · 5g -0,82 (t=-1,4) · 10g -1,04 (t=-1,3)
-  bilanco: n=4212 (258 gün) · tepki -0,43 (t=-2,3) · sonra 1g -0,49 (t=-4,0) · 3g -0,47 (t=-2,2) · 5g -0,38 (t=-1,3) · 10g -0,05 (t=-0,1)
-      yarılar 5g: -0,32 (t=-0,8) / -0,45 (t=-1,0) · 10g: +0,53 (t=+0,9) / -0,70 (t=-1,3) · mutlak 10g +0,36 (t=+0,7)
-  bilanco · güçlü olumlu tepki: n=742 (146 gün) · tepki +6,73 (t=+42,2) · sonra 1g +0,37 (t=+1,4) · 3g +0,59 (t=+1,2) · 5g +1,56 (t=+2,4) · 10g +1,39 (t=+1,8)
-  bilanco · güçlü olumsuz tepki: n=1075 (160 gün) · tepki -5,61 (t=-40,5) · sonra 1g -1,35 (t=-7,5) · 3g -1,62 (t=-5,2) · 5g -1,87 (t=-4,6) · 10g -2,12 (t=-3,8)
-  kar_payi: n=2197 (348 gün) · tepki +0,02 (t=+0,2) · sonra 1g -0,02 (t=-0,2) · 3g +0,10 (t=+0,5) · 5g -0,04 (t=-0,1) · 10g -0,04 (t=-0,1)
-      yarılar 5g: -0,22 (t=-0,5) / +0,15 (t=+0,4) · 10g: -0,15 (t=-0,2) / +0,07 (t=+0,1) · mutlak 10g +0,62 (t=+1,3)
-  kar_payi · güçlü olumlu tepki: n=287 (167 gün) · tepki +5,99 (t=+35,8) · sonra 1g +0,88 (t=+2,7) · 3g +0,49 (t=+0,9) · 5g +0,32 (t=+0,4) · 10g +1,47 (t=+1,1)
-  kar_payi · güçlü olumsuz tepki: n=242 (146 gün) · tepki -4,79 (t=-41,2) · sonra 1g -0,75 (t=-2,8) · 3g -0,09 (t=-0,2) · 5g -0,06 (t=-0,1) · 10g -0,20 (t=-0,2)
-  yeni_is: n=1053 (405 gün) · tepki +1,09 (t=+7,9) · sonra 1g -0,12 (t=-1,0) · 3g -0,31 (t=-1,3) · 5g -0,38 (t=-1,3) · 10g -0,12 (t=-0,3)
-      yarılar 5g: -0,28 (t=-0,8) / -0,48 (t=-1,1) · 10g: -0,69 (t=-1,2) / +0,48 (t=+0,8) · mutlak 10g +0,36 (t=+0,8)
-  yeni_is · güçlü olumlu tepki: n=233 (178 gün) · tepki +6,04 (t=+35,1) · sonra 1g -0,12 (t=-0,4) · 3g -0,36 (t=-0,6) · 5g -0,38 (t=-0,5) · 10g -0,61 (t=-0,6)
-  yeni_is · güçlü olumsuz tepki: n=84 (74 gün) · tepki -5,55 (t=-22,6) · sonra 1g -0,80 (t=-1,4) · 3g -2,24 (t=-2,3) · 5g -3,37 (t=-2,4) · 10g -3,45 (t=-1,9)
-  sermaye_diger: n=701 (342 gün) · tepki -0,30 (t=-1,9) · sonra 1g -0,33 (t=-2,3) · 3g -0,61 (t=-2,1) · 5g -0,93 (t=-2,4) · 10g -0,22 (t=-0,4)
-      yarılar 5g: -1,67 (t=-2,9) / -0,12 (t=-0,2) · 10g: -0,48 (t=-0,6) / +0,08 (t=+0,1) · mutlak 10g +0,39 (t=+0,6)
-  sermaye_diger · güçlü olumlu tepki: n=101 (89 gün) · tepki +6,05 (t=+21,5) · sonra 1g -0,18 (t=-0,4) · 3g -0,10 (t=-0,1) · 5g +1,35 (t=+1,2) · 10g +2,76 (t=+1,5)
-  sermaye_diger · güçlü olumsuz tepki: n=122 (97 gün) · tepki -5,52 (t=-26,3) · sonra 1g -1,04 (t=-2,4) · 3g -1,74 (t=-2,6) · 5g -2,15 (t=-2,5) · 10g -0,94 (t=-0,5)
-  varlik_edinimi: n=693 (350 gün) · tepki +0,53 (t=+3,6) · sonra 1g -0,08 (t=-0,6) · 3g -0,20 (t=-0,7) · 5g +0,00 (t=+0,0) · 10g -0,28 (t=-0,6)
-      yarılar 5g: +0,60 (t=+1,2) / -0,59 (t=-1,2) · 10g: +0,57 (t=+0,7) / -1,13 (t=-1,9) · mutlak 10g -0,31 (t=-0,5)
-  varlik_edinimi · güçlü olumlu tepki: n=121 (104 gün) · tepki +6,37 (t=+26,6) · sonra 1g +0,05 (t=+0,1) · 3g -0,65 (t=-0,9) · 5g -1,12 (t=-1,1) · 10g -1,74 (t=-1,2)
-  varlik_edinimi · güçlü olumsuz tepki: n=71 (62 gün) · tepki -5,16 (t=-20,4) · sonra 1g -0,73 (t=-1,7) · 3g -0,68 (t=-0,7) · 5g +0,15 (t=+0,1) · 10g -1,79 (t=-0,9)
-  bedelsiz: n=645 (334 gün) · tepki +1,05 (t=+5,4) · sonra 1g +0,12 (t=+0,7) · 3g +0,45 (t=+1,4) · 5g -0,01 (t=-0,0) · 10g -1,32 (t=-2,0)
-      yarılar 5g: -0,60 (t=-1,1) / +0,71 (t=+1,1) · 10g: -1,26 (t=-1,7) / -1,38 (t=-1,2) · mutlak 10g -0,85 (t=-1,2)
-  bedelsiz · güçlü olumlu tepki: n=145 (117 gün) · tepki +7,19 (t=+30,8) · sonra 1g +0,40 (t=+0,9) · 3g +0,35 (t=+0,5) · 5g -0,04 (t=-0,0) · 10g -1,36 (t=-1,0)
-  bedelsiz · güçlü olumsuz tepki: n=78 (72 gün) · tepki -5,37 (t=-20,7) · sonra 1g -1,27 (t=-2,4) · 3g -2,09 (t=-1,9) · 5g -2,66 (t=-2,0) · 10g -5,19 (t=-2,5)
-  kredi_notu: n=630 (267 gün) · tepki -0,27 (t=-1,9) · sonra 1g -0,35 (t=-2,8) · 3g -0,25 (t=-0,9) · 5g -0,32 (t=-0,9) · 10g -0,78 (t=-1,5)
-      yarılar 5g: +0,24 (t=+0,7) / -0,78 (t=-1,4) · 10g: -0,07 (t=-0,1) / -1,38 (t=-1,7) · mutlak 10g -0,04 (t=-0,1)
-  kredi_notu · güçlü olumlu tepki: n=56 (43 gün) · tepki +5,72 (t=+17,8) · sonra 1g +0,06 (t=+0,1) · 3g -0,34 (t=-0,5) · 5g +0,33 (t=+0,3) · 10g +1,56 (t=+0,7)
-  kredi_notu · güçlü olumsuz tepki: n=60 (52 gün) · tepki -5,57 (t=-16,3) · sonra 1g -2,37 (t=-3,8) · 3g -4,45 (t=-3,1) · 5g -5,70 (t=-2,8) · 10g -5,66 (t=-1,9)
-  birlesme: n=304 (205 gün) · tepki +0,05 (t=+0,2) · sonra 1g -0,30 (t=-1,3) · 3g +0,01 (t=+0,0) · 5g +0,15 (t=+0,3) · 10g +0,10 (t=+0,1)
-      yarılar 5g: -0,69 (t=-1,0) / +1,18 (t=+1,2) · 10g: -1,58 (t=-1,6) / +2,24 (t=+1,9) · mutlak 10g +0,18 (t=+0,2)
-  birlesme · güçlü olumlu tepki: n=56 (50 gün) · tepki +6,20 (t=+17,8) · sonra 1g +0,08 (t=+0,1) · 3g +0,30 (t=+0,4) · 5g +0,27 (t=+0,2) · 10g +0,05 (t=+0,0)
-  birlesme · güçlü olumsuz tepki: n=41 (36 gün) · tepki -6,12 (t=-16,6) · sonra 1g -1,43 (t=-1,6) · 3g -2,42 (t=-1,6) · 5g -2,77 (t=-1,3) · 10g -2,77 (t=-1,2)
-  iceriden: n=301 (190 gün) · tepki +0,21 (t=+0,9) · sonra 1g +0,24 (t=+1,0) · 3g -0,17 (t=-0,4) · 5g -0,61 (t=-1,1) · 10g -0,84 (t=-0,9)
-  iceriden · yalnız ilk (30g): n=127 (99 gün) · tepki +0,05 (t=+0,1) · sonra 1g +0,61 (t=+1,6) · 3g +0,16 (t=+0,3) · 5g +0,07 (t=+0,1) · 10g -1,84 (t=-1,3)
-  iceriden · alim: n=178 (121 gün) · tepki +0,28 (t=+1,1) · sonra 1g +0,26 (t=+0,9) · 3g +0,21 (t=+0,4) · 5g +0,21 (t=+0,3) · 10g +1,05 (t=+1,2)
-  iceriden · satis: n=68 (61 gün) · tepki +0,33 (t=+0,7) · sonra 1g +0,21 (t=+0,4) · 3g -0,53 (t=-0,6) · 5g -0,86 (t=-0,8) · 10g -3,30 (t=-1,6)
-  iceriden · belirsiz: n=55 (51 gün) · tepki -0,52 (t=-1,0) · sonra 1g +0,08 (t=+0,1) · 3g -1,20 (t=-1,3) · 5g -2,64 (t=-2,3) · 10g -3,07 (t=-1,8)
-      yarılar 5g: -0,44 (t=-0,5) / -0,79 (t=-1,0) · 10g: -0,26 (t=-0,2) / -1,46 (t=-1,0) · mutlak 10g -1,18 (t=-1,2)
-  iceriden · güçlü olumlu tepki: n=45 (42 gün) · tepki +6,04 (t=+15,8) · sonra 1g +0,27 (t=+0,3) · 3g -0,52 (t=-0,4) · 5g -2,33 (t=-1,6) · 10g -4,64 (t=-2,2)
-  iceriden · güçlü olumsuz tepki: n=42 (39 gün) · tepki -5,60 (t=-15,0) · sonra 1g -0,36 (t=-0,6) · 3g -0,46 (t=-0,4) · 5g +0,55 (t=+0,3) · 10g +2,39 (t=+0,8)
-  bedelli: n=284 (216 gün) · tepki -0,81 (t=-2,8) · sonra 1g -0,98 (t=-4,0) · 3g -1,51 (t=-3,2) · 5g -2,00 (t=-3,5) · 10g -2,73 (t=-2,9)
-      yarılar 5g: -0,97 (t=-1,1) / -3,19 (t=-4,4) · 10g: -1,26 (t=-0,9) / -4,42 (t=-3,9) · mutlak 10g -2,52 (t=-2,5)
-  bedelli · güçlü olumlu tepki: n=39 (35 gün) · tepki +7,11 (t=+17,5) · sonra 1g +1,60 (t=+1,6) · 3g +1,54 (t=+0,8) · 5g +3,15 (t=+1,3) · 10g +5,66 (t=+1,4)
-  bedelli · güçlü olumsuz tepki: n=81 (71 gün) · tepki -5,85 (t=-19,4) · sonra 1g -2,14 (t=-4,1) · 3g -3,49 (t=-4,2) · 5g -4,62 (t=-4,8) · 10g -4,99 (t=-3,7)
-  tahsisli: n=190 (160 gün) · tepki +0,51 (t=+1,6) · sonra 1g -0,28 (t=-1,0) · 3g +0,10 (t=+0,2) · 5g +0,89 (t=+1,2) · 10g +0,86 (t=+1,0)
-      yarılar 5g: +1,99 (t=+1,5) / +0,10 (t=+0,1) · 10g: +2,65 (t=+1,8) / -0,46 (t=-0,5) · mutlak 10g +1,06 (t=+1,2)
-  tahsisli · güçlü olumlu tepki: n=42 (40 gün) · tepki +6,46 (t=+15,0) · sonra 1g +0,44 (t=+0,6) · 3g -0,46 (t=-0,4) · 5g -0,58 (t=-0,3) · 10g +1,39 (t=+0,7)
-  haber_soylenti: n=118 (89 gün) · tepki -1,38 (t=-3,4) · sonra 1g -0,77 (t=-2,3) · 3g -1,18 (t=-1,9) · 5g -0,91 (t=-1,1) · 10g -2,11 (t=-1,6)
-      yarılar 5g: -1,67 (t=-1,3) / -0,25 (t=-0,2) · 10g: -3,42 (t=-1,8) / -0,90 (t=-0,5) · mutlak 10g -2,61 (t=-1,8)
+  devre_kesici: n=22544 (495 gün) · tepki -3,52 (t=-71,2) · sonra 1g -0,53 (t=-11,6) · 3g -0,90 (t=-11,4) · 5g -0,95 (t=-9,1) · 10g -0,89 (t=-5,6)
+  devre_kesici · yalnız ilk (30g): n=3686 (459 gün) · tepki -3,28 (t=-26,2) · sonra 1g -0,63 (t=-5,7) · 3g -1,09 (t=-6,3) · 5g -1,01 (t=-4,5) · 10g -0,70 (t=-1,9)
+      yarılar 5g: -0,98 (t=-6,7) / -0,93 (t=-6,1) · 10g: -0,71 (t=-3,5) / -1,08 (t=-4,4) · mutlak 10g -0,78 (t=-2,4)
+  devre_kesici · güçlü olumlu tepki: n=1412 (404 gün) · tepki +6,90 (t=+75,2) · sonra 1g +1,04 (t=+4,6) · 3g -0,14 (t=-0,3) · 5g +0,49 (t=+0,9) · 10g +1,68 (t=+2,0)
+  devre_kesici · güçlü olumsuz tepki: n=11648 (494 gün) · tepki -6,03 (t=-142,8) · sonra 1g -0,83 (t=-14,6) · 3g -1,30 (t=-12,3) · 5g -1,43 (t=-10,8) · 10g -1,65 (t=-8,2)
+  ozel_durum: n=11705 (495 gün) · tepki +0,18 (t=+5,0) · sonra 1g -0,08 (t=-2,7) · 3g -0,14 (t=-2,4) · 5g -0,24 (t=-3,0) · 10g -0,36 (t=-3,1)
+  ozel_durum · yalnız ilk (30g): n=3702 (494 gün) · tepki +0,30 (t=+4,7) · sonra 1g +0,01 (t=+0,2) · 3g +0,11 (t=+1,0) · 5g -0,00 (t=-0,0) · 10g -0,05 (t=-0,2)
+      yarılar 5g: -0,19 (t=-1,8) / -0,28 (t=-2,5) · 10g: -0,19 (t=-1,3) / -0,54 (t=-2,9) · mutlak 10g -0,25 (t=-0,9)
+  ozel_durum · güçlü olumlu tepki: n=1785 (476 gün) · tepki +6,15 (t=+81,3) · sonra 1g +0,45 (t=+3,3) · 3g +0,21 (t=+1,0) · 5g +0,47 (t=+1,6) · 10g +0,85 (t=+2,0)
+  ozel_durum · güçlü olumsuz tepki: n=1448 (447 gün) · tepki -5,51 (t=-66,8) · sonra 1g -1,23 (t=-8,6) · 3g -2,09 (t=-7,7) · 5g -2,85 (t=-7,9) · 10g -4,25 (t=-8,9)
+  geri_alim: n=5570 (493 gün) · tepki +0,28 (t=+4,6) · sonra 1g +0,14 (t=+2,8) · 3g +0,35 (t=+3,4) · 5g +0,51 (t=+3,5) · 10g +1,18 (t=+5,5)
+  geri_alim · yalnız ilk (30g): n=532 (256 gün) · tepki +0,72 (t=+3,2) · sonra 1g +0,22 (t=+1,3) · 3g +0,44 (t=+1,3) · 5g +0,83 (t=+1,7) · 10g +0,73 (t=+1,1)
+      yarılar 5g: +0,34 (t=+2,5) / +0,69 (t=+2,7) · 10g: +0,79 (t=+3,9) / +1,59 (t=+4,2) · mutlak 10g +1,30 (t=+4,2)
+  geri_alim · güçlü olumlu tepki: n=888 (307 gün) · tepki +5,65 (t=+51,3) · sonra 1g +0,58 (t=+3,1) · 3g +0,50 (t=+1,6) · 5g +0,62 (t=+1,4) · 10g +2,25 (t=+2,9)
+  geri_alim · güçlü olumsuz tepki: n=521 (232 gün) · tepki -5,19 (t=-44,4) · sonra 1g -0,72 (t=-3,3) · 3g -1,23 (t=-2,8) · 5g -1,02 (t=-1,8) · 10g -1,32 (t=-1,7)
+  bilanco: n=4435 (284 gün) · tepki -0,44 (t=-2,5) · sonra 1g -0,38 (t=-3,1) · 3g -0,22 (t=-1,0) · 5g -0,10 (t=-0,3) · 10g +0,34 (t=+0,8)
+      yarılar 5g: -0,17 (t=-0,5) / -0,03 (t=-0,1) · 10g: +0,68 (t=+1,1) / -0,05 (t=-0,1) · mutlak 10g +0,47 (t=+0,9)
+  bilanco · güçlü olumlu tepki: n=774 (158 gün) · tepki +6,71 (t=+42,4) · sonra 1g +0,46 (t=+1,8) · 3g +0,93 (t=+1,9) · 5g +1,82 (t=+2,9) · 10g +1,79 (t=+2,3)
+  bilanco · güçlü olumsuz tepki: n=1141 (175 gün) · tepki -5,56 (t=-42,8) · sonra 1g -1,24 (t=-7,1) · 3g -1,37 (t=-4,2) · 5g -1,58 (t=-3,9) · 10g -1,52 (t=-2,6)
+  kar_payi: n=2338 (376 gün) · tepki -0,03 (t=-0,3) · sonra 1g -0,05 (t=-0,4) · 3g +0,09 (t=+0,6) · 5g +0,05 (t=+0,2) · 10g +0,23 (t=+0,6)
+      yarılar 5g: +0,09 (t=+0,3) / +0,01 (t=+0,0) · 10g: +0,41 (t=+0,8) / +0,04 (t=+0,1) · mutlak 10g +0,80 (t=+1,7)
+  kar_payi · güçlü olumlu tepki: n=312 (182 gün) · tepki +5,99 (t=+37,3) · sonra 1g +0,84 (t=+2,8) · 3g +0,47 (t=+0,9) · 5g +0,41 (t=+0,5) · 10g +1,42 (t=+1,2)
+  kar_payi · güçlü olumsuz tepki: n=257 (158 gün) · tepki -4,82 (t=-42,4) · sonra 1g -0,76 (t=-2,9) · 3g -0,19 (t=-0,4) · 5g -0,16 (t=-0,2) · 10g +0,02 (t=+0,0)
+  yeni_is: n=1126 (435 gün) · tepki +1,00 (t=+7,4) · sonra 1g -0,15 (t=-1,3) · 3g -0,29 (t=-1,3) · 5g -0,30 (t=-1,1) · 10g +0,07 (t=+0,2)
+      yarılar 5g: -0,13 (t=-0,4) / -0,49 (t=-1,1) · 10g: -0,33 (t=-0,6) / +0,52 (t=+0,9) · mutlak 10g +0,43 (t=+0,9)
+  yeni_is · güçlü olumlu tepki: n=248 (190 gün) · tepki +6,09 (t=+36,7) · sonra 1g -0,11 (t=-0,4) · 3g -0,30 (t=-0,5) · 5g -0,17 (t=-0,2) · 10g -0,25 (t=-0,3)
+  yeni_is · güçlü olumsuz tepki: n=97 (85 gün) · tepki -5,61 (t=-24,4) · sonra 1g -0,87 (t=-1,7) · 3g -2,32 (t=-2,6) · 5g -3,41 (t=-2,7) · 10g -3,14 (t=-1,9)
+  sermaye_diger: n=768 (372 gün) · tepki -0,28 (t=-1,9) · sonra 1g -0,34 (t=-2,5) · 3g -0,66 (t=-2,5) · 5g -0,94 (t=-2,6) · 10g -0,05 (t=-0,1)
+      yarılar 5g: -1,52 (t=-2,9) / -0,30 (t=-0,6) · 10g: -0,03 (t=-0,0) / -0,08 (t=-0,1) · mutlak 10g +0,42 (t=+0,7)
+  sermaye_diger · güçlü olumlu tepki: n=108 (95 gün) · tepki +6,09 (t=+22,3) · sonra 1g +0,01 (t=+0,0) · 3g -0,20 (t=-0,2) · 5g +0,93 (t=+0,8) · 10g +2,09 (t=+1,2)
+  sermaye_diger · güçlü olumsuz tepki: n=130 (104 gün) · tepki -5,43 (t=-27,3) · sonra 1g -1,07 (t=-2,6) · 3g -1,89 (t=-3,0) · 5g -2,14 (t=-2,5) · 10g -0,19 (t=-0,1)
+  varlik_edinimi: n=753 (377 gün) · tepki +0,54 (t=+3,7) · sonra 1g -0,07 (t=-0,6) · 3g -0,19 (t=-0,7) · 5g -0,08 (t=-0,2) · 10g -0,24 (t=-0,5)
+      yarılar 5g: +0,57 (t=+1,2) / -0,74 (t=-1,5) · 10g: +0,59 (t=+0,8) / -1,11 (t=-1,9) · mutlak 10g -0,27 (t=-0,5)
+  varlik_edinimi · güçlü olumlu tepki: n=131 (113 gün) · tepki +6,34 (t=+27,3) · sonra 1g -0,06 (t=-0,1) · 3g -0,52 (t=-0,7) · 5g -0,73 (t=-0,8) · 10g -1,29 (t=-1,0)
+  varlik_edinimi · güçlü olumsuz tepki: n=81 (69 gün) · tepki -5,17 (t=-21,8) · sonra 1g -0,73 (t=-1,8) · 3g -0,92 (t=-0,9) · 5g -0,43 (t=-0,3) · 10g -1,92 (t=-1,1)
+  bedelsiz: n=695 (362 gün) · tepki +0,99 (t=+5,2) · sonra 1g +0,18 (t=+1,0) · 3g +0,36 (t=+1,2) · 5g -0,14 (t=-0,4) · 10g -1,36 (t=-2,2)
+      yarılar 5g: -0,78 (t=-1,5) / +0,63 (t=+1,0) · 10g: -1,37 (t=-1,9) / -1,34 (t=-1,2) · mutlak 10g -1,05 (t=-1,5)
+  bedelsiz · güçlü olumlu tepki: n=159 (127 gün) · tepki +7,11 (t=+31,5) · sonra 1g +0,43 (t=+1,0) · 3g +0,24 (t=+0,3) · 5g -0,26 (t=-0,3) · 10g -1,76 (t=-1,3)
+  bedelsiz · güçlü olumsuz tepki: n=86 (80 gün) · tepki -5,40 (t=-22,5) · sonra 1g -1,22 (t=-2,5) · 3g -2,27 (t=-2,3) · 5g -2,89 (t=-2,3) · 10g -4,89 (t=-2,5)
+  kredi_notu: n=667 (289 gün) · tepki -0,23 (t=-1,7) · sonra 1g -0,38 (t=-3,1) · 3g -0,28 (t=-1,1) · 5g -0,41 (t=-1,2) · 10g -0,91 (t=-1,9)
+      yarılar 5g: +0,04 (t=+0,1) / -0,81 (t=-1,5) · 10g: -0,38 (t=-0,7) / -1,39 (t=-1,8) · mutlak 10g -0,23 (t=-0,4)
+  kredi_notu · güçlü olumlu tepki: n=60 (47 gün) · tepki +5,65 (t=+18,3) · sonra 1g +0,10 (t=+0,2) · 3g -0,25 (t=-0,4) · 5g +0,32 (t=+0,3) · 10g +1,40 (t=+0,7)
+  kredi_notu · güçlü olumsuz tepki: n=65 (55 gün) · tepki -5,50 (t=-16,8) · sonra 1g -2,25 (t=-3,7) · 3g -4,05 (t=-2,9) · 5g -5,22 (t=-2,7) · 10g -5,24 (t=-1,9)
+  ihale: n=489 (299 gün) · tepki +0,53 (t=+3,4) · sonra 1g +0,08 (t=+0,5) · 3g +0,01 (t=+0,0) · 5g +0,38 (t=+1,0) · 10g +0,44 (t=+0,8)
+      yarılar 5g: -0,82 (t=-2,1) / +1,56 (t=+2,6) · 10g: -0,62 (t=-1,1) / +1,51 (t=+1,7) · mutlak 10g +0,74 (t=+1,1)
+  ihale · güçlü olumlu tepki: n=72 (70 gün) · tepki +5,78 (t=+18,7) · sonra 1g +0,22 (t=+0,5) · 3g +0,17 (t=+0,2) · 5g +0,72 (t=+0,7) · 10g +0,41 (t=+0,3)
+  ihale · güçlü olumsuz tepki: n=46 (42 gün) · tepki -4,99 (t=-17,3) · sonra 1g -1,13 (t=-2,2) · 3g -1,50 (t=-1,3) · 5g -2,19 (t=-1,6) · 10g -1,72 (t=-0,8)
+  iceriden: n=335 (209 gün) · tepki +0,13 (t=+0,6) · sonra 1g +0,22 (t=+0,9) · 3g -0,06 (t=-0,1) · 5g -0,42 (t=-0,8) · 10g -1,15 (t=-1,4)
+  iceriden · yalnız ilk (30g): n=137 (107 gün) · tepki +0,05 (t=+0,1) · sonra 1g +0,66 (t=+1,7) · 3g +0,09 (t=+0,2) · 5g -0,01 (t=-0,0) · 10g -2,01 (t=-1,5)
+  iceriden · alim: n=200 (130 gün) · tepki +0,22 (t=+0,9) · sonra 1g +0,18 (t=+0,6) · 3g -0,02 (t=-0,0) · 5g +0,01 (t=+0,0) · 10g +0,71 (t=+0,9)
+  iceriden · satis: n=75 (68 gün) · tepki +0,25 (t=+0,5) · sonra 1g +0,09 (t=+0,2) · 3g +0,04 (t=+0,0) · 5g +0,05 (t=+0,0) · 10g -3,49 (t=-1,8)
+  iceriden · belirsiz: n=60 (56 gün) · tepki -0,42 (t=-0,8) · sonra 1g +0,30 (t=+0,5) · 3g -0,84 (t=-0,9) · 5g -2,40 (t=-2,2) · 10g -2,96 (t=-1,9)
+      yarılar 5g: +0,00 (t=+0,0) / -0,87 (t=-1,2) · 10g: -0,87 (t=-0,8) / -1,47 (t=-1,1) · mutlak 10g -1,86 (t=-1,9)
+  iceriden · güçlü olumlu tepki: n=53 (48 gün) · tepki +5,96 (t=+16,9) · sonra 1g +0,41 (t=+0,6) · 3g -0,43 (t=-0,4) · 5g -1,41 (t=-1,0) · 10g -4,23 (t=-2,2)
+  iceriden · güçlü olumsuz tepki: n=50 (45 gün) · tepki -5,67 (t=-17,0) · sonra 1g -0,87 (t=-1,5) · 3g -0,91 (t=-0,7) · 5g -0,16 (t=-0,1) · 10g +0,91 (t=+0,4)
+  birlesme: n=332 (224 gün) · tepki +0,10 (t=+0,4) · sonra 1g -0,26 (t=-1,2) · 3g +0,00 (t=+0,0) · 5g +0,03 (t=+0,0) · 10g -0,20 (t=-0,3)
+      yarılar 5g: -0,55 (t=-0,9) / +0,71 (t=+0,7) · 10g: -1,48 (t=-1,6) / +1,37 (t=+1,1) · mutlak 10g -0,31 (t=-0,4)
+  birlesme · güçlü olumlu tepki: n=62 (56 gün) · tepki +6,17 (t=+18,8) · sonra 1g +0,13 (t=+0,2) · 3g +0,58 (t=+0,6) · 5g +0,21 (t=+0,1) · 10g +0,18 (t=+0,1)
+  birlesme · güçlü olumsuz tepki: n=47 (42 gün) · tepki -5,99 (t=-17,4) · sonra 1g -1,68 (t=-2,1) · 3g -3,04 (t=-2,2) · 5g -3,71 (t=-2,0) · 10g -4,05 (t=-1,9)
+  bedelli: n=309 (234 gün) · tepki -0,86 (t=-3,1) · sonra 1g -0,86 (t=-3,7) · 3g -1,21 (t=-2,6) · 5g -1,67 (t=-3,0) · 10g -2,40 (t=-2,6)
+      yarılar 5g: -0,64 (t=-0,8) / -2,87 (t=-4,1) · 10g: -0,99 (t=-0,7) / -4,02 (t=-3,6) · mutlak 10g -2,39 (t=-2,4)
+  bedelli · güçlü olumlu tepki: n=42 (37 gün) · tepki +6,81 (t=+16,6) · sonra 1g +1,39 (t=+1,5) · 3g +1,22 (t=+0,7) · 5g +2,72 (t=+1,2) · 10g +3,27 (t=+0,8)
+  bedelli · güçlü olumsuz tepki: n=89 (76 gün) · tepki -5,86 (t=-20,6) · sonra 1g -1,94 (t=-3,9) · 3g -3,09 (t=-3,8) · 5g -4,04 (t=-4,2) · 10g -4,31 (t=-3,3)
+  olagandisi: n=305 (167 gün) · tepki +2,05 (t=+4,7) · sonra 1g +0,12 (t=+0,3) · 3g -1,68 (t=-2,2) · 5g -0,60 (t=-0,6) · 10g -0,14 (t=-0,1)
+      yarılar 5g: +0,29 (t=+0,2) / -1,67 (t=-1,1) · 10g: +0,05 (t=+0,0) / -0,38 (t=-0,2) · mutlak 10g +1,41 (t=+1,0)
+  olagandisi · güçlü olumlu tepki: n=140 (98 gün) · tepki +8,13 (t=+37,1) · sonra 1g +1,89 (t=+2,8) · 3g -0,56 (t=-0,5) · 5g +0,86 (t=+0,5) · 10g +2,86 (t=+1,1)
+  olagandisi · güçlü olumsuz tepki: n=79 (59 gün) · tepki -6,87 (t=-20,5) · sonra 1g -1,05 (t=-1,3) · 3g -2,21 (t=-1,7) · 5g -1,10 (t=-0,6) · 10g -3,00 (t=-1,2)
+  tahsisli: n=205 (172 gün) · tepki +0,44 (t=+1,4) · sonra 1g -0,35 (t=-1,3) · 3g -0,03 (t=-0,1) · 5g +0,67 (t=+1,0) · 10g +0,62 (t=+0,7)
+      yarılar 5g: +1,79 (t=+1,4) / -0,10 (t=-0,1) · 10g: +2,26 (t=+1,5) / -0,53 (t=-0,5) · mutlak 10g +0,46 (t=+0,5)
+  tahsisli · güçlü olumlu tepki: n=44 (42 gün) · tepki +6,35 (t=+15,2) · sonra 1g +0,27 (t=+0,4) · 3g -0,73 (t=-0,6) · 5g -1,02 (t=-0,6) · 10g +0,54 (t=+0,3)
+  haber_soylenti: n=122 (93 gün) · tepki -1,26 (t=-3,1) · sonra 1g -0,85 (t=-2,5) · 3g -1,29 (t=-2,1) · 5g -1,07 (t=-1,3) · 10g -2,37 (t=-1,9)
+      yarılar 5g: -1,63 (t=-1,3) / -0,59 (t=-0,6) · 10g: -3,45 (t=-1,9) / -1,36 (t=-0,8) · mutlak 10g -2,67 (t=-1,9)
   haber_soylenti · güçlü olumsuz tepki: n=43 (29 gün) · tepki -6,29 (t=-14,6) · sonra 1g -2,82 (t=-3,7) · 3g -3,05 (t=-2,4) · 5g -3,14 (t=-1,6) · 10g -5,24 (t=-1,7)
-  geri_alim_bitti: n=109 (81 gün) · tepki -0,04 (t=-0,1) · sonra 1g +0,36 (t=+0,8) · 3g +0,48 (t=+0,7) · 5g +0,88 (t=+0,8) · 10g +0,88 (t=+0,5)
-      yarılar 5g: +0,88 (t=+0,6) / +0,89 (t=+0,5) · 10g: +2,11 (t=+0,8) / -0,42 (t=-0,2) · mutlak 10g +1,17 (t=+0,6)
+  geri_alim_bitti: n=120 (91 gün) · tepki +0,18 (t=+0,4) · sonra 1g +0,45 (t=+1,1) · 3g +0,52 (t=+0,8) · 5g +1,32 (t=+1,3) · 10g +1,36 (t=+0,8)
+      yarılar 5g: +1,00 (t=+0,8) / +1,62 (t=+1,0) · 10g: +2,08 (t=+0,9) / +0,63 (t=+0,3) · mutlak 10g +0,69 (t=+0,4)
   tedbir: n=16 (az)
 
 ━━━ 2) BİLANÇO SONRASI SÜRÜKLENME (tepkiye göre 5 grup) ━━━
-  tepki grubu 1 en kötü (ort. tepki -6,1): n=842 (146 gün) · tepki -6,22 (t=-43,7) · sonra 1g -1,47 (t=-7,5) · 3g -1,92 (t=-5,9) · 5g -2,07 (t=-4,7) · 10g -2,34 (t=-3,9)
-  tepki grubu 2 (ort. tepki -2,6): n=842 (156 gün) · tepki -2,50 (t=-70,2) · sonra 1g -0,36 (t=-2,4) · 3g -0,34 (t=-1,5) · 5g -0,43 (t=-1,4) · 10g -0,24 (t=-0,4)
-  tepki grubu 3 (ort. tepki -0,8): n=842 (154 gün) · tepki -0,79 (t=-29,4) · sonra 1g -0,16 (t=-1,0) · 3g +0,07 (t=+0,3) · 5g +0,10 (t=+0,3) · 10g +0,27 (t=+0,5)
-  tepki grubu 4 (ort. tepki +1,1): n=842 (151 gün) · tepki +1,07 (t=+26,2) · sonra 1g +0,07 (t=+0,4) · 3g +0,37 (t=+1,2) · 5g +0,33 (t=+0,7) · 10g +0,37 (t=+0,7)
-  tepki grubu 5 en iyi (ort. tepki +6,3): n=842 (154 gün) · tepki +6,28 (t=+37,9) · sonra 1g +0,32 (t=+1,3) · 3g +0,42 (t=+0,9) · 5g +1,26 (t=+2,1) · 10g +1,35 (t=+1,8)
+  tepki grubu 1 en kötü (ort. tepki -6,1): n=887 (159 gün) · tepki -6,17 (t=-46,0) · sonra 1g -1,38 (t=-7,2) · 3g -1,75 (t=-5,0) · 5g -1,87 (t=-4,3) · 10g -1,82 (t=-2,9)
+  tepki grubu 2 (ort. tepki -2,6): n=886 (167 gün) · tepki -2,51 (t=-72,1) · sonra 1g -0,32 (t=-2,2) · 3g -0,07 (t=-0,3) · 5g -0,01 (t=-0,0) · 10g +0,40 (t=+0,5)
+  tepki grubu 3 (ort. tepki -0,8): n=887 (168 gün) · tepki -0,79 (t=-32,1) · sonra 1g -0,18 (t=-1,2) · 3g -0,02 (t=-0,1) · 5g +0,03 (t=+0,1) · 10g +0,09 (t=+0,2)
+  tepki grubu 4 (ort. tepki +1,1): n=886 (162 gün) · tepki +1,03 (t=+26,0) · sonra 1g +0,05 (t=+0,3) · 3g +0,26 (t=+0,9) · 5g +0,10 (t=+0,2) · 10g +0,06 (t=+0,1)
+  tepki grubu 5 en iyi (ort. tepki +6,3): n=887 (166 gün) · tepki +6,26 (t=+38,3) · sonra 1g +0,41 (t=+1,6) · 3g +0,78 (t=+1,7) · 5g +1,56 (t=+2,6) · 10g +1,75 (t=+2,3)
 
 ━━━ KIRILIM SİNYALLERİ × KAP (n=14966) — sinyal günü seans öncesine kadar yayımlanmış haberler ━━━
   sütunlar: n · kapanıştan 5g mutlak · 5g tüm hisselere göre fark (fe_k5) · 10g mutlak
   🎲 plasebo = aynı haberler rastgele hisselere dağıtılmış; gerçek satır plasebodan belirgin farklı değilse tesadüf say
   TÜM: n=14966 · 5g +0,14 (t=+0,7) · fark +0,20 (t=+1,7) · 10g +0,24 (t=+0,9)
-  bilanco           son  5g VAR: n=  740 · 5g +0,19 (t=+0,3) · fark -0,14 (t=-0,3) · 10g -0,60 (t=-0,9)
-  bilanco           son 30g VAR: n= 4306 · 5g +0,29 (t=+0,9) · fark +0,35 (t=+1,4) · 10g +0,29 (t=+0,7)
-                          YOK(30g): n=10660 · 5g +0,26 (t=+1,0) · fark +0,28 (t=+1,5)
-                     🎲 plasebo 30g fark: +0,11 / +0,42 / +0,61
-  geri_alim         son  5g VAR: n=  516 · 5g +1,00 (t=+2,4) · fark +0,73 (t=+2,1) · 10g +1,17 (t=+1,9)
-  geri_alim         son 30g VAR: n= 1088 · 5g +0,55 (t=+1,7) · fark +0,38 (t=+1,5) · 10g +1,16 (t=+2,5)
-                          YOK(30g): n=13878 · 5g +0,12 (t=+0,6) · fark +0,18 (t=+1,5)
-                     🎲 plasebo 30g fark: +0,11 / -0,03 / -0,36
+  bilanco           son  5g VAR: n=  798 · 5g +0,03 (t=+0,1) · fark -0,20 (t=-0,4) · 10g -0,74 (t=-0,9)
+  bilanco           son 30g VAR: n= 4511 · 5g +0,07 (t=+0,2) · fark +0,16 (t=+0,6) · 10g -0,04 (t=-0,1)
+                          YOK(30g): n=10455 · 5g +0,18 (t=+0,7) · fark +0,20 (t=+1,0)
+                     🎲 plasebo 30g fark: +0,08 / +0,28 / +0,21
+  geri_alim         son  5g VAR: n=  549 · 5g +0,98 (t=+2,4) · fark +0,92 (t=+2,6) · 10g +1,21 (t=+2,0)
+  geri_alim         son 30g VAR: n= 1143 · 5g +0,59 (t=+1,9) · fark +0,45 (t=+1,7) · 10g +1,10 (t=+2,5)
+                          YOK(30g): n=13823 · 5g +0,11 (t=+0,6) · fark +0,19 (t=+1,7)
+                     🎲 plasebo 30g fark: +0,17 / +0,61 / +0,23
   iceriden          son  5g VAR: n=   30 · 5g +1,66 (t=+1,1) · fark +0,91 (t=+0,7) · 10g +0,68 (t=+0,3)
-  iceriden          son 30g VAR: n=  159 · 5g -0,16 (t=-0,2) · fark +0,08 (t=+0,1) · 10g +1,08 (t=+0,8)
-                          YOK(30g): n=14807 · 5g +0,13 (t=+0,7) · fark +0,19 (t=+1,7)
-                     🎲 plasebo 30g fark: -0,30 / +0,07 / -0,02
-  yeni_is           son  5g VAR: n=  144 · 5g +1,31 (t=+1,5) · fark +0,63 (t=+0,8) · 10g +1,04 (t=+0,9)
-  yeni_is           son 30g VAR: n=  647 · 5g +0,53 (t=+1,3) · fark +0,15 (t=+0,4) · 10g +0,31 (t=+0,5)
-                          YOK(30g): n=14319 · 5g +0,11 (t=+0,6) · fark +0,17 (t=+1,5)
-                     🎲 plasebo 30g fark: +0,14 / -0,10 / -0,43
-  ozel_durum        son  5g VAR: n= 1614 · 5g +0,57 (t=+1,9) · fark +0,42 (t=+1,7) · 10g +0,29 (t=+0,6)
-  ozel_durum        son 30g VAR: n= 7078 · 5g -0,04 (t=-0,2) · fark +0,02 (t=+0,1) · 10g -0,07 (t=-0,2)
-                          YOK(30g): n= 7888 · 5g +0,26 (t=+1,2) · fark +0,33 (t=+2,8)
-                     🎲 plasebo 30g fark: +0,15 / +0,33 / +0,31
-  bedelsiz          son  5g VAR: n=   72 · 5g -0,30 (t=-0,2) · fark -0,24 (t=-0,2) · 10g +0,85 (t=+0,5)
-  bedelsiz          son 30g VAR: n=  348 · 5g +1,03 (t=+2,0) · fark +0,50 (t=+1,1) · 10g +1,40 (t=+1,9)
-                          YOK(30g): n=14618 · 5g +0,13 (t=+0,7) · fark +0,19 (t=+1,7)
-                     🎲 plasebo 30g fark: -0,15 / -0,28 / +0,59
-  bedelli           son  5g VAR: n=   28 · 5g -3,26 (t=-1,4) · fark -4,00 (t=-1,8) · 10g -3,39 (t=-1,1)
-  bedelli           son 30g VAR: n=  226 · 5g -0,28 (t=-0,4) · fark -0,43 (t=-0,7) · 10g +0,71 (t=+0,6)
-                          YOK(30g): n=14740 · 5g +0,15 (t=+0,8) · fark +0,21 (t=+1,9)
-                     🎲 plasebo 30g fark: +0,41 / +0,38 / +0,45
-  tahsisli          son  5g VAR: n=   22 · 5g +0,33 (t=+0,2) · fark +0,41 (t=+0,2) · 10g +2,40 (t=+1,0)
-  tahsisli          son 30g VAR: n=  121 · 5g +0,40 (t=+0,5) · fark +0,21 (t=+0,3) · 10g +1,25 (t=+1,0)
-                          YOK(30g): n=14845 · 5g +0,15 (t=+0,8) · fark +0,21 (t=+1,9)
-                     🎲 plasebo 30g fark: +0,40 / -0,03 / +0,31
-  devre_kesici      son  5g VAR: n= 1225 · 5g -0,44 (t=-1,0) · fark -0,40 (t=-1,1) · 10g -0,64 (t=-1,0)
-  devre_kesici      son 30g VAR: n= 7572 · 5g -0,05 (t=-0,2) · fark -0,02 (t=-0,1) · 10g -0,01 (t=-0,0)
-                          YOK(30g): n= 7394 · 5g +0,35 (t=+1,6) · fark +0,42 (t=+2,3)
-                     🎲 plasebo 30g fark: +0,26 / +0,26 / +0,24
+  iceriden          son 30g VAR: n=  166 · 5g -0,35 (t=-0,5) · fark +0,07 (t=+0,1) · 10g +0,69 (t=+0,5)
+                          YOK(30g): n=14800 · 5g +0,13 (t=+0,7) · fark +0,19 (t=+1,7)
+                     🎲 plasebo 30g fark: -0,18 / +0,24 / +0,28
+  yeni_is           son  5g VAR: n=  156 · 5g +1,25 (t=+1,5) · fark +0,76 (t=+0,9) · 10g +1,17 (t=+1,1)
+  yeni_is           son 30g VAR: n=  672 · 5g +0,65 (t=+1,6) · fark +0,38 (t=+1,1) · 10g +0,47 (t=+0,8)
+                          YOK(30g): n=14294 · 5g +0,09 (t=+0,5) · fark +0,15 (t=+1,4)
+                     🎲 plasebo 30g fark: +0,08 / +0,21 / -0,40
+  ozel_durum        son  5g VAR: n= 1740 · 5g +0,61 (t=+2,1) · fark +0,55 (t=+2,3) · 10g +0,36 (t=+0,8)
+  ozel_durum        son 30g VAR: n= 7403 · 5g -0,09 (t=-0,4) · fark -0,03 (t=-0,2) · 10g -0,06 (t=-0,2)
+                          YOK(30g): n= 7563 · 5g +0,30 (t=+1,4) · fark +0,37 (t=+3,0)
+                     🎲 plasebo 30g fark: -0,04 / +0,25 / +0,19
+  bedelsiz          son  5g VAR: n=   78 · 5g +0,17 (t=+0,1) · fark +0,43 (t=+0,4) · 10g +2,11 (t=+1,2)
+  bedelsiz          son 30g VAR: n=  368 · 5g +1,10 (t=+2,2) · fark +0,54 (t=+1,2) · 10g +1,44 (t=+2,0)
+                          YOK(30g): n=14598 · 5g +0,13 (t=+0,7) · fark +0,19 (t=+1,7)
+                     🎲 plasebo 30g fark: +0,16 / -0,07 / -0,31
+  bedelli           son  5g VAR: n=   29 · 5g -2,41 (t=-1,0) · fark -3,18 (t=-1,4) · 10g -2,35 (t=-0,7)
+  bedelli           son 30g VAR: n=  237 · 5g -0,15 (t=-0,2) · fark -0,31 (t=-0,5) · 10g +0,91 (t=+0,8)
+                          YOK(30g): n=14729 · 5g +0,15 (t=+0,8) · fark +0,21 (t=+1,9)
+                     🎲 plasebo 30g fark: -0,37 / -0,15 / +0,05
+  tahsisli          son  5g VAR: n=   23 · 5g +0,49 (t=+0,3) · fark +0,34 (t=+0,2) · 10g +2,05 (t=+0,9)
+  tahsisli          son 30g VAR: n=  127 · 5g +0,19 (t=+0,3) · fark +0,00 (t=+0,0) · 10g +0,53 (t=+0,4)
+                          YOK(30g): n=14839 · 5g +0,15 (t=+0,8) · fark +0,21 (t=+1,9)
+                     🎲 plasebo 30g fark: -0,30 / -0,42 / +0,39
+  devre_kesici      son  5g VAR: n= 1329 · 5g -0,41 (t=-1,0) · fark -0,32 (t=-0,9) · 10g -0,61 (t=-1,0)
+  devre_kesici      son 30g VAR: n= 7871 · 5g -0,02 (t=-0,1) · fark +0,01 (t=+0,1) · 10g +0,01 (t=+0,0)
+                          YOK(30g): n= 7095 · 5g +0,33 (t=+1,5) · fark +0,31 (t=+1,8)
+                     🎲 plasebo 30g fark: +0,18 / +0,26 / +0,21
                           YOK(30g): n=14955 · 5g +0,14 (t=+0,7) · fark +0,20 (t=+1,8)
-                     🎲 plasebo 30g fark: -0,99
-  kar_payi          son  5g VAR: n=  386 · 5g +0,81 (t=+1,9) · fark -0,00 (t=-0,0) · 10g +1,45 (t=+2,2)
-  kar_payi          son 30g VAR: n= 2320 · 5g -0,02 (t=-0,1) · fark -0,39 (t=-1,7) · 10g +0,03 (t=+0,1)
-                          YOK(30g): n=12646 · 5g +0,19 (t=+1,0) · fark +0,25 (t=+2,1)
-                     🎲 plasebo 30g fark: -0,10 / +0,01 / +0,10
-  haber_soylenti    son 30g VAR: n=  106 · 5g +0,84 (t=+1,3) · fark +0,55 (t=+0,9) · 10g +0,57 (t=+0,6)
-                          YOK(30g): n=14860 · 5g +0,14 (t=+0,7) · fark +0,20 (t=+1,8)
-                     🎲 plasebo 30g fark: +0,10 / -0,95 / +0,20
-  varlik_edinimi    son  5g VAR: n=  105 · 5g -1,21 (t=-2,2) · fark -1,42 (t=-2,9) · 10g -3,03 (t=-3,2)
-  varlik_edinimi    son 30g VAR: n=  628 · 5g -0,04 (t=-0,1) · fark -0,09 (t=-0,3) · 10g -0,62 (t=-1,1)
-                          YOK(30g): n=14338 · 5g +0,14 (t=+0,7) · fark +0,20 (t=+1,8)
-                     🎲 plasebo 30g fark: -0,25 / -0,34 / +0,11
-  içeriden ALIM son 30g: n=75 · 5g +0,71 (t=+0,8) · fark +0,70 (t=+0,9) · 10g -0,54 (t=-0,4)
-  bilanço sonrası GÜÇLÜ OLUMLU tepki (≤14g): n=321 · 5g +1,09 (t=+1,2) · fark +1,21 (t=+1,5) · 10g +0,98 (t=+1,0)
-  bilanço sonrası olumsuz tepki (≤14g): n=357 · 5g -0,31 (t=-0,5) · fark +0,41 (t=+0,9) · 10g -1,61 (t=-2,0)
-  bilanço sonrası nötr tepki (≤14g): n=1515 · 5g -0,32 (t=-0,8) · fark -0,20 (t=-0,8) · 10g +0,15 (t=+0,2)
-  önümüzdeki 7g bilanço VAR: n=1435 · 5g +0,60 (t=+1,2) · 5g oynaklık (std) +8,5 · −%5'ten kötü oranı %17
-  önümüzdeki 7g bilanço yok: n=13531 · 5g +0,15 (t=+0,7) · 5g oynaklık (std) +7,3 · −%5'ten kötü oranı %18
+  kar_payi          son  5g VAR: n=  408 · 5g +0,69 (t=+1,5) · fark +0,04 (t=+0,1) · 10g +1,37 (t=+2,2)
+  kar_payi          son 30g VAR: n= 2431 · 5g -0,01 (t=-0,0) · fark -0,37 (t=-1,6) · 10g -0,04 (t=-0,1)
+                          YOK(30g): n=12535 · 5g +0,20 (t=+1,0) · fark +0,27 (t=+2,3)
+                     🎲 plasebo 30g fark: -0,17 / +0,29 / +0,41
+  haber_soylenti    son 30g VAR: n=  113 · 5g +0,68 (t=+1,1) · fark +0,42 (t=+0,7) · 10g +0,15 (t=+0,2)
+                          YOK(30g): n=14853 · 5g +0,14 (t=+0,7) · fark +0,20 (t=+1,8)
+                     🎲 plasebo 30g fark: -0,62 / +1,69 / +0,53
+  varlik_edinimi    son  5g VAR: n=  110 · 5g -1,05 (t=-1,7) · fark -1,39 (t=-2,7) · 10g -2,86 (t=-3,0)
+  varlik_edinimi    son 30g VAR: n=  673 · 5g -0,04 (t=-0,1) · fark -0,12 (t=-0,5) · 10g -0,74 (t=-1,4)
+                          YOK(30g): n=14293 · 5g +0,15 (t=+0,8) · fark +0,21 (t=+1,8)
+                     🎲 plasebo 30g fark: +0,41 / +0,18 / -0,27
+  içeriden ALIM son 30g: n=80 · 5g +0,22 (t=+0,2) · fark +0,58 (t=+0,8) · 10g -1,20 (t=-1,0)
+  bilanço sonrası GÜÇLÜ OLUMLU tepki (≤14g): n=207 · 5g -0,91 (t=-1,0) · fark -0,23 (t=-0,3) · 10g -2,28 (t=-2,4)
+  bilanço sonrası olumsuz tepki (≤14g): n=424 · 5g -0,56 (t=-1,0) · fark +0,12 (t=+0,3) · 10g -2,01 (t=-2,9)
+  bilanço sonrası nötr tepki (≤14g): n=1564 · 5g -0,67 (t=-1,5) · fark -0,62 (t=-1,7) · 10g -0,35 (t=-0,5)
+  önümüzdeki 7g bilanço VAR: n=1581 · 5g +0,54 (t=+1,1) · 5g oynaklık (std) +8,4 · −%5'ten kötü oranı %16
+  önümüzdeki 7g bilanço yok: n=13385 · 5g +0,15 (t=+0,8) · 5g oynaklık (std) +7,3 · −%5'ten kötü oranı %18
+  — son 10 işlem günü: sert düşüş/yükseliş (tüm hisselere göre ±%3 gün) × KAP haberi —
+  sert düşüş + KÖTÜ HABER: n=1009 · 5g +0,57 (t=+1,3) · fark +0,46 (t=+1,3) · 10g +0,59 (t=+0,9) · −%5'ten kötü %26 · yarılar fark +0,44 (t=+0,9) / +0,49 (t=+1,0)
+  sert düşüş, haber YOK: n=3961 · 5g +0,14 (t=+0,6) · fark +0,18 (t=+1,0) · 10g +0,41 (t=+1,1) · −%5'ten kötü %22 · yarılar fark +0,11 (t=+0,5) / +0,26 (t=+0,9)
+  sert düşüş yok: n=9996 · 5g +0,22 (t=+1,0) · fark +0,27 (t=+2,0) · 10g +0,27 (t=+1,0) · −%5'ten kötü %16 · yarılar fark -0,02 (t=-0,1) / +0,56 (t=+2,6)
+  sert yükseliş + İYİ HABER: n=1060 · 5g +0,35 (t=+0,9) · fark +0,45 (t=+1,2) · 10g +0,45 (t=+0,7) · −%5'ten kötü %22 · yarılar fark +0,08 (t=+0,2) / +0,80 (t=+1,3)
+  sert yükseliş, haber YOK: n=4426 · 5g -0,14 (t=-0,6) · fark -0,10 (t=-0,6) · 10g +0,09 (t=+0,3) · −%5'ten kötü %23 · yarılar fark -0,24 (t=-1,1) / +0,03 (t=+0,1)
   [💪 güçlü] TÜM: n=2573 · 5g +0,64 (t=+2,2) · fark +0,67 (t=+2,7)
-  [💪 güçlü] bilanco son 30g: n=716 · 5g +1,64 (t=+2,8) · fark +1,86 (t=+3,8)
-  [💪 güçlü] geri_alim son 30g: n=209 · 5g +0,46 (t=+0,7) · fark +0,30 (t=+0,5)
-  [💪 güçlü] iceriden son 30g: n=44 · 5g +1,07 (t=+0,6) · fark +1,35 (t=+0,9)
-  [💪 güçlü] yeni_is son 30g: n=133 · 5g +0,50 (t=+0,6) · fark -0,05 (t=-0,1)
-  [💪 güçlü] devre_kesici son 30g: n=1808 · 5g +0,26 (t=+0,8) · fark +0,25 (t=+0,9)
+  [💪 güçlü] bilanco son 30g: n=752 · 5g +1,57 (t=+2,8) · fark +1,75 (t=+3,7) · 🎲 +0,26 / +0,69 / +1,72
+  [💪 güçlü] geri_alim son 30g: n=218 · 5g +0,61 (t=+0,9) · fark +0,49 (t=+0,8) · 🎲 +0,47 / +1,01 / +0,59
+  [💪 güçlü] iceriden son 30g: n=45 · 5g +1,00 (t=+0,6) · fark +1,34 (t=+0,9) · 🎲 +0,04 / +2,34 / -0,68
+  [💪 güçlü] yeni_is son 30g: n=147 · 5g +0,76 (t=+0,9) · fark +0,43 (t=+0,6) · 🎲 +0,09 / -0,01 / -0,44
+  [💪 güçlü] devre_kesici son 30g: n=1864 · 5g +0,29 (t=+0,9) · fark +0,36 (t=+1,3) · 🎲 +0,62 / +0,82 / +0,74
+  [💪 güçlü] — son 10 işlem günü: sert düşüş/yükseliş (tüm hisselere göre ±%3 gün) × KAP haberi —
+  [💪 güçlü] sert düşüş + KÖTÜ HABER: n=281 · 5g +0,81 (t=+1,3) · fark +0,84 (t=+1,5) · 10g -0,90 (t=-0,9) · −%5'ten kötü %27 · yarılar fark -0,03 (t=-0,0) / +2,04 (t=+2,0)
+  [💪 güçlü] sert düşüş, haber YOK: n=1154 · 5g +0,57 (t=+1,5) · fark +0,45 (t=+1,2) · 10g +1,06 (t=+1,8) · −%5'ten kötü %24 · yarılar fark +0,17 (t=+0,4) / +0,77 (t=+1,2)
+  [💪 güçlü] sert düşüş yok: n=1138 · 5g +0,59 (t=+1,9) · fark +0,55 (t=+2,0) · 10g +0,98 (t=+2,2) · −%5'ten kötü %17 · yarılar fark +0,31 (t=+0,9) / +0,86 (t=+1,8)
+  [💪 güçlü] sert yükseliş + İYİ HABER: n=283 · 5g +0,12 (t=+0,2) · fark +0,22 (t=+0,4) · 10g +0,65 (t=+0,7) · −%5'ten kötü %25 · yarılar fark +0,37 (t=+0,5) / +0,05 (t=+0,1)
+  [💪 güçlü] sert yükseliş, haber YOK: n=1254 · 5g -0,10 (t=-0,3) · fark -0,15 (t=-0,5) · 10g -0,10 (t=-0,2) · −%5'ten kötü %24 · yarılar fark -0,61 (t=-1,7) / +0,37 (t=+0,7)
 
 ━━━ DESTEK SİNYALLERİ × KAP (n=44121) — sinyal günü seans öncesine kadar yayımlanmış haberler ━━━
   sütunlar: n · kapanıştan 5g mutlak · 5g tüm hisselere göre fark (fe_k5) · 10g mutlak
   🎲 plasebo = aynı haberler rastgele hisselere dağıtılmış; gerçek satır plasebodan belirgin farklı değilse tesadüf say
   TÜM: n=44121 · 5g +0,17 (t=+0,9) · fark +0,26 (t=+3,8) · 10g +0,35 (t=+1,2)
-  bilanco           son  5g VAR: n= 2308 · 5g +0,67 (t=+1,6) · fark +0,01 (t=+0,0) · 10g +2,13 (t=+2,7)
-  bilanco           son 30g VAR: n=13675 · 5g +0,24 (t=+0,9) · fark +0,10 (t=+0,6) · 10g +0,70 (t=+1,6)
-                          YOK(30g): n=30446 · 5g +0,25 (t=+1,3) · fark +0,24 (t=+2,5)
-                     🎲 plasebo 30g fark: -0,26 / +0,20 / +0,77
-  geri_alim         son  5g VAR: n= 1064 · 5g +0,21 (t=+0,6) · fark +0,35 (t=+1,3) · 10g +0,44 (t=+0,9)
-  geri_alim         son 30g VAR: n= 2493 · 5g +0,28 (t=+1,1) · fark +0,36 (t=+1,7) · 10g +0,55 (t=+1,4)
-                          YOK(30g): n=41628 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,7)
-                     🎲 plasebo 30g fark: +0,16 / +0,28 / +0,29
-  iceriden          son  5g VAR: n=  126 · 5g -2,52 (t=-3,9) · fark -1,58 (t=-3,0) · 10g -2,74 (t=-2,1)
-  iceriden          son 30g VAR: n=  546 · 5g -0,29 (t=-0,7) · fark -0,08 (t=-0,2) · 10g -0,22 (t=-0,3)
-                          YOK(30g): n=43575 · 5g +0,18 (t=+1,0) · fark +0,27 (t=+3,9)
-                     🎲 plasebo 30g fark: -0,39 / -0,21 / +0,47
-  yeni_is           son  5g VAR: n=  506 · 5g -0,47 (t=-1,1) · fark -0,40 (t=-1,1) · 10g +0,68 (t=+1,0)
-  yeni_is           son 30g VAR: n= 2404 · 5g +0,20 (t=+0,7) · fark +0,27 (t=+1,3) · 10g +0,45 (t=+1,1)
-                          YOK(30g): n=41717 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,5)
-                     🎲 plasebo 30g fark: +0,49 / +0,29 / +0,30
-  ozel_durum        son  5g VAR: n= 4792 · 5g +0,05 (t=+0,2) · fark +0,09 (t=+0,7) · 10g +0,19 (t=+0,6)
-  ozel_durum        son 30g VAR: n=20631 · 5g +0,14 (t=+0,7) · fark +0,22 (t=+2,9) · 10g +0,27 (t=+0,9)
-                          YOK(30g): n=23490 · 5g +0,17 (t=+0,9) · fark +0,26 (t=+3,1)
-                     🎲 plasebo 30g fark: +0,27 / +0,31 / +0,18
-  bedelsiz          son  5g VAR: n=  276 · 5g +0,21 (t=+0,3) · fark +0,05 (t=+0,1) · 10g -0,17 (t=-0,1)
-  bedelsiz          son 30g VAR: n= 1350 · 5g -0,30 (t=-0,7) · fark -0,51 (t=-1,4) · 10g -1,10 (t=-1,4)
-                          YOK(30g): n=42771 · 5g +0,19 (t=+1,0) · fark +0,27 (t=+3,9)
-                     🎲 plasebo 30g fark: -0,21 / +0,18 / +0,48
-  bedelli           son  5g VAR: n=   55 · 5g -2,15 (t=-1,1) · fark -1,37 (t=-0,7) · 10g -8,64 (t=-2,7)
-  bedelli           son 30g VAR: n=  347 · 5g +0,61 (t=+1,1) · fark +0,39 (t=+0,7) · 10g +0,26 (t=+0,3)
-                          YOK(30g): n=43774 · 5g +0,17 (t=+0,9) · fark +0,26 (t=+3,8)
-                     🎲 plasebo 30g fark: +1,14 / +0,60 / +0,45
-  tahsisli          son  5g VAR: n=  113 · 5g +1,10 (t=+1,2) · fark +1,76 (t=+2,0) · 10g +1,66 (t=+1,5)
-  tahsisli          son 30g VAR: n=  500 · 5g -0,41 (t=-0,7) · fark +0,06 (t=+0,1) · 10g +0,02 (t=+0,0)
-                          YOK(30g): n=43621 · 5g +0,18 (t=+0,9) · fark +0,26 (t=+3,8)
-                     🎲 plasebo 30g fark: -0,33 / +0,36 / +0,29
-  devre_kesici      son  5g VAR: n= 8739 · 5g +0,03 (t=+0,1) · fark +0,09 (t=+0,6) · 10g -0,10 (t=-0,2)
-  devre_kesici      son 30g VAR: n=28362 · 5g +0,04 (t=+0,2) · fark +0,12 (t=+1,6) · 10g +0,03 (t=+0,1)
-                          YOK(30g): n=15759 · 5g +0,48 (t=+2,7) · fark +0,56 (t=+5,4)
-                     🎲 plasebo 30g fark: +0,25 / +0,25 / +0,24
+  bilanco           son  5g VAR: n= 2361 · 5g +0,86 (t=+2,1) · fark +0,12 (t=+0,4) · 10g +2,11 (t=+2,8)
+  bilanco           son 30g VAR: n=14060 · 5g +0,19 (t=+0,7) · fark +0,19 (t=+1,1) · 10g +0,20 (t=+0,4)
+                          YOK(30g): n=30061 · 5g +0,31 (t=+1,6) · fark +0,30 (t=+3,0)
+                     🎲 plasebo 30g fark: -0,15 / -0,04 / +0,21
+  geri_alim         son  5g VAR: n= 1142 · 5g +0,28 (t=+0,9) · fark +0,42 (t=+1,6) · 10g +0,50 (t=+1,1)
+  geri_alim         son 30g VAR: n= 2585 · 5g +0,21 (t=+0,8) · fark +0,29 (t=+1,4) · 10g +0,31 (t=+0,8)
+                          YOK(30g): n=41536 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,7)
+                     🎲 plasebo 30g fark: +0,24 / +0,36 / +0,24
+  iceriden          son  5g VAR: n=  130 · 5g -2,80 (t=-4,2) · fark -1,44 (t=-2,7) · 10g -2,99 (t=-2,3)
+  iceriden          son 30g VAR: n=  574 · 5g -0,45 (t=-1,1) · fark -0,16 (t=-0,5) · 10g -0,22 (t=-0,3)
+                          YOK(30g): n=43547 · 5g +0,18 (t=+1,0) · fark +0,27 (t=+3,9)
+                     🎲 plasebo 30g fark: +0,70 / +0,91 / +0,29
+  yeni_is           son  5g VAR: n=  538 · 5g -0,34 (t=-0,8) · fark -0,27 (t=-0,7) · 10g +0,92 (t=+1,5)
+  yeni_is           son 30g VAR: n= 2540 · 5g +0,27 (t=+0,9) · fark +0,34 (t=+1,7) · 10g +0,42 (t=+1,0)
+                          YOK(30g): n=41581 · 5g +0,16 (t=+0,9) · fark +0,25 (t=+3,5)
+                     🎲 plasebo 30g fark: +0,66 / +0,13 / +0,19
+  ozel_durum        son  5g VAR: n= 5131 · 5g +0,08 (t=+0,4) · fark +0,16 (t=+1,2) · 10g +0,25 (t=+0,8)
+  ozel_durum        son 30g VAR: n=21784 · 5g +0,16 (t=+0,8) · fark +0,25 (t=+3,2) · 10g +0,30 (t=+1,0)
+                          YOK(30g): n=22337 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,0)
+                     🎲 plasebo 30g fark: +0,31 / +0,27 / +0,21
+  bedelsiz          son  5g VAR: n=  294 · 5g +0,46 (t=+0,6) · fark +0,26 (t=+0,4) · 10g -0,16 (t=-0,1)
+  bedelsiz          son 30g VAR: n= 1414 · 5g -0,58 (t=-1,3) · fark -0,77 (t=-2,2) · 10g -1,37 (t=-1,9)
+                          YOK(30g): n=42707 · 5g +0,19 (t=+1,0) · fark +0,28 (t=+4,0)
+                     🎲 plasebo 30g fark: +0,09 / +0,65 / -0,45
+  bedelli           son  5g VAR: n=   66 · 5g -1,17 (t=-0,7) · fark -0,65 (t=-0,4) · 10g -6,25 (t=-2,0)
+  bedelli           son 30g VAR: n=  377 · 5g +1,09 (t=+2,2) · fark +0,76 (t=+1,5) · 10g +1,19 (t=+1,5)
+                          YOK(30g): n=43744 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,7)
+                     🎲 plasebo 30g fark: +0,52 / +0,87 / +0,53
+  tahsisli          son  5g VAR: n=  122 · 5g +1,03 (t=+1,2) · fark +1,71 (t=+2,1) · 10g +1,41 (t=+1,3)
+  tahsisli          son 30g VAR: n=  518 · 5g -0,11 (t=-0,2) · fark +0,36 (t=+0,7) · 10g +0,42 (t=+0,5)
+                          YOK(30g): n=43603 · 5g +0,17 (t=+0,9) · fark +0,26 (t=+3,7)
+                     🎲 plasebo 30g fark: +0,16 / -0,19 / -0,53
+  devre_kesici      son  5g VAR: n= 9547 · 5g +0,09 (t=+0,4) · fark +0,17 (t=+1,3) · 10g -0,08 (t=-0,2)
+  devre_kesici      son 30g VAR: n=29445 · 5g +0,07 (t=+0,3) · fark +0,15 (t=+2,0) · 10g +0,06 (t=+0,2)
+                          YOK(30g): n=14676 · 5g +0,48 (t=+2,8) · fark +0,57 (t=+5,4)
+                     🎲 plasebo 30g fark: +0,28 / +0,26 / +0,22
   tedbir            son 30g VAR: n=   38 · 5g -3,70 (t=-3,4) · fark -1,73 (t=-2,1) · 10g -5,30 (t=-2,9)
                           YOK(30g): n=44083 · 5g +0,18 (t=+0,9) · fark +0,26 (t=+3,8)
-                     🎲 plasebo 30g fark: +0,33 / -1,56 / +1,25
-  kar_payi          son  5g VAR: n=  964 · 5g +0,52 (t=+1,3) · fark +0,11 (t=+0,3) · 10g +0,37 (t=+0,7)
-  kar_payi          son 30g VAR: n= 6141 · 5g -0,26 (t=-1,0) · fark -0,11 (t=-0,6) · 10g -0,85 (t=-2,1)
-                          YOK(30g): n=37980 · 5g +0,22 (t=+1,1) · fark +0,30 (t=+4,4)
-                     🎲 plasebo 30g fark: +0,23 / +0,02 / +0,63
-  haber_soylenti    son  5g VAR: n=   32 · 5g -2,92 (t=-1,5) · fark -2,00 (t=-1,1) · 10g -6,12 (t=-1,9)
-  haber_soylenti    son 30g VAR: n=  198 · 5g -0,98 (t=-1,6) · fark -0,39 (t=-0,7) · 10g -0,86 (t=-0,9)
-                          YOK(30g): n=43923 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,7)
-                     🎲 plasebo 30g fark: +0,08 / +0,44 / -0,58
-  varlik_edinimi    son  5g VAR: n=  324 · 5g -0,37 (t=-0,7) · fark +0,10 (t=+0,2) · 10g +0,13 (t=+0,2)
-  varlik_edinimi    son 30g VAR: n= 2033 · 5g -0,02 (t=-0,1) · fark +0,07 (t=+0,3) · 10g -0,05 (t=-0,1)
-                          YOK(30g): n=42088 · 5g +0,18 (t=+0,9) · fark +0,26 (t=+3,8)
-                     🎲 plasebo 30g fark: +0,58 / +0,05 / +0,71
-  içeriden ALIM son 30g: n=176 · 5g +0,58 (t=+0,9) · fark +0,42 (t=+0,8) · 10g +1,70 (t=+2,2)
-  bilanço sonrası GÜÇLÜ OLUMLU tepki (≤14g): n=1115 · 5g -0,07 (t=-0,1) · fark +0,02 (t=+0,0) · 10g +0,53 (t=+0,5)
-  bilanço sonrası olumsuz tepki (≤14g): n=1823 · 5g +0,48 (t=+1,3) · fark +0,17 (t=+0,6) · 10g +0,85 (t=+1,7)
-  bilanço sonrası nötr tepki (≤14g): n=3690 · 5g +0,62 (t=+1,4) · fark +0,44 (t=+1,3) · 10g +1,68 (t=+2,1)
-  önümüzdeki 7g bilanço VAR: n=3119 · 5g -0,26 (t=-0,7) · 5g oynaklık (std) +9,0 · −%5'ten kötü oranı %26
-  önümüzdeki 7g bilanço yok: n=41002 · 5g +0,19 (t=+1,0) · 5g oynaklık (std) +7,7 · −%5'ten kötü oranı %19
+                     🎲 plasebo 30g fark: +0,17 / +0,71 / +0,51
+  kar_payi          son  5g VAR: n= 1008 · 5g +1,24 (t=+2,7) · fark +0,71 (t=+1,8) · 10g +1,24 (t=+2,0)
+  kar_payi          son 30g VAR: n= 6440 · 5g -0,04 (t=-0,1) · fark +0,12 (t=+0,6) · 10g -0,44 (t=-0,9)
+                          YOK(30g): n=37681 · 5g +0,21 (t=+1,1) · fark +0,30 (t=+4,3)
+                     🎲 plasebo 30g fark: +0,47 / +0,43 / +0,21
+  haber_soylenti    son  5g VAR: n=   35 · 5g -2,52 (t=-1,4) · fark -2,13 (t=-1,3) · 10g -5,72 (t=-2,0)
+  haber_soylenti    son 30g VAR: n=  213 · 5g -1,33 (t=-2,3) · fark -0,63 (t=-1,2) · 10g -1,74 (t=-1,9)
+                          YOK(30g): n=43908 · 5g +0,17 (t=+0,9) · fark +0,25 (t=+3,7)
+                     🎲 plasebo 30g fark: -0,03 / -1,41 / +0,08
+  varlik_edinimi    son  5g VAR: n=  346 · 5g -0,11 (t=-0,2) · fark +0,16 (t=+0,4) · 10g +0,43 (t=+0,6)
+  varlik_edinimi    son 30g VAR: n= 2175 · 5g -0,03 (t=-0,1) · fark +0,07 (t=+0,4) · 10g +0,05 (t=+0,1)
+                          YOK(30g): n=41946 · 5g +0,18 (t=+1,0) · fark +0,27 (t=+3,8)
+                     🎲 plasebo 30g fark: +0,29 / +0,31 / +0,66
+  içeriden ALIM son 30g: n=186 · 5g +0,38 (t=+0,6) · fark +0,32 (t=+0,6) · 10g +1,51 (t=+1,9)
+  bilanço sonrası GÜÇLÜ OLUMLU tepki (≤14g): n=1255 · 5g -0,13 (t=-0,3) · fark +0,16 (t=+0,4) · 10g +0,07 (t=+0,1)
+  bilanço sonrası olumsuz tepki (≤14g): n=1758 · 5g +0,76 (t=+2,0) · fark +0,47 (t=+1,7) · 10g +1,12 (t=+2,2)
+  bilanço sonrası nötr tepki (≤14g): n=3775 · 5g +0,38 (t=+0,9) · fark +0,26 (t=+0,8) · 10g +1,26 (t=+1,6)
+  önümüzdeki 7g bilanço VAR: n=3230 · 5g -0,42 (t=-1,0) · 5g oynaklık (std) +9,1 · −%5'ten kötü oranı %25
+  önümüzdeki 7g bilanço yok: n=40891 · 5g +0,19 (t=+1,0) · 5g oynaklık (std) +7,7 · −%5'ten kötü oranı %19
+  — son 10 işlem günü: sert düşüş/yükseliş (tüm hisselere göre ±%3 gün) × KAP haberi —
+  sert düşüş + KÖTÜ HABER: n=4622 · 5g -0,03 (t=-0,1) · fark +0,05 (t=+0,3) · 10g -0,33 (t=-0,8) · −%5'ten kötü %24 · yarılar fark -0,54 (t=-2,9) / +0,68 (t=+2,0)
+  sert düşüş, haber YOK: n=19301 · 5g +0,13 (t=+0,6) · fark +0,21 (t=+2,7) · 10g +0,11 (t=+0,3) · −%5'ten kötü %22 · yarılar fark +0,04 (t=+0,5) / +0,40 (t=+2,8)
+  sert düşüş yok: n=20198 · 5g +0,25 (t=+1,4) · fark +0,33 (t=+3,7) · 10g +0,73 (t=+2,8) · −%5'ten kötü %16 · yarılar fark +0,03 (t=+0,5) / +0,65 (t=+3,9)
+  sert yükseliş + İYİ HABER: n=5304 · 5g +0,04 (t=+0,2) · fark +0,13 (t=+0,8) · 10g +0,22 (t=+0,6) · −%5'ten kötü %24 · yarılar fark -0,13 (t=-0,8) / +0,40 (t=+1,6)
+  sert yükseliş, haber YOK: n=21912 · 5g +0,15 (t=+0,7) · fark +0,23 (t=+3,1) · 10g +0,20 (t=+0,7) · −%5'ten kötü %21 · yarılar fark -0,03 (t=-0,4) / +0,50 (t=+3,9)
   [💪 güçlü] TÜM: n=15296 · 5g +0,28 (t=+1,4) · fark +0,37 (t=+3,4)
-  [💪 güçlü] bilanco son 30g: n=4951 · 5g +0,09 (t=+0,2) · fark +0,11 (t=+0,4)
-  [💪 güçlü] geri_alim son 30g: n=960 · 5g +0,27 (t=+0,6) · fark +0,45 (t=+1,1)
-  [💪 güçlü] iceriden son 30g: n=237 · 5g -1,55 (t=-2,1) · fark -1,16 (t=-1,8)
-  [💪 güçlü] yeni_is son 30g: n=978 · 5g +0,22 (t=+0,6) · fark +0,36 (t=+1,1)
-  [💪 güçlü] devre_kesici son 30g: n=11837 · 5g +0,16 (t=+0,7) · fark +0,24 (t=+2,0)
+  [💪 güçlü] bilanco son 30g: n=5086 · 5g +0,31 (t=+0,8) · fark +0,40 (t=+1,4) · 🎲 -0,32 / -0,05 / +0,62
+  [💪 güçlü] geri_alim son 30g: n=997 · 5g +0,07 (t=+0,2) · fark +0,22 (t=+0,5) · 🎲 +0,13 / +0,80 / +0,56
+  [💪 güçlü] iceriden son 30g: n=250 · 5g -1,76 (t=-2,5) · fark -1,25 (t=-2,0) · 🎲 +1,66 / +1,75 / +0,64
+  [💪 güçlü] yeni_is son 30g: n=1041 · 5g +0,26 (t=+0,7) · fark +0,40 (t=+1,2) · 🎲 +1,11 / +0,10 / +0,67
+  [💪 güçlü] devre_kesici son 30g: n=12265 · 5g +0,20 (t=+0,9) · fark +0,28 (t=+2,3) · 🎲 +0,41 / +0,34 / +0,25
+  [💪 güçlü] — son 10 işlem günü: sert düşüş/yükseliş (tüm hisselere göre ±%3 gün) × KAP haberi —
+  [💪 güçlü] sert düşüş + KÖTÜ HABER: n=1857 · 5g -0,17 (t=-0,5) · fark -0,11 (t=-0,4) · 10g +0,01 (t=+0,0) · −%5'ten kötü %27 · yarılar fark -1,14 (t=-3,1) / +0,98 (t=+2,1)
+  [💪 güçlü] sert düşüş, haber YOK: n=8447 · 5g +0,26 (t=+1,1) · fark +0,35 (t=+2,8) · 10g +0,42 (t=+1,2) · −%5'ten kötü %24 · yarılar fark +0,10 (t=+0,7) / +0,61 (t=+3,0)
+  [💪 güçlü] sert düşüş yok: n=4992 · 5g +0,29 (t=+1,3) · fark +0,37 (t=+2,2) · 10g +1,08 (t=+3,3) · −%5'ten kötü %19 · yarılar fark -0,05 (t=-0,2) / +0,80 (t=+3,1)
+  [💪 güçlü] sert yükseliş + İYİ HABER: n=2584 · 5g +0,02 (t=+0,1) · fark +0,11 (t=+0,5) · 10g +0,29 (t=+0,7) · −%5'ten kötü %26 · yarılar fark -0,46 (t=-1,5) / +0,70 (t=+2,0)
+  [💪 güçlü] sert yükseliş, haber YOK: n=9050 · 5g +0,15 (t=+0,7) · fark +0,24 (t=+1,8) · 10g +0,31 (t=+0,9) · −%5'ten kötü %24 · yarılar fark +0,02 (t=+0,2) / +0,46 (t=+2,1)
 
 ━━━ 3) EN SIK KAP KONULARI (sınıflama kontrolü) ━━━
-   25076  devre_kesici     Pay Bazında Devre Kesici Bildirimi
-   17364  ozel_durum       Özel Durum Açıklaması (Genel)
-   13166  diger            Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)
-    8772  diger            Şirket Genel Bilgi Formu
-    6991  bilanco          Finansal Rapor
-    5497  geri_alim        Payların Geri Alınmasına İlişkin Bildirim
-    4552  iceriden         Pay Alım Satım Bildirimi
-    4318  diger            Genel Kurul İşlemlerine İlişkin Bildirim
-    3488  diger            Sorumluluk Beyanı (Konsolide)
-    3209  diger            Faaliyet Raporu (Konsolide)
-    3157  diger            Sorumluluk Beyanı (Konsolide Olmayan)
-    2995  diger            Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)
-    2979  diger            Bağımsız Denetim Kuruluşunun Belirlenmesi
-    2596  diger            Faaliyet Raporu (Konsolide Olmayan)
-    2504  diger            Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim
-    2452  kar_payi         Kar Payı Dağıtım İşlemlerine İlişkin Bildirim
-    2247  diger            Katılım Finansı İlkeleri Bilgi Formu 
-    2226  diger            İhraç Tavanına İlişkin Bildirim
-    2077  diger            Değerleme Raporu 
-    1966  kredi_notu       Kredi Derecelendirmesi
-    1736  sermaye_diger    Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim
-    1662  diger            Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi
-    1452  diger            BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu
-    1305  diger            Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim
-    1191  diger            İzahname (SPK Tarafından Onaylanan)
-    1186  yeni_is          Yeni İş İlişkisi
-    1177  diger            Genel Açıklama
-     960  diger            Tertip İhraç Belgesi
-     933  diger            Kurumsal Yönetim Bilgi Formu
-     931  diger            Kurumsal Yönetim Uyum Raporu
-     895  diger            Sürdürülebilirlik Uyum Raporu
-     888  diger            Kurumsal Yönetim Bilgi Formu (Güncelleme) - Yönetim Kurulu-2
-     877  diger            İhraç Belgesi
-     847  diger            Haftalık Rapor
-     830  diger            Herhangi Bir Otoriteye Mali Tablo Verilmesi
-     782  diger            Esas Sözleşme
-     772  diger            Yönetim Kurulu Komiteleri
-     672  diger            Likidite Sağlayıcılık Kapsamındaki İşlemler
-     671  diger            Esas Sözleşme Tadili
-     538  diger            İşlem İptali
-     520  sermaye_diger    Sermaye Artırımından Elde Edilecek - Edilen Fonun Kullanımına İlişkin Rapor
-     518  diger            Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendir
-     502  diger            Kamuyu Aydınlatma Platformu Duyurusu
-     499  diger            İhale Süreci / Sonucu
-     479  diger            Sürdürülebilirlik Raporu
-     468  diger            Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi
-     464  diger            Genel Kurul Bildirimi
-     461  diger            Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/ Nakdi Uzlaşı Öd
-     460  diger            Hak Kullanımı
-     459  diger            Takasbank Para Piyasası Günlük Bülten
-     451  diger            Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması
-     443  diger            Test Bildirimi
-     443  diger            Borsada İşlem Gören Tipe Dönüşüm Duyurusu
-     417  diger            Fiyat Tespit Raporuna İlişkin Analist Raporu (Halka Arza Aracılık Eden Kuruluş D
-     387  diger            TSRS Uyumlu Sürdürülebilirlik Raporu
-     378  varlik_edinimi   Finansal Duran Varlık Edinimi
-     345  diger            İlişkili Taraf İşlemleri
-     342  diger            Finansal Takvim
-     318  diger            Olağan Dışı Fiyat ve Miktar Hareketleri
-     304  birlesme         Birleşme İşlemlerine İlişkin Bildirim
+   27747  devre_kesici     Pay Bazında Devre Kesici Bildirimi
+   18854  ozel_durum       Özel Durum Açıklaması (Genel)
+   14354  diger            Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)
+    9511  diger            Şirket Genel Bilgi Formu
+    7399  bilanco          Finansal Rapor
+    5903  geri_alim        Payların Geri Alınmasına İlişkin Bildirim
+    5005  iceriden         Pay Alım Satım Bildirimi
+    4592  diger            Genel Kurul İşlemlerine İlişkin Bildirim
+    3721  diger            Sorumluluk Beyanı (Konsolide)
+    3436  diger            Faaliyet Raporu (Konsolide)
+    3308  diger            Sorumluluk Beyanı (Konsolide Olmayan)
+    3250  diger            Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)
+    3187  diger            Bağımsız Denetim Kuruluşunun Belirlenmesi
+    2706  diger            Faaliyet Raporu (Konsolide Olmayan)
+    2699  diger            Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim
+    2607  kar_payi         Kar Payı Dağıtım İşlemlerine İlişkin Bildirim
+    2480  diger            Katılım Finansı İlkeleri Bilgi Formu 
+    2391  diger            İhraç Tavanına İlişkin Bildirim
+    2171  diger            Değerleme Raporu 
+    2085  kredi_notu       Kredi Derecelendirmesi
+    1879  sermaye_diger    Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim
+    1809  diger            Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi
+    1585  diger            BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu
+    1393  diger            Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim
+    1304  diger            Genel Açıklama
+    1268  diger            İzahname (SPK Tarafından Onaylanan)
+    1264  yeni_is          Yeni İş İlişkisi
+    1119  diger            Kurumsal Yönetim Bilgi Formu
+    1112  diger            Kurumsal Yönetim Uyum Raporu
+    1073  diger            Sürdürülebilirlik Uyum Raporu
+    1024  diger            Tertip İhraç Belgesi
+     947  diger            İhraç Belgesi
+     946  diger            Kurumsal Yönetim Bilgi Formu (Güncelleme) - Yönetim Kurulu-2
+     928  diger            Haftalık Rapor
+     848  diger            Herhangi Bir Otoriteye Mali Tablo Verilmesi
+     841  diger            Esas Sözleşme
+     809  diger            Yönetim Kurulu Komiteleri
+     726  diger            Esas Sözleşme Tadili
+     724  diger            Likidite Sağlayıcılık Kapsamındaki İşlemler
+     589  diger            İşlem İptali
+     572  diger            Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendir
+     564  sermaye_diger    Sermaye Artırımından Elde Edilecek - Edilen Fonun Kullanımına İlişkin Rapor
+     556  ihale            İhale Süreci / Sonucu
+     548  diger            Kamuyu Aydınlatma Platformu Duyurusu
+     520  diger            Sürdürülebilirlik Raporu
+     507  diger            Genel Kurul Bildirimi
+     501  diger            Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/ Nakdi Uzlaşı Öd
+     500  diger            Hak Kullanımı
+     499  diger            Takasbank Para Piyasası Günlük Bülten
+     498  diger            Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi
+     490  diger            Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması
+     478  diger            Borsada İşlem Gören Tipe Dönüşüm Duyurusu
+     474  diger            Test Bildirimi
+     454  diger            Fiyat Tespit Raporuna İlişkin Analist Raporu (Halka Arza Aracılık Eden Kuruluş D
+     414  varlik_edinimi   Finansal Duran Varlık Edinimi
+     401  diger            TSRS Uyumlu Sürdürülebilirlik Raporu
+     396  diger            İlişkili Taraf İşlemleri
+     375  diger            Finansal Takvim
+     339  olagandisi       Olağan Dışı Fiyat ve Miktar Hareketleri
+     325  diger            İzahname-Sermaye Piyasası Aracı Notu (SPK Tarafından Onaylanan)
 
-Süre: 62.0 dk
+Süre: 74.6 dk
