@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-🧪💼 Sistem simülatörü (lab-s1, 30 Kasım 2026) — canlı botlara DOKUNMAZ.
+🧪💼 Sistem simülatörü (lab-s1b, 30 Kasım 2026) — canlı botlara DOKUNMAZ.
 
 Soru: Sinyalleri GERÇEK bir portföyle işleseydik para kazanır mıydık? Ortalama getiri değil; giriş + çıkış kuralı +
 aynı anda kaç hisse + maliyet + en kötü dönem.
@@ -15,7 +15,8 @@ Nasıl:
   * Çıkış kuralları (günlük mumlarla, ertesi günden itibaren):
        T5/T10/T20     : N işlem günü sonra kapanışta
        S5/S8 + T20    : giriş fiyatının %5/%8 altı stop (gün içi değerse stoptan, boşlukla açılırsa açılıştan) + 20 gün sınırı
-       ATR2/ATR3 + T20: girişte 14 günlük ATR'nin 2/3 katı altı stop + 20 gün sınırı
+       ATR1/ATR1.5/ATR2/ATR3 + T20: girişte 14 günlük ATR'nin 1/1,5/2/3 katı altı stop + 20 gün sınırı (30 Kas: 1 ve 1,5 eklendi)
+       ATR2-T10       : 2×ATR stop + 10 gün sınırı (mesajdaki 🛡 çıkış planı)
        IZ8/IZ12       : iz süren stop — kapanış, girişten beri en yüksek kapanışın %8/%12 altına inerse; en çok 60 gün
        H8S5           : +%8 hedef / −%5 stop, en çok 20 gün (aynı gün ikisi de değerse stop sayılır: kötümser)
   * Karşılaştırma: BIST100, tüm hisselerin eşit ağırlıklı ortalaması ve basit HAFTALIK MOMENTUM portföyü
@@ -41,12 +42,14 @@ K_LISTE = (5, 10)
 LIK_MIN = 10e6              # momentum portföyü için önceki 20 gün ort. işlem tutarı (TL)
 SATIRLAR = []
 PLASEBO_N = 20                          # her strateji için rastgele seçim tekrarı
-PLASEBO_KURALLAR = ("T10", "T20", "IZ8", "ATR2")
+PLASEBO_KURALLAR = ("T10", "T20", "IZ8", "ATR1", "ATR1.5", "ATR2", "ATR2-T10")
 
 CIKISLAR = {
     "T5": dict(gun=5), "T10": dict(gun=10), "T20": dict(gun=20),
     "S5": dict(gun=20, stop=0.05), "S8": dict(gun=20, stop=0.08),
+    "ATR1": dict(gun=20, atr=1.0), "ATR1.5": dict(gun=20, atr=1.5),
     "ATR2": dict(gun=20, atr=2.0), "ATR3": dict(gun=20, atr=3.0),
+    "ATR2-T10": dict(gun=10, atr=2.0),     # mesajdaki 🛡 çıkış planının birebir karşılığı: 2×ATR stop + en geç 10 gün
     "IZ8": dict(gun=60, iz=0.08), "IZ12": dict(gun=60, iz=0.12),
     "H8S5": dict(gun=20, stop=0.05, hedef=0.08),
 }
@@ -298,7 +301,7 @@ def main(veri_fonk=None):
     xu_df = veri.pop("XU100.IS", None)
     O, H, L, C, V, ATR = matrisle(veri)
     XU = xu_df["Close"].reindex(C.index).ffill() if xu_df is not None else C.mean(axis=1)
-    yaz(f"Sistem simülatörü (lab-s1) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
+    yaz(f"Sistem simülatörü (lab-s1b: dar ATR stopları eklendi) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
 
     lik = (V.rolling(20, min_periods=10).mean().shift(1) >= 5e6)
     gg_mat = ((C / C.shift(126) - 1).sub((XU / XU.shift(126) - 1), axis=0) * 100).shift(1)
