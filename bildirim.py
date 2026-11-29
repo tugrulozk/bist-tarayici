@@ -48,6 +48,10 @@ try:
 except Exception:
     ileri_olcum = None
 try:
+    import kap_bilgi              # ortak modül (📰 KAP bilgi satırları, 29 Kas); dosya yoksa ya da KAP'a ulaşılamazsa bot yine çalışır
+except Exception:
+    kap_bilgi = None
+try:
     import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
 except Exception:
     nabiz = None
@@ -868,6 +872,8 @@ GG_FILTRE = True          # k6 (28 Kas): zayıf hisse (göreli güç ≤ −GG_E
 GG_GUN = 126              # ~6 ay işlem günü
 GG_ONBELLEK = {}          # sembol -> (gün, değer)
 _XU_GUNLUK = {"gun": None, "seri": None}
+KAP_GOSTER = True         # 29 Kas: mesaja KAP bilgi satırları (⚠️ kötü haber, 📉 bedelli, ⚡ devre kesici, 📊 bilanço, 🟢 geri alım, 📰 diğer).
+                          # BİLGİ, filtre değil. Kayda oz.kap_* olarak yazılır (KAP laboratuvarı lab-kap1 bulgularına dayanır).
 
 
 def _onceki_kapanislar(df, bugun):
@@ -907,6 +913,10 @@ def goreli_satiri(r):
     if g <= -GG_ESIK:
         return f"⚠️ Göreli güç (6 ay): endeksten {sayi(g, 0, True)} puan · zayıf hisse (testte bu grubun kırılımları ortalamada kazandırmadı)\n"
     return f"Göreli güç (6 ay): endeksten {sayi(g, 0, True)} puan · nötr\n"
+
+
+def kap_satiri(r):
+    return "".join(x + "\n" for x in (r.get("kap_satirlar") or []))
 
 
 def gunluk_bilgi(sembol, fiyat):
@@ -1028,6 +1038,14 @@ def analiz(sembol, bugun):
             if GG_FILTRE and g <= -GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
                 tr_r["kademe"] = "elenen"        # bildirilmez; kaydedilir, raporda "zayıf hisse nedeniyle elenen" ayrı ölçülür
                 tr_r["eleme"] = "zayif"
+    if KAP_GOSTER and kap_bilgi is not None and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+        try:
+            gd = veri_cek_gunluk(sembol)
+            sat, kay = kap_bilgi.bilgi(sembol, None if gd is None else gd["Close"], _XU_GUNLUK.get("seri"))
+            tr_r["kap_satirlar"] = sat
+            tr_r.setdefault("ozellik", {}).update(kay)
+        except Exception as e:
+            print(f"KAP bilgisi eklenemedi: {sembol} ({type(e).__name__}: {e})")
     if GUNLUK_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
         try:
             tr_r["gunluk_cizgi"] = gunluk_bilgi(sembol, float(df["Close"].iloc[-1]))
@@ -1167,6 +1185,7 @@ def blok_trend(r, yildiz):
         f"Teyit {r['teyit']}/{TEYIT_TOPLAM} {r['isaret']}"
         f"{'  · eksik: ' + ', '.join(r['eksik']) if r['eksik'] else ''}\n"
         f"{goreli_satiri(r)}"
+        f"{kap_satiri(r)}"
         f"{kama_satiri(r)}"
         f"{gunluk_satiri(r)}"
         f"{sikisma_satiri(r)}"
@@ -2061,6 +2080,8 @@ def main(mod=None):
     print(f"{len(semboller)} hisse taranacak ({simdi:%d.%m.%Y %H:%M}, mod: {mod}).")
     sayac = {"veri_yok": 0, "kisa": 0, "bugun_yok": 0, "yok": 0, "bulundu": 0}
     trend_liste, asiri_liste = [], []
+    if KAP_GOSTER and kap_bilgi is not None and mod == "bildirim":
+        kap_bilgi.isindir()                # KAP önbelleğini tarama öncesi doldur/yenile (hata vermez; ilk turda ~1 dk, sonra 1 sorgu)
     with ThreadPoolExecutor(max_workers=6) as havuz:
         for durum, tr_r, as_r in havuz.map(lambda s: analiz(s, bugun), semboller):
             sayac[durum] += 1

@@ -37,6 +37,10 @@ try:
 except Exception:
     ileri_olcum = None
 try:
+    import kap_bilgi              # ortak modül (📰 KAP bilgi satırları, 29 Kas); dosya yoksa ya da KAP'a ulaşılamazsa bot yine çalışır
+except Exception:
+    kap_bilgi = None
+try:
     import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
 except Exception:
     nabiz = None
@@ -1985,6 +1989,7 @@ def mesaj_olustur(a, guncelleme=None):
     x = nw_satiri(a)
     if x:
         satirlar.append(x)
+    satirlar += a.get("_kap") or []
     ana = a.get("ana")
     if ana:
         konum = "fiyat bölgenin içinde" if ana["mesafe"] == 0 else f"fiyat %{_t(ana['mesafe'], 1)} üstünde"
@@ -2225,6 +2230,8 @@ def tara_calistir():
             # 2) güncel fiyatlar ve hızlı eleme
             fiyatlar = anlik_fiyatlar(kuyruk)
             piyasa_baglami(fiyatlar, gunluk, simdi, tur)
+            if KAP_GOSTER and kap_bilgi is not None:
+                kap_bilgi.isindir()            # KAP önbelleğini doldur/yenile (hata vermez; ilk turda ~1 dk, sonra 5 dk'da bir 1 sorgu)
             if nabiz is not None and not zorla:
                 nabiz.nabiz_isle("durum_destek", simdi, BAGLAM.get("endeks"), BAGLAM.get("ort_degisim"), BAGLAM.get("genislik"), telegram_gonder)
             if BAGLAM.get("ort_degisim") is not None:
@@ -2308,6 +2315,13 @@ def tara_calistir():
                     except Exception as e:
                         print(f"  {s}: elenen kaydı yazılamadı ({type(e).__name__})")
                     continue
+                if KAP_GOSTER and kap_bilgi is not None:
+                    try:
+                        sat, kay = kap_bilgi.bilgi(s, gunluk[s]["Close"] if gunluk.get(s) is not None else None, _XU_GUNLUK.get("seri"))
+                        a["_kap"] = sat
+                        a.setdefault("oz", {}).update(kay)
+                    except Exception as e:
+                        print(f"  {s}: KAP bilgisi eklenemedi ({type(e).__name__}: {str(e)[:80]})")
                 if k is None:
                     a["_guncelleme"] = None
                     sonuclar.append(a)
@@ -2392,6 +2406,8 @@ GG_ESIK = 10.0              # endeksten en az bu kadar puan iyi = güçlü (✅)
 GG_FILTRE = True            # zayıf hisse ilk sinyali bildirilmez (kaydedilir)
 GG_GUN = 126                # ~6 ay işlem günü (laboratuvardaki gg126 ile aynı tanım: dünkü kapanışa kadar)
 NW_ISARET = True            # ana destekte NW alt bant varsa bilgi satırı (filtre değil)
+KAP_GOSTER = True           # 29 Kas: mesaja KAP bilgi satırları (⚠️ kötü haber, 📉 bedelli, ⚡ devre kesici, 📊 bilanço, 🟢 geri alım, 📰 diğer).
+                            # BİLGİ, filtre değil. Kayda oz.kap_* olarak yazılır (KAP laboratuvarı lab-kap1 bulgularına dayanır).
 BOLGE_TEPKI = 1.0          # bölge girişi için 'tepki' eşiği: girişten en az bu kadar % yükselme
 SABIT_HEDEF = 1.0          # adil ölçü: bölge genişliğinden bağımsız, girişe göre +%1 hedef / -%1 stop (dar bölge ve geniş bölge aynı ölçüyle kıyaslansın)
 SABIT_STOP = 1.0
