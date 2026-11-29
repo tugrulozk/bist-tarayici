@@ -23,7 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install kap-client borsapy requests
+      # --prefer-binary: hazır paketi olan sürümü seç (lxml'in yeni sürümü derlenemedi, 29 Kas)
+      - run: pip install --prefer-binary kap-client requests
+      - name: borsapy kur (olmazsa KAP denemesi yine çalışır)
+        run: pip install --prefer-binary --only-binary=lxml borsapy || echo "borsapy kurulamadı"
       - name: Kaynakları dene
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
