@@ -1978,6 +1978,13 @@ def mesaj_olustur(a, guncelleme=None):
             satirlar.append("⚠️ Sabah sinyali (10:00-12:00): sonraki günlerde geçmişte daha zayıf çıktı; temkinli bak")
     except Exception:
         pass
+    if GG_GOSTER:
+        x = goreli_satiri((a.get("oz") or {}).get("gg126"))
+        if x:
+            satirlar.append(x)
+    x = nw_satiri(a)
+    if x:
+        satirlar.append(x)
     ana = a.get("ana")
     if ana:
         konum = "fiyat bölgenin içinde" if ana["mesafe"] == 0 else f"fiyat %{_t(ana['mesafe'], 1)} üstünde"
@@ -2170,6 +2177,7 @@ def tara_calistir():
     rot = 0
     durum = durum_oku(f"{simdi:%Y-%m-%d}")
     kayit = kayit_al(durum)
+    zayif_elenen = set(durum.get("zayif_elenen", []))   # v5: bugün zayıf hisse diye elenenler (zincirde sonraki çalışma da bilsin)
     sinyaller = sinyal_oku()
     bakildi = {}
     seans_bitti = False
@@ -2236,7 +2244,7 @@ def tara_calistir():
                 if k is not None and k.get("destek_ust") is not None and not k.get("girdi") and f <= k["destek_ust"] * 1.001:
                     k["girdi"] = time.time()                     # fiyat destek bölgesine girdi (🔄/⛔ takip mesajı için)
                 if k is None:                                    # henüz mesaj atılmamış hisse: hızlı eleme
-                    if simdi_t - bakildi.get(s, 0) < TEKRAR_BAKMA_SN or s in donuk_elenen:
+                    if simdi_t - bakildi.get(s, 0) < TEKRAR_BAKMA_SN or s in donuk_elenen or s in zayif_elenen:
                         continue
                     try:
                         puan, aday = aday_puani(gunluk[s], f, alt_bugun, dort.get(s))
@@ -2285,7 +2293,21 @@ def tara_calistir():
                     continue
                 if not a["tetik"]:
                     continue
+                if GG_GOSTER or GG_FILTRE:
+                    a.setdefault("oz", {})["gg126"] = goreli_guc(s, gunluk[s], simdi.date())
                 k = kayit.get(s)
+                if k is None and GG_FILTRE and a["oz"].get("gg126") is not None and a["oz"]["gg126"] <= -GG_ESIK:
+                    # v5: zayıf hisse -> bildirilmez; n=0 + eleme=zayif olarak kaydedilir (raporda ayrıca ölçülür), gün boyu bir daha bakılmaz
+                    sinyal_ekle(sinyaller, a, 0, time.time())
+                    sinyaller["kayitlar"][-1]["eleme"] = "zayif"
+                    zayif_elenen.add(s)
+                    durum["zayif_elenen"] = sorted(zayif_elenen)
+                    try:
+                        sinyal_yaz(sinyaller)
+                        durum_yaz(durum)
+                    except Exception as e:
+                        print(f"  {s}: elenen kaydı yazılamadı ({type(e).__name__})")
+                    continue
                 if k is None:
                     a["_guncelleme"] = None
                     sonuclar.append(a)
@@ -2362,13 +2384,70 @@ HIZLI_DUSUS = -5.0          # son 3 günde bu kadar % ya da daha fazla düşüş
 KIRMIZI_SERI = 3            # art arda bu kadar kırmızı gün (⚠️, rapor grubu)
 GENIS_BOLGE = 3.0           # bölge genişliği % olarak bundan büyükse ⚠️ (rapor grubu)
 BAGLAM = {}                 # endeks: BIST100 gün içi %, genislik: artıda hisse oranı (0-1); tara_calistir() günceller
-KURAL_SURUMU = "v4-28Kas"   # kuralları değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar 'eski' sayılır)
+KURAL_SURUMU = "v5-29Kas"   # kuralları değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar 'eski' sayılır)
+# v5 (29 Kas, laboratuvar lab-d1 sonucu): mesaja 💪 6 aylık göreli güç satırı; ZAYIF hisse (göreli güç ≤ −10) ilk sinyalleri
+# BİLDİRİLMEZ, n=0 + eleme="zayif" olarak kaydedilir ve raporda ayrıca ölçülür; ana destekte NW alt bant varsa 🌊 bilgi satırı.
+GG_GOSTER = True            # mesajda 6 aylık göreli güç satırı
+GG_ESIK = 10.0              # endeksten en az bu kadar puan iyi = güçlü (✅), bu kadar kötü = zayıf (⚠️)
+GG_FILTRE = True            # zayıf hisse ilk sinyali bildirilmez (kaydedilir)
+GG_GUN = 126                # ~6 ay işlem günü (laboratuvardaki gg126 ile aynı tanım: dünkü kapanışa kadar)
+NW_ISARET = True            # ana destekte NW alt bant varsa bilgi satırı (filtre değil)
 BOLGE_TEPKI = 1.0          # bölge girişi için 'tepki' eşiği: girişten en az bu kadar % yükselme
 SABIT_HEDEF = 1.0          # adil ölçü: bölge genişliğinden bağımsız, girişe göre +%1 hedef / -%1 stop (dar bölge ve geniş bölge aynı ölçüyle kıyaslansın)
 SABIT_STOP = 1.0
 BOLGE_STOP_PAY = 0.3       # bölge girişi için stop: destek bölgesinin altından bu kadar % aşağısı (fitil payı)
 RAPOR_MAX_SATIR = 40       # raporda hisse hisse listelenecek en fazla satır
 TELEGRAM_PARCA = 3800      # Telegram mesajı 4096 karakteri geçemez; uzun rapor bu uzunlukta parçalara bölünür
+
+
+_GG_ONBELLEK = {}           # sembol -> (gün, değer)
+_XU_GUNLUK = {"gun": None, "seri": None}
+
+
+def goreli_guc(sembol, df, bugun):
+    """Son ~6 ay (dünkü kapanışa kadar, 126 işlem günü): hisse getirisi − BIST100 getirisi (puan). Hisse başına günde bir kez.
+    Kırılım botundaki ve laboratuvardaki gg126 ile aynı tanım. Hesaplanamazsa None (filtre uygulanmaz)."""
+    e = _GG_ONBELLEK.get(sembol)
+    if e and e[0] == bugun:
+        return e[1]
+    deger = None
+    try:
+        if _XU_GUNLUK["gun"] != bugun:
+            x = veri_cek_gunluk("XU100")
+            _XU_GUNLUK.update(gun=bugun, seri=None if x is None else _tamam_gunler(x, bugun)[0]["Close"].dropna())
+        xs = _XU_GUNLUK["seri"]
+        if xs is not None and df is not None:
+            ks = _tamam_gunler(df, bugun)[0]["Close"].dropna()
+            if len(ks) > GG_GUN and len(xs) > GG_GUN:
+                deger = round(((ks.iloc[-1] / ks.iloc[-1 - GG_GUN] - 1) - (xs.iloc[-1] / xs.iloc[-1 - GG_GUN] - 1)) * 100, 1)
+    except Exception as ex:
+        print(f"  {sembol}: göreli güç hesaplanamadı ({type(ex).__name__})")
+    _GG_ONBELLEK[sembol] = (bugun, deger)
+    return deger
+
+
+def goreli_satiri(g):
+    if g is None:
+        return None
+    s = f"{g:+.0f}".replace("-", "−")
+    if g >= GG_ESIK:
+        return f"💪 Göreli güç (6 ay): endeksten {s} puan ✅ güçlü hisse (testte bu grubun destek sinyalleri belirgin şekilde daha iyi)"
+    if g <= -GG_ESIK:
+        return f"⚠️ Göreli güç (6 ay): endeksten {s} puan · zayıf hisse (testte bu grubun destek sinyalleri avantaj göstermedi)"
+    return f"Göreli güç (6 ay): endeksten {s} puan · nötr"
+
+
+def nw_satiri(a):
+    """Ana destekte NW alt bant varsa bilgi satırı (laboratuvar: en iyi araç; zayıf hissede avantaj yok)."""
+    ana = a.get("ana") or {}
+    if not NW_ISARET or "NW alt bant" not in ana.get("araclar", []):
+        return None
+    g = (a.get("oz") or {}).get("gg126")
+    if g is not None and g <= -GG_ESIK:
+        return None
+    if g is not None and g >= GG_ESIK:
+        return "🌊💪 NW alt bant + güçlü hisse: testte en iyi grup (canlıda henüz doğrulanmadı)"
+    return "🌊 NW alt bant ana destekte: testte en iyi araç (canlıda henüz doğrulanmadı)"
 
 
 def sinyal_oku():
@@ -2687,8 +2766,19 @@ def takip_getiri_satirlari(olcumlu):
     return sat
 
 
-def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None, kontrol_son=None):
-    """olcumlu: sonucu hesaplanmış ilk sinyaller. Telegram'a gidecek metin satırları (liste)."""
+_gg = lambda k: (k.get("oz") or {}).get("gg126")
+GG_GRUPLARI = (
+    (f"💪 güçlü hisse (göreli güç 6 ay ≥ +{GG_ESIK:g})", lambda k: _gg(k) is not None and _gg(k) >= GG_ESIK),
+    ("   göreli güç nötr", lambda k: _gg(k) is not None and -GG_ESIK < _gg(k) < GG_ESIK),
+    (f"⚠️ zayıf hisse (göreli güç 6 ay ≤ −{GG_ESIK:g})", lambda k: _gg(k) is not None and _gg(k) <= -GG_ESIK),
+    ("🌊 ana destekte NW alt bant", lambda k: "NW alt bant" in k.get("araclar", [])),
+    ("🌊💪 NW alt bant + güçlü hisse", lambda k: "NW alt bant" in k.get("araclar", []) and _gg(k) is not None and _gg(k) >= GG_ESIK),
+)   # v5 (29 Kas): laboratuvarda en belirgin gruplar; canlıda izlenir
+
+
+def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None, kontrol_son=None, elenen=None):
+    """olcumlu: sonucu hesaplanmış ilk sinyaller. elenen: sonucu hesaplanmış, v5 zayıf hisse filtresiyle bildirilmeyenler.
+    Telegram'a gidecek metin satırları (liste)."""
     n = len(olcumlu)
     if n == 0:
         return [f"📊 GÜN SONU RAPORU – {gun_etiket}", "Ölçülebilen sinyal yok."]
@@ -2750,8 +2840,13 @@ def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=Non
     sat.append("Araca göre:")
     for ad, f in (("2+ araç üst üste", lambda k: len(k["araclar"]) >= 2), ("tek araç", lambda k: len(k["araclar"]) < 2),
                   ("〰️ EMA200 tetikli", lambda k: "ema" in k["bagimsiz"]), ("🌊 NW tetikli", lambda k: "nw" in k["bagimsiz"]),
-                  ("🟦 SMC tetikli", lambda k: "smc" in k["bagimsiz"])) + ARAC_GRUPLARI:
+                  ("🟦 SMC tetikli", lambda k: "smc" in k["bagimsiz"])) + ARAC_GRUPLARI + GG_GRUPLARI:
         x = _grup_satiri(ad, [k for k in olcumlu if f(k)])
+        if x:
+            sat.append(x)
+    if elenen:
+        sat.append("💪 Göreli güç filtresi (v5):")
+        x = _grup_satiri(f"zayıf hisse nedeniyle elenen (bildirilmedi, göreli güç 6 ay ≤ −{GG_ESIK:g})", elenen)
         if x:
             sat.append(x)
     sat += bolge_satirlari(olcumlu)
@@ -2801,7 +2896,8 @@ def ileri_isle_destek(sd, bugun):
         return []
     sinir = str(pd.Timestamp(bugun).date() - pd.Timedelta(days=ILERI_GUN))
     ilk = [k for k in sd["kayitlar"] if k.get("n") == 1 and sinir <= k["gun"] < bugun]
-    bekleyen = [k for k in ilk if ileri_olcum.eksik_mi(k.get("ileri"))]
+    elen = [k for k in sd["kayitlar"] if k.get("n") == 0 and k.get("eleme") == "zayif" and sinir <= k["gun"] < bugun]
+    bekleyen = [k for k in ilk + elen if ileri_olcum.eksik_mi(k.get("ileri"))]
     if bekleyen:
         sonuc = ileri_olcum.ileri_hesapla([(k["sembol"], k["gun"]) for k in bekleyen], _simdi())
         for k in bekleyen:
@@ -2816,6 +2912,8 @@ def ileri_isle_destek(sd, bugun):
                ("   yükselen trend çizgisi YOK", cift([k for k in olcumlu if "Yükselen trend" not in k.get("araclar", [])])),
                ("⏰ sabah sinyalleri (12:00 öncesi)", cift([k for k in olcumlu if k["saat"] < "12:00"])),
                ("⏰ 12:00 sonrası sinyaller", cift([k for k in olcumlu if k["saat"] >= "12:00"]))]
+    gruplar += [(ad, cift([k for k in olcumlu if f(k)])) for ad, f in GG_GRUPLARI]
+    gruplar.append(("🚫 zayıf hisse nedeniyle elenen (bildirilmedi)", cift([k for k in elen if k.get("ileri")])))
     return ileri_olcum.ileri_satirlari(gruplar)
 
 
@@ -2831,7 +2929,8 @@ def rapor_calistir(hedef=None, gonder=True):
         gunler = [hedef or bugun]
     for gun in gunler:
         ilk = [k for k in sd["kayitlar"] if k["gun"] == gun and k["n"] == 1]
-        bekleyen = [k for k in ilk if k.get("sonuc") is None or not k["sonuc"].get("tam_gun") or "bolge" not in k["sonuc"]]
+        elen = [k for k in sd["kayitlar"] if k["gun"] == gun and k["n"] == 0 and k.get("eleme") == "zayif"]
+        bekleyen = [k for k in ilk + elen if k.get("sonuc") is None or not k["sonuc"].get("tam_gun") or "bolge" not in k["sonuc"]]
         if bekleyen:
             gun_tarih = pd.Timestamp(gun).date()
             veri = bes_dk_gun(sorted({k["sembol"] for k in bekleyen}), gun_tarih)
@@ -2855,7 +2954,8 @@ def rapor_calistir(hedef=None, gonder=True):
             if not ilk:
                 metin = [f"📊 GÜN SONU RAPORU – {etiket}", "Bu gün için kayıtlı sinyal yok (bot çalışmadı ya da hiç mesaj atılmadı)."]
             else:
-                metin = rapor_metni(olcumlu, etiket, True, eksik=len(ilk) - len(olcumlu), endeks=endeks, kontrol_son=(sd.get("kontrol") or {}).get(gun))
+                metin = rapor_metni(olcumlu, etiket, True, eksik=len(ilk) - len(olcumlu), endeks=endeks, kontrol_son=(sd.get("kontrol") or {}).get(gun),
+                                    elenen=[k for k in elen if k.get("sonuc")])
             print("\n".join(metin))
             if gonder:
                 telegram_parcali(metin)
@@ -2872,7 +2972,8 @@ def rapor_calistir(hedef=None, gonder=True):
     if hedef == "toplu":
         olcumlu = [k for k in sd["kayitlar"] if k["n"] == 1 and k.get("sonuc")]
         etiket = f"TOPLU ({len(gunler)} gün)"
-        metin = rapor_metni(olcumlu, etiket, False)
+        metin = rapor_metni(olcumlu, etiket, False,
+                            elenen=[k for k in sd["kayitlar"] if k["n"] == 0 and k.get("eleme") == "zayif" and k.get("sonuc")])
         print("\n".join(metin))
         if gonder:
             telegram_parcali(metin)
