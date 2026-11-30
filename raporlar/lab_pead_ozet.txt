@@ -1,0 +1,54 @@
+Bilanço sonrası sürüklenme (lab-p1) — 2026-11-30 · 582 hisse · veri 15 sn
+İlk + likit bilanço olayı: 4299 (2024-12-03 → 2026-11-26) · tepki eşiği +3 puan olay oranı %18 (en iyi %20'nin alt sınırı +2.55) · KAP dosyasındaki tepkiyle uyum r=1.00
+Ölçü: r+1 açılış → r+N kapanış, aynı aralıkta tüm likit hisselerin ortalamasına FARK (puan). t: haftalara kümelenmiş.
+
+━━━ ANA KURAL (önceden kayıtlı): tepki ≥ +3 → r+1 açılış al, r+20 kapanış sat ━━━
+  ANA: n=672 (56 hafta) · ort +1,83 (t=+0,6) · medyan -1,47 · pozitif %46
+
+  Bilanço dönemlerine göre (ölçüt 2: en az %70'i pozitif):
+    2024 3.çeyrek: n=3 (az, sayılmadı)
+    2024 yıl sonu: n=82 · ort +5,43 · medyan +1,64
+    2025 1.çeyrek: n=86 · ort +0,03 · medyan -2,24
+    2025 2.çeyrek: n=83 · ort +3,94 · medyan +0,48
+    2025 3.çeyrek: n=102 · ort +1,20 · medyan -2,51
+    2025 yıl sonu: n=109 · ort +3,24 · medyan -1,48
+    2026 1.çeyrek: n=85 · ort -0,19 · medyan -4,94
+    2026 2.çeyrek: n=97 · ort +1,66 · medyan +0,01
+    2026 3.çeyrek: n=25 · ort -6,28 · medyan -8,95
+    → 6/8 dönem pozitif
+
+  Rastgele (aynı günler, rastgele likit hisse, 200 kez): medyan +0,02 · %5-%95 aralığı -0,84 / +1,11 · gerçek, rastgelelerin %100'ini geçti
+
+  Portföy (K=10, 20 gün tut, tavan/taban kilidi, maliyet %0,15 tek yön; giriş r+1 KAPANIŞI — simülatör kapanışta alır,
+  açılış girişinden biraz kötümser):
+  bilanço sürüklenme K=10 T20 toplam %+14,9 · BIST100'e fark +3,9 · en büyük düşüş %-18,0 · Sharpe +0,49 · yatırımda %86 · işlem 117 · kazanan %48 (ort +14,6 / -10,2) · ort 20g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 1 · yarılar fark -0,1 / +5,2
+  BIST100                    toplam %+11,0 · BIST100'e fark +0,0 · en büyük düşüş %-29,6 · Sharpe +0,34 · yatırımda %100 · yarılar fark +0,0 / +0,0
+  tüm hisseler eşit ağırlık  toplam %-6,0 · BIST100'e fark -17,0 · en büyük düşüş %-49,8 · Sharpe -0,02 · yatırımda %100 · yarılar fark +21,2 / -28,5
+  Not: portföy çoğu zaman yarı boş (bilanço dönemleri dışında olay yok); boş para faizsiz sayıldı.
+
+━━━ KARAR: ölçüt 1 ❌ · ölçüt 2 ✅ · ölçüt 3 ✅ · ölçüt 4 ✅ → GEÇMEDİ: ayar yapılmaz ━━━
+
+━━━ BİLGİ (karar bunlara göre verilmez) ━━━
+  Ana grup, başka ufuklar:
+  r+1 açılış → r+5: n=754 (59 hafta) · ort +0,93 (t=+0,6) · medyan -0,84 · pozitif %46
+  r+1 açılış → r+10: n=753 (58 hafta) · ort +1,04 (t=+0,3) · medyan -1,35 · pozitif %44
+  r+1 açılış → r+20: n=672 (56 hafta) · ort +1,83 (t=+0,6) · medyan -1,47 · pozitif %46
+  r+1 açılış → r+40: n=646 (53 hafta) · ort +2,02 (t=+0,5) · medyan -2,70 · pozitif %44
+  r+1 açılış → r+60: n=642 (51 hafta) · ort +3,07 (t=+0,4) · medyan -4,27 · pozitif %43
+  r KAPANIŞINDAN giriş → r+20 (eski ölçüm tarzı): n=672 (56 hafta) · ort +2,82 (t=+1,1) · medyan -1,14 · pozitif %47
+    bunlardan tepki günü tavanda kilitli olanlar (kapanıştan alınamazdı): n=224 (43 hafta) · ort +3,17 (t=+1,3) · medyan -1,40 · pozitif %48
+    tavanda kilitli olmayanlar: n=448 (48 hafta) · ort +1,17 (t=+0,3) · medyan -1,47 · pozitif %45
+
+  Tepki büyüklüğüne göre (r+1 açılış → r+20):
+  tepki ≤ −3 (olumsuz sürpriz): n=983 (63 hafta) · ort -1,74 (t=-2,0) · medyan -3,54 · pozitif %36
+  −3 < tepki < +3: n=2218 (77 hafta) · ort +0,39 (t=-0,3) · medyan -2,01 · pozitif %41
+  +3 ≤ tepki < +7: n=361 (43 hafta) · ort +0,78 (t=-0,7) · medyan -1,48 · pozitif %44
+  tepki ≥ +7: n=311 (48 hafta) · ort +3,06 (t=+1,6) · medyan -1,25 · pozitif %47
+  olumsuz sürpriz, 40 gün: n=959 (60 hafta) · ort -2,33 (t=-1,3) · medyan -5,52 · pozitif %36
+
+  KONTROL — aynı büyüklükte sıçrama (tepki ≥ +3) ama ±10 gün içinde KAP bilançosu YOK:
+  haber dışı sıçrama → r+20: n=18849 (100 hafta) · ort +0,16 (t=+1,0) · medyan -3,29 · pozitif %41
+  (Bu da benzer pozitifse etki bilançoya özgü değil, kısa vadeli momentumdur.)
+
+Uyarı: hisse listesi bugünkü (borsadan çıkanlar yok) → biraz iyimser. Dönem kısa (~2 yıl, 7 bilanço dönemi).
+Süre: 0.3 dk
