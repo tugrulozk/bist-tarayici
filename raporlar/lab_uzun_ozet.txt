@@ -1,0 +1,57 @@
+Uzun geçmiş laboratuvarı (lab-u1) — 2026-11-30 · 582 hisse · 2014-01-01 → 2026-11-27 · veri 18 sn
+Geliştirme 2015-01-01 → 2025-11-30 · KİLİTLİ 2025-12-01 → sonu
+
+━━━ B) PİYASA DÜŞÜŞÜNDE KISA VADELİ DÖNÜŞ (önceden kayıtlı) ━━━
+  Düşüş durumu (BIST100 20g ≤ −%5): geliştirmede 438 gün / 2779
+  DÜŞÜŞTE, 5g kaybedenler (ANA): 438 gün (65 ay) · ort fark +0,12 puan (t=+1,1) · pozitif gün %45
+  normal durumda, 5g kaybedenler: 2341 gün (130 ay) · ort fark -0,55 puan (t=-5,6) · pozitif gün %39
+  Mekanizma: düşüşteki fark − normaldeki fark = +0,67 puan (t=+3,3)
+  Yıllara göre (düşüşte, ≥20 gün olan yıllar sayılır):
+    2015: 72 gün · ort -0,01 · pozitif gün %44
+    2016: 29 gün · ort -0,38 · pozitif gün %31
+    2017: 16 gün (az, sayılmadı) · ort +0,87
+    2018: 61 gün · ort -0,89 · pozitif gün %26
+    2019: 47 gün · ort +0,04 · pozitif gün %45
+    2020: 45 gün · ort +2,18 · pozitif gün %60
+    2021: 29 gün · ort -0,38 · pozitif gün %48
+    2022: 15 gün (az, sayılmadı) · ort +0,83
+    2023: 59 gün · ort +0,16 · pozitif gün %46
+    2024: 42 gün · ort +0,18 · pozitif gün %52
+    2025: 23 gün · ort -0,51 · pozitif gün %35
+    → 4/9 yıl pozitif
+  Rastgele (aynı günler, evrenden rastgele 15 hisse, 200 kez): %5-%95 aralığı -0,12 / +0,13 · gerçek, rastgelelerin %94'ini geçti (bilgi)
+  Portföy (yalnız düşüş günlerinde aday; boş para faizsiz):
+  geliştirme K=10 T5         toplam %+22,6 · BIST100'e fark -1148,8 · en büyük düşüş %-49,3 · Sharpe +0,19 · yatırımda %23 · işlem 1230 · kazanan %49 (ort +7,3 / -6,4) · ort 5g · 🔒 tavanda alınamayan 55 · tabanda satılamayan gün 15 · yarılar fark -32,0 / -854,5
+  geliştirme BIST100         toplam %+1171,4 · BIST100'e fark +0,0 · en büyük düşüş %-31,8 · Sharpe +1,06 · yatırımda %100 · yarılar fark +0,0 / +0,0
+  KARAR B: B1 ❌ · B2 ✅ · B3 ❌ · B4 ❌ → GEÇMEDİ: ayar yapılmaz
+  Bilgi: düşüşte, 5g KAZANANLAR: 438 gün (65 ay) · ort fark -0,89 puan (t=-4,0) · pozitif gün %36
+
+━━━ C) HAFTALIK MOMENTUM, lab-s3 kuralı değiştirilmeden (K=10, kilitli, stopsuz) ━━━
+  geliştirme momentum K=10   toplam %— · BIST100'e fark — · en büyük düşüş %-22,7 · Sharpe +0,53 · yatırımda %100 · 🔒 tavanda alınamayan 132 · tabanda satılamayan gün 99 · yarılar fark — / — · alış 1784
+  geliştirme BIST100         toplam %+1171,4 · BIST100'e fark +0,0 · en büyük düşüş %-31,8 · Sharpe +1,06 · yatırımda %100 · yarılar fark +0,0 / +0,0
+      🎲 rastgele (aynı havuz, 20 kez): medyan %— · gerçek, rastgelelerin %0'ini geçti
+  Yıllara göre (momentum − BIST100, puan):
+    2015: momentum %+6,0 · BIST100 %-16,3 · fark +22,3
+    2016: momentum %— · BIST100 %+8,9 · fark —
+    2017: momentum %— · BIST100 %+48,3 · fark —
+    2018: momentum %— · BIST100 %-20,9 · fark —
+    2019: momentum %— · BIST100 %+25,4 · fark —
+    2020: momentum %— · BIST100 %+27,4 · fark —
+    2021: momentum %— · BIST100 %+24,2 · fark —
+    2022: momentum %— · BIST100 %+185,9 · fark —
+    2023: momentum %— · BIST100 %+32,0 · fark —
+    2024: momentum %— · BIST100 %+28,9 · fark —
+    2025: momentum %— · BIST100 %+13,1 · fark —
+    → 1/11 yıl BIST100'den iyi
+  KARAR C: C1 ❌ · C2 ❌ · C3 ✅ (düşüş -22,7 vs BIST100 -31,8) → GEÇMEDİ: ayar yapılmaz
+  Bilgi: geliştirme momentum K=5    toplam %— · BIST100'e fark — · en büyük düşüş %-27,8 · Sharpe +0,70 · yatırımda %100 · 🔒 tavanda alınamayan 93 · tabanda satılamayan gün 79 · yarılar fark — / —
+
+━━━ KİLİTLİ DÖNEM (son 12 ay; geliştirmede hiç bakılmadı) ━━━
+  B düşüşte kaybedenler: 67 gün (8 ay) · ort fark -4,44 puan (t=-0,6) · pozitif gün %34
+  B normal durumda kaybedenler: 178 gün (11 ay) · ort fark -1,64 puan (t=-2,3) · pozitif gün %32
+  kilitli K=10 T5            toplam %-89,8 · BIST100'e fark -88,6 · en büyük düşüş %-92,0 · Sharpe -5,09 · yatırımda %33 · işlem 126 · kazanan %43 (ort +8,3 / -25,1) · ort 5g · 🔒 tavanda alınamayan 16 · tabanda satılamayan gün 159 · yarılar fark -22,5 / -70,1
+  kilitli BIST100            toplam %-1,3 · BIST100'e fark +0,0 · en büyük düşüş %-29,6 · Sharpe +0,07 · yatırımda %100 · yarılar fark +0,0 / +0,0
+  kilitli momentum K=10      toplam %-30,2 · BIST100'e fark -28,9 · en büyük düşüş %-82,3 · Sharpe -0,76 · yatırımda %98 · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 172 · yarılar fark +119,5 / -52,2
+
+Uyarı: bugünkü hisse listesi (borsadan çıkanlar yok) → özellikle B için iyimser. Nakit faizsiz.
+Süre: 0.5 dk
