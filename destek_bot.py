@@ -2002,6 +2002,9 @@ def mesaj_olustur(a, guncelleme=None):
     bozulma = ana["alt"] if ana else a.get("destek_alti")
     if bozulma is not None:
         satirlar.append(f"⛔ {_t(bozulma)} altına inerse destek bozulur")
+    x = cikis_satiri(a)
+    if x:
+        satirlar.append(x)
     t = a.get("teyit")
     if t is None:
         satirlar.append("✅ Teyit: hesaplanamadı (4 saatlik veri yok)")
@@ -2322,6 +2325,14 @@ def tara_calistir():
                         a.setdefault("oz", {}).update(kay)
                     except Exception as e:
                         print(f"  {s}: KAP bilgisi eklenemedi ({type(e).__name__}: {str(e)[:80]})")
+                if CIKIS_GOSTER:
+                    try:
+                        atr_g = gunluk_atr(gunluk.get(s), simdi.date())
+                        if atr_g is not None:
+                            a["_atr_g"] = atr_g
+                            a.setdefault("oz", {})["atr_g"] = round(atr_g / float(a["fiyat"]) * 100, 2)   # günlük ATR % (ölçüm için)
+                    except Exception as e:
+                        print(f"  {s}: günlük ATR hesaplanamadı ({type(e).__name__})")
                 if k is None:
                     a["_guncelleme"] = None
                     sonuclar.append(a)
@@ -2408,6 +2419,11 @@ GG_GUN = 126                # ~6 ay işlem günü (laboratuvardaki gg126 ile ayn
 NW_ISARET = True            # ana destekte NW alt bant varsa bilgi satırı (filtre değil)
 KAP_GOSTER = True           # 29 Kas: mesaja KAP bilgi satırları (⚠️ kötü haber, 📉 bedelli, ⚡ devre kesici, 📊 bilanço, 🟢 geri alım, 📰 diğer).
                             # BİLGİ, filtre değil. Kayda oz.kap_* olarak yazılır (KAP laboratuvarı lab-kap1 bulgularına dayanır).
+CIKIS_GOSTER = True         # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
+CIKIS_IZ = 0.08          # iz süren stop: kapanış, girişten beri en yüksek kapanışın bu kadar altına inerse çık (lab-s1b'de en tutarlı kural). None -> ATR satırı
+CIKIS_ATR_KAT = 2.0         # geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
+CIKIS_GUN = 10              # en geç bu kadar işlem günü sonra kapanışta çık. None -> süre yazılmaz
+CIKIS_NOT = ""              # simülatör sonucunun kısa notu; boşsa yazılmaz
 BOLGE_TEPKI = 1.0          # bölge girişi için 'tepki' eşiği: girişten en az bu kadar % yükselme
 SABIT_HEDEF = 1.0          # adil ölçü: bölge genişliğinden bağımsız, girişe göre +%1 hedef / -%1 stop (dar bölge ve geniş bölge aynı ölçüyle kıyaslansın)
 SABIT_STOP = 1.0
@@ -2464,6 +2480,37 @@ def nw_satiri(a):
     if g is not None and g >= GG_ESIK:
         return "🌊💪 NW alt bant + güçlü hisse: testte en iyi grup (canlıda henüz doğrulanmadı)"
     return "🌊 NW alt bant ana destekte: testte en iyi araç (canlıda henüz doğrulanmadı)"
+
+
+def gunluk_atr(df, bugun, n=14):
+    """Dünkü kapanışa kadar günlük ATR (son n günün gerçek aralık ortalaması; sistem simülatörüyle aynı tanım). Azsa None."""
+    if df is None or len(df) < n + 2:
+        return None
+    d, _ = _tamam_gunler(df, bugun)
+    if len(d) < n + 1:
+        return None
+    onceki = d["Close"].shift(1)
+    tr = pd.concat([d["High"] - d["Low"], (d["High"] - onceki).abs(), (d["Low"] - onceki).abs()], axis=1).max(axis=1)
+    a = float(tr.iloc[-n:].mean())
+    return a if a > 0 and not np.isnan(a) else None
+
+
+def cikis_satiri(a):
+    if not CIKIS_GOSTER:
+        return None
+    parca = []
+    if CIKIS_IZ:
+        iz = a['fiyat'] * (1 - CIKIS_IZ)
+        parca.append(f"iz süren stop: kapanış, girişten beri en yüksek kapanışın %{_t(CIKIS_IZ * 100, 0)} altına inerse çık (şimdilik {_t(iz)})")
+    atr = a.get("_atr_g")
+    if CIKIS_ATR_KAT and atr and not CIKIS_IZ:
+        stop = a["fiyat"] - CIKIS_ATR_KAT * atr
+        parca.append(f"geniş stop {_t(stop)} (-%{_t((a['fiyat'] - stop) / a['fiyat'] * 100, 1)}, {_t(CIKIS_ATR_KAT, 1)}×günlük ATR)")
+    if CIKIS_GUN and not CIKIS_IZ:
+        parca.append(f"en geç {CIKIS_GUN} işlem günü sonra çık")
+    if not parca:
+        return None
+    return "🛡 Çıkış planı: " + " · ".join(parca) + (f" ({CIKIS_NOT})" if CIKIS_NOT else "")
 
 
 def sinyal_oku():

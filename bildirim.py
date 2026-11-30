@@ -930,6 +930,44 @@ def gunluk_bilgi(sembol, fiyat):
     return sonuc
 
 
+CIKIS_GOSTER = True       # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
+CIKIS_IZ = 0.08          # iz süren stop: kapanış, girişten beri en yüksek kapanışın bu kadar altına inerse çık (lab-s1b'de en tutarlı kural). None -> ATR satırı
+CIKIS_ATR_KAT = 2.0       # geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
+CIKIS_GUN = 10            # en geç bu kadar işlem günü sonra kapanışta çık. None -> süre yazılmaz
+CIKIS_NOT = ""            # simülatör sonucunun kısa notu (ör. "testte rastgeleyi iki yarıda geçti"); boşsa yazılmaz
+
+
+def gunluk_atr(df, bugun, n=14):
+    """Dünkü kapanışa kadar günlük ATR (son n günün gerçek aralık ortalaması; sistem simülatörüyle aynı tanım). Azsa None."""
+    if df is None or len(df) < n + 2:
+        return None
+    d = df[[x.date() < bugun for x in df.index]]
+    if len(d) < n + 1:
+        return None
+    onceki = d["Close"].shift(1)
+    tr = pd.concat([d["High"] - d["Low"], (d["High"] - onceki).abs(), (d["Low"] - onceki).abs()], axis=1).max(axis=1)
+    a = float(tr.iloc[-n:].mean())
+    return a if a > 0 and not np.isnan(a) else None
+
+
+def cikis_satiri(r):
+    if not CIKIS_GOSTER:
+        return ""
+    parca = []
+    if CIKIS_IZ:
+        iz = r['fiyat'] * (1 - CIKIS_IZ)
+        parca.append(f"iz süren stop: kapanış, girişten beri en yüksek kapanışın %{sayi(CIKIS_IZ * 100, 0)} altına inerse çık (şimdilik {sayi(iz)})")
+    atr = r.get("atr_g")
+    if CIKIS_ATR_KAT and atr and not CIKIS_IZ:
+        stop = r["fiyat"] - CIKIS_ATR_KAT * atr
+        parca.append(f"geniş stop {sayi(stop)} (-%{sayi((r['fiyat'] - stop) / r['fiyat'] * 100, 1)}, {sayi(CIKIS_ATR_KAT, 1)}×günlük ATR)")
+    if CIKIS_GUN and not CIKIS_IZ:
+        parca.append(f"en geç {CIKIS_GUN} işlem günü sonra çık")
+    if not parca:
+        return ""
+    return "🛡 Çıkış planı: " + " · ".join(parca) + (f" ({CIKIS_NOT})" if CIKIS_NOT else "") + "\n"
+
+
 def dort_saatlik(df):
     """Saatlik mumlardan 4 saatlik mumlar üretir (seans: 10-14 ve 14-18)."""
     bas = df.index.normalize() + pd.to_timedelta(np.where(df.index.hour >= 14, 14, 10), unit="h")
@@ -1051,6 +1089,14 @@ def analiz(sembol, bugun):
             tr_r["gunluk_cizgi"] = gunluk_bilgi(sembol, float(df["Close"].iloc[-1]))
         except Exception as e:
             print(f"Günlük çizgi hesabı hata verdi: {sembol} ({type(e).__name__}: {e})")
+    if CIKIS_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+        try:
+            a = gunluk_atr(veri_cek_gunluk(sembol), bugun)
+            if a is not None:
+                tr_r["atr_g"] = a
+                tr_r.setdefault("ozellik", {})["atr_g"] = round(a / float(tr_r["fiyat"]) * 100, 2)   # günlük ATR % (kayıt: ölçüm için)
+        except Exception as e:
+            print(f"Günlük ATR hesaplanamadı: {sembol} ({type(e).__name__}: {e})")
     try:
         as_r = asiri_satis(df, sembol) if ASIRI_GOSTER else None
     except Exception as e:               # tek hissenin hesap hatası taramanın tamamını durdurmasın
@@ -1191,6 +1237,7 @@ def blok_trend(r, yildiz):
         f"{sikisma_satiri(r)}"
         f"{baglam_satirlari(r)}"
         f"{stop_hedef_satirlari(r)}"
+        f"{cikis_satiri(r)}"
         f"{risk_getiri_satiri(r)}"
         f"{direnc_satiri(r)}"
         f"https://www.tradingview.com/chart/?symbol=BIST%3A{r['sembol']}\n"
