@@ -1,4 +1,4 @@
-Sistem simülatörü (lab-s1b: dar ATR stopları eklendi) — 2026-11-29 · 582 hisse · KAP bayrakları var · veri 21 sn
+Sistem simülatörü (lab-s2: dar ATR stopları + tavan/taban kilidi AÇIK) — 2026-11-30 · 582 hisse · KAP bayrakları var · veri 11 sn
 Dönem: 2025-01-22 → 2026-11-27 · maliyet tek yön %0.15 · giriş sinyal günü kapanışı · nakit faizsiz
 
 ━━━ KARŞILAŞTIRMA ━━━
@@ -8,424 +8,424 @@ Dönem: 2025-01-22 → 2026-11-27 · maliyet tek yön %0.15 · giriş sinyal gü
   haftalık momentum K=10     toplam %+424,0 · BIST100'e fark +415,4 · en büyük düşüş %-38,5 · Sharpe +2,90 · yatırımda %100 · yarılar fark +104,3 / +141,4 · alış 249
 
 ━━━ kırılım (tümü) (sinyal 14966, günde ort. 32.4, 2025-01-22'den) ━━━
-  K=5 T5                     toplam %+54,3 · BIST100'e fark +45,7 · en büyük düşüş %-45,7 · Sharpe +0,93 · yatırımda %100 · işlem 458 · kazanan %45 (ort +8,8 / -6,0) · ort 5g · yarılar fark +100,3 / -23,1
-  K=5 T10                    toplam %+61,0 · BIST100'e fark +52,4 · en büyük düşüş %-45,3 · Sharpe +1,04 · yatırımda %100 · işlem 228 · kazanan %50 (ort +11,3 / -8,3) · ort 10g · yarılar fark +85,0 / -15,0
-      🎲 rastgele hisse (20 kez): medyan %-18,1 · %10-%90 aralığı -43,9 / +34,6 · gerçek, rastgelelerin %100'ini geçti
-  K=5 T20                    toplam %+49,2 · BIST100'e fark +40,6 · en büyük düşüş %-42,3 · Sharpe +0,85 · yatırımda %100 · işlem 114 · kazanan %54 (ort +15,5 / -12,4) · ort 20g · yarılar fark +41,1 / +0,5
-      🎲 rastgele hisse (20 kez): medyan %-10,4 · %10-%90 aralığı -34,4 / +44,5 · gerçek, rastgelelerin %90'ini geçti
-  K=5 S5                     toplam %+90,3 · BIST100'e fark +81,6 · en büyük düşüş %-39,8 · Sharpe +1,27 · yatırımda %100 · işlem 256 · kazanan %25 (ort +22,1 / -5,4) · ort 9g · yarılar fark +28,2 / +40,7
-  K=5 S8                     toplam %+173,6 · BIST100'e fark +164,9 · en büyük düşüş %-29,2 · Sharpe +1,92 · yatırımda %100 · işlem 171 · kazanan %40 (ort +20,7 / -7,8) · ort 13g · yarılar fark +89,6 / +39,9
-  K=5 ATR1                   toplam %+90,5 · BIST100'e fark +81,9 · en büyük düşüş %-36,2 · Sharpe +1,26 · yatırımda %100 · işlem 265 · kazanan %24 (ort +23,7 / -5,4) · ort 9g · yarılar fark +39,5 / +26,8
-      🎲 rastgele hisse (20 kez): medyan %-17,5 · %10-%90 aralığı -33,1 / +14,0 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR1.5                 toplam %+3,4 · BIST100'e fark -5,2 · en büyük düşüş %-53,2 · Sharpe +0,21 · yatırımda %100 · işlem 195 · kazanan %33 (ort +16,5 / -7,8) · ort 12g · yarılar fark +23,7 / -19,5
-      🎲 rastgele hisse (20 kez): medyan %-23,1 · %10-%90 aralığı -44,9 / +38,3 · gerçek, rastgelelerin %80'ini geçti
-  K=5 ATR2                   toplam %+204,9 · BIST100'e fark +196,3 · en büyük düşüş %-21,7 · Sharpe +2,18 · yatırımda %100 · işlem 164 · kazanan %43 (ort +20,5 / -8,8) · ort 14g · yarılar fark +60,0 / +81,8
-      🎲 rastgele hisse (20 kez): medyan %-19,0 · %10-%90 aralığı -43,4 / +25,3 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR3                   toplam %+79,4 · BIST100'e fark +70,8 · en büyük düşüş %-35,0 · Sharpe +1,21 · yatırımda %100 · işlem 134 · kazanan %52 (ort +14,7 / -10,7) · ort 17g · yarılar fark +71,4 / +1,9
-  K=5 ATR2-T10               toplam %+84,6 · BIST100'e fark +75,9 · en büyük düşüş %-21,8 · Sharpe +1,28 · yatırımda %100 · işlem 272 · kazanan %46 (ort +11,8 / -7,5) · ort 8g · yarılar fark +49,6 / +19,7
-      🎲 rastgele hisse (20 kez): medyan %-20,7 · %10-%90 aralığı -48,7 / +14,9 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ8                    toplam %+243,7 · BIST100'e fark +235,0 · en büyük düşüş %-19,5 · Sharpe +2,31 · yatırımda %100 · işlem 158 · kazanan %39 (ort +23,8 / -7,3) · ort 14g · yarılar fark +83,5 / +80,0
-      🎲 rastgele hisse (20 kez): medyan %+7,4 · %10-%90 aralığı -27,4 / +50,3 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+110,7 · BIST100'e fark +102,1 · en büyük düşüş %-36,3 · Sharpe +1,48 · yatırımda %100 · işlem 99 · kazanan %36 (ort +29,8 / -9,3) · ort 23g · yarılar fark +145,1 / -14,6
-  K=5 H8S5                   toplam %+98,8 · BIST100'e fark +90,2 · en büyük düşüş %-36,3 · Sharpe +1,49 · yatırımda %100 · işlem 584 · kazanan %46 (ort +7,8 / -5,3) · ort 4g · yarılar fark +48,1 / +28,9
-  K=10 T5                    toplam %+23,9 · BIST100'e fark +15,3 · en büyük düşüş %-40,1 · Sharpe +0,59 · yatırımda %100 · işlem 913 · kazanan %48 (ort +7,4 / -6,1) · ort 5g · yarılar fark +40,1 / -15,3
-  K=10 T10                   toplam %+25,5 · BIST100'e fark +16,9 · en büyük düşüş %-42,1 · Sharpe +0,63 · yatırımda %100 · işlem 453 · kazanan %48 (ort +11,0 / -8,5) · ort 10g · yarılar fark +17,1 / +1,0
-      🎲 rastgele hisse (20 kez): medyan %-20,9 · %10-%90 aralığı -39,6 / +5,6 · gerçek, rastgelelerin %90'ini geçti
-  K=10 T20                   toplam %+15,1 · BIST100'e fark +6,5 · en büyük düşüş %-40,9 · Sharpe +0,42 · yatırımda %100 · işlem 225 · kazanan %47 (ort +15,8 / -11,5) · ort 20g · yarılar fark +4,0 / +3,6
-      🎲 rastgele hisse (20 kez): medyan %-12,9 · %10-%90 aralığı -31,3 / +14,8 · gerçek, rastgelelerin %90'ini geçti
-  K=10 S5                    toplam %+38,6 · BIST100'e fark +30,0 · en büyük düşüş %-40,6 · Sharpe +0,82 · yatırımda %100 · işlem 501 · kazanan %23 (ort +21,1 / -5,4) · ort 9g · yarılar fark +18,4 / +9,0
-  K=10 S8                    toplam %+62,1 · BIST100'e fark +53,4 · en büyük düşüş %-31,6 · Sharpe +1,16 · yatırımda %100 · işlem 357 · kazanan %35 (ort +18,9 / -7,8) · ort 13g · yarılar fark +47,2 / +6,3
-  K=10 ATR1                  toplam %+65,8 · BIST100'e fark +57,2 · en büyük düşüş %-36,2 · Sharpe +1,20 · yatırımda %100 · işlem 527 · kazanan %23 (ort +21,7 / -5,2) · ort 9g · yarılar fark +43,2 / +9,9
-      🎲 rastgele hisse (20 kez): medyan %-18,3 · %10-%90 aralığı -37,0 / +2,9 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR1.5                toplam %+15,3 · BIST100'e fark +6,7 · en büyük düşüş %-44,2 · Sharpe +0,43 · yatırımda %100 · işlem 394 · kazanan %33 (ort +17,1 / -7,4) · ort 12g · yarılar fark +21,8 / -10,3
-      🎲 rastgele hisse (20 kez): medyan %-17,6 · %10-%90 aralığı -34,8 / +14,9 · gerçek, rastgelelerin %90'ini geçti
-  K=10 ATR2                  toplam %+68,3 · BIST100'e fark +59,7 · en büyük düşüş %-33,8 · Sharpe +1,24 · yatırımda %100 · işlem 323 · kazanan %40 (ort +18,4 / -9,3) · ort 14g · yarılar fark +48,3 / +8,9
-      🎲 rastgele hisse (20 kez): medyan %-10,8 · %10-%90 aralığı -36,3 / +25,4 · gerçek, rastgelelerin %95'ini geçti
-  K=10 ATR3                  toplam %+86,8 · BIST100'e fark +78,2 · en büyük düşüş %-29,3 · Sharpe +1,50 · yatırımda %100 · işlem 265 · kazanan %49 (ort +16,7 / -10,9) · ort 17g · yarılar fark +41,1 / +25,6
-  K=10 ATR2-T10              toplam %+37,6 · BIST100'e fark +29,0 · en büyük düşüş %-33,2 · Sharpe +0,82 · yatırımda %100 · işlem 548 · kazanan %42 (ort +11,9 / -7,5) · ort 8g · yarılar fark +34,9 / -1,9
-      🎲 rastgele hisse (20 kez): medyan %-21,1 · %10-%90 aralığı -42,3 / -2,1 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ8                   toplam %+272,4 · BIST100'e fark +263,8 · en büyük düşüş %-27,3 · Sharpe +2,99 · yatırımda %100 · işlem 314 · kazanan %38 (ort +25,1 / -7,0) · ort 14g · yarılar fark +103,6 / +78,3
-      🎲 rastgele hisse (20 kez): medyan %+28,7 · %10-%90 aralığı -8,4 / +75,2 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ12                  toplam %+128,9 · BIST100'e fark +120,2 · en büyük düşüş %-35,4 · Sharpe +2,01 · yatırımda %100 · işlem 195 · kazanan %35 (ort +33,2 / -9,1) · ort 23g · yarılar fark +96,5 / +13,3
-  K=10 H8S5                  toplam %+19,9 · BIST100'e fark +11,3 · en büyük düşüş %-28,2 · Sharpe +0,55 · yatırımda %100 · işlem 1069 · kazanan %43 (ort +7,7 / -5,3) · ort 4g · yarılar fark +5,5 / +5,3
+  K=5 T5                     toplam %-20,1 · BIST100'e fark -28,8 · en büyük düşüş %-56,9 · Sharpe -0,25 · yatırımda %100 · işlem 450 · kazanan %48 (ort +7,0 / -6,6) · ort 5g · 🔒 tavanda alınamayan 52 · tabanda satılamayan gün 40 · yarılar fark +33,8 / -41,0
+  K=5 T10                    toplam %-28,8 · BIST100'e fark -37,4 · en büyük düşüş %-54,6 · Sharpe -0,52 · yatırımda %100 · işlem 225 · kazanan %46 (ort +9,7 / -8,9) · ort 10g · 🔒 tavanda alınamayan 24 · tabanda satılamayan gün 24 · yarılar fark +7,8 / -36,5
+      🎲 rastgele hisse (20 kez): medyan %-16,9 · %10-%90 aralığı -52,0 / +23,3 · gerçek, rastgelelerin %40'ini geçti
+  K=5 T20                    toplam %+19,4 · BIST100'e fark +10,8 · en büyük düşüş %-42,3 · Sharpe +0,47 · yatırımda %100 · işlem 113 · kazanan %52 (ort +15,0 / -13,0) · ort 20g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 4 · yarılar fark +18,8 / -4,6
+      🎲 rastgele hisse (20 kez): medyan %-12,4 · %10-%90 aralığı -35,9 / +26,3 · gerçek, rastgelelerin %85'ini geçti
+  K=5 S5                     toplam %-17,7 · BIST100'e fark -26,4 · en büyük düşüş %-39,9 · Sharpe -0,21 · yatırımda %100 · işlem 259 · kazanan %22 (ort +19,6 / -5,5) · ort 9g · 🔒 tavanda alınamayan 35 · tabanda satılamayan gün 9 · yarılar fark -18,4 / -8,0
+  K=5 S8                     toplam %+74,6 · BIST100'e fark +65,9 · en büyük düşüş %-30,5 · Sharpe +1,17 · yatırımda %100 · işlem 162 · kazanan %41 (ort +16,3 / -7,9) · ort 14g · 🔒 tavanda alınamayan 19 · tabanda satılamayan gün 6 · yarılar fark +55,1 / +8,3
+  K=5 ATR1                   toplam %-34,5 · BIST100'e fark -43,2 · en büyük düşüş %-51,7 · Sharpe -0,60 · yatırımda %100 · işlem 263 · kazanan %20 (ort +18,8 / -5,5) · ort 9g · 🔒 tavanda alınamayan 39 · tabanda satılamayan gün 12 · yarılar fark -20,1 / -24,8
+      🎲 rastgele hisse (20 kez): medyan %-45,4 · %10-%90 aralığı -62,4 / -20,7 · gerçek, rastgelelerin %70'ini geçti
+  K=5 ATR1.5                 toplam %-46,4 · BIST100'e fark -55,0 · en büyük düşüş %-68,1 · Sharpe -0,92 · yatırımda %100 · işlem 189 · kazanan %31 (ort +14,7 / -8,4) · ort 12g · 🔒 tavanda alınamayan 23 · tabanda satılamayan gün 44 · yarılar fark +14,9 / -54,4
+      🎲 rastgele hisse (20 kez): medyan %-45,8 · %10-%90 aralığı -57,8 / -6,2 · gerçek, rastgelelerin %50'ini geçti
+  K=5 ATR2                   toplam %+36,3 · BIST100'e fark +27,7 · en büyük düşüş %-37,8 · Sharpe +0,72 · yatırımda %100 · işlem 160 · kazanan %43 (ort +15,8 / -9,5) · ort 14g · 🔒 tavanda alınamayan 19 · tabanda satılamayan gün 9 · yarılar fark -7,0 / +33,0
+      🎲 rastgele hisse (20 kez): medyan %-32,5 · %10-%90 aralığı -61,8 / -3,7 · gerçek, rastgelelerin %100'ini geçti
+  K=5 ATR3                   toplam %+163,6 · BIST100'e fark +154,9 · en büyük düşüş %-39,8 · Sharpe +1,81 · yatırımda %100 · işlem 132 · kazanan %55 (ort +19,0 / -12,5) · ort 17g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 30 · yarılar fark +74,7 / +44,3
+  K=5 ATR2-T10               toplam %+44,1 · BIST100'e fark +35,5 · en büyük düşüş %-39,7 · Sharpe +0,83 · yatırımda %100 · işlem 270 · kazanan %45 (ort +11,0 / -7,5) · ort 8g · 🔒 tavanda alınamayan 30 · tabanda satılamayan gün 13 · yarılar fark +52,9 / -8,3
+      🎲 rastgele hisse (20 kez): medyan %-41,5 · %10-%90 aralığı -65,5 / -19,6 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ8                    toplam %+81,7 · BIST100'e fark +73,1 · en büyük düşüş %-35,2 · Sharpe +1,23 · yatırımda %100 · işlem 156 · kazanan %37 (ort +18,4 / -7,2) · ort 14g · 🔒 tavanda alınamayan 20 · tabanda satılamayan gün 24 · yarılar fark +66,1 / +6,1
+      🎲 rastgele hisse (20 kez): medyan %-23,0 · %10-%90 aralığı -43,6 / +24,0 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ12                   toplam %+32,8 · BIST100'e fark +24,2 · en büyük düşüş %-52,8 · Sharpe +0,67 · yatırımda %100 · işlem 88 · kazanan %38 (ort +27,9 / -12,7) · ort 25g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 48 · yarılar fark +68,4 / -23,0
+  K=5 H8S5                   toplam %+24,4 · BIST100'e fark +15,8 · en büyük düşüş %-33,3 · Sharpe +0,58 · yatırımda %100 · işlem 532 · kazanan %43 (ort +7,7 / -5,4) · ort 4g · 🔒 tavanda alınamayan 69 · tabanda satılamayan gün 6 · yarılar fark +5,0 / +10,7
+  K=10 T5                    toplam %-46,9 · BIST100'e fark -55,5 · en büyük düşüş %-61,9 · Sharpe -1,19 · yatırımda %100 · işlem 897 · kazanan %47 (ort +6,4 / -6,7) · ort 5g · 🔒 tavanda alınamayan 93 · tabanda satılamayan gün 79 · yarılar fark +1,4 / -49,9
+  K=10 T10                   toplam %+5,2 · BIST100'e fark -3,5 · en büyük düşüş %-41,0 · Sharpe +0,23 · yatırımda %100 · işlem 452 · kazanan %45 (ort +10,7 / -8,0) · ort 10g · 🔒 tavanda alınamayan 59 · tabanda satılamayan gün 7 · yarılar fark +19,3 / -15,9
+      🎲 rastgele hisse (20 kez): medyan %-23,2 · %10-%90 aralığı -49,3 / +5,7 · gerçek, rastgelelerin %90'ini geçti
+  K=10 T20                   toplam %-5,9 · BIST100'e fark -14,5 · en büyük düşüş %-39,3 · Sharpe +0,01 · yatırımda %100 · işlem 223 · kazanan %46 (ort +14,3 / -11,7) · ort 20g · 🔒 tavanda alınamayan 27 · tabanda satılamayan gün 6 · yarılar fark +3,4 / -14,2
+      🎲 rastgele hisse (20 kez): medyan %-12,7 · %10-%90 aralığı -29,9 / +2,2 · gerçek, rastgelelerin %70'ini geçti
+  K=10 S5                    toplam %-29,7 · BIST100'e fark -38,4 · en büyük düşüş %-49,8 · Sharpe -0,64 · yatırımda %100 · işlem 488 · kazanan %23 (ort +17,8 / -6,0) · ort 9g · 🔒 tavanda alınamayan 56 · tabanda satılamayan gün 55 · yarılar fark -12,9 / -25,3
+  K=10 S8                    toplam %+6,8 · BIST100'e fark -1,9 · en büyük düşüş %-32,4 · Sharpe +0,27 · yatırımda %100 · işlem 346 · kazanan %36 (ort +15,6 / -8,4) · ort 13g · 🔒 tavanda alınamayan 44 · tabanda satılamayan gün 26 · yarılar fark +14,0 / -11,4
+  K=10 ATR1                  toplam %-6,3 · BIST100'e fark -14,9 · en büyük düşüş %-50,0 · Sharpe -0,00 · yatırımda %100 · işlem 500 · kazanan %24 (ort +19,0 / -5,8) · ort 9g · 🔒 tavanda alınamayan 63 · tabanda satılamayan gün 59 · yarılar fark +23,0 / -26,4
+      🎲 rastgele hisse (20 kez): medyan %-44,8 · %10-%90 aralığı -56,5 / -26,0 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR1.5                toplam %-30,7 · BIST100'e fark -39,3 · en büyük düşüş %-56,7 · Sharpe -0,62 · yatırımda %100 · işlem 396 · kazanan %31 (ort +15,5 / -8,1) · ort 11g · 🔒 tavanda alınamayan 42 · tabanda satılamayan gün 59 · yarılar fark +19,0 / -43,6
+      🎲 rastgele hisse (20 kez): medyan %-29,2 · %10-%90 aralığı -46,1 / -4,7 · gerçek, rastgelelerin %45'ini geçti
+  K=10 ATR2                  toplam %+2,9 · BIST100'e fark -5,7 · en büyük düşüş %-28,8 · Sharpe +0,19 · yatırımda %100 · işlem 318 · kazanan %42 (ort +13,7 / -9,5) · ort 14g · 🔒 tavanda alınamayan 42 · tabanda satılamayan gün 24 · yarılar fark -6,5 / +1,7
+      🎲 rastgele hisse (20 kez): medyan %-28,4 · %10-%90 aralığı -50,7 / -7,2 · gerçek, rastgelelerin %95'ini geçti
+  K=10 ATR3                  toplam %+10,8 · BIST100'e fark +2,2 · en büyük düşüş %-48,2 · Sharpe +0,35 · yatırımda %100 · işlem 267 · kazanan %46 (ort +16,8 / -12,4) · ort 17g · 🔒 tavanda alınamayan 34 · tabanda satılamayan gün 44 · yarılar fark +25,4 / -15,7
+  K=10 ATR2-T10              toplam %-16,6 · BIST100'e fark -25,2 · en büyük düşüş %-46,9 · Sharpe -0,27 · yatırımda %100 · işlem 537 · kazanan %42 (ort +10,9 / -8,0) · ort 8g · 🔒 tavanda alınamayan 60 · tabanda satılamayan gün 66 · yarılar fark +15,8 / -31,7
+      🎲 rastgele hisse (20 kez): medyan %-40,2 · %10-%90 aralığı -56,6 / -23,0 · gerçek, rastgelelerin %90'ini geçti
+  K=10 IZ8                   toplam %+57,1 · BIST100'e fark +48,5 · en büyük düşüş %-41,3 · Sharpe +1,10 · yatırımda %100 · işlem 302 · kazanan %37 (ort +19,1 / -7,9) · ort 15g · 🔒 tavanda alınamayan 36 · tabanda satılamayan gün 74 · yarılar fark +72,7 / -10,9
+      🎲 rastgele hisse (20 kez): medyan %-13,8 · %10-%90 aralığı -38,8 / +13,3 · gerçek, rastgelelerin %95'ini geçti
+  K=10 IZ12                  toplam %+25,0 · BIST100'e fark +16,4 · en büyük düşüş %-51,2 · Sharpe +0,61 · yatırımda %100 · işlem 181 · kazanan %35 (ort +27,4 / -11,3) · ort 24g · 🔒 tavanda alınamayan 30 · tabanda satılamayan gün 60 · yarılar fark +67,5 / -27,2
+  K=10 H8S5                  toplam %+1,2 · BIST100'e fark -7,4 · en büyük düşüş %-30,7 · Sharpe +0,14 · yatırımda %100 · işlem 993 · kazanan %43 (ort +7,7 / -5,6) · ort 5g · 🔒 tavanda alınamayan 120 · tabanda satılamayan gün 24 · yarılar fark -0,7 / -5,6
 
 ━━━ 💪 güçlü kırılım (sinyal 2573, günde ort. 5.8, 2025-01-23'den) ━━━
-  K=5 T5                     toplam %+26,2 · BIST100'e fark +17,6 · en büyük düşüş %-40,8 · Sharpe +0,57 · yatırımda %100 · işlem 444 · kazanan %48 (ort +8,3 / -6,7) · ort 5g · yarılar fark +32,9 / -9,7
-  K=5 T10                    toplam %+36,3 · BIST100'e fark +27,7 · en büyük düşüş %-39,0 · Sharpe +0,70 · yatırımda %100 · işlem 226 · kazanan %47 (ort +12,5 / -9,2) · ort 10g · yarılar fark +12,7 / +13,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+9,1 · %10-%90 aralığı -30,7 / +54,7 · gerçek, rastgelelerin %75'ini geçti
-  K=5 T20                    toplam %+125,3 · BIST100'e fark +116,8 · en büyük düşüş %-32,7 · Sharpe +1,56 · yatırımda %100 · işlem 112 · kazanan %52 (ort +20,6 / -12,7) · ort 20g · yarılar fark +20,4 / +73,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+4,8 · %10-%90 aralığı -42,4 / +91,8 · gerçek, rastgelelerin %95'ini geçti
-  K=5 S5                     toplam %+96,7 · BIST100'e fark +88,1 · en büyük düşüş %-35,2 · Sharpe +1,38 · yatırımda %100 · işlem 253 · kazanan %24 (ort +24,6 / -5,4) · ort 9g · yarılar fark +24,9 / +46,9
-  K=5 S8                     toplam %+109,9 · BIST100'e fark +101,4 · en büyük düşüş %-40,6 · Sharpe +1,50 · yatırımda %100 · işlem 173 · kazanan %38 (ort +20,6 / -8,0) · ort 13g · yarılar fark +93,3 / +5,7
-  K=5 ATR1                   toplam %+103,0 · BIST100'e fark +94,5 · en büyük düşüş %-35,6 · Sharpe +1,40 · yatırımda %100 · işlem 255 · kazanan %24 (ort +24,4 / -5,5) · ort 9g · yarılar fark +50,0 / +27,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+32,0 · %10-%90 aralığı -25,2 / +116,5 · gerçek, rastgelelerin %85'ini geçti
-  K=5 ATR1.5                 toplam %+142,4 · BIST100'e fark +133,9 · en büyük düşüş %-45,9 · Sharpe +1,64 · yatırımda %100 · işlem 182 · kazanan %37 (ort +20,4 / -7,5) · ort 12g · yarılar fark +136,8 / +1,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+21,9 · %10-%90 aralığı -34,8 / +81,6 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR2                   toplam %+145,1 · BIST100'e fark +136,6 · en büyük düşüş %-33,0 · Sharpe +1,74 · yatırımda %100 · işlem 162 · kazanan %43 (ort +20,4 / -9,4) · ort 14g · yarılar fark +104,2 / +17,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %+16,1 · %10-%90 aralığı -33,4 / +70,1 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR3                   toplam %+159,1 · BIST100'e fark +150,5 · en büyük düşüş %-19,5 · Sharpe +1,82 · yatırımda %100 · işlem 129 · kazanan %53 (ort +19,8 / -12,8) · ort 17g · yarılar fark +35,8 / +81,6
-  K=5 ATR2-T10               toplam %+80,0 · BIST100'e fark +71,4 · en büyük düşüş %-26,8 · Sharpe +1,22 · yatırımda %100 · işlem 271 · kazanan %43 (ort +13,2 / -7,8) · ort 8g · yarılar fark +37,0 / +26,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+10,0 · %10-%90 aralığı -38,1 / +75,4 · gerçek, rastgelelerin %90'ini geçti
-  K=5 IZ8                    toplam %+271,8 · BIST100'e fark +263,2 · en büyük düşüş %-25,7 · Sharpe +2,46 · yatırımda %100 · işlem 164 · kazanan %37 (ort +26,0 / -7,5) · ort 13g · yarılar fark +71,9 / +105,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+98,6 · %10-%90 aralığı +23,9 / +315,2 · gerçek, rastgelelerin %85'ini geçti
-  K=5 IZ12                   toplam %+111,1 · BIST100'e fark +102,5 · en büyük düşüş %-33,0 · Sharpe +1,55 · yatırımda %100 · işlem 96 · kazanan %35 (ort +32,6 / -9,1) · ort 23g · yarılar fark +110,9 / -2,0
-  K=5 H8S5                   toplam %+69,9 · BIST100'e fark +61,3 · en büyük düşüş %-33,4 · Sharpe +1,28 · yatırımda %99 · işlem 568 · kazanan %45 (ort +7,8 / -5,3) · ort 4g · yarılar fark +50,2 / +7,5
-  K=10 T5                    toplam %+41,5 · BIST100'e fark +33,0 · en büyük düşüş %-28,7 · Sharpe +0,92 · yatırımda %100 · işlem 850 · kazanan %47 (ort +8,2 / -6,2) · ort 5g · yarılar fark +18,0 / +11,4
-  K=10 T10                   toplam %+17,3 · BIST100'e fark +8,7 · en büyük düşüş %-40,0 · Sharpe +0,46 · yatırımda %100 · işlem 448 · kazanan %46 (ort +11,6 / -8,7) · ort 10g · yarılar fark -4,9 / +12,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+1,6 · %10-%90 aralığı -29,1 / +42,2 · gerçek, rastgelelerin %75'ini geçti
-  K=10 T20                   toplam %+25,9 · BIST100'e fark +17,4 · en büyük düşüş %-40,2 · Sharpe +0,61 · yatırımda %100 · işlem 223 · kazanan %48 (ort +18,2 / -12,9) · ort 20g · yarılar fark +20,2 / -1,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+8,6 · %10-%90 aralığı -25,3 / +41,2 · gerçek, rastgelelerin %70'ini geçti
-  K=10 S5                    toplam %+69,8 · BIST100'e fark +61,3 · en büyük düşüş %-34,0 · Sharpe +1,28 · yatırımda %100 · işlem 491 · kazanan %24 (ort +21,6 / -5,4) · ort 9g · yarılar fark +39,9 / +15,5
-  K=10 S8                    toplam %+56,4 · BIST100'e fark +47,8 · en büyük düşüş %-33,1 · Sharpe +1,09 · yatırımda %100 · işlem 347 · kazanan %38 (ort +17,6 / -7,9) · ort 13g · yarılar fark +34,3 / +10,1
-  K=10 ATR1                  toplam %+110,8 · BIST100'e fark +102,3 · en büyük düşüş %-30,3 · Sharpe +1,73 · yatırımda %100 · işlem 479 · kazanan %26 (ort +21,6 / -5,3) · ort 9g · yarılar fark +49,1 / +33,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+46,1 · %10-%90 aralığı -15,3 / +99,5 · gerçek, rastgelelerin %90'ini geçti
-  K=10 ATR1.5                toplam %+37,3 · BIST100'e fark +28,8 · en büyük düşüş %-43,9 · Sharpe +0,80 · yatırımda %100 · işlem 383 · kazanan %34 (ort +17,8 / -7,4) · ort 12g · yarılar fark +46,1 / -9,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+12,5 · %10-%90 aralığı -9,5 / +65,0 · gerçek, rastgelelerin %75'ini geçti
-  K=10 ATR2                  toplam %+34,0 · BIST100'e fark +25,4 · en büyük düşüş %-33,7 · Sharpe +0,75 · yatırımda %100 · işlem 325 · kazanan %39 (ort +17,6 / -9,3) · ort 14g · yarılar fark +27,4 / -0,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+6,6 · %10-%90 aralığı -11,6 / +88,7 · gerçek, rastgelelerin %70'ini geçti
-  K=10 ATR3                  toplam %+56,4 · BIST100'e fark +47,9 · en büyük düşüş %-34,0 · Sharpe +1,07 · yatırımda %100 · işlem 270 · kazanan %47 (ort +17,4 / -11,4) · ort 17g · yarılar fark +32,2 / +13,2
-  K=10 ATR2-T10              toplam %+65,5 · BIST100'e fark +57,0 · en büyük düşüş %-37,6 · Sharpe +1,25 · yatırımda %100 · işlem 534 · kazanan %44 (ort +12,4 / -7,8) · ort 8g · yarılar fark +43,8 / +9,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+17,8 · %10-%90 aralığı -10,3 / +40,7 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ8                   toplam %+234,2 · BIST100'e fark +225,7 · en büyük düşüş %-18,7 · Sharpe +2,86 · yatırımda %100 · işlem 309 · kazanan %41 (ort +22,2 / -7,3) · ort 14g · yarılar fark +76,4 / +80,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %+96,8 · %10-%90 aralığı +50,4 / +224,3 · gerçek, rastgelelerin %90'ini geçti
-  K=10 IZ12                  toplam %+180,2 · BIST100'e fark +171,6 · en büyük düşüş %-27,2 · Sharpe +2,42 · yatırımda %100 · işlem 195 · kazanan %35 (ort +36,5 / -9,5) · ort 22g · yarılar fark +104,1 / +33,6
-  K=10 H8S5                  toplam %+83,5 · BIST100'e fark +75,0 · en büyük düşüş %-20,6 · Sharpe +1,74 · yatırımda %100 · işlem 993 · kazanan %46 (ort +7,8 / -5,3) · ort 4g · yarılar fark +23,7 / +37,3
+  K=5 T5                     toplam %-42,4 · BIST100'e fark -50,9 · en büyük düşüş %-56,2 · Sharpe -0,91 · yatırımda %100 · işlem 433 · kazanan %45 (ort +6,8 / -6,5) · ort 5g · 🔒 tavanda alınamayan 51 · tabanda satılamayan gün 45 · yarılar fark -19,6 / -34,5
+  K=5 T10                    toplam %+3,3 · BIST100'e fark -5,2 · en büyük düşüş %-39,9 · Sharpe +0,20 · yatırımda %100 · işlem 226 · kazanan %46 (ort +11,4 / -8,9) · ort 10g · 🔒 tavanda alınamayan 29 · tabanda satılamayan gün 7 · yarılar fark +2,2 / -5,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-27,2 · %10-%90 aralığı -40,5 / +26,1 · gerçek, rastgelelerin %75'ini geçti
+  K=5 T20                    toplam %+102,6 · BIST100'e fark +94,0 · en büyük düşüş %-35,1 · Sharpe +1,43 · yatırımda %100 · işlem 112 · kazanan %47 (ort +20,4 / -11,3) · ort 20g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 5 · yarılar fark +34,4 / +42,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-11,9 · %10-%90 aralığı -49,5 / +37,3 · gerçek, rastgelelerin %100'ini geçti
+  K=5 S5                     toplam %-41,8 · BIST100'e fark -50,3 · en büyük düşüş %-57,7 · Sharpe -0,88 · yatırımda %100 · işlem 258 · kazanan %21 (ort +19,1 / -6,1) · ort 8g · 🔒 tavanda alınamayan 33 · tabanda satılamayan gün 42 · yarılar fark -22,4 / -32,6
+  K=5 S8                     toplam %+9,7 · BIST100'e fark +1,1 · en büyük düşüş %-41,8 · Sharpe +0,32 · yatırımda %100 · işlem 178 · kazanan %34 (ort +17,9 / -8,6) · ort 13g · 🔒 tavanda alınamayan 26 · tabanda satılamayan gün 17 · yarılar fark +0,6 / +0,7
+  K=5 ATR1                   toplam %-24,4 · BIST100'e fark -32,9 · en büyük düşüş %-49,8 · Sharpe -0,32 · yatırımda %100 · işlem 242 · kazanan %22 (ort +20,2 / -6,3) · ort 9g · 🔒 tavanda alınamayan 30 · tabanda satılamayan gün 49 · yarılar fark -3,8 / -27,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-48,6 · %10-%90 aralığı -66,1 / +12,6 · gerçek, rastgelelerin %85'ini geçti
+  K=5 ATR1.5                 toplam %+3,7 · BIST100'e fark -4,8 · en büyük düşüş %-52,6 · Sharpe +0,22 · yatırımda %100 · işlem 191 · kazanan %31 (ort +19,8 / -8,3) · ort 12g · 🔒 tavanda alınamayan 23 · tabanda satılamayan gün 16 · yarılar fark +22,0 / -19,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-30,5 · %10-%90 aralığı -46,7 / +4,2 · gerçek, rastgelelerin %85'ini geçti
+  K=5 ATR2                   toplam %+2,3 · BIST100'e fark -6,3 · en büyük düşüş %-29,6 · Sharpe +0,19 · yatırımda %100 · işlem 162 · kazanan %37 (ort +16,7 / -9,3) · ort 14g · 🔒 tavanda alınamayan 25 · tabanda satılamayan gün 12 · yarılar fark +10,8 / -12,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-31,5 · %10-%90 aralığı -54,9 / +19,8 · gerçek, rastgelelerin %80'ini geçti
+  K=5 ATR3                   toplam %+28,2 · BIST100'e fark +19,7 · en büyük düşüş %-38,9 · Sharpe +0,59 · yatırımda %100 · işlem 133 · kazanan %48 (ort +17,6 / -13,0) · ort 17g · 🔒 tavanda alınamayan 19 · tabanda satılamayan gün 16 · yarılar fark +12,6 / +6,8
+  K=5 ATR2-T10               toplam %+36,5 · BIST100'e fark +27,9 · en büyük düşüş %-29,7 · Sharpe +0,73 · yatırımda %100 · işlem 264 · kazanan %44 (ort +11,6 / -7,7) · ort 8g · 🔒 tavanda alınamayan 43 · tabanda satılamayan gün 17 · yarılar fark +6,4 / +19,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-32,0 · %10-%90 aralığı -73,9 / +0,3 · gerçek, rastgelelerin %95'ini geçti
+  K=5 IZ8                    toplam %+92,5 · BIST100'e fark +83,9 · en büyük düşüş %-41,6 · Sharpe +1,33 · yatırımda %100 · işlem 145 · kazanan %42 (ort +20,5 / -9,1) · ort 15g · 🔒 tavanda alınamayan 21 · tabanda satılamayan gün 46 · yarılar fark +102,7 / -7,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %+13,8 · %10-%90 aralığı -23,1 / +90,7 · gerçek, rastgelelerin %90'ini geçti
+  K=5 IZ12                   toplam %+68,3 · BIST100'e fark +59,8 · en büyük düşüş %-50,0 · Sharpe +1,09 · yatırımda %100 · işlem 94 · kazanan %34 (ort +32,4 / -11,1) · ort 23g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 48 · yarılar fark +90,5 / -13,8
+  K=5 H8S5                   toplam %+11,8 · BIST100'e fark +3,3 · en büyük düşüş %-31,5 · Sharpe +0,37 · yatırımda %100 · işlem 513 · kazanan %43 (ort +7,7 / -5,5) · ort 4g · 🔒 tavanda alınamayan 70 · tabanda satılamayan gün 8 · yarılar fark +0,8 / +2,8
+  K=10 T5                    toplam %-2,8 · BIST100'e fark -11,3 · en büyük düşüş %-40,1 · Sharpe +0,05 · yatırımda %100 · işlem 827 · kazanan %48 (ort +7,0 / -6,3) · ort 5g · 🔒 tavanda alınamayan 91 · tabanda satılamayan gün 50 · yarılar fark +4,4 / -13,3
+  K=10 T10                   toplam %-2,5 · BIST100'e fark -11,1 · en büyük düşüş %-32,7 · Sharpe +0,07 · yatırımda %100 · işlem 444 · kazanan %45 (ort +10,8 / -8,6) · ort 10g · 🔒 tavanda alınamayan 57 · tabanda satılamayan gün 13 · yarılar fark -23,0 / +13,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-22,4 · %10-%90 aralığı -42,1 / +18,3 · gerçek, rastgelelerin %80'ini geçti
+  K=10 T20                   toplam %+8,0 · BIST100'e fark -0,6 · en büyük düşüş %-36,0 · Sharpe +0,29 · yatırımda %100 · işlem 221 · kazanan %46 (ort +16,2 / -12,2) · ort 20g · 🔒 tavanda alınamayan 28 · tabanda satılamayan gün 24 · yarılar fark -8,8 / +8,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %+3,0 · %10-%90 aralığı -33,7 / +21,0 · gerçek, rastgelelerin %75'ini geçti
+  K=10 S5                    toplam %-20,9 · BIST100'e fark -29,4 · en büyük düşüş %-43,8 · Sharpe -0,39 · yatırımda %100 · işlem 474 · kazanan %23 (ort +18,9 / -6,1) · ort 9g · 🔒 tavanda alınamayan 51 · tabanda satılamayan gün 60 · yarılar fark -17,2 / -13,6
+  K=10 S8                    toplam %-7,5 · BIST100'e fark -16,0 · en büyük düşüş %-43,0 · Sharpe -0,05 · yatırımda %100 · işlem 333 · kazanan %35 (ort +17,0 / -8,9) · ort 13g · 🔒 tavanda alınamayan 40 · tabanda satılamayan gün 60 · yarılar fark -5,1 / -10,5
+  K=10 ATR1                  toplam %+2,0 · BIST100'e fark -6,5 · en büyük düşüş %-43,6 · Sharpe +0,17 · yatırımda %100 · işlem 472 · kazanan %24 (ort +19,6 / -6,0) · ort 9g · 🔒 tavanda alınamayan 63 · tabanda satılamayan gün 61 · yarılar fark +11,8 / -14,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-26,3 · %10-%90 aralığı -50,3 / -3,8 · gerçek, rastgelelerin %90'ini geçti
+  K=10 ATR1.5                toplam %+22,6 · BIST100'e fark +14,1 · en büyük düşüş %-40,8 · Sharpe +0,57 · yatırımda %100 · işlem 376 · kazanan %34 (ort +17,9 / -7,8) · ort 12g · 🔒 tavanda alınamayan 48 · tabanda satılamayan gün 24 · yarılar fark +20,8 / -3,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-24,3 · %10-%90 aralığı -41,7 / -1,2 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR2                  toplam %+6,4 · BIST100'e fark -2,1 · en büyük düşüş %-34,3 · Sharpe +0,26 · yatırımda %100 · işlem 315 · kazanan %39 (ort +16,4 / -9,7) · ort 14g · 🔒 tavanda alınamayan 38 · tabanda satılamayan gün 25 · yarılar fark +16,4 / -13,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-18,5 · %10-%90 aralığı -36,3 / +12,4 · gerçek, rastgelelerin %85'ini geçti
+  K=10 ATR3                  toplam %+6,8 · BIST100'e fark -1,8 · en büyük düşüş %-48,4 · Sharpe +0,27 · yatırımda %100 · işlem 263 · kazanan %46 (ort +16,8 / -12,6) · ort 17g · 🔒 tavanda alınamayan 33 · tabanda satılamayan gün 78 · yarılar fark +31,0 / -22,0
+  K=10 ATR2-T10              toplam %-8,4 · BIST100'e fark -16,9 · en büyük düşüş %-46,9 · Sharpe -0,09 · yatırımda %100 · işlem 518 · kazanan %43 (ort +11,1 / -8,2) · ort 8g · 🔒 tavanda alınamayan 65 · tabanda satılamayan gün 63 · yarılar fark +4,5 / -18,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-27,5 · %10-%90 aralığı -51,9 / -5,1 · gerçek, rastgelelerin %85'ini geçti
+  K=10 IZ8                   toplam %+30,6 · BIST100'e fark +22,1 · en büyük düşüş %-46,4 · Sharpe +0,72 · yatırımda %100 · işlem 296 · kazanan %38 (ort +17,9 / -8,5) · ort 14g · 🔒 tavanda alınamayan 32 · tabanda satılamayan gün 108 · yarılar fark +46,3 / -15,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %+7,6 · %10-%90 aralığı -21,8 / +65,8 · gerçek, rastgelelerin %75'ini geçti
+  K=10 IZ12                  toplam %+102,6 · BIST100'e fark +94,1 · en büyük düşüş %-42,1 · Sharpe +1,66 · yatırımda %100 · işlem 172 · kazanan %38 (ort +30,4 / -10,6) · ort 25g · 🔒 tavanda alınamayan 28 · tabanda satılamayan gün 60 · yarılar fark +109,8 / -4,9
+  K=10 H8S5                  toplam %+26,3 · BIST100'e fark +17,8 · en büyük düşüş %-20,0 · Sharpe +0,74 · yatırımda %100 · işlem 918 · kazanan %44 (ort +7,7 / -5,5) · ort 4g · 🔒 tavanda alınamayan 113 · tabanda satılamayan gün 17 · yarılar fark +1,6 / +14,0
 
-━━━ 💪 güçlü kırılım, ⚡ yok (sinyal 765, günde ort. 2.4, 2025-01-23'den) ━━━
-  K=5 T5                     toplam %+46,2 · BIST100'e fark +37,6 · en büyük düşüş %-21,0 · Sharpe +1,02 · yatırımda %98 · işlem 343 · kazanan %50 (ort +6,6 / -5,1) · ort 5g · yarılar fark +3,4 / +28,8
-  K=5 T10                    toplam %+56,8 · BIST100'e fark +48,2 · en büyük düşüş %-26,6 · Sharpe +1,08 · yatırımda %99 · işlem 201 · kazanan %45 (ort +10,2 / -5,9) · ort 10g · yarılar fark +29,8 / +14,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+27,6 · %10-%90 aralığı -32,9 / +77,5 · gerçek, rastgelelerin %80'ini geçti
-  K=5 T20                    toplam %+55,3 · BIST100'e fark +46,8 · en büyük düşüş %-35,2 · Sharpe +0,97 · yatırımda %100 · işlem 106 · kazanan %58 (ort +13,4 / -11,5) · ort 20g · yarılar fark +27,2 / +13,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+7,2 · %10-%90 aralığı -27,2 / +72,2 · gerçek, rastgelelerin %85'ini geçti
-  K=5 S5                     toplam %+179,9 · BIST100'e fark +171,4 · en büyük düşüş %-25,5 · Sharpe +2,29 · yatırımda %100 · işlem 181 · kazanan %34 (ort +21,0 / -5,3) · ort 11g · yarılar fark +106,3 / +30,0
-  K=5 S8                     toplam %+149,8 · BIST100'e fark +141,3 · en büyük düşüş %-20,0 · Sharpe +1,89 · yatırımda %100 · işlem 141 · kazanan %47 (ort +16,3 / -7,1) · ort 15g · yarılar fark +80,2 / +30,8
-  K=5 ATR1                   toplam %+104,2 · BIST100'e fark +95,7 · en büyük düşüş %-24,3 · Sharpe +1,63 · yatırımda %100 · işlem 210 · kazanan %27 (ort +19,0 / -4,2) · ort 9g · yarılar fark +72,9 / +11,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %+36,6 · %10-%90 aralığı -16,2 / +106,9 · gerçek, rastgelelerin %85'ini geçti
-  K=5 ATR1.5                 toplam %+96,9 · BIST100'e fark +88,4 · en büyük düşüş %-31,4 · Sharpe +1,52 · yatırımda %100 · işlem 177 · kazanan %35 (ort +17,5 / -5,8) · ort 12g · yarılar fark +72,6 / +6,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %+29,9 · %10-%90 aralığı -3,0 / +148,0 · gerçek, rastgelelerin %75'ini geçti
-  K=5 ATR2                   toplam %+58,3 · BIST100'e fark +49,8 · en büyük düşüş %-31,4 · Sharpe +1,05 · yatırımda %100 · işlem 155 · kazanan %38 (ort +15,7 / -6,4) · ort 14g · yarılar fark +38,8 / +6,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %+44,1 · %10-%90 aralığı -0,5 / +97,7 · gerçek, rastgelelerin %60'ini geçti
-  K=5 ATR3                   toplam %+63,3 · BIST100'e fark +54,8 · en büyük düşüş %-25,7 · Sharpe +1,11 · yatırımda %100 · işlem 127 · kazanan %48 (ort +14,0 / -8,3) · ort 17g · yarılar fark +22,6 / +23,4
-  K=5 ATR2-T10               toplam %+36,1 · BIST100'e fark +27,6 · en büyük düşüş %-30,5 · Sharpe +0,80 · yatırımda %99 · işlem 232 · kazanan %41 (ort +10,6 / -5,9) · ort 8g · yarılar fark +14,2 / +11,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+24,4 · %10-%90 aralığı -18,4 / +103,1 · gerçek, rastgelelerin %55'ini geçti
-  K=5 IZ8                    toplam %+177,9 · BIST100'e fark +169,4 · en büyük düşüş %-19,2 · Sharpe +2,25 · yatırımda %100 · işlem 108 · kazanan %46 (ort +20,3 / -7,0) · ort 19g · yarılar fark +84,5 / +44,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+111,1 · %10-%90 aralığı +40,8 / +228,6 · gerçek, rastgelelerin %70'ini geçti
-  K=5 IZ12                   toplam %+103,0 · BIST100'e fark +94,4 · en büyük düşüş %-26,4 · Sharpe +1,50 · yatırımda %100 · işlem 74 · kazanan %41 (ort +27,7 / -8,8) · ort 29g · yarılar fark +18,0 / +57,8
-  K=5 H8S5                   toplam %+32,5 · BIST100'e fark +24,0 · en büyük düşüş %-17,9 · Sharpe +0,88 · yatırımda %98 · işlem 302 · kazanan %45 (ort +7,7 / -5,2) · ort 6g · yarılar fark -6,7 / +27,8
-  K=10 T5                    toplam %+47,8 · BIST100'e fark +39,3 · en büyük düşüş %-10,9 · Sharpe +1,49 · yatırımda %98 · işlem 492 · kazanan %51 (ort +6,4 / -4,9) · ort 5g · yarılar fark +1,4 / +32,7
-  K=10 T10                   toplam %+74,2 · BIST100'e fark +65,7 · en büyük düşüş %-17,1 · Sharpe +1,59 · yatırımda %100 · işlem 345 · kazanan %48 (ort +10,6 / -6,4) · ort 10g · yarılar fark +36,0 / +20,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+15,2 · %10-%90 aralığı -21,3 / +41,7 · gerçek, rastgelelerin %100'ini geçti
-  K=10 T20                   toplam %+75,8 · BIST100'e fark +67,3 · en büyük düşüş %-26,2 · Sharpe +1,50 · yatırımda %100 · işlem 204 · kazanan %55 (ort +14,1 / -9,6) · ort 20g · yarılar fark +47,5 / +12,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %+11,6 · %10-%90 aralığı -19,9 / +45,5 · gerçek, rastgelelerin %100'ini geçti
-  K=10 S5                    toplam %+89,0 · BIST100'e fark +80,5 · en büyük düşüş %-20,9 · Sharpe +1,84 · yatırımda %99 · işlem 318 · kazanan %32 (ort +18,2 / -5,3) · ort 11g · yarılar fark +44,7 / +22,6
-  K=10 S8                    toplam %+68,0 · BIST100'e fark +59,5 · en büyük düşüş %-20,4 · Sharpe +1,48 · yatırımda %100 · işlem 251 · kazanan %45 (ort +15,0 / -7,5) · ort 15g · yarılar fark +29,6 / +20,1
-  K=10 ATR1                  toplam %+57,7 · BIST100'e fark +49,2 · en büyük düşüş %-19,6 · Sharpe +1,36 · yatırımda %99 · işlem 366 · kazanan %26 (ort +17,3 / -4,1) · ort 9g · yarılar fark +22,2 / +19,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+53,9 · %10-%90 aralığı +3,8 / +76,6 · gerçek, rastgelelerin %65'ini geçti
-  K=10 ATR1.5                toplam %+79,3 · BIST100'e fark +70,7 · en büyük düşüş %-22,2 · Sharpe +1,63 · yatırımda %100 · işlem 312 · kazanan %35 (ort +17,0 / -5,8) · ort 12g · yarılar fark +39,3 / +19,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+61,0 · %10-%90 aralığı +2,6 / +95,8 · gerçek, rastgelelerin %65'ini geçti
-  K=10 ATR2                  toplam %+84,0 · BIST100'e fark +75,4 · en büyük düşüş %-24,3 · Sharpe +1,69 · yatırımda %100 · işlem 267 · kazanan %42 (ort +16,1 / -7,1) · ort 14g · yarılar fark +43,3 / +20,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+52,2 · %10-%90 aralığı +19,5 / +110,0 · gerçek, rastgelelerin %80'ini geçti
-  K=10 ATR3                  toplam %+74,1 · BIST100'e fark +65,5 · en büyük düşüş %-24,9 · Sharpe +1,51 · yatırımda %100 · işlem 227 · kazanan %49 (ort +14,4 / -8,3) · ort 17g · yarılar fark +52,0 / +8,8
-  K=10 ATR2-T10              toplam %+61,4 · BIST100'e fark +52,8 · en büyük düşüş %-16,5 · Sharpe +1,55 · yatırımda %99 · işlem 374 · kazanan %45 (ort +10,6 / -6,0) · ort 8g · yarılar fark +20,7 / +24,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+37,4 · %10-%90 aralığı -9,5 / +74,3 · gerçek, rastgelelerin %75'ini geçti
-  K=10 IZ8                   toplam %+158,5 · BIST100'e fark +150,0 · en büyük düşüş %-12,3 · Sharpe +2,74 · yatırımda %100 · işlem 204 · kazanan %44 (ort +20,8 / -6,6) · ort 19g · yarılar fark +48,6 / +62,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %+101,0 · %10-%90 aralığı +57,2 / +162,3 · gerçek, rastgelelerin %85'ini geçti
-  K=10 IZ12                  toplam %+72,4 · BIST100'e fark +63,9 · en büyük düşüş %-27,7 · Sharpe +1,44 · yatırımda %100 · işlem 140 · kazanan %39 (ort +26,8 / -9,0) · ort 30g · yarılar fark +44,2 / +12,3
-  K=10 H8S5                  toplam %+34,3 · BIST100'e fark +25,7 · en büyük düşüş %-13,6 · Sharpe +1,24 · yatırımda %98 · işlem 440 · kazanan %46 (ort +7,7 / -5,3) · ort 6g · yarılar fark +4,8 / +17,7
+━━━ 💪 güçlü kırılım, ⚡ yok (sinyal 709, günde ort. 2.3, 2025-01-23'den) ━━━
+  K=5 T5                     toplam %+19,5 · BIST100'e fark +11,0 · en büyük düşüş %-25,0 · Sharpe +0,55 · yatırımda %96 · işlem 325 · kazanan %49 (ort +6,0 / -5,0) · ort 5g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 3 · yarılar fark -10,5 / +19,1
+  K=5 T10                    toplam %+75,7 · BIST100'e fark +67,1 · en büyük düşüş %-35,4 · Sharpe +1,36 · yatırımda %99 · işlem 192 · kazanan %49 (ort +10,5 / -6,6) · ort 10g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 18 · yarılar fark +55,1 / +6,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-6,9 · %10-%90 aralığı -44,1 / +33,5 · gerçek, rastgelelerin %100'ini geçti
+  K=5 T20                    toplam %+42,7 · BIST100'e fark +34,2 · en büyük düşüş %-39,9 · Sharpe +0,84 · yatırımda %100 · işlem 105 · kazanan %58 (ort +13,1 / -11,8) · ort 20g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 9 · yarılar fark +17,8 / +11,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %+5,4 · %10-%90 aralığı -22,2 / +32,5 · gerçek, rastgelelerin %90'ini geçti
+  K=5 S5                     toplam %+146,3 · BIST100'e fark +137,7 · en büyük düşüş %-33,0 · Sharpe +2,05 · yatırımda %100 · işlem 174 · kazanan %34 (ort +20,7 / -5,6) · ort 11g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 6 · yarılar fark +86,0 / +26,4
+  K=5 S8                     toplam %+70,5 · BIST100'e fark +61,9 · en büyük düşüş %-31,2 · Sharpe +1,21 · yatırımda %100 · işlem 142 · kazanan %45 (ort +14,3 / -7,5) · ort 15g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 6 · yarılar fark +43,2 / +10,9
+  K=5 ATR1                   toplam %+70,3 · BIST100'e fark +61,7 · en büyük düşüş %-33,8 · Sharpe +1,29 · yatırımda %99 · işlem 209 · kazanan %26 (ort +18,5 / -4,3) · ort 9g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 4 · yarılar fark +41,8 / +11,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-27,1 · %10-%90 aralığı -50,4 / +66,4 · gerçek, rastgelelerin %90'ini geçti
+  K=5 ATR1.5                 toplam %+49,6 · BIST100'e fark +41,0 · en büyük düşüş %-39,1 · Sharpe +0,98 · yatırımda %100 · işlem 172 · kazanan %34 (ort +16,0 / -5,9) · ort 12g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 4 · yarılar fark +34,2 / +2,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-15,9 · %10-%90 aralığı -42,0 / +28,2 · gerçek, rastgelelerin %90'ini geçti
+  K=5 ATR2                   toplam %+34,8 · BIST100'e fark +26,3 · en büyük düşüş %-39,5 · Sharpe +0,74 · yatırımda %100 · işlem 153 · kazanan %38 (ort +15,4 / -7,0) · ort 13g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 5 · yarılar fark +24,9 / +1,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-15,6 · %10-%90 aralığı -31,2 / +51,7 · gerçek, rastgelelerin %80'ini geçti
+  K=5 ATR3                   toplam %+15,6 · BIST100'e fark +7,1 · en büyük düşüş %-40,6 · Sharpe +0,43 · yatırımda %100 · işlem 127 · kazanan %50 (ort +12,8 / -10,3) · ort 17g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 26 · yarılar fark +13,4 / -5,5
+  K=5 ATR2-T10               toplam %+83,4 · BIST100'e fark +74,8 · en büyük düşüş %-33,7 · Sharpe +1,49 · yatırımda %98 · işlem 223 · kazanan %43 (ort +11,7 / -6,1) · ort 8g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 7 · yarılar fark +48,9 / +15,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-23,9 · %10-%90 aralığı -54,8 / +23,3 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ8                    toplam %+40,9 · BIST100'e fark +32,4 · en büyük düşüş %-43,3 · Sharpe +0,85 · yatırımda %100 · işlem 108 · kazanan %39 (ort +18,6 / -8,5) · ort 19g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 34 · yarılar fark +62,9 / -16,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %+2,9 · %10-%90 aralığı -49,5 / +36,6 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ12                   toplam %+59,0 · BIST100'e fark +50,5 · en büyük düşüş %-41,5 · Sharpe +1,05 · yatırımda %100 · işlem 72 · kazanan %39 (ort +28,8 / -11,2) · ort 29g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 26 · yarılar fark +48,9 / -0,1
+  K=5 H8S5                   toplam %+27,6 · BIST100'e fark +19,1 · en büyük düşüş %-18,9 · Sharpe +0,80 · yatırımda %97 · işlem 273 · kazanan %45 (ort +7,7 / -5,4) · ort 6g · 🔒 tavanda alınamayan 21 · tabanda satılamayan gün 5 · yarılar fark -4,6 / +20,9
+  K=10 T5                    toplam %+24,4 · BIST100'e fark +15,9 · en büyük düşüş %-12,5 · Sharpe +0,91 · yatırımda %97 · işlem 455 · kazanan %51 (ort +5,9 / -4,9) · ort 5g · 🔒 tavanda alınamayan 20 · tabanda satılamayan gün 3 · yarılar fark -12,7 / +27,1
+  K=10 T10                   toplam %+73,9 · BIST100'e fark +65,3 · en büyük düşüş %-22,8 · Sharpe +1,64 · yatırımda %99 · işlem 324 · kazanan %51 (ort +10,5 / -7,0) · ort 10g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 19 · yarılar fark +37,6 / +18,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-6,8 · %10-%90 aralığı -27,6 / +13,0 · gerçek, rastgelelerin %100'ini geçti
+  K=10 T20                   toplam %+42,9 · BIST100'e fark +34,4 · en büyük düşüş %-33,1 · Sharpe +1,01 · yatırımda %100 · işlem 196 · kazanan %55 (ort +13,2 / -10,5) · ort 20g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 10 · yarılar fark +34,6 / +0,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %+0,5 · %10-%90 aralığı -25,7 / +36,4 · gerçek, rastgelelerin %95'ini geçti
+  K=10 S5                    toplam %+67,7 · BIST100'e fark +59,2 · en büyük düşüş %-22,1 · Sharpe +1,56 · yatırımda %99 · işlem 295 · kazanan %34 (ort +16,8 / -5,6) · ort 11g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 8 · yarılar fark +30,8 / +19,8
+  K=10 S8                    toplam %+52,5 · BIST100'e fark +43,9 · en büyük düşüş %-22,2 · Sharpe +1,28 · yatırımda %100 · işlem 237 · kazanan %46 (ort +14,2 / -7,7) · ort 15g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 9 · yarılar fark +21,6 / +15,2
+  K=10 ATR1                  toplam %+44,3 · BIST100'e fark +35,8 · en büyük düşüş %-21,7 · Sharpe +1,17 · yatırımda %99 · işlem 343 · kazanan %27 (ort +16,0 / -4,2) · ort 9g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 7 · yarılar fark +14,8 / +15,4
+      🎲 rastgele güçlü hisse (20 kez): medyan %-3,4 · %10-%90 aralığı -35,4 / +31,0 · gerçek, rastgelelerin %95'ini geçti
+  K=10 ATR1.5                toplam %+64,5 · BIST100'e fark +56,0 · en büyük düşüş %-23,6 · Sharpe +1,46 · yatırımda %100 · işlem 297 · kazanan %34 (ort +16,8 / -5,9) · ort 12g · 🔒 tavanda alınamayan 17 · tabanda satılamayan gün 8 · yarılar fark +27,6 / +19,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %+2,0 · %10-%90 aralığı -23,2 / +31,8 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR2                  toplam %+55,5 · BIST100'e fark +46,9 · en büyük düşüş %-25,8 · Sharpe +1,30 · yatırımda %100 · işlem 258 · kazanan %41 (ort +15,5 / -7,3) · ort 14g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 8 · yarılar fark +29,8 / +11,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-0,3 · %10-%90 aralığı -21,8 / +23,5 · gerçek, rastgelelerin %95'ini geçti
+  K=10 ATR3                  toplam %+57,0 · BIST100'e fark +48,4 · en büyük düşüş %-34,0 · Sharpe +1,30 · yatırımda %100 · işlem 221 · kazanan %50 (ort +14,4 / -9,5) · ort 17g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 25 · yarılar fark +48,7 / -0,5
+  K=10 ATR2-T10              toplam %+57,3 · BIST100'e fark +48,8 · en büyük düşüş %-21,1 · Sharpe +1,51 · yatırımda %99 · işlem 354 · kazanan %46 (ort +10,6 / -6,3) · ort 8g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 9 · yarılar fark +18,6 / +22,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-9,4 · %10-%90 aralığı -28,1 / +12,9 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ8                   toplam %+74,1 · BIST100'e fark +65,5 · en büyük düşüş %-26,1 · Sharpe +1,60 · yatırımda %100 · işlem 192 · kazanan %42 (ort +18,9 / -7,7) · ort 19g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 43 · yarılar fark +48,0 / +10,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %+20,5 · %10-%90 aralığı -14,2 / +44,9 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+35,3 · BIST100'e fark +26,8 · en büyük düşüş %-36,3 · Sharpe +0,87 · yatırımda %100 · işlem 130 · kazanan %39 (ort +25,1 / -10,3) · ort 31g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 34 · yarılar fark +36,1 / -6,4
+  K=10 H8S5                  toplam %+27,0 · BIST100'e fark +18,5 · en büyük düşüş %-13,4 · Sharpe +1,04 · yatırımda %97 · işlem 401 · kazanan %46 (ort +7,7 / -5,3) · ort 6g · 🔒 tavanda alınamayan 25 · tabanda satılamayan gün 4 · yarılar fark +1,8 / +14,3
 
-━━━ 💪 güçlü kırılım, ⚡/⚠️ yok (sinyal 733, günde ort. 2.4, 2025-01-23'den) ━━━
-  K=5 T5                     toplam %+26,5 · BIST100'e fark +17,9 · en büyük düşüş %-20,1 · Sharpe +0,68 · yatırımda %97 · işlem 334 · kazanan %48 (ort +6,6 / -5,1) · ort 5g · yarılar fark -6,1 / +21,6
-  K=5 T10                    toplam %+34,7 · BIST100'e fark +26,2 · en büyük düşüş %-27,3 · Sharpe +0,78 · yatırımda %98 · işlem 195 · kazanan %45 (ort +9,3 / -5,9) · ort 10g · yarılar fark +15,2 / +9,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+21,0 · %10-%90 aralığı -13,6 / +82,1 · gerçek, rastgelelerin %60'ini geçti
-  K=5 T20                    toplam %+67,1 · BIST100'e fark +58,5 · en büyük düşüş %-32,9 · Sharpe +1,14 · yatırımda %100 · işlem 104 · kazanan %57 (ort +14,7 / -11,0) · ort 20g · yarılar fark +52,2 / +3,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-2,7 · %10-%90 aralığı -37,8 / +80,4 · gerçek, rastgelelerin %85'ini geçti
-  K=5 S5                     toplam %+161,6 · BIST100'e fark +153,0 · en büyük düşüş %-24,8 · Sharpe +2,20 · yatırımda %100 · işlem 176 · kazanan %34 (ort +20,6 / -5,3) · ort 11g · yarılar fark +100,3 / +25,0
-  K=5 S8                     toplam %+88,8 · BIST100'e fark +80,3 · en büyük düşüş %-22,1 · Sharpe +1,44 · yatırımda %100 · işlem 139 · kazanan %43 (ort +15,8 / -7,1) · ort 15g · yarılar fark +68,6 / +5,8
-  K=5 ATR1                   toplam %+74,4 · BIST100'e fark +65,8 · en büyük düşüş %-27,4 · Sharpe +1,33 · yatırımda %99 · işlem 210 · kazanan %25 (ort +18,7 / -4,1) · ort 9g · yarılar fark +60,9 / +1,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %+34,1 · %10-%90 aralığı -13,0 / +104,3 · gerçek, rastgelelerin %75'ini geçti
-  K=5 ATR1.5                 toplam %+88,8 · BIST100'e fark +80,3 · en büyük düşüş %-31,2 · Sharpe +1,43 · yatırımda %100 · işlem 176 · kazanan %34 (ort +17,9 / -5,7) · ort 12g · yarılar fark +63,2 / +7,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %+39,0 · %10-%90 aralığı -16,1 / +151,4 · gerçek, rastgelelerin %75'ini geçti
-  K=5 ATR2                   toplam %+32,4 · BIST100'e fark +23,9 · en büyük düşüş %-32,9 · Sharpe +0,73 · yatırımda %100 · işlem 154 · kazanan %36 (ort +15,0 / -6,5) · ort 13g · yarılar fark +25,1 / -1,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+29,5 · %10-%90 aralığı -0,4 / +77,8 · gerçek, rastgelelerin %55'ini geçti
-  K=5 ATR3                   toplam %+77,1 · BIST100'e fark +68,6 · en büyük düşüş %-27,2 · Sharpe +1,28 · yatırımda %100 · işlem 125 · kazanan %46 (ort +15,8 / -7,9) · ort 17g · yarılar fark +47,6 / +12,5
-  K=5 ATR2-T10               toplam %+17,3 · BIST100'e fark +8,7 · en büyük düşüş %-29,9 · Sharpe +0,49 · yatırımda %100 · işlem 228 · kazanan %42 (ort +9,3 / -5,9) · ort 8g · yarılar fark +2,9 / +5,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+42,3 · %10-%90 aralığı -12,1 / +92,0 · gerçek, rastgelelerin %35'ini geçti
-  K=5 IZ8                    toplam %+97,8 · BIST100'e fark +89,3 · en büyük düşüş %-22,0 · Sharpe +1,59 · yatırımda %100 · işlem 110 · kazanan %41 (ort +19,3 / -7,0) · ort 19g · yarılar fark +64,8 / +14,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+105,6 · %10-%90 aralığı +22,6 / +167,8 · gerçek, rastgelelerin %40'ini geçti
-  K=5 IZ12                   toplam %+85,5 · BIST100'e fark +76,9 · en büyük düşüş %-28,5 · Sharpe +1,34 · yatırımda %100 · işlem 72 · kazanan %36 (ort +32,8 / -9,4) · ort 30g · yarılar fark +24,3 / +38,7
-  K=5 H8S5                   toplam %+21,8 · BIST100'e fark +13,3 · en büyük düşüş %-20,1 · Sharpe +0,65 · yatırımda %94 · işlem 292 · kazanan %44 (ort +7,7 / -5,3) · ort 6g · yarılar fark -7,9 / +19,1
-  K=10 T5                    toplam %+35,3 · BIST100'e fark +26,7 · en büyük düşüş %-11,4 · Sharpe +1,20 · yatırımda %97 · işlem 474 · kazanan %50 (ort +6,4 / -4,9) · ort 5g · yarılar fark -4,8 / +28,5
-  K=10 T10                   toplam %+55,7 · BIST100'e fark +47,1 · en büyük düşüş %-16,8 · Sharpe +1,32 · yatırımda %99 · işlem 332 · kazanan %47 (ort +10,3 / -6,3) · ort 10g · yarılar fark +25,6 / +15,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %+8,0 · %10-%90 aralığı -9,8 / +43,4 · gerçek, rastgelelerin %95'ini geçti
-  K=10 T20                   toplam %+56,8 · BIST100'e fark +48,2 · en büyük düşüş %-31,3 · Sharpe +1,26 · yatırımda %100 · işlem 197 · kazanan %52 (ort +14,1 / -9,3) · ort 20g · yarılar fark +51,7 / -1,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+12,8 · %10-%90 aralığı -25,4 / +49,5 · gerçek, rastgelelerin %95'ini geçti
-  K=10 S5                    toplam %+77,9 · BIST100'e fark +69,4 · en büyük düşüş %-20,0 · Sharpe +1,68 · yatırımda %99 · işlem 309 · kazanan %32 (ort +17,8 / -5,3) · ort 11g · yarılar fark +40,2 / +18,9
-  K=10 S8                    toplam %+66,3 · BIST100'e fark +57,7 · en büyük düşüş %-20,6 · Sharpe +1,46 · yatırımda %100 · işlem 244 · kazanan %44 (ort +15,2 / -7,4) · ort 15g · yarılar fark +37,5 / +12,8
-  K=10 ATR1                  toplam %+52,7 · BIST100'e fark +44,2 · en büyük düşüş %-19,9 · Sharpe +1,31 · yatırımda %99 · işlem 358 · kazanan %25 (ort +17,4 / -4,1) · ort 9g · yarılar fark +24,5 / +13,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+30,5 · %10-%90 aralığı +4,5 / +81,0 · gerçek, rastgelelerin %60'ini geçti
-  K=10 ATR1.5                toplam %+69,9 · BIST100'e fark +61,4 · en büyük düşüş %-19,7 · Sharpe +1,54 · yatırımda %100 · işlem 299 · kazanan %34 (ort +17,0 / -5,7) · ort 12g · yarılar fark +35,1 / +16,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+32,7 · %10-%90 aralığı +10,9 / +91,0 · gerçek, rastgelelerin %80'ini geçti
-  K=10 ATR2                  toplam %+83,0 · BIST100'e fark +74,4 · en büyük düşüş %-22,6 · Sharpe +1,73 · yatırımda %100 · işlem 261 · kazanan %41 (ort +16,4 / -7,0) · ort 14g · yarılar fark +52,2 / +13,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+27,4 · %10-%90 aralığı -2,8 / +72,3 · gerçek, rastgelelerin %90'ini geçti
-  K=10 ATR3                  toplam %+71,4 · BIST100'e fark +62,8 · en büyük düşüş %-25,3 · Sharpe +1,52 · yatırımda %100 · işlem 221 · kazanan %49 (ort +14,1 / -8,0) · ort 17g · yarılar fark +53,6 / +6,2
-  K=10 ATR2-T10              toplam %+38,1 · BIST100'e fark +29,5 · en büyük düşüş %-15,9 · Sharpe +1,11 · yatırımda %99 · işlem 362 · kazanan %43 (ort +10,3 / -6,0) · ort 8g · yarılar fark +5,2 / +20,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+21,1 · %10-%90 aralığı -5,3 / +63,5 · gerçek, rastgelelerin %70'ini geçti
-  K=10 IZ8                   toplam %+130,4 · BIST100'e fark +121,9 · en büyük düşüş %-13,1 · Sharpe +2,43 · yatırımda %100 · işlem 202 · kazanan %44 (ort +19,4 / -6,6) · ort 19g · yarılar fark +34,2 / +59,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+82,8 · %10-%90 aralığı +40,0 / +145,2 · gerçek, rastgelelerin %80'ini geçti
-  K=10 IZ12                  toplam %+63,8 · BIST100'e fark +55,3 · en büyük düşüş %-26,9 · Sharpe +1,33 · yatırımda %100 · işlem 137 · kazanan %39 (ort +27,1 / -9,3) · ort 30g · yarılar fark +37,2 / +11,7
-  K=10 H8S5                  toplam %+31,8 · BIST100'e fark +23,3 · en büyük düşüş %-13,8 · Sharpe +1,19 · yatırımda %94 · işlem 423 · kazanan %46 (ort +7,7 / -5,3) · ort 6g · yarılar fark +6,0 / +14,4
+━━━ 💪 güçlü kırılım, ⚡/⚠️ yok (sinyal 675, günde ort. 2.3, 2025-01-23'den) ━━━
+  K=5 T5                     toplam %+7,7 · BIST100'e fark -0,8 · en büyük düşüş %-27,8 · Sharpe +0,30 · yatırımda %94 · işlem 312 · kazanan %48 (ort +6,0 / -4,9) · ort 5g · 🔒 tavanda alınamayan 19 · tabanda satılamayan gün 2 · yarılar fark -17,2 / +14,9
+  K=5 T10                    toplam %+25,9 · BIST100'e fark +17,4 · en büyük düşüş %-35,9 · Sharpe +0,64 · yatırımda %98 · işlem 188 · kazanan %46 (ort +9,9 / -6,7) · ort 10g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 18 · yarılar fark +14,2 / +1,4
+      🎲 rastgele güçlü hisse (20 kez): medyan %-13,2 · %10-%90 aralığı -46,3 / +53,2 · gerçek, rastgelelerin %80'ini geçti
+  K=5 T20                    toplam %+34,6 · BIST100'e fark +26,0 · en büyük düşüş %-39,9 · Sharpe +0,75 · yatırımda %100 · işlem 102 · kazanan %55 (ort +14,8 / -11,9) · ort 20g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 10 · yarılar fark +26,6 / -0,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-10,4 · %10-%90 aralığı -60,9 / +60,6 · gerçek, rastgelelerin %80'ini geçti
+  K=5 S5                     toplam %+111,2 · BIST100'e fark +102,7 · en büyük düşüş %-31,4 · Sharpe +1,78 · yatırımda %100 · işlem 169 · kazanan %33 (ort +20,3 / -5,6) · ort 11g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 6 · yarılar fark +73,1 / +16,3
+  K=5 S8                     toplam %+27,0 · BIST100'e fark +18,5 · en büyük düşüş %-31,1 · Sharpe +0,65 · yatırımda %99 · işlem 138 · kazanan %41 (ort +13,8 / -7,3) · ort 15g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 5 · yarılar fark +33,3 / -11,1
+  K=5 ATR1                   toplam %+46,7 · BIST100'e fark +38,2 · en büyük düşüş %-34,3 · Sharpe +0,99 · yatırımda %99 · işlem 210 · kazanan %24 (ort +18,0 / -4,1) · ort 9g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 3 · yarılar fark +38,4 / -1,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-29,7 · %10-%90 aralığı -61,3 / +23,7 · gerçek, rastgelelerin %90'ini geçti
+  K=5 ATR1.5                 toplam %+58,6 · BIST100'e fark +50,1 · en büyük düşüş %-40,1 · Sharpe +1,13 · yatırımda %100 · işlem 168 · kazanan %33 (ort +16,6 / -5,7) · ort 12g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 3 · yarılar fark +50,0 / -1,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-27,1 · %10-%90 aralığı -61,8 / +43,4 · gerçek, rastgelelerin %95'ini geçti
+  K=5 ATR2                   toplam %+8,6 · BIST100'e fark +0,1 · en büyük düşüş %-37,9 · Sharpe +0,31 · yatırımda %99 · işlem 146 · kazanan %36 (ort +14,1 / -6,8) · ort 13g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 4 · yarılar fark +12,1 / -9,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-22,3 · %10-%90 aralığı -60,5 / +27,1 · gerçek, rastgelelerin %70'ini geçti
+  K=5 ATR3                   toplam %+5,6 · BIST100'e fark -2,9 · en büyük düşüş %-40,7 · Sharpe +0,25 · yatırımda %100 · işlem 125 · kazanan %44 (ort +13,9 / -9,5) · ort 16g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 25 · yarılar fark +2,5 / -6,1
+  K=5 ATR2-T10               toplam %+38,9 · BIST100'e fark +30,4 · en büyük düşüş %-29,6 · Sharpe +0,90 · yatırımda %98 · işlem 218 · kazanan %44 (ort +10,0 / -6,1) · ort 8g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 6 · yarılar fark +20,9 / +6,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-18,4 · %10-%90 aralığı -57,4 / +26,3 · gerçek, rastgelelerin %95'ini geçti
+  K=5 IZ8                    toplam %+36,2 · BIST100'e fark +27,7 · en büyük düşüş %-42,1 · Sharpe +0,79 · yatırımda %100 · işlem 105 · kazanan %37 (ort +19,5 / -8,4) · ort 19g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 31 · yarılar fark +60,1 / -18,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %+3,3 · %10-%90 aralığı -48,4 / +44,2 · gerçek, rastgelelerin %85'ini geçti
+  K=5 IZ12                   toplam %+60,0 · BIST100'e fark +51,5 · en büyük düşüş %-41,4 · Sharpe +1,07 · yatırımda %100 · işlem 74 · kazanan %36 (ort +32,3 / -11,2) · ort 29g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 23 · yarılar fark +55,2 / -3,2
+  K=5 H8S5                   toplam %+16,7 · BIST100'e fark +8,2 · en büyük düşüş %-18,9 · Sharpe +0,54 · yatırımda %93 · işlem 261 · kazanan %44 (ort +7,7 / -5,4) · ort 6g · 🔒 tavanda alınamayan 21 · tabanda satılamayan gün 5 · yarılar fark -9,2 / +15,6
+  K=10 T5                    toplam %+13,9 · BIST100'e fark +5,4 · en büyük düşüş %-13,9 · Sharpe +0,60 · yatırımda %95 · işlem 432 · kazanan %49 (ort +5,9 / -4,9) · ort 5g · 🔒 tavanda alınamayan 20 · tabanda satılamayan gün 2 · yarılar fark -18,7 / +24,0
+  K=10 T10                   toplam %+48,2 · BIST100'e fark +39,7 · en büyük düşüş %-22,8 · Sharpe +1,23 · yatırımda %99 · işlem 309 · kazanan %49 (ort +10,0 / -6,6) · ort 10g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 18 · yarılar fark +20,5 / +13,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-14,7 · %10-%90 aralığı -34,3 / +26,1 · gerçek, rastgelelerin %95'ini geçti
+  K=10 T20                   toplam %+31,6 · BIST100'e fark +23,1 · en büyük düşüş %-35,0 · Sharpe +0,82 · yatırımda %100 · işlem 188 · kazanan %53 (ort +13,0 / -10,0) · ort 20g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 10 · yarılar fark +33,9 / -7,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-9,1 · %10-%90 aralığı -34,8 / +30,3 · gerçek, rastgelelerin %90'ini geçti
+  K=10 S5                    toplam %+56,7 · BIST100'e fark +48,1 · en büyük düşüş %-21,1 · Sharpe +1,41 · yatırımda %99 · işlem 285 · kazanan %33 (ort +16,9 / -5,5) · ort 11g · 🔒 tavanda alınamayan 16 · tabanda satılamayan gün 7 · yarılar fark +26,5 / +15,5
+  K=10 S8                    toplam %+69,5 · BIST100'e fark +61,0 · en büyük düşüş %-21,7 · Sharpe +1,61 · yatırımda %99 · işlem 230 · kazanan %45 (ort +15,4 / -7,6) · ort 15g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 8 · yarılar fark +41,6 / +11,6
+  K=10 ATR1                  toplam %+47,6 · BIST100'e fark +39,0 · en büyük düşüş %-21,5 · Sharpe +1,26 · yatırımda %98 · işlem 333 · kazanan %26 (ort +17,0 / -4,1) · ort 9g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 7 · yarılar fark +23,3 / +10,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-13,6 · %10-%90 aralığı -48,6 / +31,7 · gerçek, rastgelelerin %95'ini geçti
+  K=10 ATR1.5                toplam %+52,2 · BIST100'e fark +43,7 · en büyük düşüş %-23,3 · Sharpe +1,29 · yatırımda %99 · işlem 286 · kazanan %34 (ort +16,5 / -5,9) · ort 11g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 7 · yarılar fark +23,2 / +14,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-9,2 · %10-%90 aralığı -50,8 / +37,7 · gerçek, rastgelelerin %90'ini geçti
+  K=10 ATR2                  toplam %+54,3 · BIST100'e fark +45,7 · en büyük düşüş %-24,8 · Sharpe +1,32 · yatırımda %99 · işlem 250 · kazanan %40 (ort +15,7 / -7,2) · ort 14g · 🔒 tavanda alınamayan 17 · tabanda satılamayan gün 7 · yarılar fark +34,7 / +7,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %+7,1 · %10-%90 aralığı -41,6 / +38,8 · gerçek, rastgelelerin %95'ini geçti
+  K=10 ATR3                  toplam %+55,5 · BIST100'e fark +46,9 · en büyük düşüş %-31,8 · Sharpe +1,30 · yatırımda %100 · işlem 214 · kazanan %50 (ort +14,5 / -9,3) · ort 17g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 24 · yarılar fark +49,4 / -1,1
+  K=10 ATR2-T10              toplam %+34,9 · BIST100'e fark +26,3 · en büyük düşüş %-19,9 · Sharpe +1,08 · yatırımda %98 · işlem 340 · kazanan %44 (ort +10,2 / -6,2) · ort 8g · 🔒 tavanda alınamayan 20 · tabanda satılamayan gün 8 · yarılar fark +3,6 / +19,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-14,6 · %10-%90 aralığı -42,5 / +17,7 · gerçek, rastgelelerin %90'ini geçti
+  K=10 IZ8                   toplam %+99,1 · BIST100'e fark +90,6 · en büyük düşüş %-25,3 · Sharpe +1,99 · yatırımda %100 · işlem 190 · kazanan %41 (ort +20,9 / -7,7) · ort 19g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 41 · yarılar fark +45,3 / +28,4
+      🎲 rastgele güçlü hisse (20 kez): medyan %+17,2 · %10-%90 aralığı -18,1 / +39,1 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+44,5 · BIST100'e fark +35,9 · en büyük düşüş %-33,1 · Sharpe +1,06 · yatırımda %100 · işlem 129 · kazanan %38 (ort +27,2 / -10,2) · ort 31g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 31 · yarılar fark +34,3 / +0,8
+  K=10 H8S5                  toplam %+17,8 · BIST100'e fark +9,2 · en büyük düşüş %-12,9 · Sharpe +0,75 · yatırımda %93 · işlem 378 · kazanan %45 (ort +7,7 / -5,4) · ort 6g · 🔒 tavanda alınamayan 25 · tabanda satılamayan gün 4 · yarılar fark -4,2 / +12,0
 
 ━━━ destek (tümü) (sinyal 44121, günde ort. 119.6, 2025-06-12'den) ━━━
-  K=5 T5                     toplam %+8,6 · BIST100'e fark -6,7 · en büyük düşüş %-63,9 · Sharpe +0,34 · yatırımda %100 · işlem 365 · kazanan %51 (ort +9,2 / -9,0) · ort 5g · yarılar fark -7,2 / -3,8
-  K=5 T10                    toplam %+65,2 · BIST100'e fark +49,9 · en büyük düşüş %-49,9 · Sharpe +1,14 · yatırımda %100 · işlem 180 · kazanan %57 (ort +15,0 / -15,0) · ort 10g · yarılar fark +9,5 / +30,6
-      🎲 rastgele hisse (20 kez): medyan %-29,5 · %10-%90 aralığı -55,5 / +13,6 · gerçek, rastgelelerin %100'ini geçti
-  K=5 T20                    toplam %+84,2 · BIST100'e fark +68,9 · en büyük düşüş %-55,7 · Sharpe +1,32 · yatırımda %100 · işlem 90 · kazanan %53 (ort +26,5 / -18,6) · ort 20g · yarılar fark +16,6 / +38,0
-      🎲 rastgele hisse (20 kez): medyan %-18,6 · %10-%90 aralığı -43,4 / +23,3 · gerçek, rastgelelerin %100'ini geçti
-  K=5 S5                     toplam %+242,3 · BIST100'e fark +227,0 · en büyük düşüş %-52,9 · Sharpe +2,49 · yatırımda %100 · işlem 254 · kazanan %21 (ort +36,3 / -6,2) · ort 7g · yarılar fark +141,1 / +37,8
-  K=5 S8                     toplam %+99,1 · BIST100'e fark +83,8 · en büyük düşüş %-49,8 · Sharpe +1,47 · yatırımda %100 · işlem 191 · kazanan %29 (ort +29,7 / -8,9) · ort 9g · yarılar fark +13,0 / +45,1
-  K=5 ATR1                   toplam %+93,3 · BIST100'e fark +78,0 · en büyük düşüş %-61,5 · Sharpe +1,38 · yatırımda %100 · işlem 204 · kazanan %27 (ort +31,9 / -8,4) · ort 9g · yarılar fark +57,5 / +12,2
-      🎲 rastgele hisse (20 kez): medyan %-27,4 · %10-%90 aralığı -54,0 / +13,9 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR1.5                 toplam %+83,5 · BIST100'e fark +68,2 · en büyük düşüş %-53,4 · Sharpe +1,34 · yatırımda %100 · işlem 158 · kazanan %36 (ort +28,0 / -11,4) · ort 11g · yarılar fark +84,6 / -5,2
-      🎲 rastgele hisse (20 kez): medyan %-35,3 · %10-%90 aralığı -48,1 / -7,7 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR2                   toplam %+153,7 · BIST100'e fark +138,4 · en büyük düşüş %-57,1 · Sharpe +1,88 · yatırımda %100 · işlem 131 · kazanan %44 (ort +28,0 / -13,4) · ort 14g · yarılar fark +65,6 / +33,9
-      🎲 rastgele hisse (20 kez): medyan %-27,0 · %10-%90 aralığı -34,4 / +28,4 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR3                   toplam %+186,0 · BIST100'e fark +170,7 · en büyük düşüş %-48,0 · Sharpe +2,19 · yatırımda %100 · işlem 109 · kazanan %51 (ort +26,8 / -16,2) · ort 17g · yarılar fark +141,7 / +14,6
-  K=5 ATR2-T10               toplam %+91,4 · BIST100'e fark +76,1 · en büyük düşüş %-54,5 · Sharpe +1,39 · yatırımda %100 · işlem 220 · kazanan %49 (ort +16,2 / -11,8) · ort 8g · yarılar fark +37,9 / +22,8
-      🎲 rastgele hisse (20 kez): medyan %-34,9 · %10-%90 aralığı -46,6 / +0,0 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ8                    toplam %+378,4 · BIST100'e fark +363,0 · en büyük düşüş %-45,0 · Sharpe +3,23 · yatırımda %100 · işlem 173 · kazanan %37 (ort +31,1 / -8,7) · ort 10g · yarılar fark +95,2 / +114,0
-      🎲 rastgele hisse (20 kez): medyan %+2,7 · %10-%90 aralığı -22,3 / +46,4 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+126,2 · BIST100'e fark +110,9 · en büyük düşüş %-54,2 · Sharpe +1,75 · yatırımda %100 · işlem 103 · kazanan %38 (ort +37,8 / -13,4) · ort 17g · yarılar fark +111,6 / +2,9
-  K=5 H8S5                   toplam %-46,7 · BIST100'e fark -62,0 · en büyük düşüş %-68,1 · Sharpe -1,17 · yatırımda %100 · işlem 640 · kazanan %41 (ort +7,8 / -6,0) · ort 3g · yarılar fark -25,8 / -38,6
-  K=10 T5                    toplam %-28,6 · BIST100'e fark -43,9 · en büyük düşüş %-55,3 · Sharpe -0,65 · yatırımda %100 · işlem 730 · kazanan %48 (ort +8,1 / -8,0) · ort 5g · yarılar fark -40,7 / -13,2
-  K=10 T10                   toplam %-1,2 · BIST100'e fark -16,5 · en büyük düşüş %-50,5 · Sharpe +0,12 · yatırımda %100 · işlem 360 · kazanan %51 (ort +13,7 / -13,0) · ort 10g · yarılar fark -12,5 / -6,1
-      🎲 rastgele hisse (20 kez): medyan %-19,3 · %10-%90 aralığı -36,2 / -0,6 · gerçek, rastgelelerin %85'ini geçti
-  K=10 T20                   toplam %+26,0 · BIST100'e fark +10,7 · en büyük düşüş %-55,8 · Sharpe +0,68 · yatırımda %100 · işlem 180 · kazanan %49 (ort +23,8 / -17,1) · ort 20g · yarılar fark +7,3 / +1,9
-      🎲 rastgele hisse (20 kez): medyan %-12,1 · %10-%90 aralığı -30,9 / +20,5 · gerçek, rastgelelerin %90'ini geçti
-  K=10 S5                    toplam %+136,3 · BIST100'e fark +121,0 · en büyük düşüş %-45,9 · Sharpe +2,22 · yatırımda %100 · işlem 468 · kazanan %21 (ort +32,5 / -6,1) · ort 8g · yarılar fark +61,8 / +32,3
-  K=10 S8                    toplam %+57,3 · BIST100'e fark +42,0 · en büyük düşüş %-47,0 · Sharpe +1,23 · yatırımda %100 · işlem 364 · kazanan %28 (ort +28,2 / -8,7) · ort 10g · yarılar fark -3,4 / +30,6
-  K=10 ATR1                  toplam %+51,0 · BIST100'e fark +35,7 · en büyük düşüş %-50,4 · Sharpe +1,11 · yatırımda %100 · işlem 404 · kazanan %25 (ort +28,6 / -7,9) · ort 9g · yarılar fark +32,4 / +2,4
-      🎲 rastgele hisse (20 kez): medyan %-25,3 · %10-%90 aralığı -48,1 / -0,9 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR1.5                toplam %+135,6 · BIST100'e fark +120,3 · en büyük düşüş %-52,3 · Sharpe +2,07 · yatırımda %100 · işlem 292 · kazanan %38 (ort +26,7 / -10,7) · ort 12g · yarılar fark +86,1 / +17,6
-      🎲 rastgele hisse (20 kez): medyan %-27,1 · %10-%90 aralığı -39,6 / +1,4 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR2                  toplam %+100,9 · BIST100'e fark +85,6 · en büyük düşüş %-54,8 · Sharpe +1,74 · yatırımda %100 · işlem 251 · kazanan %43 (ort +25,2 / -13,0) · ort 14g · yarılar fark +59,2 / +14,5
-      🎲 rastgele hisse (20 kez): medyan %-21,6 · %10-%90 aralığı -34,2 / +21,6 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR3                  toplam %+162,1 · BIST100'e fark +146,8 · en büyük düşüş %-43,1 · Sharpe +2,46 · yatırımda %100 · işlem 216 · kazanan %51 (ort +24,9 / -15,0) · ort 17g · yarılar fark +68,5 / +40,3
-  K=10 ATR2-T10              toplam %+130,3 · BIST100'e fark +115,0 · en büyük düşüş %-49,5 · Sharpe +2,07 · yatırımda %100 · işlem 427 · kazanan %50 (ort +15,6 / -10,5) · ort 9g · yarılar fark +66,4 / +26,6
-      🎲 rastgele hisse (20 kez): medyan %-27,2 · %10-%90 aralığı -39,5 / -7,9 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ8                   toplam %+556,3 · BIST100'e fark +541,0 · en büyük düşüş %-42,0 · Sharpe +4,73 · yatırımda %100 · işlem 317 · kazanan %39 (ort +32,7 / -8,4) · ort 11g · yarılar fark +208,8 / +101,3
-      🎲 rastgele hisse (20 kez): medyan %+9,8 · %10-%90 aralığı -14,2 / +28,5 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ12                  toplam %+183,1 · BIST100'e fark +167,8 · en büyük düşüş %-52,2 · Sharpe +2,60 · yatırımda %100 · işlem 200 · kazanan %37 (ort +40,2 / -12,9) · ort 18g · yarılar fark +101,5 / +30,9
-  K=10 H8S5                  toplam %-51,0 · BIST100'e fark -66,3 · en büyük düşüş %-57,0 · Sharpe -1,71 · yatırımda %100 · işlem 1168 · kazanan %39 (ort +7,7 / -6,0) · ort 3g · yarılar fark -49,2 / -30,4
+  K=5 T5                     toplam %-31,6 · BIST100'e fark -46,9 · en büyük düşüş %-74,5 · Sharpe -0,47 · yatırımda %100 · işlem 353 · kazanan %52 (ort +9,4 / -10,3) · ort 5g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 68 · yarılar fark -11,3 / -32,6
+  K=5 T10                    toplam %-0,1 · BIST100'e fark -15,4 · en büyük düşüş %-67,8 · Sharpe +0,19 · yatırımda %100 · işlem 175 · kazanan %57 (ort +15,6 / -17,0) · ort 10g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 69 · yarılar fark +2,7 / -11,7
+      🎲 rastgele hisse (20 kez): medyan %-36,6 · %10-%90 aralığı -57,2 / +4,6 · gerçek, rastgelelerin %85'ini geçti
+  K=5 T20                    toplam %-14,4 · BIST100'e fark -29,7 · en büyük düşüş %-76,6 · Sharpe -0,07 · yatırımda %100 · işlem 85 · kazanan %53 (ort +27,0 / -22,1) · ort 20g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 84 · yarılar fark +12,9 / -26,8
+      🎲 rastgele hisse (20 kez): medyan %-25,0 · %10-%90 aralığı -45,0 / +23,2 · gerçek, rastgelelerin %60'ini geçti
+  K=5 S5                     toplam %-13,3 · BIST100'e fark -28,6 · en büyük düşüş %-73,3 · Sharpe -0,06 · yatırımda %100 · işlem 202 · kazanan %25 (ort +32,8 / -9,9) · ort 8g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 107 · yarılar fark +39,5 / -37,6
+  K=5 S8                     toplam %-49,1 · BIST100'e fark -64,4 · en büyük düşüş %-75,3 · Sharpe -1,02 · yatırımda %100 · işlem 166 · kazanan %30 (ort +30,2 / -13,2) · ort 10g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 112 · yarılar fark -21,5 / -42,7
+  K=5 ATR1                   toplam %-38,9 · BIST100'e fark -54,2 · en büyük düşüş %-78,3 · Sharpe -0,68 · yatırımda %100 · işlem 182 · kazanan %29 (ort +29,7 / -11,8) · ort 9g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 103 · yarılar fark +12,9 / -45,6
+      🎲 rastgele hisse (20 kez): medyan %-49,1 · %10-%90 aralığı -69,4 / -18,2 · gerçek, rastgelelerin %60'ini geçti
+  K=5 ATR1.5                 toplam %+13,4 · BIST100'e fark -1,9 · en büyük düşüş %-74,0 · Sharpe +0,42 · yatırımda %100 · işlem 134 · kazanan %41 (ort +29,8 / -16,8) · ort 13g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 94 · yarılar fark +60,1 / -29,4
+      🎲 rastgele hisse (20 kez): medyan %-40,7 · %10-%90 aralığı -58,9 / +13,5 · gerçek, rastgelelerin %90'ini geçti
+  K=5 ATR2                   toplam %-0,9 · BIST100'e fark -16,2 · en büyük düşüş %-81,0 · Sharpe +0,18 · yatırımda %100 · işlem 117 · kazanan %50 (ort +25,6 / -20,3) · ort 15g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 78 · yarılar fark +85,7 / -42,1
+      🎲 rastgele hisse (20 kez): medyan %-35,9 · %10-%90 aralığı -52,7 / -11,8 · gerçek, rastgelelerin %90'ini geçti
+  K=5 ATR3                   toplam %+1,2 · BIST100'e fark -14,1 · en büyük düşüş %-76,3 · Sharpe +0,21 · yatırımda %100 · işlem 106 · kazanan %50 (ort +28,4 / -22,4) · ort 16g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 64 · yarılar fark +63,7 / -35,0
+  K=5 ATR2-T10               toplam %-35,8 · BIST100'e fark -51,1 · en büyük düşüş %-74,7 · Sharpe -0,60 · yatırımda %100 · işlem 211 · kazanan %46 (ort +16,4 / -14,5) · ort 8g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 84 · yarılar fark -22,1 / -30,3
+      🎲 rastgele hisse (20 kez): medyan %-41,0 · %10-%90 aralığı -58,1 / -19,8 · gerçek, rastgelelerin %55'ini geçti
+  K=5 IZ8                    toplam %+528,0 · BIST100'e fark +512,7 · en büyük düşüş %-52,9 · Sharpe +3,72 · yatırımda %100 · işlem 132 · kazanan %45 (ort +35,3 / -12,1) · ort 13g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 87 · yarılar fark +213,6 / +90,9
+      🎲 rastgele hisse (20 kez): medyan %-17,1 · %10-%90 aralığı -42,5 / +20,9 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ12                   toplam %+55,0 · BIST100'e fark +39,7 · en büyük düşüş %-71,5 · Sharpe +0,98 · yatırımda %100 · işlem 84 · kazanan %37 (ort +53,6 / -18,9) · ort 20g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 104 · yarılar fark +11,9 / +17,6
+  K=5 H8S5                   toplam %-92,3 · BIST100'e fark -107,6 · en büyük düşüş %-93,1 · Sharpe -4,84 · yatırımda %100 · işlem 531 · kazanan %42 (ort +7,7 / -8,9) · ort 3g · 🔒 tavanda alınamayan 26 · tabanda satılamayan gün 166 · yarılar fark -81,2 / -72,3
+  K=10 T5                    toplam %-48,9 · BIST100'e fark -64,2 · en büyük düşüş %-71,6 · Sharpe -1,34 · yatırımda %100 · işlem 705 · kazanan %50 (ort +8,4 / -9,6) · ort 5g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 140 · yarılar fark -31,0 / -38,5
+  K=10 T10                   toplam %-37,6 · BIST100'e fark -52,9 · en büyük düşüş %-72,9 · Sharpe -0,85 · yatırımda %100 · işlem 351 · kazanan %53 (ort +14,2 / -15,9) · ort 10g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 122 · yarılar fark -20,4 / -32,3
+      🎲 rastgele hisse (20 kez): medyan %-31,3 · %10-%90 aralığı -40,4 / -7,3 · gerçek, rastgelelerin %20'ini geçti
+  K=10 T20                   toplam %-34,1 · BIST100'e fark -49,4 · en büyük düşüş %-72,0 · Sharpe -0,75 · yatırımda %100 · işlem 174 · kazanan %47 (ort +24,4 / -20,0) · ort 20g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 111 · yarılar fark -19,2 / -29,8
+      🎲 rastgele hisse (20 kez): medyan %-19,1 · %10-%90 aralığı -40,9 / +3,5 · gerçek, rastgelelerin %25'ini geçti
+  K=10 S5                    toplam %-47,0 · BIST100'e fark -62,3 · en büyük düşüş %-73,8 · Sharpe -1,12 · yatırımda %100 · işlem 437 · kazanan %21 (ort +31,6 / -9,0) · ort 8g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 199 · yarılar fark +3,7 / -48,5
+  K=10 S8                    toplam %-41,6 · BIST100'e fark -56,9 · en büyük düşüş %-78,6 · Sharpe -0,94 · yatırımda %100 · işlem 311 · kazanan %33 (ort +28,1 / -13,6) · ort 11g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 219 · yarılar fark +14,0 / -47,6
+  K=10 ATR1                  toplam %-64,9 · BIST100'e fark -80,3 · en büyük düşüş %-79,7 · Sharpe -1,96 · yatırımda %100 · işlem 376 · kazanan %24 (ort +28,1 / -10,8) · ort 9g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 212 · yarılar fark -19,7 / -56,1
+      🎲 rastgele hisse (20 kez): medyan %-42,3 · %10-%90 aralığı -58,1 / -21,3 · gerçek, rastgelelerin %5'ini geçti
+  K=10 ATR1.5                toplam %+34,4 · BIST100'e fark +19,1 · en büyük düşüş %-68,3 · Sharpe +0,79 · yatırımda %100 · işlem 270 · kazanan %39 (ort +30,2 / -14,8) · ort 13g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 164 · yarılar fark +117,5 / -33,6
+      🎲 rastgele hisse (20 kez): medyan %-44,5 · %10-%90 aralığı -50,9 / -11,3 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR2                  toplam %+36,4 · BIST100'e fark +21,1 · en büyük düşüş %-66,2 · Sharpe +0,83 · yatırımda %100 · işlem 233 · kazanan %45 (ort +26,8 / -17,2) · ort 15g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 151 · yarılar fark +68,9 / -21,4
+      🎲 rastgele hisse (20 kez): medyan %-25,1 · %10-%90 aralığı -51,3 / -1,9 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR3                  toplam %+6,6 · BIST100'e fark -8,7 · en büyük düşüş %-73,1 · Sharpe +0,30 · yatırımda %100 · işlem 206 · kazanan %50 (ort +25,7 / -20,6) · ort 17g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 149 · yarılar fark +61,0 / -32,5
+  K=10 ATR2-T10              toplam %-17,6 · BIST100'e fark -32,9 · en büyük düşüş %-74,8 · Sharpe -0,23 · yatırımda %100 · işlem 412 · kazanan %48 (ort +16,2 / -13,9) · ort 8g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 182 · yarılar fark +22,7 / -33,9
+      🎲 rastgele hisse (20 kez): medyan %-41,4 · %10-%90 aralığı -53,7 / -15,2 · gerçek, rastgelelerin %85'ini geçti
+  K=10 IZ8                   toplam %+84,1 · BIST100'e fark +68,8 · en büyük düşüş %-67,5 · Sharpe +1,52 · yatırımda %100 · işlem 271 · kazanan %39 (ort +29,7 / -12,6) · ort 12g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 231 · yarılar fark +102,9 / -9,9
+      🎲 rastgele hisse (20 kez): medyan %-13,5 · %10-%90 aralığı -40,8 / +20,2 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+51,9 · BIST100'e fark +36,6 · en büyük düşüş %-65,3 · Sharpe +1,09 · yatırımda %100 · işlem 163 · kazanan %37 (ort +41,0 / -17,1) · ort 21g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 167 · yarılar fark +66,6 / -12,0
+  K=10 H8S5                  toplam %-85,4 · BIST100'e fark -100,7 · en büyük düşüş %-86,6 · Sharpe -4,13 · yatırımda %100 · işlem 1043 · kazanan %42 (ort +7,7 / -8,1) · ort 3g · 🔒 tavanda alınamayan 46 · tabanda satılamayan gün 228 · yarılar fark -71,1 / -63,8
 
 ━━━ 💪 güçlü destek (sinyal 15296, günde ort. 41.6, 2025-06-12'den) ━━━
-  K=5 T5                     toplam %+8,6 · BIST100'e fark -6,7 · en büyük düşüş %-63,9 · Sharpe +0,34 · yatırımda %100 · işlem 365 · kazanan %51 (ort +9,2 / -9,0) · ort 5g · yarılar fark -7,2 / -3,8
-  K=5 T10                    toplam %+65,2 · BIST100'e fark +49,9 · en büyük düşüş %-49,9 · Sharpe +1,14 · yatırımda %100 · işlem 180 · kazanan %57 (ort +15,0 / -15,0) · ort 10g · yarılar fark +9,5 / +30,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %-18,9 · %10-%90 aralığı -48,7 / +19,2 · gerçek, rastgelelerin %100'ini geçti
-  K=5 T20                    toplam %+84,2 · BIST100'e fark +68,9 · en büyük düşüş %-55,7 · Sharpe +1,32 · yatırımda %100 · işlem 90 · kazanan %53 (ort +26,5 / -18,6) · ort 20g · yarılar fark +16,6 / +38,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %-13,5 · %10-%90 aralığı -53,1 / +34,8 · gerçek, rastgelelerin %95'ini geçti
-  K=5 S5                     toplam %+242,3 · BIST100'e fark +227,0 · en büyük düşüş %-52,9 · Sharpe +2,49 · yatırımda %100 · işlem 254 · kazanan %21 (ort +36,3 / -6,2) · ort 7g · yarılar fark +141,1 / +37,8
-  K=5 S8                     toplam %+48,2 · BIST100'e fark +32,9 · en büyük düşüş %-54,2 · Sharpe +0,90 · yatırımda %100 · işlem 201 · kazanan %26 (ort +31,4 / -9,0) · ort 9g · yarılar fark +14,2 / +9,8
-  K=5 ATR1                   toplam %+93,3 · BIST100'e fark +78,0 · en büyük düşüş %-61,5 · Sharpe +1,38 · yatırımda %100 · işlem 204 · kazanan %27 (ort +31,9 / -8,4) · ort 9g · yarılar fark +57,5 / +12,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %-10,0 · %10-%90 aralığı -33,1 / +19,9 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR1.5                 toplam %+83,5 · BIST100'e fark +68,2 · en büyük düşüş %-53,4 · Sharpe +1,34 · yatırımda %100 · işlem 158 · kazanan %36 (ort +28,0 / -11,4) · ort 11g · yarılar fark +84,6 / -5,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %+0,3 · %10-%90 aralığı -32,3 / +65,6 · gerçek, rastgelelerin %95'ini geçti
-  K=5 ATR2                   toplam %+149,6 · BIST100'e fark +134,3 · en büyük düşüş %-55,0 · Sharpe +1,92 · yatırımda %100 · işlem 128 · kazanan %46 (ort +25,9 / -14,1) · ort 14g · yarılar fark +78,9 / +27,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+2,2 · %10-%90 aralığı -36,8 / +39,1 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR3                   toplam %+337,0 · BIST100'e fark +321,7 · en büyük düşüş %-43,3 · Sharpe +3,03 · yatırımda %100 · işlem 107 · kazanan %54 (ort +28,1 / -15,3) · ort 17g · yarılar fark +125,9 / +78,7
-  K=5 ATR2-T10               toplam %+144,4 · BIST100'e fark +129,1 · en büyük düşüş %-52,1 · Sharpe +1,84 · yatırımda %100 · işlem 220 · kazanan %50 (ort +17,2 / -11,8) · ort 8g · yarılar fark +47,1 / +45,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %-7,6 · %10-%90 aralığı -45,7 / +54,1 · gerçek, rastgelelerin %90'ini geçti
-  K=5 IZ8                    toplam %+378,4 · BIST100'e fark +363,0 · en büyük düşüş %-45,0 · Sharpe +3,23 · yatırımda %100 · işlem 173 · kazanan %37 (ort +31,1 / -8,7) · ort 10g · yarılar fark +95,2 / +114,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+35,7 · %10-%90 aralığı +10,1 / +110,8 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+126,2 · BIST100'e fark +110,9 · en büyük düşüş %-54,2 · Sharpe +1,75 · yatırımda %100 · işlem 103 · kazanan %38 (ort +37,8 / -13,4) · ort 17g · yarılar fark +111,6 / +2,9
-  K=5 H8S5                   toplam %-46,7 · BIST100'e fark -62,0 · en büyük düşüş %-68,1 · Sharpe -1,17 · yatırımda %100 · işlem 640 · kazanan %41 (ort +7,8 / -6,0) · ort 3g · yarılar fark -25,8 / -38,6
-  K=10 T5                    toplam %-28,6 · BIST100'e fark -43,9 · en büyük düşüş %-55,3 · Sharpe -0,65 · yatırımda %100 · işlem 730 · kazanan %48 (ort +8,1 / -8,0) · ort 5g · yarılar fark -40,7 / -13,2
-  K=10 T10                   toplam %-1,2 · BIST100'e fark -16,5 · en büyük düşüş %-50,5 · Sharpe +0,12 · yatırımda %100 · işlem 360 · kazanan %51 (ort +13,7 / -13,0) · ort 10g · yarılar fark -12,5 / -6,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %-9,1 · %10-%90 aralığı -27,9 / +22,6 · gerçek, rastgelelerin %65'ini geçti
-  K=10 T20                   toplam %+26,0 · BIST100'e fark +10,7 · en büyük düşüş %-55,8 · Sharpe +0,68 · yatırımda %100 · işlem 180 · kazanan %49 (ort +23,8 / -17,1) · ort 20g · yarılar fark +7,3 / +1,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %-5,5 · %10-%90 aralığı -40,0 / +34,4 · gerçek, rastgelelerin %80'ini geçti
-  K=10 S5                    toplam %+169,7 · BIST100'e fark +154,4 · en büyük düşüş %-45,1 · Sharpe +2,57 · yatırımda %100 · işlem 472 · kazanan %21 (ort +33,4 / -6,1) · ort 8g · yarılar fark +63,3 / +46,5
-  K=10 S8                    toplam %+31,6 · BIST100'e fark +16,3 · en büyük düşüş %-49,3 · Sharpe +0,80 · yatırımda %100 · işlem 378 · kazanan %27 (ort +27,6 / -8,8) · ort 10g · yarılar fark -0,5 / +9,4
-  K=10 ATR1                  toplam %+49,5 · BIST100'e fark +34,2 · en büyük düşüş %-52,7 · Sharpe +1,08 · yatırımda %100 · işlem 406 · kazanan %24 (ort +29,7 / -8,0) · ort 9g · yarılar fark +28,1 / +4,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+5,0 · %10-%90 aralığı -32,3 / +20,4 · gerçek, rastgelelerin %95'ini geçti
-  K=10 ATR1.5                toplam %+137,3 · BIST100'e fark +122,0 · en büyük düşüş %-51,8 · Sharpe +2,15 · yatırımda %100 · işlem 299 · kazanan %37 (ort +27,4 / -10,7) · ort 12g · yarılar fark +91,1 / +16,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-0,9 · %10-%90 aralığı -28,6 / +38,2 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR2                  toplam %+126,5 · BIST100'e fark +111,2 · en büyük düşüş %-52,0 · Sharpe +2,04 · yatırımda %100 · işlem 247 · kazanan %44 (ort +26,3 / -13,2) · ort 15g · yarılar fark +67,0 / +21,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-2,3 · %10-%90 aralığı -23,9 / +26,5 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR3                  toplam %+117,7 · BIST100'e fark +102,4 · en büyük düşüş %-47,6 · Sharpe +1,99 · yatırımda %100 · işlem 216 · kazanan %49 (ort +25,4 / -15,1) · ort 17g · yarılar fark +62,4 / +21,7
-  K=10 ATR2-T10              toplam %+130,3 · BIST100'e fark +115,0 · en büyük düşüş %-49,5 · Sharpe +2,07 · yatırımda %100 · işlem 427 · kazanan %50 (ort +15,6 / -10,5) · ort 9g · yarılar fark +66,4 / +26,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %-5,4 · %10-%90 aralığı -24,9 / +28,4 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ8                   toplam %+556,3 · BIST100'e fark +541,0 · en büyük düşüş %-42,0 · Sharpe +4,73 · yatırımda %100 · işlem 317 · kazanan %39 (ort +32,7 / -8,4) · ort 11g · yarılar fark +208,8 / +101,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+51,9 · %10-%90 aralığı +18,4 / +93,0 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ12                  toplam %+183,1 · BIST100'e fark +167,8 · en büyük düşüş %-52,2 · Sharpe +2,60 · yatırımda %100 · işlem 200 · kazanan %37 (ort +40,2 / -12,9) · ort 18g · yarılar fark +101,5 / +30,9
-  K=10 H8S5                  toplam %-46,9 · BIST100'e fark -62,2 · en büyük düşüş %-57,0 · Sharpe -1,50 · yatırımda %100 · işlem 1166 · kazanan %40 (ort +7,7 / -6,0) · ort 3g · yarılar fark -41,8 / -30,4
+  K=5 T5                     toplam %-31,6 · BIST100'e fark -46,9 · en büyük düşüş %-74,5 · Sharpe -0,47 · yatırımda %100 · işlem 353 · kazanan %52 (ort +9,4 / -10,3) · ort 5g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 68 · yarılar fark -11,3 / -32,6
+  K=5 T10                    toplam %-0,1 · BIST100'e fark -15,4 · en büyük düşüş %-67,8 · Sharpe +0,19 · yatırımda %100 · işlem 175 · kazanan %57 (ort +15,6 / -17,0) · ort 10g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 69 · yarılar fark +2,7 / -11,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-28,8 · %10-%90 aralığı -58,0 / +8,5 · gerçek, rastgelelerin %85'ini geçti
+  K=5 T20                    toplam %-14,4 · BIST100'e fark -29,7 · en büyük düşüş %-76,6 · Sharpe -0,07 · yatırımda %100 · işlem 85 · kazanan %53 (ort +27,0 / -22,1) · ort 20g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 84 · yarılar fark +12,9 / -26,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-20,5 · %10-%90 aralığı -51,3 / +7,4 · gerçek, rastgelelerin %75'ini geçti
+  K=5 S5                     toplam %-17,4 · BIST100'e fark -32,7 · en büyük düşüş %-73,3 · Sharpe -0,14 · yatırımda %100 · işlem 208 · kazanan %25 (ort +33,9 / -9,9) · ort 8g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 110 · yarılar fark +25,3 / -36,9
+  K=5 S8                     toplam %-52,4 · BIST100'e fark -67,7 · en büyük düşüş %-75,2 · Sharpe -1,12 · yatırımda %100 · işlem 163 · kazanan %29 (ort +30,2 / -13,2) · ort 10g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 112 · yarılar fark -26,4 / -43,8
+  K=5 ATR1                   toplam %-38,3 · BIST100'e fark -53,6 · en büyük düşüş %-78,3 · Sharpe -0,66 · yatırımda %100 · işlem 182 · kazanan %29 (ort +29,9 / -11,9) · ort 9g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 103 · yarılar fark +14,7 / -45,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-54,9 · %10-%90 aralığı -71,5 / -29,1 · gerçek, rastgelelerin %75'ini geçti
+  K=5 ATR1.5                 toplam %+13,4 · BIST100'e fark -1,9 · en büyük düşüş %-74,0 · Sharpe +0,42 · yatırımda %100 · işlem 134 · kazanan %41 (ort +29,8 / -16,8) · ort 13g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 94 · yarılar fark +60,1 / -29,4
+      🎲 rastgele güçlü hisse (20 kez): medyan %-40,3 · %10-%90 aralığı -65,7 / -11,8 · gerçek, rastgelelerin %100'ini geçti
+  K=5 ATR2                   toplam %-0,9 · BIST100'e fark -16,2 · en büyük düşüş %-81,0 · Sharpe +0,18 · yatırımda %100 · işlem 117 · kazanan %50 (ort +25,6 / -20,3) · ort 15g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 78 · yarılar fark +85,7 / -42,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-34,1 · %10-%90 aralığı -53,1 / +12,0 · gerçek, rastgelelerin %85'ini geçti
+  K=5 ATR3                   toplam %+36,5 · BIST100'e fark +21,2 · en büyük düşüş %-69,5 · Sharpe +0,75 · yatırımda %100 · işlem 105 · kazanan %50 (ort +29,8 / -22,0) · ort 16g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 85 · yarılar fark +88,3 / -25,6
+  K=5 ATR2-T10               toplam %-34,8 · BIST100'e fark -50,1 · en büyük düşüş %-77,3 · Sharpe -0,57 · yatırımda %100 · işlem 208 · kazanan %46 (ort +18,0 / -15,2) · ort 8g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 107 · yarılar fark -20,6 / -30,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-41,2 · %10-%90 aralığı -61,8 / +6,7 · gerçek, rastgelelerin %60'ini geçti
+  K=5 IZ8                    toplam %+528,0 · BIST100'e fark +512,7 · en büyük düşüş %-52,9 · Sharpe +3,72 · yatırımda %100 · işlem 132 · kazanan %45 (ort +35,3 / -12,1) · ort 13g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 87 · yarılar fark +213,6 / +90,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-25,7 · %10-%90 aralığı -50,4 / +7,3 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ12                   toplam %+55,0 · BIST100'e fark +39,7 · en büyük düşüş %-71,5 · Sharpe +0,98 · yatırımda %100 · işlem 84 · kazanan %37 (ort +53,6 / -18,9) · ort 20g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 104 · yarılar fark +11,9 / +17,6
+  K=5 H8S5                   toplam %-91,4 · BIST100'e fark -106,7 · en büyük düşüş %-92,2 · Sharpe -4,58 · yatırımda %100 · işlem 536 · kazanan %43 (ort +7,7 / -8,9) · ort 3g · 🔒 tavanda alınamayan 27 · tabanda satılamayan gün 165 · yarılar fark -74,5 / -72,3
+  K=10 T5                    toplam %-48,9 · BIST100'e fark -64,2 · en büyük düşüş %-71,6 · Sharpe -1,34 · yatırımda %100 · işlem 705 · kazanan %50 (ort +8,4 / -9,6) · ort 5g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 140 · yarılar fark -31,0 / -38,5
+  K=10 T10                   toplam %-37,6 · BIST100'e fark -52,9 · en büyük düşüş %-72,9 · Sharpe -0,85 · yatırımda %100 · işlem 351 · kazanan %53 (ort +14,2 / -15,9) · ort 10g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 122 · yarılar fark -20,4 / -32,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-19,8 · %10-%90 aralığı -49,7 / -5,3 · gerçek, rastgelelerin %25'ini geçti
+  K=10 T20                   toplam %-34,1 · BIST100'e fark -49,4 · en büyük düşüş %-72,0 · Sharpe -0,75 · yatırımda %100 · işlem 174 · kazanan %47 (ort +24,4 / -20,0) · ort 20g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 111 · yarılar fark -19,2 / -29,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-23,6 · %10-%90 aralığı -47,4 / +16,0 · gerçek, rastgelelerin %25'ini geçti
+  K=10 S5                    toplam %-40,2 · BIST100'e fark -55,5 · en büyük düşüş %-73,7 · Sharpe -0,89 · yatırımda %100 · işlem 433 · kazanan %21 (ort +32,9 / -9,1) · ort 8g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 195 · yarılar fark +10,2 / -45,7
+  K=10 S8                    toplam %-22,7 · BIST100'e fark -38,0 · en büyük düşüş %-74,2 · Sharpe -0,38 · yatırımda %100 · işlem 317 · kazanan %33 (ort +29,0 / -13,1) · ort 11g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 203 · yarılar fark +13,5 / -35,0
+  K=10 ATR1                  toplam %-67,3 · BIST100'e fark -82,6 · en büyük düşüş %-79,5 · Sharpe -2,08 · yatırımda %100 · işlem 368 · kazanan %23 (ort +28,6 / -10,9) · ort 9g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 205 · yarılar fark -23,6 / -57,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-49,8 · %10-%90 aralığı -65,2 / -19,5 · gerçek, rastgelelerin %5'ini geçti
+  K=10 ATR1.5                toplam %+34,4 · BIST100'e fark +19,1 · en büyük düşüş %-68,3 · Sharpe +0,79 · yatırımda %100 · işlem 270 · kazanan %39 (ort +30,2 / -14,8) · ort 13g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 164 · yarılar fark +117,5 / -33,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-41,9 · %10-%90 aralığı -60,9 / -18,6 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR2                  toplam %+28,5 · BIST100'e fark +13,2 · en büyük düşüş %-68,5 · Sharpe +0,70 · yatırımda %100 · işlem 242 · kazanan %44 (ort +28,3 / -16,9) · ort 15g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 124 · yarılar fark +65,5 / -24,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-26,5 · %10-%90 aralığı -44,4 / -7,6 · gerçek, rastgelelerin %95'ini geçti
+  K=10 ATR3                  toplam %+7,7 · BIST100'e fark -7,6 · en büyük düşüş %-68,5 · Sharpe +0,32 · yatırımda %100 · işlem 209 · kazanan %49 (ort +25,0 / -20,0) · ort 17g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 129 · yarılar fark +50,7 / -29,3
+  K=10 ATR2-T10              toplam %+3,6 · BIST100'e fark -11,7 · en büyük düşüş %-71,2 · Sharpe +0,24 · yatırımda %100 · işlem 411 · kazanan %48 (ort +16,6 / -13,7) · ort 8g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 159 · yarılar fark +23,2 / -21,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-32,8 · %10-%90 aralığı -59,3 / -14,4 · gerçek, rastgelelerin %95'ini geçti
+  K=10 IZ8                   toplam %+84,1 · BIST100'e fark +68,8 · en büyük düşüş %-67,5 · Sharpe +1,52 · yatırımda %100 · işlem 271 · kazanan %39 (ort +29,7 / -12,6) · ort 12g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 231 · yarılar fark +102,9 / -9,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-15,8 · %10-%90 aralığı -52,5 / +6,7 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+51,9 · BIST100'e fark +36,6 · en büyük düşüş %-65,3 · Sharpe +1,09 · yatırımda %100 · işlem 163 · kazanan %37 (ort +41,0 / -17,1) · ort 21g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 167 · yarılar fark +66,6 / -12,0
+  K=10 H8S5                  toplam %-85,3 · BIST100'e fark -100,6 · en büyük düşüş %-86,6 · Sharpe -4,13 · yatırımda %100 · işlem 1043 · kazanan %42 (ort +7,7 / -8,1) · ort 3g · 🔒 tavanda alınamayan 46 · tabanda satılamayan gün 228 · yarılar fark -71,1 / -63,8
 
 ━━━ 🌊💪 güçlü destek + NW (sinyal 3889, günde ort. 10.9, 2025-06-12'den) ━━━
-  K=5 T5                     toplam %+184,4 · BIST100'e fark +169,1 · en büyük düşüş %-40,0 · Sharpe +2,08 · yatırımda %100 · işlem 356 · kazanan %53 (ort +10,5 / -8,0) · ort 5g · yarılar fark +66,2 / +50,2
-  K=5 T10                    toplam %+41,8 · BIST100'e fark +26,5 · en büyük düşüş %-42,6 · Sharpe +0,84 · yatırımda %100 · işlem 180 · kazanan %54 (ort +14,5 / -13,3) · ort 10g · yarılar fark -34,8 / +55,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %-17,0 · %10-%90 aralığı -34,9 / +12,1 · gerçek, rastgelelerin %95'ini geçti
-  K=5 T20                    toplam %+60,7 · BIST100'e fark +45,4 · en büyük düşüş %-43,0 · Sharpe +1,08 · yatırımda %100 · işlem 90 · kazanan %49 (ort +24,9 / -15,4) · ort 20g · yarılar fark -18,7 / +51,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %-12,6 · %10-%90 aralığı -32,3 / +10,3 · gerçek, rastgelelerin %100'ini geçti
-  K=5 S5                     toplam %+50,2 · BIST100'e fark +34,9 · en büyük düşüş %-33,2 · Sharpe +1,01 · yatırımda %100 · işlem 229 · kazanan %22 (ort +24,9 / -5,8) · ort 8g · yarılar fark -4,9 / +29,4
-  K=5 S8                     toplam %+174,4 · BIST100'e fark +159,1 · en büyük düşüş %-33,1 · Sharpe +2,18 · yatırımda %100 · işlem 163 · kazanan %33 (ort +29,5 / -8,5) · ort 11g · yarılar fark +4,5 / +102,3
-  K=5 ATR1                   toplam %+98,4 · BIST100'e fark +83,1 · en büyük düşüş %-41,5 · Sharpe +1,48 · yatırımda %100 · işlem 189 · kazanan %28 (ort +28,7 / -7,4) · ort 10g · yarılar fark +18,6 / +43,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-8,0 · %10-%90 aralığı -38,5 / +71,2 · gerçek, rastgelelerin %95'ini geçti
-  K=5 ATR1.5                 toplam %+217,0 · BIST100'e fark +201,7 · en büyük düşüş %-40,6 · Sharpe +2,40 · yatırımda %100 · işlem 139 · kazanan %42 (ort +26,4 / -10,6) · ort 13g · yarılar fark +83,6 / +59,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+8,5 · %10-%90 aralığı -25,7 / +39,1 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR2                   toplam %+164,0 · BIST100'e fark +148,7 · en büyük düşüş %-38,8 · Sharpe +2,03 · yatırımda %100 · işlem 116 · kazanan %47 (ort +25,5 / -12,8) · ort 16g · yarılar fark +45,0 / +62,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+9,1 · %10-%90 aralığı -33,0 / +79,8 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR3                   toplam %+141,5 · BIST100'e fark +126,2 · en büyük düşüş %-34,8 · Sharpe +1,96 · yatırımda %100 · işlem 105 · kazanan %50 (ort +25,1 / -14,2) · ort 17g · yarılar fark +61,5 / +36,6
-  K=5 ATR2-T10               toplam %+100,4 · BIST100'e fark +85,1 · en büyük düşüş %-42,1 · Sharpe +1,54 · yatırımda %100 · işlem 213 · kazanan %46 (ort +16,5 / -10,2) · ort 8g · yarılar fark +30,9 / +34,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %-4,7 · %10-%90 aralığı -32,2 / +44,9 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ8                    toplam %+293,5 · BIST100'e fark +278,2 · en büyük düşüş %-26,7 · Sharpe +2,83 · yatırımda %100 · işlem 182 · kazanan %40 (ort +22,5 / -7,8) · ort 10g · yarılar fark +95,8 / +83,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+39,1 · %10-%90 aralığı +4,2 / +124,5 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+261,7 · BIST100'e fark +246,4 · en büyük düşüş %-37,6 · Sharpe +2,85 · yatırımda %100 · işlem 83 · kazanan %43 (ort +35,7 / -10,7) · ort 21g · yarılar fark +76,2 / +76,9
-  K=5 H8S5                   toplam %-32,7 · BIST100'e fark -48,0 · en büyük düşüş %-45,3 · Sharpe -0,74 · yatırımda %99 · işlem 549 · kazanan %40 (ort +7,7 / -5,8) · ort 3g · yarılar fark -55,6 / -5,7
-  K=10 T5                    toplam %+90,4 · BIST100'e fark +75,1 · en büyük düşüş %-38,7 · Sharpe +1,66 · yatırımda %100 · işlem 698 · kazanan %52 (ort +8,9 / -7,3) · ort 5g · yarılar fark +37,5 / +20,1
-  K=10 T10                   toplam %+44,2 · BIST100'e fark +28,9 · en büyük düşüş %-38,3 · Sharpe +1,03 · yatırımda %100 · işlem 355 · kazanan %54 (ort +13,4 / -12,5) · ort 10g · yarılar fark +5,2 / +17,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %-3,3 · %10-%90 aralığı -25,9 / +31,7 · gerçek, rastgelelerin %100'ini geçti
-  K=10 T20                   toplam %+72,0 · BIST100'e fark +56,7 · en büyük düşüş %-38,7 · Sharpe +1,43 · yatırımda %100 · işlem 180 · kazanan %49 (ort +23,7 / -14,9) · ort 20g · yarılar fark +12,8 / +32,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %-6,4 · %10-%90 aralığı -24,3 / +40,6 · gerçek, rastgelelerin %100'ini geçti
-  K=10 S5                    toplam %+59,2 · BIST100'e fark +43,9 · en büyük düşüş %-35,5 · Sharpe +1,31 · yatırımda %100 · işlem 459 · kazanan %21 (ort +27,1 / -5,8) · ort 8g · yarılar fark +20,9 / +15,6
-  K=10 S8                    toplam %+161,5 · BIST100'e fark +146,2 · en büyük düşüş %-39,5 · Sharpe +2,54 · yatırımda %100 · işlem 313 · kazanan %33 (ort +27,5 / -8,3) · ort 11g · yarılar fark +81,8 / +31,5
-  K=10 ATR1                  toplam %+54,5 · BIST100'e fark +39,2 · en büyük düşüş %-42,3 · Sharpe +1,21 · yatırımda %100 · işlem 367 · kazanan %28 (ort +24,7 / -7,5) · ort 10g · yarılar fark +9,9 / +19,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+6,3 · %10-%90 aralığı -22,0 / +44,6 · gerçek, rastgelelerin %90'ini geçti
-  K=10 ATR1.5                toplam %+164,8 · BIST100'e fark +149,5 · en büyük düşüş %-43,0 · Sharpe +2,49 · yatırımda %100 · işlem 284 · kazanan %39 (ort +27,0 / -10,0) · ort 13g · yarılar fark +109,7 / +20,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+14,8 · %10-%90 aralığı +3,1 / +36,2 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR2                  toplam %+191,8 · BIST100'e fark +176,5 · en büyük düşüş %-38,5 · Sharpe +2,80 · yatırımda %100 · işlem 233 · kazanan %45 (ort +26,6 / -12,3) · ort 15g · yarılar fark +87,5 / +46,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %+1,7 · %10-%90 aralığı -21,2 / +43,7 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR3                  toplam %+107,6 · BIST100'e fark +92,3 · en büyük düşüş %-38,4 · Sharpe +2,00 · yatırımda %100 · işlem 211 · kazanan %46 (ort +25,6 / -14,4) · ort 17g · yarılar fark +59,8 / +20,4
-  K=10 ATR2-T10              toplam %+81,4 · BIST100'e fark +66,1 · en büyük düşüş %-34,6 · Sharpe +1,63 · yatırımda %100 · işlem 410 · kazanan %47 (ort +14,4 / -9,6) · ort 9g · yarılar fark +3,8 / +41,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+7,9 · %10-%90 aralığı -32,9 / +31,9 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ8                   toplam %+447,0 · BIST100'e fark +431,7 · en büyük düşüş %-17,0 · Sharpe +4,56 · yatırımda %100 · işlem 301 · kazanan %41 (ort +26,6 / -7,6) · ort 12g · yarılar fark +138,4 / +112,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %+62,3 · %10-%90 aralığı +22,9 / +147,1 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ12                  toplam %+314,9 · BIST100'e fark +299,6 · en büyük düşüş %-32,8 · Sharpe +3,72 · yatırımda %100 · işlem 168 · kazanan %40 (ort +40,5 / -10,1) · ort 21g · yarılar fark +109,3 / +79,3
-  K=10 H8S5                  toplam %-8,0 · BIST100'e fark -23,3 · en büyük düşüş %-35,4 · Sharpe -0,12 · yatırımda %99 · işlem 1031 · kazanan %42 (ort +7,7 / -5,6) · ort 3g · yarılar fark -30,4 / -1,1
+  K=5 T5                     toplam %+95,1 · BIST100'e fark +79,8 · en büyük düşüş %-45,7 · Sharpe +1,44 · yatırımda %100 · işlem 349 · kazanan %53 (ort +9,7 / -8,4) · ort 5g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 25 · yarılar fark +42,6 / +19,8
+  K=5 T10                    toplam %-5,6 · BIST100'e fark -20,9 · en büyük düşüş %-52,2 · Sharpe +0,08 · yatırımda %100 · işlem 175 · kazanan %55 (ort +14,0 / -15,4) · ort 10g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 41 · yarılar fark -25,0 / +2,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-35,4 · %10-%90 aralığı -49,0 / +1,1 · gerçek, rastgelelerin %85'ini geçti
+  K=5 T20                    toplam %-12,6 · BIST100'e fark -27,9 · en büyük düşüş %-69,2 · Sharpe -0,06 · yatırımda %100 · işlem 86 · kazanan %47 (ort +27,9 / -19,3) · ort 20g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 60 · yarılar fark -7,4 / -16,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-17,2 · %10-%90 aralığı -39,6 / +5,6 · gerçek, rastgelelerin %60'ini geçti
+  K=5 S5                     toplam %-43,2 · BIST100'e fark -58,5 · en büyük düşüş %-66,0 · Sharpe -0,94 · yatırımda %100 · işlem 229 · kazanan %19 (ort +27,7 / -7,7) · ort 8g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 52 · yarılar fark -12,2 / -38,5
+  K=5 S8                     toplam %+2,3 · BIST100'e fark -13,0 · en büyük düşüş %-67,6 · Sharpe +0,23 · yatırımda %100 · işlem 155 · kazanan %31 (ort +27,8 / -10,6) · ort 11g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 52 · yarılar fark +55,1 / -32,8
+  K=5 ATR1                   toplam %+26,4 · BIST100'e fark +11,1 · en büyük düşüş %-59,3 · Sharpe +0,62 · yatırımda %100 · işlem 173 · kazanan %28 (ort +28,6 / -9,4) · ort 10g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 43 · yarılar fark +42,5 / -16,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-35,9 · %10-%90 aralığı -76,2 / -5,1 · gerçek, rastgelelerin %100'ini geçti
+  K=5 ATR1.5                 toplam %-14,7 · BIST100'e fark -30,0 · en büyük düşüş %-68,0 · Sharpe -0,08 · yatırımda %100 · işlem 138 · kazanan %36 (ort +27,4 / -14,5) · ort 13g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 59 · yarılar fark +8,6 / -27,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-31,1 · %10-%90 aralığı -63,4 / +12,5 · gerçek, rastgelelerin %65'ini geçti
+  K=5 ATR2                   toplam %+173,9 · BIST100'e fark +158,6 · en büyük düşüş %-49,9 · Sharpe +2,25 · yatırımda %100 · işlem 116 · kazanan %51 (ort +23,6 / -14,2) · ort 15g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 28 · yarılar fark +74,2 / +43,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-23,0 · %10-%90 aralığı -65,7 / +45,9 · gerçek, rastgelelerin %100'ini geçti
+  K=5 ATR3                   toplam %+98,2 · BIST100'e fark +82,9 · en büyük düşüş %-61,2 · Sharpe +1,41 · yatırımda %100 · işlem 101 · kazanan %55 (ort +24,8 / -19,0) · ort 17g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 41 · yarılar fark +94,9 / -2,9
+  K=5 ATR2-T10               toplam %+35,1 · BIST100'e fark +19,8 · en büyük düşüş %-48,8 · Sharpe +0,76 · yatırımda %100 · işlem 204 · kazanan %47 (ort +16,1 / -11,8) · ort 9g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 29 · yarılar fark +26,2 / -0,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-39,8 · %10-%90 aralığı -62,9 / -6,0 · gerçek, rastgelelerin %95'ini geçti
+  K=5 IZ8                    toplam %+3,9 · BIST100'e fark -11,4 · en büyük düşüş %-69,5 · Sharpe +0,25 · yatırımda %100 · işlem 132 · kazanan %41 (ort +20,2 / -11,2) · ort 13g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 104 · yarılar fark +40,4 / -27,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-27,8 · %10-%90 aralığı -54,4 / +33,2 · gerçek, rastgelelerin %80'ini geçti
+  K=5 IZ12                   toplam %+94,7 · BIST100'e fark +79,4 · en büyük düşüş %-49,3 · Sharpe +1,49 · yatırımda %100 · işlem 82 · kazanan %35 (ort +42,0 / -12,4) · ort 20g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 64 · yarılar fark +33,5 / +23,9
+  K=5 H8S5                   toplam %-71,2 · BIST100'e fark -86,5 · en büyük düşüş %-76,8 · Sharpe -2,52 · yatırımda %99 · işlem 515 · kazanan %42 (ort +7,7 / -7,3) · ort 3g · 🔒 tavanda alınamayan 36 · tabanda satılamayan gün 67 · yarılar fark -61,9 / -48,4
+  K=10 T5                    toplam %+55,3 · BIST100'e fark +40,0 · en büyük düşüş %-46,3 · Sharpe +1,22 · yatırımda %100 · işlem 687 · kazanan %51 (ort +8,9 / -7,8) · ort 5g · 🔒 tavanda alınamayan 24 · tabanda satılamayan gün 42 · yarılar fark +35,1 / +1,6
+  K=10 T10                   toplam %+10,4 · BIST100'e fark -4,9 · en büyük düşüş %-51,5 · Sharpe +0,38 · yatırımda %100 · işlem 347 · kazanan %55 (ort +13,1 / -14,2) · ort 10g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 68 · yarılar fark +8,1 / -9,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-18,4 · %10-%90 aralığı -38,6 / -8,0 · gerçek, rastgelelerin %95'ini geçti
+  K=10 T20                   toplam %+48,3 · BIST100'e fark +33,0 · en büyük düşüş %-44,8 · Sharpe +1,10 · yatırımda %100 · işlem 177 · kazanan %50 (ort +22,7 / -16,3) · ort 20g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 53 · yarılar fark +31,8 / +3,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-12,0 · %10-%90 aralığı -32,0 / +7,5 · gerçek, rastgelelerin %100'ini geçti
+  K=10 S5                    toplam %-9,2 · BIST100'e fark -24,5 · en büyük düşüş %-54,3 · Sharpe -0,11 · yatırımda %100 · işlem 446 · kazanan %23 (ort +24,9 / -7,2) · ort 8g · 🔒 tavanda alınamayan 23 · tabanda satılamayan gün 75 · yarılar fark +0,4 / -19,3
+  K=10 S8                    toplam %+23,4 · BIST100'e fark +8,1 · en büyük düşüş %-51,3 · Sharpe +0,66 · yatırımda %100 · işlem 306 · kazanan %33 (ort +24,9 / -10,3) · ort 11g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 76 · yarılar fark +34,4 / -13,9
+  K=10 ATR1                  toplam %+10,5 · BIST100'e fark -4,8 · en büyük düşüş %-51,5 · Sharpe +0,39 · yatırımda %100 · işlem 354 · kazanan %29 (ort +23,5 / -8,8) · ort 10g · 🔒 tavanda alınamayan 19 · tabanda satılamayan gün 60 · yarılar fark +8,8 / -8,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-40,4 · %10-%90 aralığı -61,0 / -16,9 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR1.5                toplam %+69,5 · BIST100'e fark +54,2 · en büyük düşüş %-48,9 · Sharpe +1,41 · yatırımda %100 · işlem 273 · kazanan %39 (ort +25,9 / -12,4) · ort 13g · 🔒 tavanda alınamayan 11 · tabanda satılamayan gün 60 · yarılar fark +73,9 / -7,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-22,1 · %10-%90 aralığı -47,4 / +1,3 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR2                  toplam %+109,1 · BIST100'e fark +93,8 · en büyük düşüş %-46,7 · Sharpe +1,98 · yatırımda %100 · işlem 231 · kazanan %45 (ort +25,3 / -14,2) · ort 15g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 63 · yarılar fark +66,4 / +15,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-24,1 · %10-%90 aralığı -55,8 / +2,4 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR3                  toplam %+155,6 · BIST100'e fark +140,3 · en büyük düşüş %-43,2 · Sharpe +2,51 · yatırımda %100 · işlem 205 · kazanan %53 (ort +24,7 / -16,4) · ort 17g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 56 · yarılar fark +74,4 / +33,5
+  K=10 ATR2-T10              toplam %+31,0 · BIST100'e fark +15,7 · en büyük düşüş %-50,3 · Sharpe +0,81 · yatırımda %100 · işlem 399 · kazanan %49 (ort +14,1 / -11,8) · ort 9g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 59 · yarılar fark +7,3 / +3,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-34,0 · %10-%90 aralığı -58,1 / -16,5 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ8                   toplam %+66,7 · BIST100'e fark +51,3 · en büyük düşüş %-64,8 · Sharpe +1,33 · yatırımda %100 · işlem 265 · kazanan %41 (ort +23,8 / -11,0) · ort 13g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 171 · yarılar fark +137,6 / -25,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-21,6 · %10-%90 aralığı -46,4 / +14,2 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+48,1 · BIST100'e fark +32,8 · en büyük düşüş %-62,2 · Sharpe +1,06 · yatırımda %100 · işlem 158 · kazanan %37 (ort +34,8 / -13,2) · ort 21g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 132 · yarılar fark +70,7 / -15,3
+  K=10 H8S5                  toplam %-61,1 · BIST100'e fark -76,4 · en büyük düşüş %-66,3 · Sharpe -2,51 · yatırımda %99 · işlem 976 · kazanan %41 (ort +7,7 / -6,9) · ort 3g · 🔒 tavanda alınamayan 55 · tabanda satılamayan gün 95 · yarılar fark -63,3 / -33,7
 
-━━━ 💪 güçlü destek, ⚡ yok (sinyal 3459, günde ort. 9.5, 2025-06-12'den) ━━━
-  K=5 T5                     toplam %-19,0 · BIST100'e fark -34,3 · en büyük düşüş %-47,6 · Sharpe -0,35 · yatırımda %100 · işlem 359 · kazanan %48 (ort +6,9 / -6,5) · ort 5g · yarılar fark -18,3 / -18,3
-  K=5 T10                    toplam %+7,6 · BIST100'e fark -7,7 · en büyük düşüş %-46,4 · Sharpe +0,32 · yatırımda %100 · işlem 180 · kazanan %51 (ort +11,1 / -10,2) · ort 10g · yarılar fark +16,3 / -15,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %-9,0 · %10-%90 aralığı -31,9 / +67,5 · gerçek, rastgelelerin %70'ini geçti
-  K=5 T20                    toplam %+74,7 · BIST100'e fark +59,4 · en büyük düşüş %-45,1 · Sharpe +1,40 · yatırımda %100 · işlem 90 · kazanan %52 (ort +21,7 / -13,7) · ort 20g · yarılar fark +56,3 / +5,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+0,4 · %10-%90 aralığı -43,9 / +88,6 · gerçek, rastgelelerin %80'ini geçti
-  K=5 S5                     toplam %+7,4 · BIST100'e fark -7,9 · en büyük düşüş %-37,9 · Sharpe +0,31 · yatırımda %100 · işlem 199 · kazanan %29 (ort +16,5 / -5,9) · ort 9g · yarılar fark -8,0 / -2,6
-  K=5 S8                     toplam %-1,3 · BIST100'e fark -16,6 · en büyük düşüş %-35,2 · Sharpe +0,11 · yatırımda %100 · işlem 143 · kazanan %38 (ort +12,9 / -8,0) · ort 13g · yarılar fark -4,2 / -10,9
-  K=5 ATR1                   toplam %+33,0 · BIST100'e fark +17,7 · en büyük düşüş %-41,7 · Sharpe +0,83 · yatırımda %100 · işlem 218 · kazanan %25 (ort +20,0 / -5,3) · ort 8g · yarılar fark +13,6 / +2,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-10,4 · %10-%90 aralığı -40,4 / +84,4 · gerçek, rastgelelerin %75'ini geçti
-  K=5 ATR1.5                 toplam %+51,0 · BIST100'e fark +35,7 · en büyük düşüş %-32,9 · Sharpe +1,11 · yatırımda %100 · işlem 161 · kazanan %37 (ort +17,9 / -7,3) · ort 11g · yarılar fark +12,8 / +15,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+16,3 · %10-%90 aralığı -25,2 / +78,6 · gerçek, rastgelelerin %80'ini geçti
-  K=5 ATR2                   toplam %+34,7 · BIST100'e fark +19,3 · en büyük düşüş %-40,0 · Sharpe +0,87 · yatırımda %100 · işlem 139 · kazanan %40 (ort +15,8 / -8,3) · ort 13g · yarılar fark +7,7 / +7,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %+16,5 · %10-%90 aralığı -25,0 / +54,2 · gerçek, rastgelelerin %75'ini geçti
-  K=5 ATR3                   toplam %+76,9 · BIST100'e fark +61,6 · en büyük düşüş %-51,8 · Sharpe +1,40 · yatırımda %100 · işlem 114 · kazanan %48 (ort +19,0 / -10,9) · ort 16g · yarılar fark +65,9 / +2,2
-  K=5 ATR2-T10               toplam %+40,4 · BIST100'e fark +25,1 · en büyük düşüş %-29,3 · Sharpe +0,96 · yatırımda %100 · işlem 227 · kazanan %48 (ort +10,3 / -7,5) · ort 8g · yarılar fark -3,3 / +19,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+4,1 · %10-%90 aralığı -31,2 / +66,5 · gerçek, rastgelelerin %70'ini geçti
-  K=5 IZ8                    toplam %+176,6 · BIST100'e fark +161,3 · en büyük düşüş %-23,2 · Sharpe +2,55 · yatırımda %100 · işlem 113 · kazanan %43 (ort +21,3 / -6,6) · ort 16g · yarılar fark +113,0 / +25,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+62,8 · %10-%90 aralığı +19,2 / +135,2 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+58,4 · BIST100'e fark +43,0 · en büyük düşüş %-35,9 · Sharpe +1,28 · yatırımda %100 · işlem 69 · kazanan %41 (ort +24,9 / -9,7) · ort 26g · yarılar fark +24,6 / +12,0
-  K=5 H8S5                   toplam %+4,0 · BIST100'e fark -11,3 · en büyük düşüş %-32,8 · Sharpe +0,23 · yatırımda %100 · işlem 374 · kazanan %44 (ort +7,6 / -5,7) · ort 5g · yarılar fark -21,5 / +3,9
-  K=10 T5                    toplam %+5,8 · BIST100'e fark -9,5 · en büyük düşüş %-39,1 · Sharpe +0,28 · yatırımda %100 · işlem 690 · kazanan %50 (ort +6,7 / -6,3) · ort 5g · yarılar fark -1,8 / -7,7
-  K=10 T10                   toplam %+18,2 · BIST100'e fark +2,9 · en büyük düşüş %-47,1 · Sharpe +0,60 · yatırımda %100 · işlem 357 · kazanan %53 (ort +10,7 / -10,4) · ort 10g · yarılar fark +24,8 / -13,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-8,1 · %10-%90 aralığı -24,7 / +33,5 · gerçek, rastgelelerin %70'ini geçti
-  K=10 T20                   toplam %+24,5 · BIST100'e fark +9,2 · en büyük düşüş %-43,1 · Sharpe +0,73 · yatırımda %100 · işlem 180 · kazanan %53 (ort +15,7 / -13,7) · ort 20g · yarılar fark +19,9 / -6,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+7,8 · %10-%90 aralığı -26,1 / +35,9 · gerçek, rastgelelerin %80'ini geçti
-  K=10 S5                    toplam %+44,9 · BIST100'e fark +29,6 · en büyük düşüş %-30,3 · Sharpe +1,24 · yatırımda %100 · işlem 382 · kazanan %28 (ort +19,0 / -5,7) · ort 10g · yarılar fark +8,6 / +13,4
-  K=10 S8                    toplam %+50,0 · BIST100'e fark +34,7 · en büyük düşüş %-24,9 · Sharpe +1,34 · yatırımda %100 · işlem 266 · kazanan %42 (ort +14,9 / -8,0) · ort 14g · yarılar fark +5,7 / +19,0
-  K=10 ATR1                  toplam %+46,5 · BIST100'e fark +31,2 · en büyük düşüş %-31,9 · Sharpe +1,27 · yatırımda %100 · işlem 408 · kazanan %25 (ort +19,0 / -5,0) · ort 9g · yarılar fark +8,5 / +15,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+3,1 · %10-%90 aralığı -21,7 / +52,8 · gerçek, rastgelelerin %80'ini geçti
-  K=10 ATR1.5                toplam %+69,2 · BIST100'e fark +53,9 · en büyük düşüş %-28,3 · Sharpe +1,66 · yatırımda %100 · işlem 320 · kazanan %36 (ort +18,1 / -7,0) · ort 11g · yarılar fark +21,3 / +20,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+22,5 · %10-%90 aralığı -21,9 / +82,5 · gerçek, rastgelelerin %85'ini geçti
-  K=10 ATR2                  toplam %+26,7 · BIST100'e fark +11,3 · en büyük düşüş %-24,6 · Sharpe +0,81 · yatırımda %100 · işlem 277 · kazanan %39 (ort +15,6 / -8,5) · ort 13g · yarılar fark -10,0 / +13,7
-      🎲 rastgele güçlü hisse (20 kez): medyan %+11,4 · %10-%90 aralığı -18,2 / +54,7 · gerçek, rastgelelerin %60'ini geçti
-  K=10 ATR3                  toplam %+64,3 · BIST100'e fark +49,0 · en büyük düşüş %-34,7 · Sharpe +1,49 · yatırımda %100 · işlem 222 · kazanan %47 (ort +17,4 / -10,3) · ort 16g · yarılar fark +27,3 / +14,1
-  K=10 ATR2-T10              toplam %+40,3 · BIST100'e fark +25,0 · en büyük düşüş %-28,6 · Sharpe +1,16 · yatırımda %100 · işlem 442 · kazanan %45 (ort +10,3 / -7,1) · ort 8g · yarılar fark +4,3 / +12,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %-1,6 · %10-%90 aralığı -21,2 / +35,6 · gerçek, rastgelelerin %95'ini geçti
-  K=10 IZ8                   toplam %+187,8 · BIST100'e fark +172,5 · en büyük düşüş %-18,1 · Sharpe +3,33 · yatırımda %100 · işlem 211 · kazanan %42 (ort +24,1 / -7,1) · ort 17g · yarılar fark +55,0 / +65,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+67,3 · %10-%90 aralığı +28,5 / +155,1 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ12                  toplam %+82,5 · BIST100'e fark +67,2 · en büyük düşüş %-31,5 · Sharpe +1,91 · yatırımda %100 · işlem 134 · kazanan %40 (ort +28,5 / -9,7) · ort 26g · yarılar fark +27,2 / +25,8
-  K=10 H8S5                  toplam %+12,3 · BIST100'e fark -3,0 · en büyük düşüş %-34,4 · Sharpe +0,50 · yatırımda %100 · işlem 676 · kazanan %44 (ort +7,6 / -5,6) · ort 5g · yarılar fark -4,8 / -1,0
+━━━ 💪 güçlü destek, ⚡ yok (sinyal 3031, günde ort. 8.3, 2025-06-12'den) ━━━
+  K=5 T5                     toplam %-29,7 · BIST100'e fark -45,0 · en büyük düşüş %-55,9 · Sharpe -0,77 · yatırımda %100 · işlem 354 · kazanan %49 (ort +6,4 / -6,6) · ort 5g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 30 · yarılar fark -25,3 / -23,7
+  K=5 T10                    toplam %+58,8 · BIST100'e fark +43,5 · en büyük düşüş %-46,5 · Sharpe +1,27 · yatırımda %100 · işlem 178 · kazanan %54 (ort +11,6 / -9,9) · ort 10g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 20 · yarılar fark +54,1 / -2,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-0,5 · %10-%90 aralığı -37,3 / +24,3 · gerçek, rastgelelerin %95'ini geçti
+  K=5 T20                    toplam %+90,4 · BIST100'e fark +75,1 · en büyük düşüş %-46,2 · Sharpe +1,68 · yatırımda %100 · işlem 90 · kazanan %50 (ort +22,3 / -12,1) · ort 20g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 4 · yarılar fark +75,1 / +4,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-9,7 · %10-%90 aralığı -42,5 / +53,6 · gerçek, rastgelelerin %100'ini geçti
+  K=5 S5                     toplam %-3,1 · BIST100'e fark -18,4 · en büyük düşüş %-56,7 · Sharpe +0,07 · yatırımda %100 · işlem 177 · kazanan %32 (ort +19,1 / -8,0) · ort 10g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 55 · yarılar fark +6,2 / -18,2
+  K=5 S8                     toplam %+7,1 · BIST100'e fark -8,2 · en büyük düşüş %-57,6 · Sharpe +0,31 · yatırımda %100 · işlem 135 · kazanan %43 (ort +17,0 / -11,2) · ort 13g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 54 · yarılar fark +36,6 / -24,2
+  K=5 ATR1                   toplam %+13,3 · BIST100'e fark -2,0 · en büyük düşüş %-46,8 · Sharpe +0,46 · yatırımda %100 · işlem 191 · kazanan %31 (ort +17,8 / -6,8) · ort 9g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 54 · yarılar fark +5,3 / -5,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-35,2 · %10-%90 aralığı -64,5 / +12,3 · gerçek, rastgelelerin %90'ini geçti
+  K=5 ATR1.5                 toplam %-29,7 · BIST100'e fark -45,0 · en büyük düşüş %-52,4 · Sharpe -0,75 · yatırımda %100 · işlem 160 · kazanan %34 (ort +15,4 / -9,0) · ort 11g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 56 · yarılar fark -36,1 / -16,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-21,7 · %10-%90 aralığı -54,3 / +22,5 · gerçek, rastgelelerin %35'ini geçti
+  K=5 ATR2                   toplam %-29,1 · BIST100'e fark -44,4 · en büyük düşüş %-61,3 · Sharpe -0,69 · yatırımda %100 · işlem 129 · kazanan %40 (ort +15,2 / -11,4) · ort 13g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 73 · yarılar fark +3,8 / -36,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-19,7 · %10-%90 aralığı -52,4 / +40,5 · gerçek, rastgelelerin %40'ini geçti
+  K=5 ATR3                   toplam %+29,8 · BIST100'e fark +14,5 · en büyük düşüş %-53,9 · Sharpe +0,80 · yatırımda %100 · işlem 107 · kazanan %54 (ort +15,5 / -13,9) · ort 16g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 47 · yarılar fark +37,8 / -10,9
+  K=5 ATR2-T10               toplam %-6,6 · BIST100'e fark -21,9 · en büyük düşüş %-46,4 · Sharpe -0,04 · yatırımda %100 · işlem 215 · kazanan %50 (ort +9,3 / -9,2) · ort 8g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 54 · yarılar fark -24,9 / -2,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-18,8 · %10-%90 aralığı -46,5 / +3,5 · gerçek, rastgelelerin %75'ini geçti
+  K=5 IZ8                    toplam %+96,3 · BIST100'e fark +81,0 · en büyük düşüş %-60,0 · Sharpe +1,63 · yatırımda %100 · işlem 103 · kazanan %41 (ort +25,0 / -9,4) · ort 17g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 69 · yarılar fark +82,2 / +4,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-3,3 · %10-%90 aralığı -40,1 / +60,0 · gerçek, rastgelelerin %95'ini geçti
+  K=5 IZ12                   toplam %+15,7 · BIST100'e fark +0,4 · en büyük düşüş %-52,2 · Sharpe +0,50 · yatırımda %100 · işlem 66 · kazanan %38 (ort +27,1 / -13,2) · ort 26g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 39 · yarılar fark -8,4 / +4,2
+  K=5 H8S5                   toplam %-55,9 · BIST100'e fark -71,2 · en büyük düşüş %-64,5 · Sharpe -2,24 · yatırımda %100 · işlem 332 · kazanan %41 (ort +7,5 / -7,0) · ort 5g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 57 · yarılar fark -40,5 / -40,0
+  K=10 T5                    toplam %-20,9 · BIST100'e fark -36,2 · en büyük düşüş %-52,3 · Sharpe -0,63 · yatırımda %100 · işlem 669 · kazanan %49 (ort +6,3 / -6,5) · ort 5g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 64 · yarılar fark -1,8 / -26,7
+  K=10 T10                   toplam %+10,1 · BIST100'e fark -5,2 · en büyük düşüş %-51,9 · Sharpe +0,41 · yatırımda %100 · işlem 349 · kazanan %54 (ort +9,6 / -10,1) · ort 10g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 51 · yarılar fark +43,5 / -24,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-10,5 · %10-%90 aralığı -35,2 / +21,0 · gerçek, rastgelelerin %80'ini geçti
+  K=10 T20                   toplam %-20,4 · BIST100'e fark -35,7 · en büyük düşüş %-58,7 · Sharpe -0,53 · yatırımda %100 · işlem 178 · kazanan %51 (ort +15,1 / -16,3) · ort 20g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 33 · yarılar fark +1,5 / -27,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-5,5 · %10-%90 aralığı -31,4 / +34,0 · gerçek, rastgelelerin %35'ini geçti
+  K=10 S5                    toplam %+4,8 · BIST100'e fark -10,5 · en büyük düşüş %-52,7 · Sharpe +0,26 · yatırımda %100 · işlem 346 · kazanan %31 (ort +19,0 / -7,6) · ort 10g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 91 · yarılar fark +21,7 / -19,8
+  K=10 S8                    toplam %+20,7 · BIST100'e fark +5,4 · en büyük düşüş %-41,6 · Sharpe +0,69 · yatırımda %100 · işlem 264 · kazanan %39 (ort +17,2 / -9,4) · ort 13g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 58 · yarılar fark +22,6 / -9,9
+  K=10 ATR1                  toplam %+25,4 · BIST100'e fark +10,1 · en büyük düşüş %-42,0 · Sharpe +0,82 · yatırımda %100 · işlem 390 · kazanan %27 (ort +19,4 / -5,9) · ort 9g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 69 · yarılar fark +1,1 / +5,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-34,5 · %10-%90 aralığı -51,6 / -4,6 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR1.5                toplam %-17,7 · BIST100'e fark -33,0 · en büyük düşüş %-49,5 · Sharpe -0,47 · yatırımda %100 · işlem 311 · kazanan %33 (ort +16,2 / -8,3) · ort 11g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 83 · yarılar fark -21,3 / -14,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-18,9 · %10-%90 aralığı -37,0 / +9,4 · gerçek, rastgelelerin %60'ini geçti
+  K=10 ATR2                  toplam %+6,0 · BIST100'e fark -9,3 · en büyük düşüş %-42,6 · Sharpe +0,29 · yatırımda %100 · işlem 254 · kazanan %39 (ort +17,4 / -10,2) · ort 14g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 79 · yarılar fark +2,1 / -9,4
+      🎲 rastgele güçlü hisse (20 kez): medyan %-8,1 · %10-%90 aralığı -25,2 / +16,9 · gerçek, rastgelelerin %70'ini geçti
+  K=10 ATR3                  toplam %+44,6 · BIST100'e fark +29,3 · en büyük düşüş %-38,4 · Sharpe +1,21 · yatırımda %100 · işlem 218 · kazanan %48 (ort +17,5 / -12,0) · ort 16g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 53 · yarılar fark +20,9 / +5,2
+  K=10 ATR2-T10              toplam %+9,2 · BIST100'e fark -6,1 · en büyük düşüş %-40,2 · Sharpe +0,38 · yatırımda %100 · işlem 432 · kazanan %47 (ort +10,3 / -8,2) · ort 8g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 60 · yarılar fark +8,0 / -10,4
+      🎲 rastgele güçlü hisse (20 kez): medyan %-27,1 · %10-%90 aralığı -42,4 / +3,4 · gerçek, rastgelelerin %95'ini geçti
+  K=10 IZ8                   toplam %+73,2 · BIST100'e fark +57,9 · en büyük düşüş %-39,8 · Sharpe +1,79 · yatırımda %100 · işlem 187 · kazanan %39 (ort +23,3 / -8,2) · ort 19g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 76 · yarılar fark +24,1 / +21,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-5,2 · %10-%90 aralığı -28,0 / +25,9 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+57,1 · BIST100'e fark +41,8 · en büyük düşüş %-42,4 · Sharpe +1,51 · yatırımda %100 · işlem 124 · kazanan %39 (ort +31,0 / -11,3) · ort 28g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 31 · yarılar fark +17,8 / +16,8
+  K=10 H8S5                  toplam %-13,7 · BIST100'e fark -29,0 · en büyük düşüş %-48,5 · Sharpe -0,41 · yatırımda %100 · işlem 608 · kazanan %45 (ort +7,6 / -6,6) · ort 6g · 🔒 tavanda alınamayan 9 · tabanda satılamayan gün 68 · yarılar fark -6,4 / -19,5
 
-━━━ 💪 güçlü destek, ⚡/⚠️ yok (sinyal 3335, günde ort. 9.2, 2025-06-12'den) ━━━
-  K=5 T5                     toplam %+14,0 · BIST100'e fark -1,3 · en büyük düşüş %-42,8 · Sharpe +0,45 · yatırımda %100 · işlem 360 · kazanan %49 (ort +7,7 / -6,7) · ort 5g · yarılar fark -8,5 / +3,5
-  K=5 T10                    toplam %+53,1 · BIST100'e fark +37,8 · en büyük düşüş %-43,5 · Sharpe +1,16 · yatırımda %100 · işlem 180 · kazanan %53 (ort +11,1 / -9,0) · ort 10g · yarılar fark +38,3 / +1,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+5,8 · %10-%90 aralığı -48,8 / +66,0 · gerçek, rastgelelerin %85'ini geçti
-  K=5 T20                    toplam %+80,0 · BIST100'e fark +64,7 · en büyük düşüş %-45,1 · Sharpe +1,49 · yatırımda %100 · işlem 90 · kazanan %52 (ort +21,3 / -13,1) · ort 20g · yarılar fark +62,1 / +5,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %-10,4 · %10-%90 aralığı -40,1 / +31,5 · gerçek, rastgelelerin %100'ini geçti
-  K=5 S5                     toplam %+15,0 · BIST100'e fark -0,3 · en büyük düşüş %-45,1 · Sharpe +0,48 · yatırımda %100 · işlem 197 · kazanan %28 (ort +16,9 / -5,9) · ort 9g · yarılar fark +7,7 / -6,3
-  K=5 S8                     toplam %+37,3 · BIST100'e fark +22,0 · en büyük düşüş %-34,5 · Sharpe +0,86 · yatırımda %100 · işlem 145 · kazanan %38 (ort +18,8 / -8,4) · ort 13g · yarılar fark +1,4 / +12,5
-  K=5 ATR1                   toplam %+104,3 · BIST100'e fark +89,0 · en büyük düşüş %-34,0 · Sharpe +1,88 · yatırımda %100 · işlem 207 · kazanan %29 (ort +20,6 / -5,2) · ort 9g · yarılar fark +34,2 / +33,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %-13,0 · %10-%90 aralığı -35,4 / +36,4 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR1.5                 toplam %+42,4 · BIST100'e fark +27,1 · en büyük düşüş %-32,9 · Sharpe +1,01 · yatırımda %100 · işlem 159 · kazanan %36 (ort +17,3 / -7,2) · ort 12g · yarılar fark +14,3 / +8,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-18,1 · %10-%90 aralığı -45,0 / +23,0 · gerçek, rastgelelerin %100'ini geçti
-  K=5 ATR2                   toplam %+72,6 · BIST100'e fark +57,3 · en büyük düşüş %-32,0 · Sharpe +1,39 · yatırımda %100 · işlem 139 · kazanan %41 (ort +18,6 / -8,6) · ort 13g · yarılar fark +25,4 / +19,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-11,3 · %10-%90 aralığı -51,7 / +26,7 · gerçek, rastgelelerin %95'ini geçti
-  K=5 ATR3                   toplam %+93,3 · BIST100'e fark +78,0 · en büyük düşüş %-51,8 · Sharpe +1,56 · yatırımda %100 · işlem 114 · kazanan %47 (ort +20,4 / -10,8) · ort 16g · yarılar fark +77,3 / +3,6
-  K=5 ATR2-T10               toplam %+40,0 · BIST100'e fark +24,7 · en büyük düşüş %-29,2 · Sharpe +0,96 · yatırımda %100 · işlem 227 · kazanan %47 (ort +10,1 / -7,2) · ort 8g · yarılar fark -22,5 / +35,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-2,7 · %10-%90 aralığı -32,9 / +35,5 · gerçek, rastgelelerin %90'ini geçti
-  K=5 IZ8                    toplam %+145,8 · BIST100'e fark +130,4 · en büyük düşüş %-23,2 · Sharpe +2,29 · yatırımda %100 · işlem 112 · kazanan %43 (ort +20,1 / -6,7) · ort 16g · yarılar fark +81,6 / +27,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+39,5 · %10-%90 aralığı +4,6 / +93,0 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+55,2 · BIST100'e fark +39,9 · en büyük düşüş %-36,3 · Sharpe +1,22 · yatırımda %100 · işlem 68 · kazanan %40 (ort +25,8 / -9,8) · ort 26g · yarılar fark +24,6 / +10,1
-  K=5 H8S5                   toplam %-10,0 · BIST100'e fark -25,3 · en büyük düşüş %-38,0 · Sharpe -0,17 · yatırımda %100 · işlem 372 · kazanan %42 (ort +7,7 / -5,7) · ort 5g · yarılar fark -28,3 / -3,3
-  K=10 T5                    toplam %+4,1 · BIST100'e fark -11,2 · en büyük düşüş %-41,6 · Sharpe +0,23 · yatırımda %100 · işlem 687 · kazanan %49 (ort +6,7 / -6,2) · ort 5g · yarılar fark +0,3 / -9,5
-  K=10 T10                   toplam %+23,9 · BIST100'e fark +8,6 · en büyük düşüş %-50,4 · Sharpe +0,74 · yatırımda %100 · işlem 356 · kazanan %53 (ort +10,5 / -10,0) · ort 10g · yarılar fark +39,5 / -15,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %-6,0 · %10-%90 aralığı -24,1 / +33,6 · gerçek, rastgelelerin %85'ini geçti
-  K=10 T20                   toplam %+32,7 · BIST100'e fark +17,4 · en büyük düşüş %-43,0 · Sharpe +0,91 · yatırımda %100 · işlem 180 · kazanan %53 (ort +16,0 / -13,3) · ort 20g · yarılar fark +22,6 / -2,2
-      🎲 rastgele güçlü hisse (20 kez): medyan %-1,4 · %10-%90 aralığı -14,1 / +36,8 · gerçek, rastgelelerin %85'ini geçti
-  K=10 S5                    toplam %+43,2 · BIST100'e fark +27,9 · en büyük düşüş %-33,8 · Sharpe +1,17 · yatırımda %100 · işlem 377 · kazanan %29 (ort +18,1 / -5,7) · ort 10g · yarılar fark +12,1 / +9,6
-  K=10 S8                    toplam %+90,1 · BIST100'e fark +74,8 · en büyük düşüş %-24,2 · Sharpe +1,98 · yatırımda %100 · işlem 274 · kazanan %42 (ort +17,1 / -7,9) · ort 13g · yarılar fark +44,6 / +19,2
-  K=10 ATR1                  toplam %+51,9 · BIST100'e fark +36,6 · en büyük düşüş %-28,6 · Sharpe +1,39 · yatırımda %100 · işlem 409 · kazanan %26 (ort +18,4 / -4,9) · ort 9g · yarılar fark +10,2 / +18,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+9,6 · %10-%90 aralığı -19,4 / +35,5 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR1.5                toplam %+92,1 · BIST100'e fark +76,8 · en büyük düşüş %-26,9 · Sharpe +2,04 · yatırımda %100 · işlem 313 · kazanan %37 (ort +18,3 / -6,8) · ort 12g · yarılar fark +31,9 / +27,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %-9,0 · %10-%90 aralığı -31,2 / +28,7 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR2                  toplam %+39,6 · BIST100'e fark +24,3 · en büyük düşüş %-28,7 · Sharpe +1,10 · yatırımda %100 · işlem 277 · kazanan %40 (ort +16,6 / -8,5) · ort 13g · yarılar fark +10,4 / +8,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+8,5 · %10-%90 aralığı -26,8 / +49,4 · gerçek, rastgelelerin %80'ini geçti
-  K=10 ATR3                  toplam %+84,8 · BIST100'e fark +69,5 · en büyük düşüş %-34,9 · Sharpe +1,84 · yatırımda %100 · işlem 221 · kazanan %48 (ort +17,9 / -10,1) · ort 16g · yarılar fark +52,0 / +11,2
-  K=10 ATR2-T10              toplam %+37,9 · BIST100'e fark +22,6 · en büyük düşüş %-31,8 · Sharpe +1,09 · yatırımda %100 · işlem 449 · kazanan %45 (ort +10,6 / -7,2) · ort 8g · yarılar fark +13,4 / +4,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %-1,2 · %10-%90 aralığı -27,2 / +34,6 · gerçek, rastgelelerin %90'ini geçti
-  K=10 IZ8                   toplam %+92,1 · BIST100'e fark +76,8 · en büyük düşüş %-17,8 · Sharpe +2,07 · yatırımda %100 · işlem 224 · kazanan %40 (ort +19,1 / -7,1) · ort 16g · yarılar fark +20,3 / +36,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+48,6 · %10-%90 aralığı +10,8 / +92,2 · gerçek, rastgelelerin %90'ini geçti
-  K=10 IZ12                  toplam %+58,6 · BIST100'e fark +43,2 · en büyük düşüş %-33,0 · Sharpe +1,47 · yatırımda %100 · işlem 134 · kazanan %41 (ort +24,1 / -9,8) · ort 26g · yarılar fark +22,9 / +13,8
-  K=10 H8S5                  toplam %+3,3 · BIST100'e fark -12,0 · en büyük düşüş %-36,5 · Sharpe +0,21 · yatırımda %100 · işlem 683 · kazanan %43 (ort +7,6 / -5,6) · ort 5g · yarılar fark -7,6 / -6,0
+━━━ 💪 güçlü destek, ⚡/⚠️ yok (sinyal 2893, günde ort. 8.0, 2025-06-12'den) ━━━
+  K=5 T5                     toplam %-41,6 · BIST100'e fark -56,9 · en büyük düşüş %-61,8 · Sharpe -1,22 · yatırımda %100 · işlem 352 · kazanan %47 (ort +6,6 / -6,9) · ort 5g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 33 · yarılar fark -32,8 / -29,5
+  K=5 T10                    toplam %+43,9 · BIST100'e fark +28,6 · en büyük düşüş %-52,2 · Sharpe +1,04 · yatırımda %100 · işlem 178 · kazanan %53 (ort +11,5 / -9,7) · ort 10g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 20 · yarılar fark +63,1 / -13,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-25,3 · %10-%90 aralığı -56,4 / +8,6 · gerçek, rastgelelerin %95'ini geçti
+  K=5 T20                    toplam %+99,2 · BIST100'e fark +83,9 · en büyük düşüş %-46,2 · Sharpe +1,78 · yatırımda %100 · işlem 90 · kazanan %50 (ort +22,8 / -12,1) · ort 20g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 4 · yarılar fark +84,9 / +4,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %-28,0 · %10-%90 aralığı -58,0 / +8,1 · gerçek, rastgelelerin %100'ini geçti
+  K=5 S5                     toplam %-5,1 · BIST100'e fark -20,4 · en büyük düşüş %-49,1 · Sharpe +0,02 · yatırımda %100 · işlem 182 · kazanan %29 (ort +20,9 / -7,7) · ort 10g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 58 · yarılar fark -13,6 / -8,3
+  K=5 S8                     toplam %-0,1 · BIST100'e fark -15,4 · en büyük düşüş %-52,7 · Sharpe +0,14 · yatırımda %100 · işlem 134 · kazanan %43 (ort +15,4 / -10,6) · ort 13g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 50 · yarılar fark +7,8 / -16,2
+  K=5 ATR1                   toplam %-24,6 · BIST100'e fark -39,9 · en büyük düşüş %-57,9 · Sharpe -0,59 · yatırımda %100 · işlem 198 · kazanan %26 (ort +18,2 / -6,7) · ort 9g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 56 · yarılar fark -30,2 / -14,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-53,4 · %10-%90 aralığı -77,0 / +14,8 · gerçek, rastgelelerin %75'ini geçti
+  K=5 ATR1.5                 toplam %-32,0 · BIST100'e fark -47,3 · en büyük düşüş %-50,0 · Sharpe -0,82 · yatırımda %100 · işlem 156 · kazanan %34 (ort +16,1 / -9,4) · ort 11g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 57 · yarılar fark -40,3 / -15,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-33,6 · %10-%90 aralığı -53,1 / +10,8 · gerçek, rastgelelerin %60'ini geçti
+  K=5 ATR2                   toplam %+1,7 · BIST100'e fark -13,6 · en büyük düşüş %-48,8 · Sharpe +0,18 · yatırımda %100 · işlem 127 · kazanan %42 (ort +15,9 / -10,4) · ort 14g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 53 · yarılar fark -0,6 / -10,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-30,8 · %10-%90 aralığı -57,9 / +14,6 · gerçek, rastgelelerin %80'ini geçti
+  K=5 ATR3                   toplam %+34,2 · BIST100'e fark +18,9 · en büyük düşüş %-54,1 · Sharpe +0,89 · yatırımda %100 · işlem 107 · kazanan %53 (ort +16,2 / -13,7) · ort 16g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 47 · yarılar fark +44,7 / -11,3
+  K=5 ATR2-T10               toplam %-12,5 · BIST100'e fark -27,8 · en büyük düşüş %-49,0 · Sharpe -0,21 · yatırımda %100 · işlem 227 · kazanan %47 (ort +9,7 / -8,9) · ort 8g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 54 · yarılar fark -20,2 / -10,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-43,8 · %10-%90 aralığı -66,3 / +0,2 · gerçek, rastgelelerin %85'ini geçti
+  K=5 IZ8                    toplam %+46,4 · BIST100'e fark +31,1 · en büyük düşüş %-59,3 · Sharpe +1,00 · yatırımda %100 · işlem 101 · kazanan %39 (ort +22,3 / -9,6) · ort 17g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 68 · yarılar fark +16,4 / +9,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-15,6 · %10-%90 aralığı -46,5 / +31,6 · gerçek, rastgelelerin %95'ini geçti
+  K=5 IZ12                   toplam %+18,2 · BIST100'e fark +2,9 · en büyük düşüş %-57,8 · Sharpe +0,55 · yatırımda %100 · işlem 67 · kazanan %34 (ort +34,1 / -13,2) · ort 26g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 39 · yarılar fark +2,0 / +0,1
+  K=5 H8S5                   toplam %-55,3 · BIST100'e fark -70,6 · en büyük düşüş %-63,9 · Sharpe -2,19 · yatırımda %100 · işlem 332 · kazanan %41 (ort +7,6 / -7,0) · ort 5g · 🔒 tavanda alınamayan 5 · tabanda satılamayan gün 58 · yarılar fark -44,3 / -37,4
+  K=10 T5                    toplam %-28,1 · BIST100'e fark -43,4 · en büyük düşüş %-54,2 · Sharpe -0,94 · yatırımda %100 · işlem 661 · kazanan %48 (ort +6,2 / -6,5) · ort 5g · 🔒 tavanda alınamayan 4 · tabanda satılamayan gün 64 · yarılar fark -14,1 / -26,7
+  K=10 T10                   toplam %+9,2 · BIST100'e fark -6,1 · en büyük düşüş %-59,0 · Sharpe +0,37 · yatırımda %100 · işlem 347 · kazanan %56 (ort +10,0 / -10,8) · ort 10g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 75 · yarılar fark +58,7 / -29,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-26,0 · %10-%90 aralığı -43,4 / +7,6 · gerçek, rastgelelerin %90'ini geçti
+  K=10 T20                   toplam %-17,3 · BIST100'e fark -32,6 · en büyük düşüş %-59,6 · Sharpe -0,41 · yatırımda %100 · işlem 177 · kazanan %51 (ort +16,1 / -17,0) · ort 20g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 47 · yarılar fark +14,4 / -30,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-28,1 · %10-%90 aralığı -48,1 / +6,7 · gerçek, rastgelelerin %70'ini geçti
+  K=10 S5                    toplam %+9,3 · BIST100'e fark -6,0 · en büyük düşüş %-53,4 · Sharpe +0,38 · yatırımda %100 · işlem 343 · kazanan %29 (ort +19,9 / -7,2) · ort 10g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 86 · yarılar fark +39,6 / -23,6
+  K=10 S8                    toplam %+13,0 · BIST100'e fark -2,3 · en büyük düşüş %-45,4 · Sharpe +0,48 · yatırımda %100 · işlem 255 · kazanan %40 (ort +17,1 / -9,9) · ort 14g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 77 · yarılar fark +13,4 / -9,8
+  K=10 ATR1                  toplam %+19,1 · BIST100'e fark +3,8 · en büyük düşüş %-46,8 · Sharpe +0,65 · yatırımda %100 · işlem 403 · kazanan %25 (ort +20,5 / -5,8) · ort 9g · 🔒 tavanda alınamayan 3 · tabanda satılamayan gün 69 · yarılar fark +10,6 / -4,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-44,2 · %10-%90 aralığı -66,9 / -24,5 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR1.5                toplam %-12,9 · BIST100'e fark -28,2 · en büyük düşüş %-51,5 · Sharpe -0,30 · yatırımda %100 · işlem 311 · kazanan %33 (ort +16,2 / -8,2) · ort 11g · 🔒 tavanda alınamayan 2 · tabanda satılamayan gün 83 · yarılar fark -8,5 / -18,2
+      🎲 rastgele güçlü hisse (20 kez): medyan %-23,9 · %10-%90 aralığı -51,1 / +16,0 · gerçek, rastgelelerin %65'ini geçti
+  K=10 ATR2                  toplam %-8,8 · BIST100'e fark -24,1 · en büyük düşüş %-44,4 · Sharpe -0,16 · yatırımda %100 · işlem 262 · kazanan %38 (ort +16,3 / -9,8) · ort 13g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 79 · yarılar fark -7,6 / -14,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-26,4 · %10-%90 aralığı -51,5 / +18,4 · gerçek, rastgelelerin %80'ini geçti
+  K=10 ATR3                  toplam %+32,9 · BIST100'e fark +17,6 · en büyük düşüş %-49,8 · Sharpe +0,93 · yatırımda %100 · işlem 214 · kazanan %44 (ort +19,4 / -11,5) · ort 17g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 69 · yarılar fark +53,4 / -15,5
+  K=10 ATR2-T10              toplam %+3,5 · BIST100'e fark -11,8 · en büyük düşüş %-38,7 · Sharpe +0,22 · yatırımda %100 · işlem 426 · kazanan %47 (ort +9,5 / -8,0) · ort 8g · 🔒 tavanda alınamayan 1 · tabanda satılamayan gün 59 · yarılar fark -3,4 / -8,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-38,4 · %10-%90 aralığı -56,7 / -7,7 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ8                   toplam %+41,4 · BIST100'e fark +26,1 · en büyük düşüş %-43,5 · Sharpe +1,20 · yatırımda %100 · işlem 204 · kazanan %35 (ort +24,2 / -9,1) · ort 17g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 84 · yarılar fark -0,5 / +18,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-20,9 · %10-%90 aralığı -41,6 / +2,0 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+45,0 · BIST100'e fark +29,7 · en büyük düşüş %-46,7 · Sharpe +1,21 · yatırımda %100 · işlem 126 · kazanan %38 (ort +31,7 / -12,3) · ort 27g · 🔒 tavanda alınamayan 0 · tabanda satılamayan gün 65 · yarılar fark +23,3 / +6,0
+  K=10 H8S5                  toplam %-22,9 · BIST100'e fark -38,2 · en büyük düşüş %-50,4 · Sharpe -0,81 · yatırımda %100 · işlem 600 · kazanan %44 (ort +7,5 / -6,7) · ort 5g · 🔒 tavanda alınamayan 7 · tabanda satılamayan gün 70 · yarılar fark -13,9 / -23,0
 
 ━━━ 💪 güçlü kırılım + destek (sinyal 17396, günde ort. 37.9, 2025-01-23'den) ━━━
-  K=5 T5                     toplam %+49,0 · BIST100'e fark +40,5 · en büyük düşüş %-64,0 · Sharpe +0,76 · yatırımda %100 · işlem 456 · kazanan %51 (ort +9,7 / -8,7) · ort 5g · yarılar fark +37,4 / -1,1
-  K=5 T10                    toplam %+51,2 · BIST100'e fark +42,6 · en büyük düşüş %-52,0 · Sharpe +0,79 · yatırımda %100 · işlem 227 · kazanan %54 (ort +15,6 / -14,9) · ort 10g · yarılar fark +3,1 / +32,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+1,7 · %10-%90 aralığı -32,3 / +67,0 · gerçek, rastgelelerin %80'ini geçti
-  K=5 T20                    toplam %+56,5 · BIST100'e fark +48,0 · en büyük düşüş %-51,7 · Sharpe +0,84 · yatırımda %100 · işlem 112 · kazanan %58 (ort +24,3 / -25,0) · ort 20g · yarılar fark +2,5 / +40,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+15,2 · %10-%90 aralığı -22,1 / +84,1 · gerçek, rastgelelerin %75'ini geçti
-  K=5 S5                     toplam %+171,7 · BIST100'e fark +163,2 · en büyük düşüş %-58,8 · Sharpe +1,70 · yatırımda %100 · işlem 303 · kazanan %23 (ort +30,1 / -6,1) · ort 7g · yarılar fark +113,3 / +19,7
-  K=5 S8                     toplam %+490,5 · BIST100'e fark +481,9 · en büyük düşüş %-40,9 · Sharpe +2,94 · yatırımda %100 · işlem 202 · kazanan %39 (ort +26,7 / -8,7) · ort 11g · yarılar fark +252,5 / +58,5
-  K=5 ATR1                   toplam %+147,2 · BIST100'e fark +138,6 · en büyük düşüş %-59,2 · Sharpe +1,53 · yatırımda %100 · işlem 249 · kazanan %29 (ort +27,5 / -7,9) · ort 9g · yarılar fark +81,5 / +29,4
-      🎲 rastgele güçlü hisse (20 kez): medyan %+25,5 · %10-%90 aralığı -21,7 / +92,0 · gerçek, rastgelelerin %95'ini geçti
-  K=5 ATR1.5                 toplam %+312,2 · BIST100'e fark +303,6 · en büyük düşüş %-38,5 · Sharpe +2,36 · yatırımda %100 · işlem 181 · kazanan %41 (ort +24,9 / -9,8) · ort 13g · yarılar fark +177,1 / +39,6
-      🎲 rastgele güçlü hisse (20 kez): medyan %+31,9 · %10-%90 aralığı -31,0 / +126,5 · gerçek, rastgelelerin %95'ini geçti
-  K=5 ATR2                   toplam %+241,6 · BIST100'e fark +233,1 · en büyük düşüş %-44,9 · Sharpe +2,08 · yatırımda %100 · işlem 158 · kazanan %49 (ort +23,4 / -12,6) · ort 14g · yarılar fark +114,7 / +49,8
-      🎲 rastgele güçlü hisse (20 kez): medyan %+4,1 · %10-%90 aralığı -29,7 / +90,0 · gerçek, rastgelelerin %95'ini geçti
-  K=5 ATR3                   toplam %+38,7 · BIST100'e fark +30,2 · en büyük düşüş %-55,6 · Sharpe +0,69 · yatırımda %100 · işlem 140 · kazanan %50 (ort +21,0 / -17,1) · ort 16g · yarılar fark -1,5 / +25,7
-  K=5 ATR2-T10               toplam %+172,5 · BIST100'e fark +164,0 · en büyük düşüş %-55,5 · Sharpe +1,69 · yatırımda %100 · işlem 272 · kazanan %48 (ort +16,9 / -10,9) · ort 8g · yarılar fark +85,7 / +35,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+3,9 · %10-%90 aralığı -27,3 / +65,0 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ8                    toplam %+1084,0 · BIST100'e fark +1075,4 · en büyük düşüş %-47,9 · Sharpe +4,12 · yatırımda %100 · işlem 187 · kazanan %38 (ort +37,0 / -8,8) · ort 12g · yarılar fark +356,8 / +153,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+106,5 · %10-%90 aralığı +57,2 / +295,3 · gerçek, rastgelelerin %100'ini geçti
-  K=5 IZ12                   toplam %+170,6 · BIST100'e fark +162,1 · en büyük düşüş %-52,8 · Sharpe +1,78 · yatırımda %100 · işlem 120 · kazanan %38 (ort +37,8 / -12,7) · ort 19g · yarılar fark +99,1 / +30,9
-  K=5 H8S5                   toplam %-19,0 · BIST100'e fark -27,6 · en büyük düşüş %-64,9 · Sharpe -0,21 · yatırımda %100 · işlem 743 · kazanan %43 (ort +7,8 / -6,0) · ort 3g · yarılar fark +24,0 / -39,0
-  K=10 T5                    toplam %+14,2 · BIST100'e fark +5,7 · en büyük düşüş %-57,2 · Sharpe +0,40 · yatırımda %100 · işlem 905 · kazanan %49 (ort +8,8 / -8,0) · ort 5g · yarılar fark +21,4 / -13,7
-  K=10 T10                   toplam %+18,2 · BIST100'e fark +9,6 · en büyük düşüş %-44,8 · Sharpe +0,46 · yatırımda %100 · işlem 453 · kazanan %49 (ort +14,2 / -11,9) · ort 10g · yarılar fark -8,3 / +13,9
-      🎲 rastgele güçlü hisse (20 kez): medyan %+4,7 · %10-%90 aralığı -35,5 / +43,3 · gerçek, rastgelelerin %65'ini geçti
-  K=10 T20                   toplam %+146,4 · BIST100'e fark +137,9 · en büyük düşüş %-32,9 · Sharpe +1,93 · yatırımda %100 · işlem 223 · kazanan %56 (ort +24,3 / -19,3) · ort 20g · yarılar fark +17,3 / +89,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+13,6 · %10-%90 aralığı -9,6 / +63,5 · gerçek, rastgelelerin %95'ini geçti
-  K=10 S5                    toplam %+144,7 · BIST100'e fark +136,2 · en büyük düşüş %-49,3 · Sharpe +1,87 · yatırımda %100 · işlem 556 · kazanan %23 (ort +27,9 / -6,0) · ort 8g · yarılar fark +95,7 / +16,9
-  K=10 S8                    toplam %+150,0 · BIST100'e fark +141,4 · en büyük düşüş %-50,5 · Sharpe +1,90 · yatırımda %100 · işlem 426 · kazanan %32 (ort +26,4 / -8,6) · ort 11g · yarılar fark +129,0 / +2,8
-  K=10 ATR1                  toplam %+92,0 · BIST100'e fark +83,4 · en büyük düşüş %-54,2 · Sharpe +1,36 · yatırımda %100 · işlem 497 · kazanan %26 (ort +26,9 / -7,4) · ort 9g · yarılar fark +96,2 / -6,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+28,7 · %10-%90 aralığı -28,5 / +93,5 · gerçek, rastgelelerin %85'ini geçti
-  K=10 ATR1.5                toplam %+207,4 · BIST100'e fark +198,8 · en büyük düşüş %-52,8 · Sharpe +2,22 · yatırımda %100 · işlem 372 · kazanan %38 (ort +25,8 / -9,9) · ort 12g · yarılar fark +146,3 / +18,3
-      🎲 rastgele güçlü hisse (20 kez): medyan %+29,2 · %10-%90 aralığı -9,8 / +89,8 · gerçek, rastgelelerin %100'ini geçti
-  K=10 ATR2                  toplam %+151,8 · BIST100'e fark +143,3 · en büyük düşüş %-53,1 · Sharpe +1,89 · yatırımda %100 · işlem 328 · kazanan %43 (ort +25,9 / -13,1) · ort 14g · yarılar fark +81,0 / +30,0
-      🎲 rastgele güçlü hisse (20 kez): medyan %+33,2 · %10-%90 aralığı +0,1 / +100,2 · gerçek, rastgelelerin %95'ini geçti
-  K=10 ATR3                  toplam %+84,1 · BIST100'e fark +75,5 · en büyük düşüş %-48,6 · Sharpe +1,28 · yatırımda %100 · işlem 272 · kazanan %50 (ort +21,4 / -15,0) · ort 17g · yarılar fark +35,3 / +25,0
-  K=10 ATR2-T10              toplam %+107,5 · BIST100'e fark +99,0 · en büyük düşüş %-57,9 · Sharpe +1,55 · yatırımda %100 · işlem 547 · kazanan %48 (ort +14,5 / -10,2) · ort 8g · yarılar fark +83,2 / +5,5
-      🎲 rastgele güçlü hisse (20 kez): medyan %+14,7 · %10-%90 aralığı -19,9 / +58,9 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ8                   toplam %+578,1 · BIST100'e fark +569,5 · en büyük düşüş %-44,6 · Sharpe +4,00 · yatırımda %100 · işlem 373 · kazanan %36 (ort +32,8 / -8,3) · ort 12g · yarılar fark +212,5 / +108,1
-      🎲 rastgele güçlü hisse (20 kez): medyan %+112,3 · %10-%90 aralığı +53,4 / +180,2 · gerçek, rastgelelerin %100'ini geçti
-  K=10 IZ12                  toplam %+158,7 · BIST100'e fark +150,2 · en büyük düşüş %-51,5 · Sharpe +1,95 · yatırımda %100 · işlem 245 · kazanan %35 (ort +37,6 / -11,7) · ort 18g · yarılar fark +75,7 / +39,6
-  K=10 H8S5                  toplam %-40,6 · BIST100'e fark -49,2 · en büyük düşüş %-57,1 · Sharpe -0,97 · yatırımda %100 · işlem 1380 · kazanan %41 (ort +7,8 / -5,9) · ort 3g · yarılar fark -18,6 / -34,1
+  K=5 T5                     toplam %-61,1 · BIST100'e fark -69,7 · en büyük düşüş %-85,7 · Sharpe -1,07 · yatırımda %100 · işlem 434 · kazanan %50 (ort +9,1 / -9,6) · ort 5g · 🔒 tavanda alınamayan 24 · tabanda satılamayan gün 116 · yarılar fark +4,8 / -65,2
+  K=5 T10                    toplam %-70,0 · BIST100'e fark -78,5 · en büyük düşüş %-86,0 · Sharpe -1,52 · yatırımda %100 · işlem 217 · kazanan %50 (ort +14,0 / -16,0) · ort 10g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 100 · yarılar fark -0,9 / -70,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %+0,3 · %10-%90 aralığı -49,6 / +63,8 · gerçek, rastgelelerin %5'ini geçti
+  K=5 T20                    toplam %+37,7 · BIST100'e fark +29,2 · en büyük düşüş %-56,4 · Sharpe +0,66 · yatırımda %100 · işlem 110 · kazanan %57 (ort +23,3 / -23,7) · ort 20g · 🔒 tavanda alınamayan 6 · tabanda satılamayan gün 19 · yarılar fark -1,5 / +28,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-4,6 · %10-%90 aralığı -38,1 / +44,8 · gerçek, rastgelelerin %80'ini geçti
+  K=5 S5                     toplam %-15,6 · BIST100'e fark -24,2 · en büyük düşüş %-75,0 · Sharpe -0,06 · yatırımda %100 · işlem 254 · kazanan %25 (ort +31,7 / -9,2) · ort 8g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 128 · yarılar fark +31,8 / -39,7
+  K=5 S8                     toplam %+18,8 · BIST100'e fark +10,2 · en büyük düşüş %-73,8 · Sharpe +0,44 · yatırımda %100 · işlem 195 · kazanan %36 (ort +27,8 / -13,2) · ort 11g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 107 · yarılar fark +71,7 / -34,0
+  K=5 ATR1                   toplam %-49,5 · BIST100'e fark -58,0 · en büyük düşüş %-77,9 · Sharpe -0,78 · yatırımda %100 · işlem 233 · kazanan %27 (ort +26,9 / -10,6) · ort 9g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 126 · yarılar fark +30,2 / -62,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-41,7 · %10-%90 aralığı -71,4 / +11,6 · gerçek, rastgelelerin %35'ini geçti
+  K=5 ATR1.5                 toplam %-44,1 · BIST100'e fark -52,6 · en büyük düşüş %-85,8 · Sharpe -0,55 · yatırımda %100 · işlem 174 · kazanan %36 (ort +29,1 / -14,7) · ort 12g · 🔒 tavanda alınamayan 10 · tabanda satılamayan gün 131 · yarılar fark +57,0 / -64,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-25,7 · %10-%90 aralığı -62,7 / +20,6 · gerçek, rastgelelerin %30'ini geçti
+  K=5 ATR2                   toplam %+17,1 · BIST100'e fark +8,6 · en büyük düşüş %-62,8 · Sharpe +0,42 · yatırımda %100 · işlem 161 · kazanan %39 (ort +29,3 / -15,6) · ort 14g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 80 · yarılar fark +35,8 / -18,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-26,2 · %10-%90 aralığı -53,8 / +53,7 · gerçek, rastgelelerin %75'ini geçti
+  K=5 ATR3                   toplam %+5,6 · BIST100'e fark -2,9 · en büyük düşüş %-60,9 · Sharpe +0,26 · yatırımda %100 · işlem 132 · kazanan %47 (ort +24,9 / -20,0) · ort 16g · 🔒 tavanda alınamayan 13 · tabanda satılamayan gün 74 · yarılar fark -29,2 / +28,7
+  K=5 ATR2-T10               toplam %-4,8 · BIST100'e fark -13,3 · en büyük düşüş %-71,4 · Sharpe +0,12 · yatırımda %100 · işlem 260 · kazanan %46 (ort +17,7 / -13,7) · ort 8g · 🔒 tavanda alınamayan 12 · tabanda satılamayan gün 111 · yarılar fark +48,1 / -38,8
+      🎲 rastgele güçlü hisse (20 kez): medyan %-25,1 · %10-%90 aralığı -63,5 / +26,2 · gerçek, rastgelelerin %80'ini geçti
+  K=5 IZ8                    toplam %+323,0 · BIST100'e fark +314,4 · en büyük düşüş %-68,9 · Sharpe +2,40 · yatırımda %100 · işlem 153 · kazanan %41 (ort +35,3 / -12,5) · ort 14g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 114 · yarılar fark +222,4 / +24,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-7,9 · %10-%90 aralığı -43,4 / +63,7 · gerçek, rastgelelerin %100'ini geçti
+  K=5 IZ12                   toplam %+121,5 · BIST100'e fark +113,0 · en büyük düşüş %-61,2 · Sharpe +1,42 · yatırımda %100 · işlem 102 · kazanan %38 (ort +45,9 / -18,8) · ort 21g · 🔒 tavanda alınamayan 8 · tabanda satılamayan gün 111 · yarılar fark +53,0 / +35,9
+  K=5 H8S5                   toplam %-91,4 · BIST100'e fark -99,9 · en büyük düşüş %-92,2 · Sharpe -3,69 · yatırımda %100 · işlem 612 · kazanan %43 (ort +7,7 / -8,5) · ort 3g · 🔒 tavanda alınamayan 45 · tabanda satılamayan gün 166 · yarılar fark -46,8 / -84,2
+  K=10 T5                    toplam %-49,3 · BIST100'e fark -57,8 · en büyük düşüş %-73,4 · Sharpe -1,05 · yatırımda %100 · işlem 874 · kazanan %49 (ort +8,5 / -8,8) · ort 5g · 🔒 tavanda alınamayan 37 · tabanda satılamayan gün 168 · yarılar fark -2,5 / -52,0
+  K=10 T10                   toplam %-40,3 · BIST100'e fark -48,8 · en büyük düşüş %-72,4 · Sharpe -0,75 · yatırımda %100 · işlem 437 · kazanan %49 (ort +14,0 / -13,8) · ort 10g · 🔒 tavanda alınamayan 21 · tabanda satılamayan gün 159 · yarılar fark -8,2 / -40,3
+      🎲 rastgele güçlü hisse (20 kez): medyan %-15,7 · %10-%90 aralığı -41,4 / +20,8 · gerçek, rastgelelerin %15'ini geçti
+  K=10 T20                   toplam %+41,7 · BIST100'e fark +33,1 · en büyük düşüş %-49,1 · Sharpe +0,82 · yatırımda %100 · işlem 220 · kazanan %50 (ort +23,0 / -17,4) · ort 20g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 19 · yarılar fark -11,1 / +41,5
+      🎲 rastgele güçlü hisse (20 kez): medyan %+5,2 · %10-%90 aralığı -14,2 / +28,6 · gerçek, rastgelelerin %95'ini geçti
+  K=10 S5                    toplam %-47,9 · BIST100'e fark -56,4 · en büyük düşüş %-74,8 · Sharpe -0,95 · yatırımda %100 · işlem 526 · kazanan %22 (ort +28,3 / -8,6) · ort 8g · 🔒 tavanda alınamayan 20 · tabanda satılamayan gün 226 · yarılar fark +27,5 / -60,7
+  K=10 S8                    toplam %-29,3 · BIST100'e fark -37,9 · en büyük düşüş %-74,7 · Sharpe -0,46 · yatırımda %100 · işlem 376 · kazanan %34 (ort +26,0 / -13,0) · ort 11g · 🔒 tavanda alınamayan 19 · tabanda satılamayan gün 230 · yarılar fark +28,7 / -48,4
+  K=10 ATR1                  toplam %-50,8 · BIST100'e fark -59,4 · en büyük düşüş %-80,2 · Sharpe -1,01 · yatırımda %100 · işlem 464 · kazanan %24 (ort +28,7 / -9,9) · ort 9g · 🔒 tavanda alınamayan 22 · tabanda satılamayan gün 225 · yarılar fark +27,5 / -62,7
+      🎲 rastgele güçlü hisse (20 kez): medyan %-40,7 · %10-%90 aralığı -54,5 / -2,1 · gerçek, rastgelelerin %20'ini geçti
+  K=10 ATR1.5                toplam %+47,9 · BIST100'e fark +39,3 · en büyük düşüş %-65,6 · Sharpe +0,86 · yatırımda %100 · işlem 340 · kazanan %40 (ort +25,9 / -13,8) · ort 13g · 🔒 tavanda alınamayan 14 · tabanda satılamayan gün 185 · yarılar fark +78,3 / -20,9
+      🎲 rastgele güçlü hisse (20 kez): medyan %-16,6 · %10-%90 aralığı -49,2 / +16,5 · gerçek, rastgelelerin %100'ini geçti
+  K=10 ATR2                  toplam %+41,1 · BIST100'e fark +32,6 · en büyük düşüş %-64,7 · Sharpe +0,77 · yatırımda %100 · işlem 305 · kazanan %44 (ort +24,5 / -15,7) · ort 14g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 135 · yarılar fark +57,9 / -16,6
+      🎲 rastgele güçlü hisse (20 kez): medyan %-16,3 · %10-%90 aralığı -36,4 / +66,0 · gerçek, rastgelelerin %85'ini geçti
+  K=10 ATR3                  toplam %-6,5 · BIST100'e fark -15,1 · en büyük düşüş %-64,6 · Sharpe +0,04 · yatırımda %100 · işlem 261 · kazanan %48 (ort +22,2 / -18,0) · ort 17g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 110 · yarılar fark +3,3 / -18,4
+  K=10 ATR2-T10              toplam %-25,0 · BIST100'e fark -33,5 · en büyük düşüş %-77,2 · Sharpe -0,32 · yatırımda %100 · işlem 515 · kazanan %45 (ort +15,9 / -12,3) · ort 8g · 🔒 tavanda alınamayan 26 · tabanda satılamayan gün 194 · yarılar fark +20,1 / -41,0
+      🎲 rastgele güçlü hisse (20 kez): medyan %-25,5 · %10-%90 aralığı -45,8 / -6,9 · gerçek, rastgelelerin %50'ini geçti
+  K=10 IZ8                   toplam %+125,3 · BIST100'e fark +116,7 · en büyük düşüş %-67,9 · Sharpe +1,66 · yatırımda %100 · işlem 324 · kazanan %38 (ort +30,7 / -11,6) · ort 13g · 🔒 tavanda alınamayan 18 · tabanda satılamayan gün 235 · yarılar fark +95,9 / +9,1
+      🎲 rastgele güçlü hisse (20 kez): medyan %-1,8 · %10-%90 aralığı -29,6 / +53,6 · gerçek, rastgelelerin %100'ini geçti
+  K=10 IZ12                  toplam %+76,9 · BIST100'e fark +68,3 · en büyük düşüş %-62,4 · Sharpe +1,21 · yatırımda %100 · işlem 194 · kazanan %36 (ort +41,2 / -15,3) · ort 22g · 🔒 tavanda alınamayan 15 · tabanda satılamayan gün 164 · yarılar fark +36,9 / +20,4
+  K=10 H8S5                  toplam %-85,6 · BIST100'e fark -94,1 · en büyük düşüş %-85,8 · Sharpe -3,52 · yatırımda %100 · işlem 1235 · kazanan %42 (ort +7,7 / -7,7) · ort 3g · 🔒 tavanda alınamayan 79 · tabanda satılamayan gün 236 · yarılar fark -53,3 / -72,9
 
 Not: TL nakit gerçekte faiz kazandırır; 'yatırımda %' düşük stratejilerin gerçek getirisi bu tablodakinden yüksek olur.
-Süre: 6.2 dk
+Süre: 6.1 dk
