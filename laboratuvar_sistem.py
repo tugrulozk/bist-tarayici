@@ -210,7 +210,88 @@ def plasebo_adaylar(s, C, gg_mat, lik, guclu_mu, tohum):
     return pd.DataFrame(satirlar, columns=["gun", "sembol", "oncelik"])
 
 
-def momentum_portfoy(C, V, XU, K, bas, bit):
+def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit):
+    """1 Ara (lab-s3): haftalık momentum, sinyal stratejileriyle AYNI kurallarla (adet bazlı, kilitli).
+    Her haftanın son işlem günü kapanışta: likit, 52h zirvesine ≥%85 yakın hisseler 6 ay göreli güce göre sıralanır, ilk K hedef.
+    Hedefte olmayan elde tutulanlar satılır (taban kilitli kapanışta satılamaz -> ertesi gün açılış, o gün de kilitliyse bekler).
+    Yeni alışlar sıradan: tavan kilitli kapanan hisse alınamaz -> sıradaki aday. Kalanlar yeniden dengelenmez (kâr koşar)."""
+    gunler = C.index[(C.index >= bas) & (C.index <= bit)]
+    lik = V.rolling(20, min_periods=10).mean() >= LIK_MIN
+    gg = (C / C.shift(126) - 1).sub((XU / XU.shift(126) - 1), axis=0) * 100
+    zirve = C / C.rolling(252, min_periods=120).max()
+    hafta = set(pd.Series(gunler, index=gunler).groupby(gunler.to_period("W")).max().values)
+    Cn, On, Hn, Lm = C.to_numpy(), O.to_numpy(), H.to_numpy(), L.to_numpy()
+    ci = {s: i for i, s in enumerate(C.columns)}
+    gi = {g: i for i, g in enumerate(C.index)}
+    nakit, poz, deger, alis = 1.0, {}, [], 0
+    sayac = {"tavan_atla": 0, "taban_bekle": 0}
+
+    def sat(s, fiyat):
+        nonlocal nakit
+        nakit += poz[s]["adet"] * fiyat * (1 - MALIYET)
+        del poz[s]
+
+    for g in gunler:
+        t = gi[g]
+        # 1) fiyatları güncelle, bekleyen satışları (dünkü taban kilidi) açılıştan yap
+        for s in list(poz):
+            p, j = poz[s], ci[s]
+            c, o, h = Cn[t, j], On[t, j], Hn[t, j]
+            if np.isnan(c):
+                continue
+            if p["son"] and abs(c / p["son"] - 1) > 0.25:        # veri hatası: önceki kapanıştan çık
+                sat(s, p["son"])
+                continue
+            if p.get("bekle"):
+                if not np.isnan(h) and h <= p["son"] * (1 - KILIT_ESIK) * 1.002:
+                    sayac["taban_bekle"] += 1                    # bugün de tabanda kilitli: satılamadı
+                    p["son"] = c
+                    continue
+                sat(s, o if not np.isnan(o) else c)
+                continue
+            p["son"] = c
+        toplam = nakit + sum(p["adet"] * p["son"] for p in poz.values())
+        # 2) hafta sonu: yeniden seçim (kapanışta)
+        if g in hafta:
+            ok = lik.loc[g] & (zirve.loc[g] >= 0.85)
+            sira = list(gg.loc[g][ok].dropna().sort_values(ascending=False).index)
+            hedef = set(sira[:K])
+            for s in list(poz):
+                if s in hedef or poz[s].get("bekle"):
+                    continue
+                j = ci[s]
+                c, pc, lo = Cn[t, j], (Cn[t - 1, j] if t > 0 else np.nan), Lm[t, j]
+                kilit = KILIT and not np.isnan(pc) and c <= pc * (1 - KILIT_ESIK) and not np.isnan(lo) and c <= lo * 1.001
+                if kilit:
+                    poz[s]["bekle"] = True
+                    sayac["taban_bekle"] += 1
+                else:
+                    sat(s, c)
+            for s in sira:
+                if len(poz) >= K:
+                    break
+                if s in poz:
+                    continue
+                j = ci[s]
+                c, pc, hh = Cn[t, j], (Cn[t - 1, j] if t > 0 else np.nan), Hn[t, j]
+                if np.isnan(c) or c <= 0:
+                    continue
+                if KILIT and not np.isnan(pc) and c >= pc * (1 + KILIT_ESIK) and not np.isnan(hh) and c >= hh * 0.999:
+                    sayac["tavan_atla"] += 1
+                    continue
+                tutar = min(toplam / K, nakit)
+                if tutar <= toplam * 0.02:
+                    break
+                nakit -= tutar
+                poz[s] = dict(adet=tutar / (c * (1 + MALIYET)), son=c)
+                alis += 1
+        deger.append((g, nakit + sum(p["adet"] * p["son"] for p in poz.values()), len(poz)))
+    seri = pd.DataFrame(deger, columns=["gun", "deger", "n"]).set_index("gun")
+    seri.attrs.update(sayac)
+    return seri, alis
+
+
+def momentum_kilitsiz(C, V, XU, K, bas, bit):
     """Her haftanın son işlem günü: likit, 52h zirvesine ≥%85 yakın hisselerden 6 ay göreli gücü en yüksek K tanesi; bir hafta tut."""
     gunler = C.index[(C.index >= bas) & (C.index <= bit)]
     lik = V.rolling(20, min_periods=10).mean() >= LIK_MIN
@@ -320,7 +401,7 @@ def main(veri_fonk=None):
     xu_df = veri.pop("XU100.IS", None)
     O, H, L, C, V, ATR = matrisle(veri)
     XU = xu_df["Close"].reindex(C.index).ffill() if xu_df is not None else C.mean(axis=1)
-    yaz(f"Sistem simülatörü (lab-s2: dar ATR stopları + tavan/taban kilidi {'AÇIK' if KILIT else 'kapalı'}) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
+    yaz(f"Sistem simülatörü (lab-s3: kilitli momentum karşılaştırması; lab-s2: dar ATR stopları + tavan/taban kilidi {'AÇIK' if KILIT else 'kapalı'}) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
 
     lik = (V.rolling(20, min_periods=10).mean().shift(1) >= 5e6)
     gg_mat = ((C / C.shift(126) - 1).sub((XU / XU.shift(126) - 1), axis=0) * 100).shift(1)
@@ -353,8 +434,10 @@ def main(veri_fonk=None):
     yaz(satir("BIST100", xu_seri.to_frame("deger").assign(n=1), None, xu_seri, orta))
     yaz(satir("tüm hisseler eşit ağırlık", ew.to_frame("deger").assign(n=1), None, xu_seri, orta))
     for K in K_LISTE:
-        ms, n = momentum_portfoy(C, V, XU, K, bas, bit)
-        yaz(satir(f"haftalık momentum K={K}", ms, None, xu_seri, orta) + f" · alış {n}")
+        ms, n = momentum_kilitsiz(C, V, XU, K, bas, bit)
+        yaz(satir(f"(eski, kilitsiz) momentum K={K}", ms, None, xu_seri, orta) + f" · alış {n}")
+        ms, n = momentum_portfoy(C, O, H, L, V, XU, K, bas, bit)
+        yaz(satir(f"haftalık momentum K={K} 🔒", ms, None, xu_seri, orta) + f" · alış {n} · tavanda alınamayan {ms.attrs['tavan_atla']} · tabanda satılamayan gün {ms.attrs['taban_bekle']}")
 
     for ad, s in stratejiler.items():
         yaz("")
