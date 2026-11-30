@@ -210,11 +210,14 @@ def plasebo_adaylar(s, C, gg_mat, lik, guclu_mu, tohum):
     return pd.DataFrame(satirlar, columns=["gun", "sembol", "oncelik"])
 
 
-def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit):
+def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit, iz=None, tohum=None):
     """1 Ara (lab-s3): haftalık momentum, sinyal stratejileriyle AYNI kurallarla (adet bazlı, kilitli).
     Her haftanın son işlem günü kapanışta: likit, 52h zirvesine ≥%85 yakın hisseler 6 ay göreli güce göre sıralanır, ilk K hedef.
     Hedefte olmayan elde tutulanlar satılır (taban kilitli kapanışta satılamaz -> ertesi gün açılış, o gün de kilitliyse bekler).
-    Yeni alışlar sıradan: tavan kilitli kapanan hisse alınamaz -> sıradaki aday. Kalanlar yeniden dengelenmez (kâr koşar)."""
+    Yeni alışlar sıradan: tavan kilitli kapanan hisse alınamaz -> sıradaki aday. Kalanlar yeniden dengelenmez (kâr koşar).
+    lab-s4: iz -> hafta içinde kapanış tepe×(1−iz) altına inerse sat (yer haftaya kadar boş kalır).
+    tohum -> PLASEBO: aynı uygun havuzdan (likit + zirveye ≥%85) göreli güce bakmadan RASTGELE sıra."""
+    rng = np.random.default_rng(tohum) if tohum is not None else None
     gunler = C.index[(C.index >= bas) & (C.index <= bit)]
     lik = V.rolling(20, min_periods=10).mean() >= LIK_MIN
     gg = (C / C.shift(126) - 1).sub((XU / XU.shift(126) - 1), axis=0) * 100
@@ -224,7 +227,7 @@ def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit):
     ci = {s: i for i, s in enumerate(C.columns)}
     gi = {g: i for i, g in enumerate(C.index)}
     nakit, poz, deger, alis = 1.0, {}, [], 0
-    sayac = {"tavan_atla": 0, "taban_bekle": 0}
+    sayac = {"tavan_atla": 0, "taban_bekle": 0, "iz_cikis": 0}
 
     def sat(s, fiyat):
         nonlocal nakit
@@ -249,12 +252,25 @@ def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit):
                     continue
                 sat(s, o if not np.isnan(o) else c)
                 continue
+            onceki_c = p["son"]
             p["son"] = c
+            if iz is not None:
+                p["tepe"] = max(p["tepe"], c)
+                if c < p["tepe"] * (1 - iz):
+                    lo = Lm[t, j]
+                    if KILIT and c <= onceki_c * (1 - KILIT_ESIK) and not np.isnan(lo) and c <= lo * 1.001:
+                        p["bekle"] = True                        # taban kilitli: ertesi gün açılıştan
+                        sayac["taban_bekle"] += 1
+                    else:
+                        sat(s, c)
+                        sayac["iz_cikis"] += 1
         toplam = nakit + sum(p["adet"] * p["son"] for p in poz.values())
         # 2) hafta sonu: yeniden seçim (kapanışta)
         if g in hafta:
             ok = lik.loc[g] & (zirve.loc[g] >= 0.85)
             sira = list(gg.loc[g][ok].dropna().sort_values(ascending=False).index)
+            if rng is not None:
+                sira = list(rng.permutation(sira))
             hedef = set(sira[:K])
             for s in list(poz):
                 if s in hedef or poz[s].get("bekle"):
@@ -283,7 +299,7 @@ def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit):
                 if tutar <= toplam * 0.02:
                     break
                 nakit -= tutar
-                poz[s] = dict(adet=tutar / (c * (1 + MALIYET)), son=c)
+                poz[s] = dict(adet=tutar / (c * (1 + MALIYET)), son=c, tepe=c)
                 alis += 1
         deger.append((g, nakit + sum(p["adet"] * p["son"] for p in poz.values()), len(poz)))
     seri = pd.DataFrame(deger, columns=["gun", "deger", "n"]).set_index("gun")
@@ -401,7 +417,7 @@ def main(veri_fonk=None):
     xu_df = veri.pop("XU100.IS", None)
     O, H, L, C, V, ATR = matrisle(veri)
     XU = xu_df["Close"].reindex(C.index).ffill() if xu_df is not None else C.mean(axis=1)
-    yaz(f"Sistem simülatörü (lab-s3: kilitli momentum karşılaştırması; lab-s2: dar ATR stopları + tavan/taban kilidi {'AÇIK' if KILIT else 'kapalı'}) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
+    yaz(f"Sistem simülatörü (lab-s4: kilitli momentum + IZ8 + rastgele karşılaştırma; lab-s2: dar ATR stopları + tavan/taban kilidi {'AÇIK' if KILIT else 'kapalı'}) — {dt.date.today()} · {C.shape[1]} hisse · KAP bayrakları {'var' if kap_var else 'YOK'} · veri {time.time() - t0:.0f} sn")
 
     lik = (V.rolling(20, min_periods=10).mean().shift(1) >= 5e6)
     gg_mat = ((C / C.shift(126) - 1).sub((XU / XU.shift(126) - 1), axis=0) * 100).shift(1)
@@ -437,7 +453,18 @@ def main(veri_fonk=None):
         ms, n = momentum_kilitsiz(C, V, XU, K, bas, bit)
         yaz(satir(f"(eski, kilitsiz) momentum K={K}", ms, None, xu_seri, orta) + f" · alış {n}")
         ms, n = momentum_portfoy(C, O, H, L, V, XU, K, bas, bit)
-        yaz(satir(f"haftalık momentum K={K} 🔒", ms, None, xu_seri, orta) + f" · alış {n} · tavanda alınamayan {ms.attrs['tavan_atla']} · tabanda satılamayan gün {ms.attrs['taban_bekle']}")
+        for etiket, iz in (("", None), (" + IZ8", 0.08)):
+            ms, n = momentum_portfoy(C, O, H, L, V, XU, K, bas, bit, iz=iz)
+            gercek = ms["deger"].iloc[-1] / ms["deger"].iloc[0] - 1
+            pl = []
+            for tohum in range(PLASEBO_N):
+                ps, _ = momentum_portfoy(C, O, H, L, V, XU, K, bas, bit, iz=iz, tohum=2000 + tohum)
+                pl.append(ps["deger"].iloc[-1] / ps["deger"].iloc[0] - 1)
+            pl = np.array(pl) * 100
+            yaz(satir(f"haftalık momentum K={K}{etiket} 🔒", ms, None, xu_seri, orta) + f" · alış {n}"
+                + (f" · iz çıkışı {ms.attrs['iz_cikis']}" if iz else "")
+                + f"\n      🎲 rastgele (aynı havuz: likit + zirveye ≥%85, göreli güce bakmadan; {PLASEBO_N} kez): medyan %{_yz(np.median(pl))} · "
+                  f"%10-%90 aralığı {_yz(np.percentile(pl, 10))} / {_yz(np.percentile(pl, 90))} · gerçek, rastgelelerin %{(pl < gercek * 100).mean() * 100:.0f}'ini geçti")
 
     for ad, s in stratejiler.items():
         yaz("")
