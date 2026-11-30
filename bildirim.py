@@ -950,6 +950,36 @@ def gunluk_atr(df, bugun, n=14):
     return a if a > 0 and not np.isnan(a) else None
 
 
+ZIRVE_GOSTER = True       # 30 Kas: 🏔/🏚 52 haftalık zirve uzaklığı BİLGİ satırı + ölçüm (lab-k2 tablosu: zirveye %15 içindeki kırılımlar
+ZIRVE_YAKIN = 0.85        #   10g tüm hisselerden +0,75 puan, t 2,9, iki yarıda pozitif; güçlü+yakın +0,88). Kural/filtre değil.
+ZIRVE_UZAK = 0.60
+ZIRVE_DIRENC = 0.97      # 30 Kas: zirveye %3'ten yakın -> eski zirve direnç; testte iki botta da zayıf (destek 10g −0,80, kırılım 5g −1,08)
+
+
+def zirve52_hesap(df, bugun):
+    """Dünkü kapanış / son 252 günün en yüksek fiyatı (laboratuvardaki zirve52 ile aynı tanım; en az 120 gün). Azsa None."""
+    if df is None or df.empty:
+        return None
+    d = df[[x.date() < bugun for x in df.index]]
+    if len(d) < 120:
+        return None
+    z = float(d["Close"].iloc[-1]) / float(d["High"].iloc[-252:].max())
+    return z if 0 < z <= 1.5 else None
+
+
+def zirve_satiri(r):
+    z = (r.get("ozellik") or {}).get("zirve52")
+    if not ZIRVE_GOSTER or z is None:
+        return ""
+    u = max(0, round((1 - z) * 100))
+    if z >= ZIRVE_DIRENC:
+        return f"🧱 52 haftalık zirveye %{u} uzakta: eski zirve direnç olabilir; testte zirvenin hemen dibindeki kırılımlar zayıftı\n"
+    if z >= ZIRVE_YAKIN:
+        return f"🏔 52 haftalık zirvenin %{u} altında: testte zirvenin %3-15 altındaki kırılımlar daha iyiydi\n"
+    if z < ZIRVE_UZAK:
+        return f"🏚 52 haftalık zirvenin %{u} altında: testte zirveden uzak kırılımlarda üstünlük yoktu\n"
+    return f"52 haftalık zirvenin %{u} altında\n"
+
 def cikis_satiri(r):
     if not CIKIS_GOSTER:
         return ""
@@ -1076,6 +1106,13 @@ def analiz(sembol, bugun):
             if GG_FILTRE and g <= -GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
                 tr_r["kademe"] = "elenen"        # bildirilmez; kaydedilir, raporda "zayıf hisse nedeniyle elenen" ayrı ölçülür
                 tr_r["eleme"] = "zayif"
+    if ZIRVE_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
+        try:
+            z = zirve52_hesap(veri_cek_gunluk(sembol), bugun)
+            if z is not None:
+                tr_r.setdefault("ozellik", {})["zirve52"] = round(z, 3)
+        except Exception as e:
+            print(f"52 hafta zirve hesabı hata verdi: {sembol} ({type(e).__name__}: {e})")
     if KAP_GOSTER and kap_bilgi is not None and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
         try:
             gd = veri_cek_gunluk(sembol)
@@ -1232,6 +1269,7 @@ def blok_trend(r, yildiz):
         f"{'  · eksik: ' + ', '.join(r['eksik']) if r['eksik'] else ''}\n"
         f"{goreli_satiri(r)}"
         f"{kap_satiri(r)}"
+        f"{zirve_satiri(r)}"
         f"{kama_satiri(r)}"
         f"{gunluk_satiri(r)}"
         f"{sikisma_satiri(r)}"
@@ -1682,6 +1720,9 @@ def ozellik_satirlari(gecmis):
         (f"💪 göreli güç 6 ay ≥ +{GG_ESIK:g} (güçlü)", lambda k: oz(k, "gg126") is not None and oz(k, "gg126") >= GG_ESIK),
         ("göreli güç 6 ay nötr", lambda k: oz(k, "gg126") is not None and -GG_ESIK < oz(k, "gg126") < GG_ESIK),
         (f"göreli güç 6 ay ≤ −{GG_ESIK:g} (zayıf)", lambda k: oz(k, "gg126") is not None and oz(k, "gg126") <= -GG_ESIK),
+        ("🧱 52 hafta zirvesine %3 içinde", lambda k: oz(k, "zirve52") is not None and oz(k, "zirve52") >= ZIRVE_DIRENC),
+        ("🏔 52 hafta zirvesinin %3-15 altında", lambda k: oz(k, "zirve52") is not None and ZIRVE_YAKIN <= oz(k, "zirve52") < ZIRVE_DIRENC),
+        ("🏚 52 hafta zirvesinden %40+ aşağıda", lambda k: oz(k, "zirve52") is not None and oz(k, "zirve52") < ZIRVE_UZAK),
         ("hisse endeksten güçlü (gün içi)", lambda k: oz(k, "alfa_gun") is not None and oz(k, "alfa_gun") > 0),
         ("hisse endeksten zayıf", lambda k: oz(k, "alfa_gun") is not None and oz(k, "alfa_gun") <= 0),
         (f"kapanış mum üst %{int((1 - KAP_KONUM_ESIK) * 100)}'inde", lambda k: oz(k, "kapkonum") is not None and oz(k, "kapkonum") >= KAP_KONUM_ESIK),
@@ -1833,6 +1874,14 @@ def ileri_isle(simdi, bugun):
                ("🚫 elenen kırılım", cift([k for k in olcumlu if k["tur"] == "x"])),
                ("💪 güçlü hisse (göreli güç 6 ay ≥ +10)", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or -999) >= GG_ESIK])),
                ("⚠️ zayıf hisse (göreli güç 6 ay ≤ −10)", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or 999) <= -GG_ESIK])),
+               ("🧱 52 hafta zirvesine %3 içinde", cift([k for k in olcumlu if ((k.get("oz") or {}).get("zirve52") or 0) >= ZIRVE_DIRENC])),
+               ("🏔 52 hafta zirvesinin %3-15 altında", cift([k for k in olcumlu if ZIRVE_YAKIN <= ((k.get("oz") or {}).get("zirve52") or 0) < ZIRVE_DIRENC])),
+               ("🏚 52 hafta zirvesinden %40+ aşağıda", cift([k for k in olcumlu if ((k.get("oz") or {}).get("zirve52") or 9) < ZIRVE_UZAK])),
+               ("💪🏔 güçlü + zirvenin %3-15 altında", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or -999) >= GG_ESIK
+                                                    and ZIRVE_YAKIN <= ((k.get("oz") or {}).get("zirve52") or 0) < ZIRVE_DIRENC])),
+               ("⚡ son 30 günde devre kesici VAR", cift([k for k in olcumlu if ((k.get("oz") or {}).get("kap_dk30") or 0) > 0])),
+               ("   devre kesici YOK", cift([k for k in olcumlu if (k.get("oz") or {}).get("kap_dk30") == 0])),
+               ("📊 son 30 günde bilanço açıklamış", cift([k for k in olcumlu if (k.get("oz") or {}).get("kap_bil_gun") is not None])),
                ("⏰ sabah sinyalleri (12:00 öncesi)", cift([k for k in olcumlu if k.get("saat", "") < "12:00"])),
                ("⏰ 12:00 sonrası sinyaller", cift([k for k in olcumlu if k.get("saat", "") >= "12:00"]))]
     return ileri_olcum.ileri_satirlari(gruplar)
