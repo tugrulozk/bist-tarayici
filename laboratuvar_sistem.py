@@ -277,6 +277,9 @@ def momentum_portfoy(C, O, H, L, V, XU, K, bas, bit, iz=None, tohum=None):
                     continue
                 j = ci[s]
                 c, pc, lo = Cn[t, j], (Cn[t - 1, j] if t > 0 else np.nan), Lm[t, j]
+                if np.isnan(c):                                  # 1 Ara: bugün işlem yok -> fiyatsız satılamaz, ilk işlem gününde açılıştan
+                    poz[s]["bekle"] = True
+                    continue
                 kilit = KILIT and not np.isnan(pc) and c <= pc * (1 - KILIT_ESIK) and not np.isnan(lo) and c <= lo * 1.001
                 if kilit:
                     poz[s]["bekle"] = True
