@@ -1,0 +1,42 @@
+Destek + sert düşüş laboratuvarı (lab-d2) — 2026-12-01 · 582 hisse fiyatı · veri 14 sn
+Geliştirme 2025-06-12 → 2025-11-30 · KİLİTLİ 2025-12-01 → sonu
+Sinyal (gün+hisse tekil) 44121 · 5g getirisi hesaplanabilen 44121 · ort. eşik (likit 150'nin 10. yüzdeliği) %-9.2
+
+━━━ A) Sert düşüşteki destek sinyalleri diğerlerinden kötü mü? (GELİŞTİRME) ━━━
+  geliştirme: sinyal 16644 · sert 1274 (%8) · gün 120
+    sert grup  fe_k5: ort -0,15 (hafta-t +0,2, n=1273)
+    diğer grup fe_k5: ort -0,06 (hafta-t -0,6, n=15350)
+    FARK (sert − diğer) fe_k5: +0,15 puan (hafta-t +0,4, 25 hafta)
+    yarılar: Haz–Ağu +0,74 (t +1,3) · Eyl–Kas -0,39 (t -0,7)
+    🎲 rastgele (500 kez, her gün aynı sayıda): %5-%95 aralığı -0,39 / +0,36 · gerçek fark rastgelelerin %24'inden kötü
+    karıştırıcı kontrolü: aynı günlük düşüş kovasına göre (fk_k5) fark +0,62 (t +1,6) · aynı güç grubuna göre (fp_k5) fark +0,15 (t +0,4)
+    Portföy (IZ8, K=10, tavan/taban kilidi, maliyet %0,15 tek yön; geliştirme dönemi):
+      destek tümü      hepsi: toplam %+69,4 · düşüş %-16,7 · işlem 89  ||  sert çıkarılınca: toplam %+53,3 · düşüş %-15,0 · işlem 89  → ❌
+      💪 güçlü destek   hepsi: toplam %+69,4 · düşüş %-16,7 · işlem 89  ||  sert çıkarılınca: toplam %+53,3 · düşüş %-15,0 · işlem 89  → ❌
+      (not: portföy her gün göreli gücü en yüksek adayları önce aldığı için iki portföy aynı çıkabilir)
+  KARAR A (geliştirme): A1 ❌ · A2 ✅ · A3 ❌ · A4 ❌ · A5 ❌ · A6 ❌ → GEÇMEDİ: ayar yapılmaz, fikir elenir
+
+━━━ B) Sert grubunda 💪 güçlü + 🌊 NW sinyalleri yine iyi mi? (GELİŞTİRME) ━━━
+    sert + güçlü + NW: n=353 · fe_k5 ort +0,57 (hafta-t +1,2) · yarılar +1,05 / +0,23
+    (karşılaştırma: sert OLMAYAN güçlü + NW: n=1472 · fe_k5 ort +0,10)
+  KARAR B (geliştirme): B1 ✅ · B3 ✅ → geliştirmede GEÇTİ
+
+━━━ Bilgi (karar vermez; geliştirme) ━━━
+    10 gün (fe_k10) fark -0,40 (t -0,6) · mutlak 5g (s_k5) fark +0,06 (t +0,1)
+
+━━━ KİLİTLİ DÖNEM (son 12 ay; geliştirmede hiç bakılmadı) ━━━
+  kilitli: sinyal 27477 · sert 2014 (%7) · gün 249
+    sert grup  fe_k5: ort -0,26 (hafta-t -0,9, n=2013)
+    diğer grup fe_k5: ort +0,40 (hafta-t +2,5, n=25334)
+    FARK (sert − diğer) fe_k5: -0,76 puan (hafta-t -1,6, 49 hafta)
+    kilitli koşul (fark < 0 ve sert < 0): ✅
+    portföy (bilgi) destek tümü      hepsi: toplam %+5,1 · düşüş %-64,8  ||  sert çıkarılınca: toplam %+4,0 · düşüş %-67,2
+    portföy (bilgi) 💪 güçlü destek   hepsi: toplam %+5,1 · düşüş %-64,8  ||  sert çıkarılınca: toplam %+4,0 · düşüş %-67,2
+    B kilitli: sert + güçlü + NW n=295 · fe_k5 ort +0,63 (hafta-t +1,6)
+    bilgi: 10 gün fark -1,40 (t -1,5)
+
+━━━ SONUÇ ━━━
+  A GEÇMEDİ → fikir elenir; eşik/ufuk/tanım değiştirilip yeniden denenmez
+
+Uyarı: geliştirme dönemi 6 ay; bugünkü hisse listesi; canlıda 5g getiri sinyal anı fiyatıyla hesaplanır.
+Süre: 0.3 dk
