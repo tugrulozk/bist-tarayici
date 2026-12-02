@@ -2350,6 +2350,22 @@ def main(mod=None):
         sys.exit(1)
 
 
+def bellek_yaz():
+    """2 Ara: her taramadan sonra bellek kullanımı (Actions kaydında). Çalışmalar ~4 saatte "runner lost communication" ile
+    ölüyordu; bellek sürekli artıyorsa sızıntı, sabitse GitHub tarafı."""
+    try:
+        import resource
+        simdiki = None
+        with open("/proc/self/status", encoding="utf-8") as f:
+            for satir in f:
+                if satir.startswith("VmRSS:"):
+                    simdiki = int(satir.split()[1]) / 1024
+        tepe = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+        print(f"Bellek: şu an {simdiki:.0f} MB · en yüksek {tepe:.0f} MB")
+    except Exception:
+        pass
+
+
 def dongu_calistir():
     """MOD=dongu: tek bir GitHub çalışması içinde, DONGU_BITIS (TR saati, "SS:DD") olana kadar
     her DONGU_ARA dakikada bir normal taramayı çalıştırır. GitHub zamanlayıcısının geç kalması
@@ -2372,6 +2388,7 @@ def dongu_calistir():
                 print(f"Tarama hata koduyla bitti ({e.code}); döngü devam ediyor.")
             except Exception as e:
                 print(f"Tarama beklenmedik hata verdi ({type(e).__name__}: {e}); döngü devam ediyor.")
+        bellek_yaz()
         simdi = dt.datetime.now(TR)
         sonraki = simdi.replace(second=0, microsecond=0) + dt.timedelta(minutes=ara - simdi.minute % ara)
         if sonraki > bitis:
