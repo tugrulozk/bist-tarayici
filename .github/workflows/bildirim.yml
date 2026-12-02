@@ -7,6 +7,8 @@ name: BIST bildirim
 # - Elle iptal edersen (Cancel) zincir devam etmez.
 # - Bir çalışma çok erken (15 dk içinde) çökerse zincir durur ve Telegram'a uyarı gelir.
 # GitHub zamanlayıcısı (schedule) saatlerce gecikebildiği için kaldırıldı.
+# 2 Ara: her çalışma en çok 170 dk (eskiden 290). 1 ve 2 Ara'da iki çalışma ~4 saatte "runner lost communication"
+# ile öldü; kayıt saklanamadı, zincir koptu. Kısa çalışmalar kaydı daha sık saklar ve o sınıra yaklaşmaz.
 
 on:
   workflow_dispatch:
@@ -54,7 +56,7 @@ jobs:
             bildirilen-
       - name: Döngü bitiş saatini belirle
         run: |
-          BIT=$(python3 -c "import datetime as d, zoneinfo; tz=zoneinfo.ZoneInfo('Europe/Istanbul'); n=d.datetime.now(tz); s=min(n+d.timedelta(minutes=290), n.replace(hour=18,minute=10,second=0,microsecond=0)); print(s.strftime('%H:%M'))")
+          BIT=$(python3 -c "import datetime as d, zoneinfo; tz=zoneinfo.ZoneInfo('Europe/Istanbul'); n=d.datetime.now(tz); s=min(n+d.timedelta(minutes=170), n.replace(hour=18,minute=10,second=0,microsecond=0)); print(s.strftime('%H:%M'))")
           echo "DONGU_BITIS=$BIT" >> "$GITHUB_ENV"
           echo "Döngü bitiş saati: $BIT"
       - name: Tara ve bildir
