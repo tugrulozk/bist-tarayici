@@ -2236,6 +2236,12 @@ def tara_calistir():
             # 2) güncel fiyatlar ve hızlı eleme
             fiyatlar = anlik_fiyatlar(kuyruk)
             piyasa_baglami(fiyatlar, gunluk, simdi, tur)
+            if SERT_GOSTER:
+                try:
+                    sert_esik_hesapla(fiyatlar, gunluk, simdi.date())
+                except Exception as e:
+                    SERT.update(esik=None, n=0)
+                    print(f"sert düşüş eşiği hesaplanamadı ({type(e).__name__})")
             if KAP_GOSTER and kap_bilgi is not None:
                 kap_bilgi.isindir()            # KAP önbelleğini doldur/yenile (hata vermez; ilk turda ~1 dk, sonra 5 dk'da bir 1 sorgu)
             if nabiz is not None and not zorla:
@@ -2308,6 +2314,11 @@ def tara_calistir():
                     continue
                 if GG_GOSTER or GG_FILTRE:
                     a.setdefault("oz", {})["gg126"] = goreli_guc(s, gunluk[s], simdi.date())
+                if SERT_GOSTER and SERT["esik"] is not None:
+                    r5 = r5_hesapla(f, gunluk[s], simdi.date())
+                    if r5 is not None:
+                        a.setdefault("oz", {})["r5"] = round(r5 * 100, 2)
+                        a["oz"]["sert"] = bool(r5 <= SERT["esik"])
                 if ZIRVE_GOSTER:
                     try:
                         z = zirve52_hesap(gunluk.get(s), simdi.date())
@@ -2371,6 +2382,12 @@ def tara_calistir():
                     sinyal_ekle(sinyaller, a, 1 if yeni_bolge or not a.get("_guncelleme") else a["_guncelleme"]["n"], time.time())
                     sinyal_yaz(sinyaller)
                     gonderilen += 1
+                    if not a.get("_guncelleme") and one_cikan_mi(a):          # 2 Ara: bilgi ek mesajı (yalnız ilk sinyalde)
+                        try:
+                            time.sleep(0.6)
+                            telegram_gonder(one_cikan_mesaji(a))
+                        except Exception as e:
+                            print(f"  {a['sembol']}: öne çıkan mesajı gönderilemedi ({type(e).__name__})")
                     n_guncelleme += 1 if a.get("_guncelleme") else 0
                     durum_yaz(durum)
                     time.sleep(0.6)
@@ -2427,6 +2444,16 @@ GG_ESIK = 10.0              # endeksten en az bu kadar puan iyi = güçlü (✅)
 GG_FILTRE = True            # zayıf hisse ilk sinyali bildirilmez (kaydedilir)
 GG_GUN = 126                # ~6 ay işlem günü (laboratuvardaki gg126 ile aynı tanım: dünkü kapanışa kadar)
 NW_ISARET = True            # ana destekte NW alt bant varsa bilgi satırı (filtre değil)
+# 2 Ara: 🌊💪🔻 ÖNE ÇIKAN ek mesajı (BİLGİ; kural/filtre DEĞİL, diğer sinyaller aynen gelir). lab-d2 bilgi B: güçlü hisse (GG ≥ +10)
+# + sert geri çekilme (son 5 gün getirisi likit 150'nin en kötü %10'unda) + ana destekte NW alt bant → 5 günde tüm hisselerden
+# geliştirmede +0,57 (n=353), kilitli dönemde +0,63 (n=295). Kilitli dönem görüldüğü için doğrulama CANLI takiple:
+# ÖNCEDEN KAYITLI ölçüt (sonuç görülmeden yazıldı): en az 30 öne çıkan sinyalin 5. gün sonucu oluşunca, "5. gün kapanış tüm
+# hisselere göre" ortalaması > 0 VE "güçlü + NW, sert değil" grubundan yüksekse → hafta sonu kural adayı olarak sunulur;
+# değilse ek mesaj kapatılır (eşik/tanım değiştirilip yeniden denenmez).
+SERT_GOSTER = True
+SERT_EVREN_N = 150          # likit evren: son 20 günün ortalama hacmine (lot) göre ilk 150 (lab-d2 ile aynı)
+SERT_DILIM = 0.10           # bu evrenin 5 günlük getirisinin en kötü %10'u = "sert"
+SERT = {"esik": None, "n": 0}
 KAP_GOSTER = True           # 29 Kas: mesaja KAP bilgi satırları (⚠️ kötü haber, 📉 bedelli, ⚡ devre kesici, 📊 bilanço, 🟢 geri alım, 📰 diğer).
                             # BİLGİ, filtre değil. Kayda oz.kap_* olarak yazılır (KAP laboratuvarı lab-kap1 bulgularına dayanır).
 ZIRVE_GOSTER = True         # 30 Kas: 🏔/🏚 52 haftalık zirve uzaklığı BİLGİ satırı + ölçüm (lab-d1 tablosu: zirvenin %40+ altındaki destek
@@ -2481,6 +2508,61 @@ def goreli_satiri(g):
     if g <= -GG_ESIK:
         return f"⚠️ Göreli güç (6 ay): endeksten {s} puan · zayıf hisse (testte bu grubun destek sinyalleri avantaj göstermedi)"
     return f"Göreli güç (6 ay): endeksten {s} puan · nötr"
+
+
+def sert_esik_hesapla(fiyatlar, gunluk, bugun):
+    """lab-d2 tanımı (canlıya uyarlanmış): 5 günlük getiri = anlık fiyat / 5 tamamlanmış gün önceki kapanış − 1 (|r| > %60 atılır).
+    Evren: son 20 tamamlanmış günün ortalama hacmine (lot) göre ilk 150 hisse. Eşik = evrenin 10. yüzdeliği (en az 50 hisse)."""
+    hac, r5 = {}, {}
+    for x, d in gunluk.items():
+        try:
+            dd = d[[t.date() < bugun for t in d.index]]
+            if len(dd) < 20:
+                continue
+            v = dd["Volume"].iloc[-20:].mean()
+            if v == v and v > 0:
+                hac[x] = v
+            f = fiyatlar.get(x)
+            k5 = float(dd["Close"].iloc[-5])
+            if f and k5 > 0:
+                r = float(f[0]) / k5 - 1
+                if abs(r) <= 0.6:
+                    r5[x] = r
+        except Exception:
+            continue
+    evren = [x for x, _ in sorted(hac.items(), key=lambda t: -t[1])[:SERT_EVREN_N] if x in r5]
+    esik = float(np.quantile([r5[x] for x in evren], SERT_DILIM)) if len(evren) >= 50 else None
+    SERT.update(esik=esik, n=len(evren))
+    return esik
+
+
+def r5_hesapla(fiyat, gunluk_s, bugun):
+    try:
+        dd = gunluk_s[[t.date() < bugun for t in gunluk_s.index]]
+        k5 = float(dd["Close"].iloc[-5])
+        r = float(fiyat) / k5 - 1
+        return r if k5 > 0 and abs(r) <= 0.6 else None
+    except Exception:
+        return None
+
+
+def one_cikan_mi(a):
+    o = a.get("oz") or {}
+    ana = a.get("ana") or {}
+    return bool(SERT_GOSTER and o.get("sert") and o.get("gg126") is not None and o["gg126"] >= GG_ESIK
+                and "NW alt bant" in ana.get("araclar", []))
+
+
+def one_cikan_mesaji(a):
+    o = a["oz"]
+    v = lambda x: f"{x:+.1f}".replace(".", ",")
+    return (f"🌊💪🔻 ÖNE ÇIKAN · {a['sembol']} {_t(a['fiyat'])} TL\n"
+            f"💪 güçlü hisse (göreli güç 6 ay: endeksten {o['gg126']:+.0f} puan)\n"
+            f"🔻 sert geri çekilme: son 5 günde %{v(o['r5'])} (likit 150'nin en kötü %10'u; eşik %{v((SERT['esik'] or 0) * 100)})\n"
+            f"🌊 ana destekte NW alt bant\n"
+            f"Laboratuvar (lab-d2): bu birleşim 5 günde tüm hisselerden ~+0,6 puan iyiydi (iki ayrı dönemde de). "
+            f"Etki 3-5 günde geliyor, ertesi gün değil. Canlıda henüz doğrulanmadı.\n"
+            f"Bilgi mesajıdır, kural değil; ayrıntı bir önceki destek mesajında. Karar senin.")
 
 
 def nw_satiri(a):
@@ -3020,7 +3102,10 @@ def ileri_isle_destek(sd, bugun):
                 ("🏚 52 hafta zirvesinden %40+ aşağıda", cift([k for k in olcumlu if (_o(k, "zirve52") or 9) < ZIRVE_UZAK])),
                 ("⚡ son 30 günde devre kesici VAR", cift([k for k in olcumlu if (_o(k, "kap_dk30") or 0) > 0])),
                 ("   devre kesici YOK", cift([k for k in olcumlu if _o(k, "kap_dk30") == 0])),
-                ("📊 son 30 günde bilanço açıklamış", cift([k for k in olcumlu if _o(k, "kap_bil_gun") is not None]))]
+                ("📊 son 30 günde bilanço açıklamış", cift([k for k in olcumlu if _o(k, "kap_bil_gun") is not None])),
+                ("🌊💪🔻 ÖNE ÇIKAN: güçlü + sert geri çekilme + NW", cift([k for k in olcumlu if _o(k, "sert") and (_gg(k) or -99) >= GG_ESIK and "NW alt bant" in k.get("araclar", [])])),
+                ("   güçlü + NW, sert DEĞİL (karşılaştırma)", cift([k for k in olcumlu if _o(k, "sert") is False and (_gg(k) or -99) >= GG_ESIK and "NW alt bant" in k.get("araclar", [])])),
+                ("🔻 sert geri çekilmede (hepsi)", cift([k for k in olcumlu if _o(k, "sert")]))]
     gruplar.append(("🚫 zayıf hisse nedeniyle elenen (bildirilmedi)", cift([k for k in elen if k.get("ileri")])))
     return ileri_olcum.ileri_satirlari(gruplar)
 
