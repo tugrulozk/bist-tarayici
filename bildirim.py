@@ -135,6 +135,8 @@ GENISLIK_ESIK = 0.5     # taranan hisselerin günlük değişimi pozitif olanlar
 TEYIT_ADLARI = (("🟢", "yeşil mum"), ("🔒", "dip korundu"), ("📊", "hacim"), ("📈", "KAMA üstü"), ("🔵", "MACD"), ("🌊", "WaveTrend"))
 GUNLUK_DEG = {}         # sembol -> günlük değişim (%); analiz() doldurur
 SON_FIYAT = {}          # 2 Ara: sembol -> taramadaki son fiyat (resmi dünkü kapanışa göre değişim için)
+ONCEKI_15DK = {}        # 2 Ara: sembol -> dünün son 15 dk kapanışı (günlük verinin tutarlılık kontrolü için)
+TUTARSIZ_ESIK = 0.15    # 2 Ara: günlük veri ile gün içi veri dünkü kapanışta bundan fazla ayrışırsa günlük veri güvenilmez sayılır
 ONCEKI_KAPANIS = {"tarih": None, "fiyat": {}}   # 2 Ara: resmi dünkü kapanışlar (kapanış seansı dahil); günde bir kez toplu çekilir
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
 KURAL_SURUMU = "k6-28Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
@@ -949,6 +951,9 @@ def goreli_guc(sembol, bugun):
 
 
 def goreli_satiri(r):
+    if (r.get("ozellik") or {}).get("gunluk_tutarsiz"):
+        return ("⚠️ Günlük veri tutarsız (Yahoo'da bölünme/bedelsiz ya da eski fiyat olabilir): göreli güç, 52h zirve, "
+                "günlük çizgi ve ATR gösterilmedi · zayıf hisse filtresi uygulanamadı, dikkat\n")
     g = (r.get("ozellik") or {}).get("gg126")
     if g is None:
         return ""
@@ -998,6 +1003,24 @@ ZIRVE_GOSTER = True       # 30 Kas: 🏔/🏚 52 haftalık zirve uzaklığı Bİ
 ZIRVE_YAKIN = 0.85        #   10g tüm hisselerden +0,75 puan, t 2,9, iki yarıda pozitif; güçlü+yakın +0,88). Kural/filtre değil.
 ZIRVE_UZAK = 0.60
 ZIRVE_DIRENC = 0.97      # 30 Kas: zirveye %3'ten yakın -> eski zirve direnç; testte iki botta da zayıf (destek 10g −0,80, kırılım 5g −1,08)
+
+
+def gunluk_tutarli(sembol, bugun):
+    """2 Ara (DUNYH vakası): Yahoo'nun GÜNLÜK verisi bazı hisselerde bayat/düzeltilmemiş olabiliyor (bölünme, bedelsiz, uzun
+    işlem yasağı sonrası). Günlük verinin dünkü kapanışı gün içi verinin dünkü kapanışından %15'ten fazla farklıysa
+    False döner: o hissede göreli güç, 52h zirve, günlük çizgi ve günlük ATR hesaplanmaz (yanlış 💪/🧱 göstermemek için).
+    Karşılaştırılamıyorsa True (eski davranış)."""
+    try:
+        o15 = ONCEKI_15DK.get(sembol)
+        d = veri_cek_gunluk(sembol)
+        if not o15 or d is None or d.empty:
+            return True
+        k = d["Close"][[x.date() < bugun for x in d.index]]
+        if not len(k):
+            return True
+        return abs(float(k.iloc[-1]) / o15 - 1) <= TUTARSIZ_ESIK
+    except Exception:
+        return True
 
 
 def zirve52_hesap(df, bugun):
@@ -1130,6 +1153,10 @@ def analiz(sembol, bugun):
     try:
         GUNLUK_DEG[sembol] = float(gunluk_degisim(df))
         SON_FIYAT[sembol] = float(df["Close"].iloc[-1])
+        _g = np.array(df.index.date)
+        _o = df[_g != _g[-1]]
+        if len(_o):
+            ONCEKI_15DK[sembol] = float(_o["Close"].iloc[-1])
     except Exception:
         pass
     LIKIDITE[sembol] = gunluk_islem_tutari(ds, bugun)
@@ -1144,14 +1171,20 @@ def analiz(sembol, bugun):
         tr_r = None
     if tr_r and DONUK_MAX < 1.0 and DONUK[sembol] > DONUK_MAX:           # nan ise filtre uygulanmaz
         tr_r = None
-    if GG_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
+    gunluk_ok = True
+    if tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
+        gunluk_ok = gunluk_tutarli(sembol, bugun)
+        if not gunluk_ok:
+            tr_r.setdefault("ozellik", {})["gunluk_tutarsiz"] = True
+            print(f"{sembol}: günlük veri gün içi veriyle tutarsız; göreli güç / 52h zirve / günlük çizgi / ATR atlandı")
+    if GG_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
         g = goreli_guc(sembol, bugun)
         if g is not None:
             tr_r.setdefault("ozellik", {})["gg126"] = round(float(g), 1)
             if GG_FILTRE and g <= -GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
                 tr_r["kademe"] = "elenen"        # bildirilmez; kaydedilir, raporda "zayıf hisse nedeniyle elenen" ayrı ölçülür
                 tr_r["eleme"] = "zayif"
-    if ZIRVE_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
+    if ZIRVE_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
         try:
             z = zirve52_hesap(veri_cek_gunluk(sembol), bugun)
             if z is not None:
@@ -1166,12 +1199,12 @@ def analiz(sembol, bugun):
             tr_r.setdefault("ozellik", {}).update(kay)
         except Exception as e:
             print(f"KAP bilgisi eklenemedi: {sembol} ({type(e).__name__}: {e})")
-    if GUNLUK_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+    if GUNLUK_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
         try:
             tr_r["gunluk_cizgi"] = gunluk_bilgi(sembol, float(df["Close"].iloc[-1]))
         except Exception as e:
             print(f"Günlük çizgi hesabı hata verdi: {sembol} ({type(e).__name__}: {e})")
-    if CIKIS_GOSTER and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+    if CIKIS_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz"):
         try:
             a = gunluk_atr(veri_cek_gunluk(sembol), bugun)
             if a is not None:
@@ -2242,6 +2275,8 @@ def main(mod=None):
     degs = [v for v in GUNLUK_DEG.values() if v == v]
     try:                                                   # 2 Ara: resmi dünkü kapanışa göre (destek botuyla aynı taban)
         onc = onceki_kapanislar(semboller, bugun) if mod == "bildirim" else {}
+        onc = {s: v for s, v in onc.items()                # gün içi veriyle tutarsız (bölünme/bayat) olanlar eski yöntemle kalır
+               if not ONCEKI_15DK.get(s) or abs(v / ONCEKI_15DK[s] - 1) <= TUTARSIZ_ESIK}
         resmi = {s: (SON_FIYAT[s] / onc[s] - 1) * 100 for s in GUNLUK_DEG if s in onc and s in SON_FIYAT}
         if len(resmi) >= 50:
             eski_med = float(np.median(degs)) if degs else float("nan")
