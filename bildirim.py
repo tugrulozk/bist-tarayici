@@ -134,6 +134,8 @@ GOVDE_ATR_ESIK = 1.0    # kırılım mumunun gövdesi / ATR14
 GENISLIK_ESIK = 0.5     # taranan hisselerin günlük değişimi pozitif olanların oranı
 TEYIT_ADLARI = (("🟢", "yeşil mum"), ("🔒", "dip korundu"), ("📊", "hacim"), ("📈", "KAMA üstü"), ("🔵", "MACD"), ("🌊", "WaveTrend"))
 GUNLUK_DEG = {}         # sembol -> günlük değişim (%); analiz() doldurur
+SON_FIYAT = {}          # 2 Ara: sembol -> taramadaki son fiyat (resmi dünkü kapanışa göre değişim için)
+ONCEKI_KAPANIS = {"tarih": None, "fiyat": {}}   # 2 Ara: resmi dünkü kapanışlar (kapanış seansı dahil); günde bir kez toplu çekilir
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
 KURAL_SURUMU = "k6-28Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
@@ -170,6 +172,48 @@ def gunluk_degisim(df):
     if onceki.empty:
         return np.nan
     return (df["Close"].iloc[-1] / onceki["Close"].iloc[-1] - 1) * 100
+
+
+def onceki_kapanislar(semboller, bugun, parca=80):
+    """2 Ara: hisselerin RESMİ dünkü kapanışı (günlük mum, kapanış seansı dahil; Midas/aracı kurum yüzdeleriyle aynı taban).
+    Eski yöntem dünün son 15 dk mumunu alıyordu; Yahoo'nun gün içi verisinde kapanış seansı olmadığı için
+    piyasa nabzı medyanı ve mesajlardaki "gün %" destek botundan farklı çıkıyordu. Günde bir kez toplu çekilir, bellekte tutulur.
+    Alınamazsa boş sözlük döner (o zaman eski yöntem kullanılır)."""
+    if ONCEKI_KAPANIS["tarih"] == bugun and ONCEKI_KAPANIS["fiyat"]:
+        return ONCEKI_KAPANIS["fiyat"]
+    sonuc = {}
+    for i in range(0, len(semboller), parca):
+        grup = semboller[i:i + parca]
+        veri = None
+        for deneme in range(2):
+            try:
+                veri = yf.download(" ".join(x + ".IS" for x in grup), period="10d", interval="1d",
+                                   auto_adjust=False, group_by="ticker", progress=False, threads=True)
+            except Exception:
+                veri = None
+            if veri is not None and not veri.empty:
+                break
+            time.sleep(1.5)
+        if veri is None or veri.empty:
+            continue
+        for x in grup:
+            try:
+                if isinstance(veri.columns, pd.MultiIndex):
+                    if (x + ".IS") not in veri.columns.get_level_values(0):
+                        continue
+                    d = veri[x + ".IS"]
+                else:
+                    d = veri
+                k = d["Close"].dropna()
+                k = k[[t.date() < bugun for t in k.index]]          # yalnız tamamlanmış günler
+                if len(k) and float(k.iloc[-1]) > 0:
+                    sonuc[x] = float(k.iloc[-1])
+            except Exception:
+                pass
+    print(f"Resmi dünkü kapanış: {len(sonuc)}/{len(semboller)} hisse.")
+    if len(sonuc) >= 50:
+        ONCEKI_KAPANIS.update(tarih=bugun, fiyat=sonuc)
+    return sonuc
 
 
 def trend_kirilimi(df, p, ust_liste=None):
@@ -1085,6 +1129,7 @@ def analiz(sembol, bugun):
     ds = SAATLIK.get(sembol, df)         # 4s modunda likidite ve hareketsiz saat ölçümü saatlik tablodan
     try:
         GUNLUK_DEG[sembol] = float(gunluk_degisim(df))
+        SON_FIYAT[sembol] = float(df["Close"].iloc[-1])
     except Exception:
         pass
     LIKIDITE[sembol] = gunluk_islem_tutari(ds, bugun)
@@ -2195,6 +2240,18 @@ def main(mod=None):
     except Exception as e:
         print(f"BIST100 anlık değişimi alınamadı ({type(e).__name__}: {e})")
     degs = [v for v in GUNLUK_DEG.values() if v == v]
+    try:                                                   # 2 Ara: resmi dünkü kapanışa göre (destek botuyla aynı taban)
+        onc = onceki_kapanislar(semboller, bugun) if mod == "bildirim" else {}
+        resmi = {s: (SON_FIYAT[s] / onc[s] - 1) * 100 for s in GUNLUK_DEG if s in onc and s in SON_FIYAT}
+        if len(resmi) >= 50:
+            eski_med = float(np.median(degs)) if degs else float("nan")
+            degs = list(resmi.values())
+            print(f"Medyan değişim: resmi kapanışa göre {np.median(degs):+.2f} · eski (son 15 dk) {eski_med:+.2f} · {len(degs)} hisse")
+            for r in trend_liste + asiri_liste:            # mesajdaki "gün %" de aynı tabana
+                if r.get("sembol") in onc and r.get("fiyat"):
+                    r["gunluk"] = (float(r["fiyat"]) / onc[r["sembol"]] - 1) * 100
+    except Exception as e:
+        print(f"Resmi kapanış hesabı hata verdi; eski yöntem kullanılıyor ({type(e).__name__}: {e})")
     if len(degs) >= 50:
         BAGLAM["genislik"] = sum(1 for v in degs if v > 0) / len(degs)
         BAGLAM["medyan"] = float(np.median(degs))        # taranan tüm hisselerin medyan günlük değişimi (küçük/orta hisse ölçüsü)
