@@ -1,0 +1,62 @@
+Pozisyon büyüklüğü / risk laboratuvarı (lab-r1) — 2026-12-03 · 582 hisse · 2014-01-01 → 2026-12-03 · veri 17 sn
+Ortak: K=10, çıkış IZ8, tavan/taban kilidi, maliyet %0,15 tek yön, nakit faizsiz
+R0 eşit TL · R1 oynaklığa göre (portföy %1 × fiyat / 2×ATR14, en çok eşit payın 2 katı) · R2 düşüş freni (−%10 yarım, −%20 giriş yok, −%5 üstü normal) · R3 = R1+R2
+
+━━━ (a) KIRILIM (tümü) — GELİŞTİRME 2025-01-22 → 2025-11-30 ━━━
+  sinyal 6589
+    R0: toplam %+88,0 · en büyük düşüş %-11,7 · getiri/düşüş +7,52 · Sharpe +3,12 · ort. hisse 9,9 · ort. giriş payı %9,4 · işlem/alış 130
+    R1: toplam %+76,6 · en büyük düşüş %-10,6 · getiri/düşüş +7,24 · Sharpe +2,96 · ort. hisse 9,3 · ort. giriş payı %9,5 · işlem/alış 117
+    R2: toplam %+88,2 · en büyük düşüş %-11,4 · getiri/düşüş +7,71 · Sharpe +3,17 · ort. hisse 9,9 · ort. giriş payı %9,3 · işlem/alış 130 · fren: yarım %6 / giriş yok %0 gün
+    R3: toplam %+76,6 · en büyük düşüş %-10,6 · getiri/düşüş +7,24 · Sharpe +2,96 · ort. hisse 9,3 · ort. giriş payı %9,5 · işlem/alış 117 · fren: yarım %1 / giriş yok %0 gün
+
+━━━ (b) DESTEK (tümü) — GELİŞTİRME 2025-06-12 → 2025-11-30 ━━━
+  sinyal 16644
+    R0: toplam %+69,4 · en büyük düşüş %-16,7 · getiri/düşüş +4,15 · Sharpe +4,59 · ort. hisse 10,0 · ort. giriş payı %9,2 · işlem/alış 89
+    R1: toplam %+62,6 · en büyük düşüş %-12,8 · getiri/düşüş +4,88 · Sharpe +4,86 · ort. hisse 10,0 · ort. giriş payı %7,3 · işlem/alış 89
+    R2: toplam %+68,9 · en büyük düşüş %-16,9 · getiri/düşüş +4,07 · Sharpe +4,61 · ort. hisse 10,0 · ort. giriş payı %8,5 · işlem/alış 89 · fren: yarım %12 / giriş yok %0 gün
+    R3: toplam %+62,6 · en büyük düşüş %-12,8 · getiri/düşüş +4,89 · Sharpe +4,86 · ort. hisse 10,0 · ort. giriş payı %7,3 · işlem/alış 89 · fren: yarım %2 / giriş yok %0 gün
+
+━━━ (c) HAFTALIK MOMENTUM (lab-u1 C kuralı, K=10, stopsuz) — 2015 → 2025-11-30 ━━━
+  2015-01-01 → 2025-11-30
+    R0: toplam %+7758,8 · en büyük düşüş %-51,5 · getiri/düşüş +150,66 · Sharpe +1,29 · ort. hisse 9,5 · ort. giriş payı %9,2 · işlem/alış 1694
+    R1: toplam %+4866,3 · en büyük düşüş %-55,4 · getiri/düşüş +87,78 · Sharpe +1,27 · ort. hisse 9,3 · ort. giriş payı %9,0 · işlem/alış 1636
+    R2: toplam %+152,2 · en büyük düşüş %-38,8 · getiri/düşüş +3,92 · Sharpe +0,57 · ort. hisse 6,2 · ort. giriş payı %6,1 · işlem/alış 1063 · fren: yarım %37 / giriş yok %49 gün
+    R3: toplam %+452,3 · en büyük düşüş %-40,8 · getiri/düşüş +11,08 · Sharpe +0,96 · ort. hisse 6,8 · ort. giriş payı %6,2 · işlem/alış 1183 · fren: yarım %42 / giriş yok %39 gün
+
+━━━ K4) RASTGELE GİRİŞLER (200'er kez; aynı günler, aynı sayıda rastgele likit hisse) ━━━
+  (a) 200 geçerli koşu · düşüşü R0'dan az olan koşu oranı: R1 %56 · R2 %87 · R3 %68
+  (b) 200 geçerli koşu · düşüşü R0'dan az olan koşu oranı: R1 %60 · R2 %61 · R3 %64
+
+━━━ (d) DESTEK (tümü) — KİLİTLİ 2025-12-01 → sonu (geliştirmede hiç bakılmadı) ━━━
+  ÖN KONTROL: R0 toplam %+3,5 · düşüş %-64,8 (lab-d2: +5,1 / −64,8) → ✅ tutuyor
+  sinyal 27477
+    R0: toplam %+3,5 · en büyük düşüş %-64,8 · getiri/düşüş +0,05 · Sharpe +0,27 · ort. hisse 9,9 · ort. giriş payı %9,0 · işlem/alış 187
+    R1: toplam %-12,4 · en büyük düşüş %-62,9 · getiri/düşüş -0,20 · Sharpe -0,36 · ort. hisse 10,0 · ort. giriş payı %7,4 · işlem/alış 186
+    R2: toplam %+40,6 · en büyük düşüş %-40,0 · getiri/düşüş +1,01 · Sharpe +1,59 · ort. hisse 8,8 · ort. giriş payı %7,9 · işlem/alış 169 · fren: yarım %11 / giriş yok %21 gün
+    R3: toplam %-14,5 · en büyük düşüş %-57,6 · getiri/düşüş -0,25 · Sharpe -0,53 · ort. hisse 8,9 · ort. giriş payı %6,5 · işlem/alış 160 · fren: yarım %10 / giriş yok %21 gün
+  R0 en büyük düşüş: zirve 2026-08-04 → dip 2026-11-02
+  R0 en kötü 10 gün (portföy % · BIST100 % · elde hisse sayısı · elde):
+    2026-09-21: %-6,9 · BIST100 %+0,4 · 10 hisse · CRFSA, DMRGD, IEYHO, INVES, KARTN, MARTI, PRZMA, SELEC, TKFEN, TRHOL
+    2026-09-18: %-6,4 · BIST100 %-1,7 · 10 hisse · CRFSA, DMRGD, IEYHO, INVES, KARTN, MARTI, PRZMA, SELEC, TKFEN, TRHOL
+    2026-09-28: %-6,2 · BIST100 %-2,4 · 10 hisse · CELHA, CRFSA, DMRGD, IEYHO, INVES, MARTI, PRZMA, SELEC, TKFEN, TRHOL
+    2026-05-21: %-6,1 · BIST100 %-6,1 · 10 hisse · ALKLC, ASTOR, BAHKM, EDATA, GUNDG, KTLEV, ODINE, SEGMN, SEKUR, VANGD
+    2026-10-16: %-6,0 · BIST100 %-2,9 · 10 hisse · AHGAZ, CELHA, ENERY, HRKET, IEYHO, INVES, KRDMD, ORGE, OZSUB, TRHOL
+    2026-09-29: %-5,5 · BIST100 %-2,4 · 10 hisse · CELHA, CRFSA, DMRGD, IEYHO, INVES, MARTI, PRZMA, SELEC, TKFEN, TRHOL
+    2026-09-16: %-5,1 · BIST100 %-5,5 · 10 hisse · ARDYZ, CRFSA, DMRGD, EUPWR, INVES, KARTN, KRDMB, PRZMA, SELEC, TKFEN
+    2026-09-22: %-4,9 · BIST100 %-1,0 · 10 hisse · CRFSA, DMRGD, IEYHO, INVES, KARTN, MARTI, PRZMA, SELEC, TKFEN, TRHOL
+    2026-03-02: %-4,8 · BIST100 %-2,7 · 10 hisse · BURCE, BURVA, CRDFA, GMTAS, IEYHO, ISKPL, KGYO, KTLEV, OZRDN, SARKY
+    2026-10-19: %-4,7 · BIST100 %-2,5 · 10 hisse · AHGAZ, ATATP, CELHA, DURDO, EFOR, ENERY, HRKET, IEYHO, INVES, TRHOL
+
+━━━ KARAR (4 ortam: a, b, c, d; ≥3/4 gerekli) ━━━
+  R1: K1 düşüş −%25 0/4 ❌ · K2 getiri/düşüş 1/4 ❌ · K3 getiri ≥%70 2/4 ❌ · K4 rastgele (a %56, b %60) ❌ → geçmedi
+       ortam ayrıntısı (K1/K2/K3): (a) ❌❌✅ · (b) ❌✅✅ · (c) ❌❌❌ · (d) ❌❌❌
+  R2: K1 düşüş −%25 1/4 ❌ · K2 getiri/düşüş 2/4 ❌ · K3 getiri ≥%70 3/4 ✅ · K4 rastgele (a %87, b %61) ❌ → geçmedi
+       ortam ayrıntısı (K1/K2/K3): (a) ❌✅✅ · (b) ❌❌✅ · (c) ❌❌❌ · (d) ✅✅✅
+  R3: K1 düşüş −%25 0/4 ❌ · K2 getiri/düşüş 1/4 ❌ · K3 getiri ≥%70 2/4 ❌ · K4 rastgele (a %68, b %64) ❌ → geçmedi
+       ortam ayrıntısı (K1/K2/K3): (a) ❌❌✅ · (b) ❌✅✅ · (c) ❌❌❌ · (d) ❌❌❌
+
+━━━ SONUÇ ━━━
+  Hiçbiri geçmedi → fikir ELENİR; yüzde/eşik değiştirilip yeniden denenmez
+
+Uyarı: bugünkü hisse listesi; nakit faizsiz (nakitte çok kalan yöntemler gerçekte biraz daha iyi olur).
+Süre: 1.1 dk
