@@ -1,0 +1,249 @@
+📊 GÜN SONU RAPORU – 04.12.2026
+Sinyal veren hisse: 36 (ilk mesajdaki fiyat baz alındı)
+Gün sonu fiyatı sinyal fiyatının üstünde: 23/36 (%63)
+Ortalama: gün sonu +1,0% · sinyalden sonra en yüksek +2,9% · en düşük -2,1%
+Destek bölgesinin altına inen: 18 hisse
+📉 BIST100 bugün: +0,13% (dünkü kapanışa göre)
+🆚 Aynı saatlerde BIST100 ort +0,5% · hisse − endeks farkı ort +0,5% · endeksi geçen 17/36
+🧪 KONTROL: taranan tüm hisselerin medyanı aynı saatlerde ort +1,4% · sinyal hisseleri ort +1,0% · fark -0,4% · kontrolü geçen 11/36 (sinyal hissesi 'rastgele hisse'den iyi mi?)
+
+Puana göre:
+  puan 5 ve üstü: 2 hisse · kapanış üstte 2/2 · ort +1,5%
+  puan 3-4: 8 hisse · kapanış üstte 5/8 · ort +2,2%
+  puan 1-2: 26 hisse · kapanış üstte 16/26 · ort +0,6%
+Teyide göre:
+  teyitli: 10 hisse · kapanış üstte 7/10 · ort +1,9%
+  teyitsiz: 26 hisse · kapanış üstte 16/26 · ort +0,7%
+Saate göre (kurallar gün içinde değişmiş olabilir):
+  10:00-12:00: 23 hisse · kapanış üstte 18/23 · ort +1,4%
+  12:00-15:00: 9 hisse · kapanış üstte 4/9 · ort +0,4%
+  15:00 sonrası: 4 hisse · kapanış üstte 1/4 · ort +0,1%
+Araca göre:
+  2+ araç üst üste: 11 hisse · kapanış üstte 8/11 · ort +1,8%
+  tek araç: 25 hisse · kapanış üstte 15/25 · ort +0,7%
+  〰️ EMA200 tetikli: 3 hisse · kapanış üstte 2/3 · ort +2,0%
+  🌊 NW tetikli: 6 hisse · kapanış üstte 3/6 · ort -0,2%
+  🟦 SMC tetikli: 11 hisse · kapanış üstte 8/11 · ort +2,0%
+  📐 ana destekte yükselen trend çizgisi VAR: 12 hisse · kapanış üstte 10/12 · ort +2,2%
+     yükselen trend çizgisi YOK: 24 hisse · kapanış üstte 13/24 · ort +0,4%
+  📐 yalnız yükselen trend (tek araç): 4 hisse · kapanış üstte 3/4 · ort +1,7%
+  🧱 yatay destek var: 11 hisse · kapanış üstte 7/11 · ort +0,7%
+  📦 hacim düğümü var: 8 hisse · kapanış üstte 4/8 · ort +0,2%
+  💪 güçlü hisse (göreli güç 6 ay ≥ +10): 24 hisse · kapanış üstte 15/24 · ort +0,3%
+     göreli güç nötr: 9 hisse · kapanış üstte 7/9 · ort +3,0%
+  🌊 ana destekte NW alt bant: 5 hisse · kapanış üstte 3/5 · ort +0,1%
+  🌊💪 NW alt bant + güçlü hisse: 3 hisse · kapanış üstte 2/3 · ort +0,0%
+💪 Göreli güç filtresi (v5):
+  zayıf hisse nedeniyle elenen (bildirilmedi, göreli güç 6 ay ≤ −10): 6 hisse · kapanış üstte 4/6 · ort +2,4%
+
+🎯 DESTEK BÖLGESİNE GÖRE (giriş = bölgenin üstü, stop = bölge altı -%0,3, tepki = +%1)
+Fiyat bölgeye inen: 27/36 (%75)
+İnenlerde gün sonu girişin üstünde: 20/27 · ort +1,1%
+Ortalama: girişten sonra en yüksek +3,2% · en düşük -2,3%
+Önce tepki (+%1): 12 · önce bozulma: 14 · ikisi de olmadı: 1
+Adil ölçü (her sinyale aynı: giriş +%1 / -%1): tepki önce 9 · bozulma önce 17  (gruplarda satır sonundaki 'tepki/bozulma' bu ölçüdür)
+Puana göre:
+  puan 5 ve üstü: 2 sinyal · bölgeye inen 2 · tepki önce 1 · bozulma önce 1 · ±%1: 1/1
+  puan 3-4: 8 sinyal · bölgeye inen 7 · tepki önce 2 · bozulma önce 5 · ±%1: 0/7
+  puan 1-2: 26 sinyal · bölgeye inen 18 · tepki önce 9 · bozulma önce 8 · ±%1: 8/9
+Saate göre:
+  10:00-12:00: 23 sinyal · bölgeye inen 17 · tepki önce 7 · bozulma önce 10 · ±%1: 5/12
+  12:00-15:00: 9 sinyal · bölgeye inen 7 · tepki önce 4 · bozulma önce 3 · ±%1: 4/3
+  15:00 sonrası: 4 sinyal · bölgeye inen 3 · tepki önce 1 · bozulma önce 1 · ±%1: 0/2
+Teyide göre:
+  teyitli: 10 sinyal · bölgeye inen 9 · tepki önce 3 · bozulma önce 6 · ±%1: 1/8
+  teyitsiz: 26 sinyal · bölgeye inen 18 · tepki önce 9 · bozulma önce 8 · ±%1: 8/9
+Yaklaşma ve bölge özelliğine göre:
+  hızlı düşüş (3 günde ≤ %-5): 8 sinyal · bölgeye inen 7 · tepki önce 2 · bozulma önce 5 · ±%1: 1/6
+  yavaş/yatay yaklaşma: 28 sinyal · bölgeye inen 20 · tepki önce 10 · bozulma önce 9 · ±%1: 8/11
+  3+ gün üst üste düşüş: 1 sinyal · bölgeye inen 1 · tepki önce 0 · bozulma önce 1 · ±%1: 0/1
+  kısa düşüş serisi: 35 sinyal · bölgeye inen 26 · tepki önce 12 · bozulma önce 13 · ±%1: 9/16
+
+  bugün aşağı gap ≥ %1: 18 sinyal · bölgeye inen 13 · tepki önce 6 · bozulma önce 7 · ±%1: 6/7
+  gap yok: 18 sinyal · bölgeye inen 14 · tepki önce 6 · bozulma önce 7 · ±%1: 3/10
+  inerken hacim artıyor (≥1,2x): 10 sinyal · bölgeye inen 5 · tepki önce 1 · bozulma önce 4 · ±%1: 1/4
+  inerken hacim sönüyor (<1,2x): 26 sinyal · bölgeye inen 22 · tepki önce 11 · bozulma önce 10 · ±%1: 8/13
+  geniş bölge (≥ %3): 4 sinyal · bölgeye inen 2 · tepki önce 1 · bozulma önce 1 · ±%1: 0/2
+  dar bölge: 32 sinyal · bölgeye inen 25 · tepki önce 11 · bozulma önce 13 · ±%1: 9/15
+  bölgede ilk test: 2 sinyal · bölgeye inen 2 · tepki önce 0 · bozulma önce 2 · ±%1: 0/2
+  bölge daha önce test edilmiş: 34 sinyal · bölgeye inen 25 · tepki önce 12 · bozulma önce 12 · ±%1: 9/15
+  mesaj anında fiyat zaten bölgede: 13 sinyal · bölgeye inen 12 · tepki önce 1 · bozulma önce 11 · ±%1: 1/11
+  mesaj anında fiyat bölgenin üstünde: 23 sinyal · bölgeye inen 15 · tepki önce 11 · bozulma önce 3 · ±%1: 8/6
+  geçmiş testlerde bölge kırılmış (≥1 test sonrası altta kapanış): 30 sinyal · bölgeye inen 23 · tepki önce 12 · bozulma önce 10 · ±%1: 9/13
+  geçmiş testlerde bölge hep tutmuş: 4 sinyal · bölgeye inen 2 · tepki önce 0 · bozulma önce 2 · ±%1: 0/2
+  son testte bölgenin üstüne çıkamamış: 6 sinyal · bölgeye inen 5 · tepki önce 3 · bozulma önce 2 · ±%1: 2/3
+  son testte bölgenin üstüne çıkmış: 14 sinyal · bölgeye inen 11 · tepki önce 5 · bozulma önce 6 · ±%1: 5/6
+  piyasa genişliği < %50: 36 sinyal · bölgeye inen 27 · tepki önce 12 · bozulma önce 14 · ±%1: 9/17
+🔄 Takip mesajı: tuttu 9 · bozuldu 9 · bölgede kalıp karar vermeyen 9
+Destek türüne göre:
+  📐 ana destekte yükselen trend çizgisi VAR: 12 sinyal · bölgeye inen 8 · tepki önce 2 · bozulma önce 6 · ±%1: 2/6
+     yükselen trend çizgisi YOK: 24 sinyal · bölgeye inen 19 · tepki önce 10 · bozulma önce 8 · ±%1: 7/11
+  📐 yalnız yükselen trend (tek araç): 4 sinyal · bölgeye inen 2 · tepki önce 0 · bozulma önce 2 · ±%1: 0/2
+  🧱 yatay destek var: 11 sinyal · bölgeye inen 7 · tepki önce 3 · bozulma önce 4 · ±%1: 2/5
+  📦 hacim düğümü var: 8 sinyal · bölgeye inen 7 · tepki önce 3 · bozulma önce 3 · ±%1: 2/4
+
+🔄 TAKİP MESAJINA GÖRE (karar anındaki 4s kapanıştan gün sonuna; bölge-stop ölçüsünden bağımsız)
+  hepsi: tuttu 9 · bozuldu 9 · tutma oranı %50 · tuttu sonrası ort +2,4% (artıda 5/9) · bozuldu sonrası ort +1,6%
+  📐 ana destekte yükselen trend çizgisi VAR: tuttu 2 · bozuldu 2 · tutma oranı %50 · tuttu sonrası ort +0,6% (artıda 1/2) · bozuldu sonrası ort +4,9%
+     yükselen trend çizgisi YOK: tuttu 7 · bozuldu 7 · tutma oranı %50 · tuttu sonrası ort +2,9% (artıda 4/7) · bozuldu sonrası ort +0,6%
+  📐 yalnız yükselen trend (tek araç): tuttu 0 · bozuldu 1 · tutma oranı %0 · bozuldu sonrası ort -1,0%
+  🧱 yatay destek var: tuttu 2 · bozuldu 4 · tutma oranı %33 · tuttu sonrası ort +5,7% (artıda 2/2) · bozuldu sonrası ort -0,8%
+  📦 hacim düğümü var: tuttu 2 · bozuldu 2 · tutma oranı %50 · tuttu sonrası ort -0,3% (artıda 0/2) · bozuldu sonrası ort +3,0%
+  (örnek az olabilir; 'tuttu' kararından sonra gün sonuna kalan süre kısa kalabilir, özellikle 16:00 kararlarında)
+
+Hisse hisse (puana göre):
+1. 🟢 RYGYO 10:33 (puan 5): 40,52 → 40,56 (+0,1%) · yüksek +1,3% · düşük -1,5% ⛔destek bozuldu · bölgede 10:30 (giriş 40,52): gün sonu +0,1% · bozuldu
+2. 🟢 KRGYO 13:31 (puan 5): 3,16 → 3,25 (+2,8%) · yüksek +4,4% · düşük -0,9% · bölgede 14:25 (giriş 3,14): gün sonu +3,5% · tepki aldı
+3. 🟢 RYSAS 10:33 (puan 4): 22,10 → 22,22 (+0,5%) · yüksek +0,6% · düşük -2,8% ⛔destek bozuldu · bölgede 10:40 (giriş 22,00): gün sonu +1,0% · bozuldu
+4. 🔴 PKENT 15:27 (puan 4): 110,00 → 109,90 (-0,1%) · yüksek +0,8% · düşük -1,4% ⛔destek bozuldu · bölgede 15:25 (giriş 109,77): gün sonu +0,1% · tepki aldı
+
+5. 🟢 ATATP 10:33 (puan 3): 170,10 → 172,70 (+1,5%) · yüksek +2,8% · düşük -1,2% ⛔destek bozuldu · bölgede 10:30 (giriş 170,10): gün sonu +1,5% · bozuldu
+6. 🟢 VERUS 10:33 (puan 3): 460,25 → 507,00 (+10,2%) · yüksek +10,2% · düşük -2,2% · bölgede 10:30 (giriş 459,00): gün sonu +10,5% · tepki aldı
+7. 🟢 INVES 10:56 (puan 3): 660,50 → 727,00 (+10,1%) · yüksek +10,1% · düşük -1,9% ⛔destek bozuldu · bölgede 11:05 (giriş 660,50): gün sonu +10,1% · bozuldu
+8. 🔴 BAHKM 13:56 (puan 3): 205,80 → 195,50 (-5,0%) · yüksek -0,9% · düşük -7,5% ⛔destek bozuldu · bölgede 13:55 (giriş 204,25): gün sonu -4,3% · bozuldu
+9. 🔴 BAHKM 15:02 (puan 3): 198,90 → 195,50 (-1,7%) · yüksek +1,1% · düşük -4,3% ⛔destek bozuldu · bölgede 15:00 (giriş 198,90): gün sonu -1,7% · bozuldu
+10. 🟢 OZSUB 15:07 (puan 3): 26,32 → 26,98 (+2,5%) · yüksek +2,8% · düşük -0,1% · bölgeye inmedi
+11. 🟢 OZSUB 10:33 (puan 2): 26,96 → 26,98 (+0,1%) · yüksek +2,9% · düşük -2,5% ⛔destek bozuldu · bölgede 10:30 (giriş 26,90): gün sonu +0,3% · tepki aldı
+12. 🔴 KRGYO 10:33 (puan 2): 3,28 → 3,25 (-0,9%) · yüksek +0,6% · düşük -4,6% ⛔destek bozuldu · bölgede 11:00 (giriş 3,28): gün sonu -0,9% · bozuldu
+13. 🟢 ENJSA 10:33 (puan 2): 109,00 → 110,00 (+0,9%) · yüksek +1,3% · düşük -0,8% · bölgede 10:35 (giriş 108,17): gün sonu +1,7% · tepki aldı
+14. 🟢 BRISA 10:33 (puan 2): 71,65 → 72,05 (+0,6%) · yüksek +4,2% · düşük -1,3% · bölgede 11:15 (giriş 70,95): gün sonu +1,6% · tepki aldı
+15. 🟢 METRO 10:37 (puan 2): 8,56 → 8,62 (+0,7%) · yüksek +2,2% · düşük +0,1% · bölgeye inmedi
+16. 🟢 TUPRS 10:41 (puan 2): 328,00 → 335,25 (+2,2%) · yüksek +2,7% · düşük -0,3% · bölgeye inmedi
+17. 🟢 IHEVA 10:42 (puan 2): 1,65 → 1,66 (+0,6%) · yüksek +8,5% · düşük -3,6% ⛔destek bozuldu · bölgede 10:40 (giriş 1,65): gün sonu +0,6% · bozuldu
+18. 🟢 HKTM 11:21 (puan 2): 12,03 → 12,75 (+6,0%) · yüksek +6,2% · düşük -2,2% ⛔destek bozuldu · bölgede 11:20 (giriş 12,03): gün sonu +6,0% · bozuldu
+19. 🔴 HUNER 12:11 (puan 2): 3,79 → 3,76 (-0,8%) · yüksek +0,8% · düşük -2,4% ⛔destek bozuldu · bölgede 13:50 (giriş 3,76): gün sonu +0,0% · tepki aldı
+20. 🟢 KRPLS 12:21 (puan 2): 10,88 → 11,29 (+3,8%) · yüksek +4,5% · düşük +0,3% · bölgeye inmedi
+21. 🔴 CITAS 16:47 (puan 2): 109,40 → 109,00 (-0,4%) · yüksek +1,4% · düşük -0,9% · bölgede 17:45 (giriş 108,40): gün sonu +0,6% · belirsiz
+22. 🟢 BIMAS 10:33 (puan 1): 367,50 → 371,75 (+1,2%) · yüksek +2,0% · düşük -0,4% · bölgede 10:35 (giriş 366,00): gün sonu +1,6% · tepki aldı
+23. 🔴 ISVEA 10:33 (puan 1): 22,62 → 21,58 (-4,6%) · yüksek +1,1% · düşük -6,6% ⛔destek bozuldu · bölgede 10:35 (giriş 22,62): gün sonu -4,6% · bozuldu
+24. 🟢 SANKO 10:33 (puan 1): 19,76 → 19,98 (+1,1%) · yüksek +2,6% · düşük +0,0% · bölgeye inmedi
+25. 🟢 KRDMD 10:33 (puan 1): 35,62 → 35,74 (+0,3%) · yüksek +1,4% · düşük -1,5% ⛔destek bozuldu · bölgede 10:30 (giriş 35,62): gün sonu +0,3% · bozuldu
+26. 🔴 GARAN 10:37 (puan 1): 140,00 → 139,30 (-0,5%) · yüksek +1,1% · düşük -0,6% · bölgeye inmedi
+27. 🔴 EPLAS 10:37 (puan 1): 5,33 → 4,91 (-7,9%) · yüksek -0,4% · düşük -7,9% ⛔destek bozuldu · bölgede 10:35 (giriş 5,33): gün sonu -7,9% · bozuldu
+28. 🟢 ASELS 10:37 (puan 1): 327,75 → 335,25 (+2,3%) · yüksek +2,7% · düşük -0,3% · bölgede 10:35 (giriş 327,75): gün sonu +2,3% · tepki aldı
+29. 🔴 TAVHL 10:42 (puan 1): 289,75 → 288,50 (-0,4%) · yüksek +0,8% · düşük -0,7% · bölgeye inmedi
+30. 🟢 THYAO 10:51 (puan 1): 317,25 → 317,75 (+0,2%) · yüksek +0,9% · düşük -0,2% · bölgeye inmedi
+31. 🟢 VEYAS 11:26 (puan 1): 69,75 → 75,75 (+8,6%) · yüksek +10,4% · düşük -2,4% · bölgede 13:55 (giriş 68,80): gün sonu +10,1% · tepki aldı
+32. 🔴 EPLAS 12:31 (puan 1): 5,15 → 4,91 (-4,7%) · yüksek +1,0% · düşük -4,7% ⛔destek bozuldu · bölgede 12:30 (giriş 5,10): gün sonu -3,7% · tepki aldı
+
+33. 🟢 KRGYO 13:21 (puan 1): 3,24 → 3,25 (+0,3%) · yüksek +1,9% · düşük -3,4% ⛔destek bozuldu · bölgede 13:20 (giriş 3,21): gün sonu +1,3% · bozuldu
+34. 🔴 HRKET 14:53 (puan 1): 7,46 → 7,45 (-0,1%) · yüksek +0,5% · düşük -1,3% ⛔destek bozuldu · bölgede 14:50 (giriş 7,46): gün sonu -0,1% · bozuldu
+35. 🟢 HKTM 14:53 (puan 1): 11,80 → 12,75 (+8,1%) · yüksek +8,2% · düşük -0,3% · bölgeye inmedi
+36. 🔴 DZGYO 14:57 (puan 1): 7,55 → 7,51 (-0,5%) · yüksek +0,5% · düşük -1,7% · bölgede 15:40 (giriş 7,45): gün sonu +0,9% · tepki aldı
+
+Not: üstteki bölüm ilk mesajdaki fiyata göre, 🎯 bölümü destek bölgesine göre. Gün sonu fiyatı = son 5 dakikalık mum.
+
+⏭ ERTESİ GÜNLER (sinyal günü KAPANIŞINDAN sonrası; endeks farkı = hisse − BIST100; tüm hisselere göre = hisse − bütün hisselerin medyanı; bilgi amaçlı, örnek az olabilir)
+hepsi (387 sinyal):
+  ertesi gün açılış (n=387): ort +0,2% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 163/387) · artıda 190/387
+  ertesi gün 12:00 (n=387): ort -0,1% · endeksten fark -0,3% · tüm hisselere göre +0,2% (geçen 216/387) · artıda 182/387
+  ertesi gün kapanış (n=387): ort -0,5% · endeksten fark -0,2% · tüm hisselere göre +0,4% (geçen 214/387) · artıda 163/387
+  3. gün kapanış (n=311): ort -1,0% · endeksten fark -0,2% · tüm hisselere göre +0,9% (geçen 171/311) · artıda 120/311
+  5. gün kapanış (n=253): ort -1,0% · endeksten fark -1,3% · tüm hisselere göre +0,6% (geçen 135/253) · artıda 102/253
+  sinyal anından ertesi kapanışa toplam (n=375): ort -0,9% · artıda 142/375
+📐 ana destekte yükselen trend çizgisi VAR (169 sinyal):
+  ertesi gün açılış (n=169): ort +0,1% · endeksten fark +0,1% · tüm hisselere göre +0,0% (geçen 69/169) · artıda 84/169
+  ertesi gün 12:00 (n=169): ort -0,2% · endeksten fark -0,5% · tüm hisselere göre +0,0% (geçen 86/169) · artıda 62/169
+  ertesi gün kapanış (n=169): ort -0,6% · endeksten fark -0,3% · tüm hisselere göre +0,2% (geçen 80/169) · artıda 62/169
+  3. gün kapanış (n=139): ort -1,0% · endeksten fark -0,5% · tüm hisselere göre +0,7% (geçen 68/139) · artıda 47/139
+  5. gün kapanış (n=117): ort -1,2% · endeksten fark -1,8% · tüm hisselere göre +0,2% (geçen 58/117) · artıda 41/117
+  sinyal anından ertesi kapanışa toplam (n=164): ort -1,0% · artıda 57/164
+   yükselen trend çizgisi YOK (218 sinyal):
+  ertesi gün açılış (n=218): ort +0,2% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 94/218) · artıda 106/218
+  ertesi gün 12:00 (n=218): ort +0,1% · endeksten fark -0,2% · tüm hisselere göre +0,4% (geçen 130/218) · artıda 120/218
+  ertesi gün kapanış (n=218): ort -0,4% · endeksten fark -0,1% · tüm hisselere göre +0,5% (geçen 134/218) · artıda 101/218
+  3. gün kapanış (n=172): ort -0,9% · endeksten fark +0,1% · tüm hisselere göre +1,2% (geçen 103/172) · artıda 73/172
+  5. gün kapanış (n=136): ort -0,8% · endeksten fark -1,0% · tüm hisselere göre +1,0% (geçen 77/136) · artıda 61/136
+  sinyal anından ertesi kapanışa toplam (n=211): ort -0,8% · artıda 85/211
+⏰ sabah sinyalleri (12:00 öncesi) (236 sinyal):
+  ertesi gün açılış (n=236): ort +0,1% · endeksten fark +0,1% · tüm hisselere göre +0,1% (geçen 98/236) · artıda 118/236
+  ertesi gün 12:00 (n=236): ort -0,3% · endeksten fark -0,5% · tüm hisselere göre +0,1% (geçen 130/236) · artıda 98/236
+  ertesi gün kapanış (n=236): ort -0,6% · endeksten fark -0,3% · tüm hisselere göre +0,3% (geçen 132/236) · artıda 90/236
+  3. gün kapanış (n=204): ort -1,3% · endeksten fark -0,2% · tüm hisselere göre +0,9% (geçen 115/204) · artıda 74/204
+  5. gün kapanış (n=170): ort -1,2% · endeksten fark -1,3% · tüm hisselere göre +0,6% (geçen 96/170) · artıda 70/170
+  sinyal anından ertesi kapanışa toplam (n=236): ort -1,3% · artıda 82/236
+⏰ 12:00 sonrası sinyaller (151 sinyal):
+  ertesi gün açılış (n=151): ort +0,2% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 65/151) · artıda 72/151
+  ertesi gün 12:00 (n=151): ort +0,3% · endeksten fark +0,0% · tüm hisselere göre +0,4% (geçen 86/151) · artıda 84/151
+  ertesi gün kapanış (n=151): ort -0,2% · endeksten fark +0,0% · tüm hisselere göre +0,5% (geçen 82/151) · artıda 73/151
+  3. gün kapanış (n=107): ort -0,3% · endeksten fark +0,0% · tüm hisselere göre +1,1% (geçen 56/107) · artıda 46/107
+  5. gün kapanış (n=83): ort -0,6% · endeksten fark -1,4% · tüm hisselere göre +0,5% (geçen 39/83) · artıda 32/83
+  sinyal anından ertesi kapanışa toplam (n=139): ort -0,2% · artıda 60/139
+💪 güçlü hisse (göreli güç 6 ay ≥ +10) (79 sinyal):
+
+  ertesi gün açılış (n=79): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre -0,1% (geçen 26/79) · artıda 33/79
+  ertesi gün 12:00 (n=79): ort +0,3% · endeksten fark +0,0% · tüm hisselere göre +0,5% (geçen 41/79) · artıda 44/79
+  ertesi gün kapanış (n=79): ort +0,1% · endeksten fark +0,1% · tüm hisselere göre +0,5% (geçen 49/79) · artıda 41/79
+  3. gün kapanış (n=37): ort +0,3% · endeksten fark +1,5% · tüm hisselere göre +2,3% (geçen 27/37) · artıda 21/37
+  sinyal anından ertesi kapanışa toplam (n=75): ort -0,2% · artıda 33/75
+   göreli güç nötr (48 sinyal):
+  ertesi gün açılış (n=48): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre -0,1% (geçen 15/48) · artıda 17/48
+  ertesi gün 12:00 (n=48): ort +0,0% · endeksten fark -0,2% · tüm hisselere göre +0,3% (geçen 25/48) · artıda 26/48
+  ertesi gün kapanış (n=48): ort +0,4% · endeksten fark +0,6% · tüm hisselere göre +1,0% (geçen 29/48) · artıda 31/48
+  3. gün kapanış (n=19): ort +0,3% · endeksten fark +1,6% · tüm hisselere göre +2,6% (geçen 12/19) · artıda 8/19
+  sinyal anından ertesi kapanışa toplam (n=47): ort -0,1% · artıda 23/47
+🌊 ana destekte NW alt bant (34 sinyal):
+  ertesi gün açılış (n=34): ort -0,2% · endeksten fark -0,2% · tüm hisselere göre -0,3% (geçen 14/34) · artıda 16/34
+  ertesi gün 12:00 (n=34): ort -0,4% · endeksten fark -0,7% · tüm hisselere göre +0,0% (geçen 20/34) · artıda 17/34
+  ertesi gün kapanış (n=34): ort -1,2% · endeksten fark -0,8% · tüm hisselere göre -0,2% (geçen 21/34) · artıda 12/34
+  3. gün kapanış (n=31): ort -0,3% · endeksten fark +0,3% · tüm hisselere göre +1,4% (geçen 19/31) · artıda 15/31
+  5. gün kapanış (n=31): ort +0,3% · endeksten fark -0,1% · tüm hisselere göre +1,8% (geçen 18/31) · artıda 13/31
+  sinyal anından ertesi kapanışa toplam (n=32): ort -2,0% · artıda 9/32
+🌊💪 NW alt bant + güçlü hisse (2 sinyal):
+  ertesi gün açılış (n=2): ort -0,2% · endeksten fark -0,2% · tüm hisselere göre -0,2% (geçen 0/2) · artıda 0/2
+  ertesi gün 12:00 (n=2): ort +0,7% · endeksten fark +0,9% · tüm hisselere göre +2,4% (geçen 2/2) · artıda 2/2
+  ertesi gün kapanış (n=2): ort +1,5% · endeksten fark +1,2% · tüm hisselere göre +2,4% (geçen 2/2) · artıda 2/2
+  sinyal anından ertesi kapanışa toplam (n=1): ort +2,1% · artıda 1/1
+🏔 52 hafta zirvesinin %3-15 altında (13 sinyal):
+  ertesi gün açılış (n=13): ort -0,1% · endeksten fark -0,1% · tüm hisselere göre -0,1% (geçen 5/13) · artıda 5/13
+  ertesi gün 12:00 (n=13): ort +0,7% · endeksten fark +0,8% · tüm hisselere göre +1,4% (geçen 9/13) · artıda 9/13
+  ertesi gün kapanış (n=13): ort +0,0% · endeksten fark +0,5% · tüm hisselere göre +1,3% (geçen 11/13) · artıda 7/13
+  3. gün kapanış (n=6): ort +0,0% · endeksten fark +2,0% · tüm hisselere göre +3,8% (geçen 5/6) · artıda 4/6
+  sinyal anından ertesi kapanışa toplam (n=12): ort -0,1% · artıda 5/12
+🏚 52 hafta zirvesinden %40+ aşağıda (10 sinyal):
+  ertesi gün açılış (n=10): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre -0,1% (geçen 3/10) · artıda 3/10
+  ertesi gün 12:00 (n=10): ort -1,0% · endeksten fark -0,9% · tüm hisselere göre -0,5% (geçen 4/10) · artıda 4/10
+  ertesi gün kapanış (n=10): ort -0,2% · endeksten fark +0,8% · tüm hisselere göre +1,1% (geçen 5/10) · artıda 5/10
+  3. gün kapanış (n=2): ort -1,4% · endeksten fark +0,5% · tüm hisselere göre +2,4% (geçen 1/2) · artıda 1/2
+  sinyal anından ertesi kapanışa toplam (n=10): ort -0,3% · artıda 5/10
+⚡ son 30 günde devre kesici VAR (98 sinyal):
+  ertesi gün açılış (n=98): ort +0,1% · endeksten fark +0,1% · tüm hisselere göre +0,0% (geçen 33/98) · artıda 38/98
+  ertesi gün 12:00 (n=98): ort +0,2% · endeksten fark +0,0% · tüm hisselere göre +0,4% (geçen 54/98) · artıda 55/98
+  ertesi gün kapanış (n=98): ort +0,2% · endeksten fark +0,4% · tüm hisselere göre +0,8% (geçen 61/98) · artıda 57/98
+
+  3. gün kapanış (n=39): ort +0,3% · endeksten fark +1,6% · tüm hisselere göre +2,5% (geçen 27/39) · artıda 19/39
+  sinyal anından ertesi kapanışa toplam (n=93): ort +0,0% · artıda 46/93
+   devre kesici YOK (36 sinyal):
+  ertesi gün açılış (n=36): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre -0,1% (geçen 11/36) · artıda 16/36
+  ertesi gün 12:00 (n=36): ort +0,3% · endeksten fark -0,1% · tüm hisselere göre +0,4% (geçen 17/36) · artıda 20/36
+  ertesi gün kapanış (n=36): ort +0,3% · endeksten fark +0,1% · tüm hisselere göre +0,5% (geçen 21/36) · artıda 18/36
+  3. gün kapanış (n=19): ort +0,1% · endeksten fark +1,2% · tüm hisselere göre +2,1% (geçen 13/19) · artıda 10/19
+  sinyal anından ertesi kapanışa toplam (n=36): ort -0,5% · artıda 13/36
+📊 son 30 günde bilanço açıklamış (89 sinyal):
+  ertesi gün açılış (n=89): ort +0,1% · endeksten fark +0,1% · tüm hisselere göre +0,0% (geçen 28/89) · artıda 37/89
+  ertesi gün 12:00 (n=89): ort +0,2% · endeksten fark -0,1% · tüm hisselere göre +0,3% (geçen 44/89) · artıda 47/89
+  ertesi gün kapanış (n=89): ort +0,1% · endeksten fark +0,2% · tüm hisselere göre +0,5% (geçen 51/89) · artıda 47/89
+  3. gün kapanış (n=40): ort -0,3% · endeksten fark +0,8% · tüm hisselere göre +1,7% (geçen 23/40) · artıda 19/40
+  sinyal anından ertesi kapanışa toplam (n=88): ort -0,5% · artıda 37/88
+🌊💪🔻 ÖNE ÇIKAN: güçlü + sert geri çekilme + NW (1 sinyal):
+  ertesi gün açılış (n=1): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre +0,0% (geçen 0/1) · artıda 0/1
+  ertesi gün 12:00 (n=1): ort +0,3% · endeksten fark +0,6% · tüm hisselere göre +2,1% (geçen 1/1) · artıda 1/1
+  ertesi gün kapanış (n=1): ort +0,5% · endeksten fark +0,1% · tüm hisselere göre +1,3% (geçen 1/1) · artıda 1/1
+  sinyal anından ertesi kapanışa toplam (n=1): ort +2,1% · artıda 1/1
+   güçlü + NW, sert DEĞİL (karşılaştırma) (1 sinyal):
+  ertesi gün açılış (n=1): ort -0,3% · endeksten fark -0,3% · tüm hisselere göre -0,3% (geçen 0/1) · artıda 0/1
+  ertesi gün 12:00 (n=1): ort +1,0% · endeksten fark +1,3% · tüm hisselere göre +2,8% (geçen 1/1) · artıda 1/1
+  ertesi gün kapanış (n=1): ort +2,5% · endeksten fark +2,2% · tüm hisselere göre +3,4% (geçen 1/1) · artıda 1/1
+🔻 sert geri çekilmede (hepsi) (5 sinyal):
+  ertesi gün açılış (n=5): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre +0,0% (geçen 0/5) · artıda 0/5
+  ertesi gün 12:00 (n=5): ort +0,5% · endeksten fark +0,8% · tüm hisselere göre +2,3% (geçen 5/5) · artıda 5/5
+  ertesi gün kapanış (n=5): ort +1,2% · endeksten fark +0,9% · tüm hisselere göre +2,0% (geçen 5/5) · artıda 5/5
+  sinyal anından ertesi kapanışa toplam (n=5): ort +1,4% · artıda 4/5
+🚫 zayıf hisse nedeniyle elenen (bildirilmedi) (16 sinyal):
+  ertesi gün açılış (n=16): ort +0,5% · endeksten fark +0,5% · tüm hisselere göre +0,4% (geçen 9/16) · artıda 10/16
+  ertesi gün 12:00 (n=16): ort +0,4% · endeksten fark +0,2% · tüm hisselere göre +0,5% (geçen 7/16) · artıda 7/16
+  ertesi gün kapanış (n=16): ort +1,1% · endeksten fark +1,3% · tüm hisselere göre +1,5% (geçen 13/16) · artıda 11/16
+  3. gün kapanış (n=5): ort +0,3% · endeksten fark +1,1% · tüm hisselere göre +1,6% (geçen 3/5) · artıda 2/5
+  sinyal anından ertesi kapanışa toplam (n=16): ort +0,1% · artıda 8/16
+ℹ️ Ufuklar veri geldikçe dolar (5. gün için sinyalden bir hafta sonra). 12:00 değeri saatlik 11:00 mumunun kapanışı (gerçek veride doğrulanmadı).
+
