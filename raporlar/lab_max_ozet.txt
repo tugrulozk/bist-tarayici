@@ -1,0 +1,45 @@
+Piyango hissesi (MAX) laboratuvarı (lab-m1) — 2026-12-04 · 537 hisse · veri 20 sn
+🎰 = sinyalden önceki 21 işlem gününde en büyük günlük yükseliş ≥ %9,5 · ölçü: sinyal günü kapanışından 5. gün, tüm hisselere göre
+  DESTEK (güçlü + nötr): 27886 sinyal · MAX hesaplanan 27886 · 🎰 oranı %31
+
+████ DESTEK (güçlü + nötr) ████
+━━━ GELİŞTİRME 1. yarı 2025-06-12 → 2025-09-05 ━━━
+  🎰 1652 sinyal: 5. gün tüm hisselere göre +0,82 (geçen %46) · diğer 3501: -0,04 (geçen %43)
+  fark +0,87 puan · gün bazlı t=+3,9 (61 gün)
+  bilgi · 1. gün 🎰 +0,08 / diğer -0,03 · 10. gün 🎰 +1,07 / diğer -0,09
+━━━ GELİŞTİRME 2. yarı 2025-09-06 → 2025-11-30 ━━━
+  🎰 2087 sinyal: 5. gün tüm hisselere göre -0,67 (geçen %38) · diğer 5235: +0,04 (geçen %46)
+  fark -0,72 puan · gün bazlı t=-2,4 (59 gün)
+  bilgi · 1. gün 🎰 -0,21 / diğer -0,02 · 10. gün 🎰 -1,47 / diğer +0,01
+━━━ TÜM DÖNEM 2025-06-12 → 2026-11-20 ━━━
+  🎰 8592 sinyal: 5. gün tüm hisselere göre +0,01 (geçen %44) · diğer 19157: +0,39 (geçen %49)
+  fark -0,38 puan · gün bazlı t=-3,3 (363 gün)
+  bilgi · 1. gün 🎰 -0,11 / diğer +0,06 · 10. gün 🎰 +0,02 / diğer +0,49
+━━━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur) ━━━
+  🎰 4853 sinyal: 5. gün tüm hisselere göre +0,03 (geçen %46) · diğer 10421: +0,70 (geçen %52)
+  fark -0,68 puan · gün bazlı t=-3,9 (243 gün)
+  bilgi · 1. gün 🎰 -0,13 / diğer +0,14 · 10. gün 🎰 +0,31 / diğer +0,94
+  KARAR: Ö1 🎰 daha kötü: tüm ✅, dönem 2/3 (Y1 ❌ Y2 ✅ kilitli ✅) ✅ · Ö2 t=-3,3 ≤ −2 ✅ · Ö3 🎰 sinyal 8592 ≥ 100 ✅ → GEÇTİ (🎰 bilgi satırı adayı)
+  KIRILIM (🚀 + 🔸, zayıf hariç): 5931 sinyal · MAX hesaplanan 5931 · 🎰 oranı %16
+
+████ KIRILIM (🚀 + 🔸, zayıf hariç) ████
+━━━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27 ━━━
+  🎰 215 sinyal: 5. gün tüm hisselere göre -1,54 (geçen %37) · diğer 1410: +0,29 (geçen %44)
+  fark -1,83 puan · gün bazlı t=-3,3 (80 gün)
+  bilgi · 1. gün 🎰 +0,54 / diğer +0,19 · 10. gün 🎰 -2,41 / diğer +0,30
+━━━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30 ━━━
+  🎰 275 sinyal: 5. gün tüm hisselere göre +0,33 (geçen %42) · diğer 1422: +0,02 (geçen %43)
+  fark +0,30 puan · gün bazlı t=-0,2 (95 gün)
+  bilgi · 1. gün 🎰 +0,00 / diğer +0,01 · 10. gün 🎰 -0,74 / diğer +0,05
+━━━ TÜM DÖNEM 2025-01-22 → 2026-11-20 ━━━
+  🎰 946 sinyal: 5. gün tüm hisselere göre -0,10 (geçen %42) · diğer 4938: +0,11 (geçen %45)
+  fark -0,21 puan · gün bazlı t=+0,3 (362 gün)
+  bilgi · 1. gün 🎰 +0,22 / diğer +0,08 · 10. gün 🎰 -0,67 / diğer +0,08
+━━━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur) ━━━
+  🎰 456 sinyal: 5. gün tüm hisselere göre +0,31 (geçen %45) · diğer 2106: +0,04 (geçen %46)
+  fark +0,27 puan · gün bazlı t=+1,9 (187 gün)
+  bilgi · 1. gün 🎰 +0,20 / diğer +0,07 · 10. gün 🎰 +0,22 / diğer -0,05
+  KARAR: Ö1 🎰 daha kötü: tüm ✅, dönem 1/3 (Y1 ✅ Y2 ❌ kilitli ❌) ❌ · Ö2 t=+0,3 ≤ −2 ❌ · Ö3 🎰 sinyal 946 ≥ 100 ✅ → GEÇMEDİ (elendi)
+
+Not: bugünkü hisse listesi (borsadan çıkanlar yok). Ölçü sinyal başına ortalama, portföy değil.
+Süre: 0.3 dk
