@@ -1976,6 +1976,8 @@ def mesaj_olustur(a, guncelleme=None):
         satirlar = [f"{bas} – {a['sembol']} {son}", "Değişiklik: " + " · ".join(guncelleme["degisim"])]
     else:
         satirlar = [f"📍 {a['sembol']} {son}"]
+    if guclu_nw_mi(a):   # 4 Ara: kullanıcı isteği, göze çarpsın diye (bilgi, kural değil)
+        satirlar[0] = "⭐ GÜÇLÜ + NW · " + satirlar[0]
     try:
         _sa = _simdi()
         if SABAH_ETIKET and _sa.hour * 60 + _sa.minute < 12 * 60:
@@ -2563,6 +2565,13 @@ def one_cikan_mesaji(a):
             f"Laboratuvar (lab-d2): bu birleşim 5 günde tüm hisselerden ~+0,6 puan iyiydi (iki ayrı dönemde de). "
             f"Etki 3-5 günde geliyor, ertesi gün değil. Canlıda henüz doğrulanmadı.\n"
             f"Bilgi mesajıdır, kural değil; ayrıntı bir önceki destek mesajında. Karar senin.")
+
+
+def guclu_nw_mi(a):
+    """💪 güçlü hisse (göreli güç ≥ GG_ESIK) VE ana destekte 🌊 NW alt bant: nw_satiri'ndaki 🌊💪 satırının koşuluyla aynı."""
+    ana = a.get("ana") or {}
+    g = (a.get("oz") or {}).get("gg126")
+    return bool(NW_ISARET and "NW alt bant" in ana.get("araclar", []) and g is not None and g >= GG_ESIK)
 
 
 def nw_satiri(a):
