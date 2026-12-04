@@ -1,0 +1,40 @@
+Temel veri laboratuvarı (lab-t1) — 2026-12-04 · mali tablo 509/537 hisse (175 sn) · fiyat 537 hisse
+  yayın tarihi kaynağı: KAP 4264 çeyrek · tahmin (çeyrek sonu + 75/100 gün) 1808 çeyrek
+  📈 kâr büyümesi = son yayınlanmış çeyrek kârı > 0 ve geçen yılın aynı çeyreğinden büyük · 💎 ucuz = PD/DD o gün en ucuz üçte birde
+  ölçü: sinyal günü kapanışından 5. gün, tüm hisselere göre · t eşiği 2,5 (4 test)
+
+DESTEK: 27886 sinyal · kâr büyümesi bilinen 26092 (büyüyen %44) · PD/DD bilinen 26066 (ucuz %29)
+
+████ DESTEK · 📈 kâr büyüyen ████
+  GELİŞTİRME 1. yarı 2025-06-12 → 2025-09-05: 📈 1699 sinyal +0,23 · diğer 3090 +0,29 · fark -0,05 (t=+0,0, 61 gün) · bilgi 10. gün +0,64 / +0,02
+  GELİŞTİRME 2. yarı 2025-09-06 → 2025-11-30: 📈 2765 sinyal -0,23 · diğer 4168 -0,22 · fark -0,01 (t=-0,5, 59 gün) · bilgi 10. gün -0,66 / -0,46
+  TÜM DÖNEM 2025-06-12 → 2026-11-20: 📈 11557 sinyal +0,44 · diğer 14411 +0,05 · fark +0,39 (t=+2,0, 363 gün) · bilgi 10. gün +0,62 / -0,05
+  🔒 KİLİTLİ (en sonda okunur) 2025-12-01 → 2026-11-20: 📈 7093 sinyal +0,75 · diğer 7153 +0,10 · fark +0,65 (t=+2,3, 243 gün) · bilgi 10. gün +1,12 / +0,16
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 1/3 (Y1 ❌ Y2 ❌ kilitli ✅) ❌ · Ö2 t=+2,0 ≥ 2,5 ❌ · Ö3 n=11557 ≥ 100 ✅ → GEÇMEDİ (elendi)
+
+████ DESTEK · 💎 ucuz (PD/DD) ████
+  GELİŞTİRME 1. yarı 2025-06-12 → 2025-09-05: 💎 1570 sinyal +0,38 · diğer 3287 +0,18 · fark +0,20 (t=+1,4, 61 gün) · bilgi 10. gün +0,59 / +0,12
+  GELİŞTİRME 2. yarı 2025-09-06 → 2025-11-30: 💎 2353 sinyal +0,11 · diğer 4563 -0,39 · fark +0,49 (t=+3,4, 59 gün) · bilgi 10. gün -0,10 / -0,74
+  TÜM DÖNEM 2025-06-12 → 2026-11-20: 💎 7476 sinyal +0,32 · diğer 18466 +0,19 · fark +0,13 (t=+0,7, 362 gün) · bilgi 10. gün +0,54 / +0,14
+  🔒 KİLİTLİ (en sonda okunur) 2025-12-01 → 2026-11-20: 💎 3553 sinyal +0,43 · diğer 10616 +0,44 · fark -0,01 (t=-0,7, 242 gün) · bilgi 10. gün +0,96 / +0,53
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 2/3 (Y1 ✅ Y2 ✅ kilitli ❌) ✅ · Ö2 t=+0,7 ≥ 2,5 ❌ · Ö3 n=7476 ≥ 100 ✅ → GEÇMEDİ (elendi)
+
+KIRILIM: 5931 sinyal · kâr büyümesi bilinen 4396 (büyüyen %44) · PD/DD bilinen 5479 (ucuz %35)
+
+████ KIRILIM · 📈 kâr büyüyen ████
+  GELİŞTİRME 1. yarı 2025-04-29 → 2025-08-14: 📈 291 sinyal +0,04 · diğer 569 -0,04 · fark +0,08 (t=+0,2, 63 gün) · bilgi 10. gün +0,60 / -0,46
+  GELİŞTİRME 2. yarı 2025-08-15 → 2025-11-30: 📈 450 sinyal +0,36 · diğer 681 -0,40 · fark +0,75 (t=+1,5, 69 gün) · bilgi 10. gün +0,25 / -0,83
+  TÜM DÖNEM 2025-04-29 → 2026-11-20: 📈 1914 sinyal +0,08 · diğer 2441 -0,10 · fark +0,19 (t=+1,4, 343 gün) · bilgi 10. gün +0,20 / -0,37
+  🔒 KİLİTLİ (en sonda okunur) 2025-12-01 → 2026-11-20: 📈 1171 sinyal -0,02 · diğer 1181 +0,04 · fark -0,06 (t=+0,9, 210 gün) · bilgi 10. gün +0,07 / -0,07
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 2/3 (Y1 ✅ Y2 ✅ kilitli ❌) ✅ · Ö2 t=+1,4 ≥ 2,5 ❌ · Ö3 n=1914 ≥ 100 ✅ → GEÇMEDİ (elendi)
+
+████ KIRILIM · 💎 ucuz (PD/DD) ████
+  GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27: 💎 571 sinyal +0,34 · diğer 947 -0,24 · fark +0,58 (t=+0,6, 100 gün) · bilgi 10. gün +0,16 / -0,48
+  GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30: 💎 617 sinyal +0,07 · diğer 958 -0,09 · fark +0,17 (t=+0,2, 102 gün) · bilgi 10. gün +0,08 / -0,41
+  TÜM DÖNEM 2025-01-22 → 2026-11-20: 💎 1881 sinyal +0,11 · diğer 3556 -0,08 · fark +0,19 (t=-0,5, 389 gün) · bilgi 10. gün +0,12 / -0,28
+  🔒 KİLİTLİ (en sonda okunur) 2025-12-01 → 2026-11-20: 💎 693 sinyal -0,05 · diğer 1651 +0,02 · fark -0,08 (t=-1,1, 187 gün) · bilgi 10. gün +0,12 / -0,08
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 2/3 (Y1 ✅ Y2 ✅ kilitli ❌) ✅ · Ö2 t=-0,5 ≥ 2,5 ❌ · Ö3 n=1881 ≥ 100 ✅ → GEÇMEDİ (elendi)
+
+ÖZET: DESTEK 📈 ❌ · DESTEK 💎 ❌ · KIRILIM 📈 ❌ · KIRILIM 💎 ❌
+Not: banka/sigorta (farklı tablo düzeni) hariç. Bugünkü hisse listesi. Piyasa değeri = düzeltilmiş fiyat × güncel sermaye (yaklaşık).
+Süre: 3.1 dk
