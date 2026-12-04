@@ -2463,9 +2463,9 @@ ZIRVE_YAKIN = 0.85          #   sinyalleri 10g tüm hisselerden −0,61 puan, t 
 ZIRVE_UZAK = 0.60
 ZIRVE_DIRENC = 0.97      # 30 Kas: zirveye %3'ten yakın -> eski zirve direnç; testte iki botta da zayıf (destek 10g −0,80, kırılım 5g −1,08)
 CIKIS_GOSTER = True         # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
-CIKIS_IZ = 0.08          # iz süren stop: kapanış, girişten beri en yüksek kapanışın bu kadar altına inerse çık (lab-s1b'de en tutarlı kural). None -> ATR satırı
+CIKIS_IZ = None          # 4 Ara: kullanıcı isteği, %8 iz stop satırı kaldırıldı (görünüm). Eski: 0.08
 CIKIS_ATR_KAT = 2.0         # geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
-CIKIS_GUN = 10              # en geç bu kadar işlem günü sonra kapanışta çık. None -> süre yazılmaz
+CIKIS_GUN = None            # 4 Ara: süre yazılmaz (kalabalık yapmasın). Eski: 10
 CIKIS_NOT = ""              # simülatör sonucunun kısa notu; boşsa yazılmaz
 BOLGE_TEPKI = 1.0          # bölge girişi için 'tepki' eşiği: girişten en az bu kadar % yükselme
 SABIT_HEDEF = 1.0          # adil ölçü: bölge genişliğinden bağımsız, girişe göre +%1 hedef / -%1 stop (dar bölge ve geniş bölge aynı ölçüyle kıyaslansın)
@@ -2634,12 +2634,12 @@ def cikis_satiri(a):
     atr = a.get("_atr_g")
     if CIKIS_ATR_KAT and atr and not CIKIS_IZ:
         stop = a["fiyat"] - CIKIS_ATR_KAT * atr
-        parca.append(f"geniş stop {_t(stop)} (-%{_t((a['fiyat'] - stop) / a['fiyat'] * 100, 1)}, {_t(CIKIS_ATR_KAT, 1)}×günlük ATR)")
+        parca.append(f"ATR stop {_t(stop)} (-%{_t((a['fiyat'] - stop) / a['fiyat'] * 100, 1)}, {_t(CIKIS_ATR_KAT, 1)}×günlük ATR)")
     if CIKIS_GUN and not CIKIS_IZ:
         parca.append(f"en geç {CIKIS_GUN} işlem günü sonra çık")
     if not parca:
         return None
-    return "🛡 Çıkış planı: " + " · ".join(parca) + (f" ({CIKIS_NOT})" if CIKIS_NOT else "")
+    return "🛡 " + " · ".join(parca) + (f" ({CIKIS_NOT})" if CIKIS_NOT else "")
 
 
 def sinyal_oku():

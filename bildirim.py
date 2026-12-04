@@ -980,9 +980,9 @@ def gunluk_bilgi(sembol, fiyat):
 
 
 CIKIS_GOSTER = True       # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
-CIKIS_IZ = 0.08          # iz süren stop: kapanış, girişten beri en yüksek kapanışın bu kadar altına inerse çık (lab-s1b'de en tutarlı kural). None -> ATR satırı
+CIKIS_IZ = None          # 4 Ara: kullanıcı isteği, %8 iz stop satırı kaldırıldı (görünüm). Eski: 0.08
 CIKIS_ATR_KAT = 2.0       # geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
-CIKIS_GUN = 10            # en geç bu kadar işlem günü sonra kapanışta çık. None -> süre yazılmaz
+CIKIS_GUN = None            # 4 Ara: süre yazılmaz (kalabalık yapmasın). Eski: 10
 CIKIS_NOT = ""            # simülatör sonucunun kısa notu (ör. "testte rastgeleyi iki yarıda geçti"); boşsa yazılmaz
 
 
@@ -1057,12 +1057,12 @@ def cikis_satiri(r):
     atr = r.get("atr_g")
     if CIKIS_ATR_KAT and atr and not CIKIS_IZ:
         stop = r["fiyat"] - CIKIS_ATR_KAT * atr
-        parca.append(f"geniş stop {sayi(stop)} (-%{sayi((r['fiyat'] - stop) / r['fiyat'] * 100, 1)}, {sayi(CIKIS_ATR_KAT, 1)}×günlük ATR)")
+        parca.append(f"ATR stop {sayi(stop)} (-%{sayi((r['fiyat'] - stop) / r['fiyat'] * 100, 1)}, {sayi(CIKIS_ATR_KAT, 1)}×günlük ATR)")
     if CIKIS_GUN and not CIKIS_IZ:
         parca.append(f"en geç {CIKIS_GUN} işlem günü sonra çık")
     if not parca:
         return ""
-    return "🛡 Çıkış planı: " + " · ".join(parca) + (f" ({CIKIS_NOT})" if CIKIS_NOT else "") + "\n"
+    return "🛡 " + " · ".join(parca) + (f" ({CIKIS_NOT})" if CIKIS_NOT else "") + "\n"
 
 
 def dort_saatlik(df):
