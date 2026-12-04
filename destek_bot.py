@@ -1991,6 +1991,9 @@ def mesaj_olustur(a, guncelleme=None):
     x = zirve_satiri(a)
     if x:
         satirlar.append(x)
+    x = max_satiri(a)
+    if x:
+        satirlar.append(x)
     x = nw_satiri(a)
     if x:
         satirlar.append(x)
@@ -2328,6 +2331,13 @@ def tara_calistir():
                             a.setdefault("oz", {})["zirve52"] = round(z, 3)
                     except Exception as e:
                         print(f"  {s}: 52 hafta zirve hesaplanamadı ({type(e).__name__})")
+                if MAX_GOSTER:
+                    try:
+                        mx = max_hesap(gunluk.get(s), simdi.date())
+                        if mx is not None:
+                            a.setdefault("oz", {})["max21"], a["oz"]["max21_gun"] = mx
+                    except Exception as e:
+                        print(f"  {s}: 🎰 hesaplanamadı ({type(e).__name__})")
                 k = kayit.get(s)
                 if k is None and GG_FILTRE and a["oz"].get("gg126") is not None and a["oz"]["gg126"] <= -GG_ESIK:
                     # v5: zayıf hisse -> bildirilmez; n=0 + eleme=zayif olarak kaydedilir (raporda ayrıca ölçülür), gün boyu bir daha bakılmaz
@@ -2461,6 +2471,9 @@ KAP_GOSTER = True           # 29 Kas: mesaja KAP bilgi satırları (⚠️ köt�
 ZIRVE_GOSTER = True         # 30 Kas: 🏔/🏚 52 haftalık zirve uzaklığı BİLGİ satırı + ölçüm (lab-d1 tablosu: zirvenin %40+ altındaki destek
 ZIRVE_YAKIN = 0.85          #   sinyalleri 10g tüm hisselerden −0,61 puan, t −3,4, iki yarıda negatif; zirveye %15 içinde +0,39). Kural/filtre değil.
 ZIRVE_UZAK = 0.60
+MAX_GOSTER = True           # 5 Ara: 🎰 piyango hissesi BİLGİ satırı (lab-m1 GEÇTİ, kullanıcı onayı 00:41). Kural/filtre değil; kural sürümü değişmez.
+MAX_ESIK = 9.5              #   sinyalden önceki 21 işlem gününde en büyük günlük yükseliş ≥ %9,5 -> 🎰 (son 12 ay: 🎰 5g +0,03 / diğer +0,70, t −3,9)
+MAX_PENCERE = 21
 ZIRVE_DIRENC = 0.97      # 30 Kas: zirveye %3'ten yakın -> eski zirve direnç; testte iki botta da zayıf (destek 10g −0,80, kırılım 5g −1,08)
 CIKIS_GOSTER = True         # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
 CIKIS_IZ = None          # 4 Ara: kullanıcı isteği, %8 iz stop satırı kaldırıldı (görünüm). Eski: 0.08
@@ -2610,6 +2623,33 @@ def zirve_satiri(a):
     if z < ZIRVE_UZAK:
         return f"🏚 52 haftalık zirvenin %{u} altında: testte bu grubun destek sinyalleri belirgin zayıftı"
     return f"52 haftalık zirvenin %{u} altında"
+
+def max_hesap(df, bugun):
+    """🎰: dünkü kapanışa kadar son MAX_PENCERE işlem gününün en büyük günlük yükselişi (%) ve kaç işlem günü önce olduğu
+    (lab-m1 ile aynı tanım; |getiri| > %25 veri hatası sayılır). Veri azsa None."""
+    if df is None:
+        return None
+    d, _ = _tamam_gunler(df, bugun)
+    if len(d) < 16:
+        return None
+    r = d["Close"].astype(float).pct_change().iloc[-MAX_PENCERE:] * 100
+    r = r[(r.abs() <= 25)].dropna()
+    if len(r) < 15:
+        return None
+    m = float(r.max())
+    kac = len(d) - int(np.flatnonzero(d.index == r.idxmax())[-1])
+    return round(m, 2), kac
+
+
+def max_satiri(a):
+    o = a.get("oz") or {}
+    m = o.get("max21")
+    if not MAX_GOSTER or m is None or m < MAX_ESIK:
+        return None
+    kac = o.get("max21_gun")
+    ne_zaman = "dün" if kac == 1 else f"{kac} işlem günü önce"
+    return f"🎰 Son 1 ayda tavana yakın gün var (+%{_t(m, 1)}, {ne_zaman}) · bu tür hisselerde destek sinyali ek fayda sağlamadı"
+
 
 def gunluk_atr(df, bugun, n=14):
     """Dünkü kapanışa kadar günlük ATR (son n günün gerçek aralık ortalaması; sistem simülatörüyle aynı tanım). Azsa None."""
@@ -3109,6 +3149,8 @@ def ileri_isle_destek(sd, bugun):
     gruplar += [("🧱 52 hafta zirvesine %3 içinde", cift([k for k in olcumlu if (_o(k, "zirve52") or 0) >= ZIRVE_DIRENC])),
                 ("🏔 52 hafta zirvesinin %3-15 altında", cift([k for k in olcumlu if ZIRVE_YAKIN <= (_o(k, "zirve52") or 0) < ZIRVE_DIRENC])),
                 ("🏚 52 hafta zirvesinden %40+ aşağıda", cift([k for k in olcumlu if (_o(k, "zirve52") or 9) < ZIRVE_UZAK])),
+                ("🎰 son 1 ayda ≥%9,5 gün VAR (piyango hissesi)", cift([k for k in olcumlu if (_o(k, "max21") or 0) >= MAX_ESIK])),
+                ("   🎰 YOK", cift([k for k in olcumlu if _o(k, "max21") is not None and _o(k, "max21") < MAX_ESIK])),
                 ("⚡ son 30 günde devre kesici VAR", cift([k for k in olcumlu if (_o(k, "kap_dk30") or 0) > 0])),
                 ("   devre kesici YOK", cift([k for k in olcumlu if _o(k, "kap_dk30") == 0])),
                 ("📊 son 30 günde bilanço açıklamış", cift([k for k in olcumlu if _o(k, "kap_bil_gun") is not None])),
