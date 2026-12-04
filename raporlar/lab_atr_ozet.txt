@@ -1,0 +1,45 @@
+ATR stop laboratuvarı (lab-a1) — 2026-12-04 · 582 hisse · veri 18 sn
+Sinyal: 💪 güçlü + 🌊 NW destek · 3889 sinyal, 357 gün · 2025-06-12 → 2026-12-04
+Ortak: en çok 10 hisse, eşit TL, giriş sinyal günü kapanışı, maliyet %0,15 tek yön, tavan/taban kilidi, nakit faizsiz
+A %8 iz stop (60 gün) · B sabit 2×ATR (20 gün) · B2 sabit 3×ATR (20 gün) · B3 hareketli 3×ATR, yalnız yukarı (60 gün)
+
+━━━ GELİŞTİRME 1. yarı 2025-06-12 → 2025-09-05 ━━━
+  sinyal 716
+    A   %8 iz stop (kıyas)  : toplam %+39,3 · en büyük düşüş %-5,6 · Sharpe +7,20 · işlem 29 · kazanan %52 (ort +20,7 / -8,2) · ort 13 gün · stopla çıkış 29 · ort. hisse 10,0
+    B   sabit 2×ATR         : toplam %+39,4 · en büyük düşüş %-3,1 · Sharpe +8,27 · işlem 25 · kazanan %60 (ort +23,1 / -7,1) · ort 19 gün · stopla çıkış 3 · ort. hisse 9,9
+    B2  sabit 3×ATR         : toplam %+28,0 · en büyük düşüş %-3,8 · Sharpe +5,57 · işlem 24 · kazanan %58 (ort +17,4 / -8,8) · ort 19 gün · stopla çıkış 3 · ort. hisse 9,9
+    B3  hareketli 3×ATR     : toplam %+30,4 · en büyük düşüş %-5,1 · Sharpe +6,21 · işlem 14 · kazanan %64 (ort +31,7 / -12,5) · ort 34 gün · stopla çıkış 11 · ort. hisse 10,0
+
+━━━ GELİŞTİRME 2. yarı 2025-09-06 → 2025-11-30 ━━━
+  sinyal 1111
+    A   %8 iz stop (kıyas)  : toplam %+21,8 · en büyük düşüş %-8,9 · Sharpe +3,11 · işlem 52 · kazanan %31 (ort +28,0 / -8,0) · ort 10 gün · stopla çıkış 52 · ort. hisse 9,9
+    B   sabit 2×ATR         : toplam %-1,8 · en büyük düşüş %-20,0 · Sharpe -0,08 · işlem 40 · kazanan %20 (ort +52,0 / -14,0) · ort 12 gün · stopla çıkış 26 · ort. hisse 10,0
+    B2  sabit 3×ATR         : toplam %+15,0 · en büyük düşüş %-12,1 · Sharpe +1,94 · işlem 28 · kazanan %32 (ort +56,2 / -17,0) · ort 17 gün · stopla çıkış 9 · ort. hisse 10,0
+    B3  hareketli 3×ATR     : toplam %+20,4 · en büyük düşüş %-12,9 · Sharpe +2,45 · işlem 21 · kazanan %24 (ort +81,9 / -15,1) · ort 20 gün · stopla çıkış 20 · ort. hisse 9,6
+
+━━━ TÜM DÖNEM 2025-06-12 → 2026-12-04 (tek portföy) + 🎲 rastgele güçlü hisse (20 kez) ━━━
+    A   %8 iz stop (kıyas)  : toplam %+64,9 · en büyük düşüş %-64,8 · Sharpe +1,30 · işlem 268 · kazanan %41 (ort +23,6 / -11,0) · ort 13 gün · stopla çıkış 264 · ort. hisse 9,8
+        🎲 rastgele medyan %-21,3 · gerçek, 20 rastgele koşudan 20 tanesini geçti
+    B   sabit 2×ATR         : toplam %+105,3 · en büyük düşüş %-46,9 · Sharpe +1,92 · işlem 234 · kazanan %46 (ort +25,3 / -14,2) · ort 15 gün · stopla çıkış 89 · ort. hisse 9,9
+        🎲 rastgele medyan %-23,3 · gerçek, 20 rastgele koşudan 20 tanesini geçti
+    B2  sabit 3×ATR         : toplam %+151,2 · en büyük düşüş %-43,2 · Sharpe +2,44 · işlem 205 · kazanan %53 (ort +24,7 / -16,4) · ort 17 gün · stopla çıkış 50 · ort. hisse 9,9
+        🎲 rastgele medyan %-21,0 · gerçek, 20 rastgele koşudan 20 tanesini geçti
+    B3  hareketli 3×ATR     : toplam %+84,9 · en büyük düşüş %-46,9 · Sharpe +1,60 · işlem 145 · kazanan %36 (ort +37,2 / -12,8) · ort 24 gün · stopla çıkış 135 · ort. hisse 9,9
+        🎲 rastgele medyan %-17,2 · gerçek, 20 rastgele koşudan 20 tanesini geçti
+  Ön kontrol: A tüm dönem %+64,9 / düşüş %-64,8 (lab-s2 💪🌊 K=10 IZ8: +66 / −65 civarı beklenir)
+
+━━━ 🔒 KİLİTLİ DÖNEM 2025-12-01 → 2026-12-04 (en sonda okunur) ━━━
+  sinyal 2062
+    A   %8 iz stop (kıyas)  : toplam %-28,3 · en büyük düşüş %-65,4 · Sharpe -0,94 · işlem 188 · kazanan %40 (ort +16,4 / -11,9) · ort 12 gün · stopla çıkış 186 · ort. hisse 9,7
+    B   sabit 2×ATR         : toplam %+31,2 · en büyük düşüş %-50,8 · Sharpe +1,10 · işlem 157 · kazanan %46 (ort +23,7 / -14,7) · ort 15 gün · stopla çıkış 63 · ort. hisse 9,8
+    B2  sabit 3×ATR         : toplam %+49,6 · en büyük düşüş %-47,4 · Sharpe +1,58 · işlem 137 · kazanan %53 (ort +21,7 / -14,9) · ort 17 gün · stopla çıkış 36 · ort. hisse 9,9
+    B3  hareketli 3×ATR     : toplam %-0,3 · en büyük düşüş %-49,4 · Sharpe +0,13 · işlem 108 · kazanan %35 (ort +25,8 / -13,0) · ort 22 gün · stopla çıkış 104 · ort. hisse 9,9
+
+━━━ KARAR (önceden yazılan ölçütler) ━━━
+  B sabit 2×ATR: Ö1 düşüş A'dan küçük 2/3 dönem (Y1 ✅ Y2 ❌ kilitli ✅) ✅ · Ö2 getiri +105,3 ≥ A−5 (+59,9) ✅ · Ö3 rastgele 20/20 (gerekli 18) ✅ → GEÇTİ
+  B2 sabit 3×ATR: Ö1 düşüş A'dan küçük 2/3 dönem (Y1 ✅ Y2 ❌ kilitli ✅) ✅ · Ö2 getiri +151,2 ≥ A−5 (+59,9) ✅ · Ö3 rastgele 20/20 (gerekli 18) ✅ → GEÇTİ
+  B3 hareketli 3×ATR: Ö1 düşüş A'dan küçük 2/3 dönem (Y1 ✅ Y2 ❌ kilitli ✅) ✅ · Ö2 getiri +84,9 ≥ A−5 (+59,9) ✅ · Ö3 rastgele 20/20 (gerekli 18) ✅ → GEÇTİ
+  SONUÇ: geçen B, B2, B3 · aday (tüm dönemde düşüşü en küçük): B2 sabit 3×ATR → hafta sonu kural adayı, canlı takip
+
+Not: lab-s2 son 12 ayı da görmüştü; kilitli dönem bu fikir için tam görülmemiş değil. Nakit faizsiz.
+Süre: 0.5 dk
