@@ -1966,7 +1966,10 @@ def baglam_satirlari(a):
     return out
 
 
-SABAH_ETIKET = True   # v4 (28 Kas): 10:00-12:00 mesajlarına uyarı satırı (karar A, 25 Kas). Rapor zaten saate göre ayrı ölçüyor.
+SABAH_ETIKET = False  # 6 Ara: kapatıldı (kullanıcı onayı). lab-d1'de sabah sinyalleri en iyi grup (5g +0,33, t +4,4); canlıda öğleden sonrayla aynı.
+GUNSONU_GOSTER = True # 6 Ara: ⏳ gün sonu teyidi hatırlatması (lab-g1 destek bulgusu; bilgi satırı, kural değil)
+BAGLAM_GOSTER = False # 6 Ara: 🌐 piyasa / 📉 yaklaşma / 🧱 bölge geçmişi satırları mesajdan kaldırıldı (kullanıcı onayı; testte fayda
+                      # görülmedi ya da 🧭 nabızla tekrar). Değerler kayıtta (oz) tutulmaya devam eder.
 
 
 def mesaj_olustur(a, guncelleme=None):
@@ -2015,6 +2018,8 @@ def mesaj_olustur(a, guncelleme=None):
     bozulma = ana["alt"] if ana else a.get("destek_alti")
     if bozulma is not None:
         satirlar.append(f"⛔ {_t(bozulma)} altına inerse destek bozulur")
+    if GUNSONU_GOSTER:
+        satirlar.append("⏳ Kapanışa kadar destek tutarsa değerlendir")
     x = cikis_satiri(a)
     if x:
         satirlar.append(x)
@@ -2044,7 +2049,8 @@ def mesaj_olustur(a, guncelleme=None):
         satirlar.append("⚠️ trend yukarı değil (yalnız EMA200 muaf geçti)")
     else:
         satirlar.append("Genel yön: aşağı değil")
-    satirlar += baglam_satirlari(a)
+    if BAGLAM_GOSTER:
+        satirlar += baglam_satirlari(a)
     return "\n".join(satirlar)
 
 
