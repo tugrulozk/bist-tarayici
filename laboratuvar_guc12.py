@@ -96,9 +96,9 @@ def main(veri_fonk=None):
     ds = pd.read_csv(os.path.join(RAPOR, "lab_destek_sinyaller.csv.gz"), low_memory=False)
     ks = pd.read_csv(os.path.join(RAPOR, "lab_kirilim_sinyaller.csv.gz"), low_memory=False)
     ks = ks[ks["kademe"].isin(["guclu", "hacimsiz"])].copy()
-    semboller = sorted(set(ds["sembol"]) | set(ks["sembol"])) + ["XU100"]
+    semboller = sorted(set(ds["sembol"]) | set(ks["sembol"])) + ["XU100.IS"]
     veri = (veri_fonk or LS.fiyat_indir)(semboller, dt.date(2023, 11, 1))
-    C = pd.DataFrame({s: d["Close"] for s, d in veri.items()}).sort_index()
+    C = pd.DataFrame({("XU100" if s == "XU100.IS" else s): d["Close"] for s, d in veri.items()}).sort_index()
     if "XU100" not in C.columns:
         raise SystemExit("BIST100 verisi alınamadı")
     P = C.shift(1)                                                     # önceki kapanış (sinyal günü hariç)
