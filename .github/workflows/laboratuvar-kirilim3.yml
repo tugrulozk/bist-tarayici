@@ -1,0 +1,42 @@
+name: Laboratuvar Kirilim3
+
+# 🧪🚀 Gerçek kırılım laboratuvarı (lab-k3, 7 Aralık 2026). Elle başlatılır, ~1 dk (veri indirmez).
+# Kaçan kırılım, sağlam çizgi, piyasa yönü: hangisi gerçek kırılımı ayırıyor?
+# Canlı botları etkilemez. Sonuç: raporlar/lab_kirilim3_ozet.txt + kırılım odasına kısa "bitti".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratuvar-kirilim3
+  cancel-in-progress: false
+
+jobs:
+  kirilim3lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas numpy requests
+      - name: Gerçek kırılım laboratuvarı
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python laboratuvar_kirilim3.py
+      - name: Sonuçları depoya kaydet
+        if: ${{ always() }}
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar
+          git commit -q -m "Laboratuvar Kırılım3: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
+            sleep $((i * 5))
+          done
