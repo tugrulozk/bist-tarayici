@@ -41,6 +41,11 @@ try:
 except Exception:
     kap_bilgi = None
 try:
+    import yedek                  # 6 Ara: gün içi kayıt yedeği (altyapı; çalışma ölse de "kimi bildirdim" kaydı kaybolmasın)
+except Exception:
+    yedek = None
+YEDEK_DAL = "durum-yedek-destek"
+try:
     import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
 except Exception:
     nabiz = None
@@ -2421,10 +2426,14 @@ def tara_calistir():
             print(f"tur hatası ({type(e).__name__}: {str(e)[:100]})")
         if zorla:
             break
+        if yedek is not None and seans and not istenen:      # elle seçilmiş hisse denemesi yedeği bozmasın
+            yedek.yedekle("durum_destek", YEDEK_DAL)
         gecen = time.time() - t_tur
         time.sleep(max(20, CEVRIM_SN - gecen))
     durum_yaz(durum)
     dort_yaz(dort)
+    if yedek is not None and not zorla and not istenen:
+        yedek.yedekle("durum_destek", YEDEK_DAL, zorla=True)
     simdi = _simdi()
     if (seans_bitti and not zorla and simdi.weekday() < 5 and simdi.hour * 60 + simdi.minute >= 18 * 60 + 10
             and not durum.get("rapor_gonderildi")):
@@ -3251,8 +3260,12 @@ if __name__ == "__main__":
     elif len(sys.argv) >= 2 and sys.argv[1] == "mesaj-test":
         mesaj_testi()
     elif len(sys.argv) >= 2 and sys.argv[1] == "tara":
+        if yedek is not None and not os.environ.get("HISSELER", "").strip() and os.environ.get("ZORLA", "").strip().lower() not in ("1", "true", "evet"):
+            yedek.geri_yukle("durum_destek", YEDEK_DAL)
         tara_calistir()
     elif len(sys.argv) >= 2 and sys.argv[1] == "rapor":
+        if yedek is not None:
+            yedek.geri_yukle("durum_destek", YEDEK_DAL)
         # python destek_bot.py rapor            -> bugünün raporu
         # python destek_bot.py rapor 2026-11-17 -> o günün raporu;  rapor toplu -> tüm kayıtlı günlerin özeti
         rapor_calistir(sys.argv[2] if len(sys.argv) >= 3 else None, gonder=bool(os.environ.get("DESTEK_TELEGRAM_TOKEN", "").strip()))

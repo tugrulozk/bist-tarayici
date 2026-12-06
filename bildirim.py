@@ -52,6 +52,11 @@ try:
 except Exception:
     kap_bilgi = None
 try:
+    import yedek                  # 6 Ara: gün içi kayıt yedeği (altyapı; çalışma ölse de "kimi bildirdim" kaydı kaybolmasın)
+except Exception:
+    yedek = None
+YEDEK_DAL = "durum-yedek-kirilim"
+try:
     import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
 except Exception:
     nabiz = None
@@ -2423,16 +2428,22 @@ def dongu_calistir():
                 print(f"Tarama hata koduyla bitti ({e.code}); döngü devam ediyor.")
             except Exception as e:
                 print(f"Tarama beklenmedik hata verdi ({type(e).__name__}: {e}); döngü devam ediyor.")
+            if yedek is not None:
+                yedek.yedekle(str(DURUM_DOSYASI.parent), YEDEK_DAL)
         bellek_yaz()
         simdi = dt.datetime.now(TR)
         sonraki = simdi.replace(second=0, microsecond=0) + dt.timedelta(minutes=ara - simdi.minute % ara)
         if sonraki > bitis:
             break
         time.sleep(max(0.0, (sonraki - dt.datetime.now(TR)).total_seconds()))
+    if yedek is not None:
+        yedek.yedekle(str(DURUM_DOSYASI.parent), YEDEK_DAL, zorla=True)
     print("Döngü bitti.")
 
 
 if __name__ == "__main__":
+    if yedek is not None and (os.environ.get("MOD") or "").strip() in ("dongu", "bildirim", "rapor", ""):
+        yedek.geri_yukle(str(DURUM_DOSYASI.parent), YEDEK_DAL)
     if (os.environ.get("MOD") or "").strip() == "dongu":
         dongu_calistir()
     else:

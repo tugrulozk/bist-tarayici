@@ -1,0 +1,104 @@
+name: Zincir nöbetçisi
+
+# 6 Ara (altyapı, kural değil): 1-2 Ara'da çalışmalar ~4 saatte "runner lost communication" ile sessizce öldü;
+# zincirin kendi uyarısı çalışamadı (iş tümden öldüğü için). Bu nöbetçi seans boyunca ~20 dakikada bir bakar:
+# - İki botun (BIST bildirim, Destek Tara) çalışan ya da sırada bekleyen işi var mı?
+# - Yoksa ve zincir BUGÜN çalışmışsa (kayıt yedeği bugün yazılmışsa), son iş elle durdurulmamışsa
+#   ve 15 dakikadan kısa sürüp çökmemişse: zinciri yeniden başlatır, Telegram'a haber verir.
+# - Bugün hiç başlatılmamışsa dokunmaz (sabah başlatma senin elinde).
+# Yeni başlayan iş "kimi bildirdim" kaydını yedekten alır; aynı sinyal ikinci kez gelmez.
+# GitHub zamanlayıcısı birkaç dakika-yarım saat gecikebilir; nöbetçi yedek güvenliktir.
+
+on:
+  schedule:
+    - cron: "7,27,47 7-14 * * 1-5"     # UTC; TR 10:07-17:47 hafta içi
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: nobetci
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Zincirleri kontrol et
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
+          DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
+        run: |
+          python3 - <<'PY'
+          import datetime as d, json, os, subprocess, urllib.parse, urllib.request, zoneinfo
+          TR = zoneinfo.ZoneInfo("Europe/Istanbul")
+          simdi = d.datetime.now(TR)
+          R = os.environ["R"]
+          dk = simdi.hour * 60 + simdi.minute
+          if simdi.weekday() > 4 or not (10 * 60 <= dk <= 17 * 60 + 50):
+              print("Seans dışı, bakılmadı."); raise SystemExit
+
+          def gh(*a):
+              r = subprocess.run(["gh", *a], capture_output=True, text=True)
+              return r.returncode, r.stdout.strip(), r.stderr.strip()
+
+          def zaman(s):
+              return d.datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(TR) if s else None
+
+          def tg(token, sohbet, metin):
+              if not token or not sohbet:
+                  return
+              try:
+                  veri = urllib.parse.urlencode({"chat_id": sohbet, "text": metin}).encode()
+                  urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", veri, timeout=20)
+              except Exception as e:
+                  print("Telegram hatası:", type(e).__name__)
+
+          botlar = [
+              ("Kırılım botu", "bildirim.yml", "mod=dongu", "durum-yedek-kirilim",
+               os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID"), "BIST bildirim > Run workflow (dongu)"),
+              ("Destek botu", "destek-tara.yml", "mod=tara", "durum-yedek-destek",
+               os.environ.get("DESTEK_TELEGRAM_TOKEN"), os.environ.get("DESTEK_TELEGRAM_SOHBET"), "Destek Tara > Run workflow (tara)"),
+          ]
+          for ad, yml, girdi, dal, token, sohbet, elle in botlar:
+              k, cikti, hata = gh("run", "list", "--repo", R, "--workflow", yml, "--limit", "15",
+                                  "--json", "status,conclusion,createdAt,updatedAt,startedAt")
+              if k != 0:
+                  print(ad, "iş listesi alınamadı:", hata[:200]); continue
+              isler = json.loads(cikti or "[]")
+              canli = [i for i in isler if i["status"] in ("in_progress", "queued", "waiting", "pending", "requested")]
+              if canli:
+                  print(ad, ": zincir çalışıyor (", len(canli), "iş ).") ; continue
+              k, tarih, _ = gh("api", f"repos/{R}/commits/{dal}", "--jq", ".commit.committer.date")
+              t_yedek = zaman(tarih) if k == 0 and tarih else None
+              if not t_yedek or t_yedek.date() != simdi.date():
+                  print(ad, ": bugün zincir başlatılmamış, dokunulmadı."); continue
+              son = isler[0] if isler else None
+              if not son:
+                  continue
+              bitis = zaman(son.get("updatedAt"))
+              basla = zaman(son.get("startedAt") or son.get("createdAt"))
+              if son.get("conclusion") == "cancelled":
+                  print(ad, ": son iş elle durdurulmuş, dokunulmadı."); continue
+              if bitis and (simdi - bitis).total_seconds() < 300:
+                  print(ad, ": son iş az önce bitti, zincirin kendisi başlatıyor olabilir; sonraki kontrolde bakılır."); continue
+              if bitis and basla and (bitis - basla).total_seconds() < 15 * 60:
+                  print(ad, ": son iş 15 dk dolmadan bitti (hata olabilir); zincirin kendi uyarısı gitti, dokunulmadı."); continue
+              k, _, hata = gh("workflow", "run", yml, "--repo", R, "--ref", "main", "-f", girdi)
+              saat = f"{bitis:%H:%M}" if bitis else "?"
+              if k == 0:
+                  print(ad, ": zincir kopmuştu, yeniden başlatıldı.")
+                  tg(token, sohbet, f"🛟 {ad} zinciri kopmuştu (son çalışma {saat}'te bitti). Nöbetçi yeniden başlattı; "
+                                    f"bildirilenler kaydı yedekten alınacak, aynı sinyal tekrar gelmez. Senin bir şey yapmana gerek yok.")
+              else:
+                  print(ad, ": yeniden başlatılamadı:", hata[:200])
+                  tg(token, sohbet, f"⚠️ {ad} zinciri koptu (son çalışma {saat}'te bitti) ve nöbetçi yeniden başlatamadı. "
+                                    f"GitHub > Actions > {elle} ile başlatın.")
+          PY
