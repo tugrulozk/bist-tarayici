@@ -13,6 +13,7 @@ Sabit kurallar:
   k6 (28 Kas): zayıf hisse (6 ay göreli güç ≤ −10 puan) kırılımları bildirilmez (laboratuvar sonucu)
   k7 (6 Ara): günlük veri gün içi veriyle tutarsızsa (dünkü kapanış %15+ farklı; bozuk/donmuş veri) kırılım bildirilmez
   k8 (7 Ara): yalnız 💪 güçlü hisse (6 ay göreli güç ≥ +10) kırılımları bildirilir; nötr olanlar elenen olarak kaydedilir
+  k9 (7 Ara): sinyal anında gün içinde %9,5+ yükselmiş (tavan/tavana yakın) hissenin kırılımı bildirilmez
 - Fiyatın hâlâ altında kaldığı başka geçerli çizgi varsa mesaja uyarı satırı eklenir
 - Aynı mesajdaki hisseler en çok teyide göre sıralanır, ilki ⭐ ile işaretlenir
 - Aşırı satış tepkisi (🔻): app.py'deki beş göstergeli tarama, ekran görüntüsündeki ayarlarla
@@ -134,6 +135,8 @@ STOP_ATR = 1.5           # örnek stop: fiyat - 1,5 x ATR
 # ---- Giriş sınırı ve 4 saatlik direnç (mesajdaki ek bilgiler)
 ENDEKS_FILTRE = True    # BIST100 günlük değişimi ENDEKS_ESIK ve altındaysa 🚀/🔸 bildirilmez; "elenen" olarak kaydedilir (eleme=endeks), raporda ayrıca ölçülür
 ENDEKS_ESIK = -1.0      # % (dünkü kapanışa göre, tarama anında)
+TAVAN_FILTRE = True     # k9 (7 Ara, kullanıcı isteği 00:06): sinyal anında günlük değişim ≥ TAVAN_ESIK ise 🚀/🔸 bildirilmez ("tavandaki hisseyi
+TAVAN_ESIK = 9.5        # almıyorum"); "elenen" (eleme=tavan) kaydedilir. % (resmi dünkü kapanışa göre, tarama anında)
 # Özellik eşikleri (yalnızca rapor gruplaması için; filtre değildir)
 RVOL_ESIK = 1.5         # kırılım mumunun hacmi / aynı saat dilimindeki son 20 mumun medyanı
 KAP_KONUM_ESIK = 0.75   # kırılım mumunda kapanışın mum aralığındaki konumu (0 = dip, 1 = tepe)
@@ -148,7 +151,7 @@ VERI_FILTRE = True      # k7 (6 Ara, kullanıcı onayı): günlük veri tutarsı
 TUTARSIZ_ESIK = 0.15    # 2 Ara: günlük veri ile gün içi veri dünkü kapanışta bundan fazla ayrışırsa günlük veri güvenilmez sayılır
 ONCEKI_KAPANIS = {"tarih": None, "fiyat": {}}   # 2 Ara: resmi dünkü kapanışlar (kapanış seansı dahil); günde bir kez toplu çekilir
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
-KURAL_SURUMU = "k8-7Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
+KURAL_SURUMU = "k9-7Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
 DIRENC_PERIYOT = "6mo"  # 4 saatlik düşen çizgi direnci için saatlik mum geçmişi (yalnızca sinyal veren hisselere çekilir)
 # app.py'deki "Gelişmiş ayarlar" varsayılanları
@@ -1845,6 +1848,7 @@ def ozellik_satirlari(gecmis):
     blok("🌐 Endeks filtresi:", ((f"endeks nedeniyle elenen (BIST100 ≤ %{ENDEKS_ESIK:g})", lambda k: k.get("eleme") == "endeks"),))
     blok("💪 Göreli güç filtresi:", ((f"zayıf hisse nedeniyle elenen (göreli güç 6 ay ≤ −{GG_ESIK:g})", lambda k: k.get("eleme") == "zayif"),))
     blok("💪 Yalnız güçlü kuralı:", ((f"nötr hisse nedeniyle elenen (göreli güç 6 ay −{GG_ESIK:g}…+{GG_ESIK:g})", lambda k: k.get("eleme") == "notr"),))
+    blok("🔺 Tavan filtresi:", ((f"tavan/tavana yakın diye elenen (gün ≥ %{TAVAN_ESIK:g})", lambda k: k.get("eleme") == "tavan"),))
     blok("🧩 Veri filtresi:", (("günlük veri tutarsız diye elenen", lambda k: k.get("eleme") == "veri"),))
     return out
 
@@ -2328,6 +2332,11 @@ def main(mod=None):
 
     if mod == "bildirim" and RETEST_GOSTER:
         retest_isle(simdi, bugun)
+    if TAVAN_FILTRE:
+        for r in trend_liste:
+            if r.get("kademe") in ("guclu", "hacimsiz") and r.get("gunluk") is not None and r["gunluk"] >= TAVAN_ESIK:
+                r["kademe"] = "elenen"          # k9 (7 Ara): tavandaki/tavana yakın hisse bildirilmez; kaydedilir, raporda ayrı ölçülür
+                r["eleme"] = "tavan"
     if ENDEKS_FILTRE and BAGLAM.get("endeks") is not None and BAGLAM["endeks"] <= ENDEKS_ESIK:
         for r in trend_liste:
             if r.get("kademe") in ("guclu", "hacimsiz"):
