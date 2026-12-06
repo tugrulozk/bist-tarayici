@@ -5,13 +5,16 @@ name: Zincir nöbetçisi
 # - İki botun (BIST bildirim, Destek Tara) çalışan ya da sırada bekleyen işi var mı?
 # - Yoksa ve zincir BUGÜN çalışmışsa (kayıt yedeği bugün yazılmışsa), son iş elle durdurulmamışsa
 #   ve 15 dakikadan kısa sürüp çökmemişse: zinciri yeniden başlatır, Telegram'a haber verir.
-# - Bugün hiç başlatılmamışsa dokunmaz (sabah başlatma senin elinde).
+# - 7 Ara: SABAH OTOMATİK BAŞLATMA. Bugün hiç çalışma yoksa (09:15-17:30 arası) iki zinciri kendisi başlatır, Telegram'a ⏰ yazar.
+#   GitHub zamanlayıcısı gecikebildiği için tek saate güvenilmez: 09:23 ve 09:43'te, sonra 10:07'den itibaren 20 dk'da bir dener.
+#   Elle de başlatırsan zarar yok: iş sırası (concurrency) aynı anda tek çalışma + tek bekleyen tutar, bildirimler kayıttan tekrarlanmaz.
 # Yeni başlayan iş "kimi bildirdim" kaydını yedekten alır; aynı sinyal ikinci kez gelmez.
 # GitHub zamanlayıcısı birkaç dakika-yarım saat gecikebilir; nöbetçi yedek güvenliktir.
 
 on:
   schedule:
     - cron: "7,27,47 7-14 * * 1-5"     # UTC; TR 10:07-17:47 hafta içi
+    - cron: "23,43 6 * * 1-5"          # UTC; TR 09:23 ve 09:43 (sabah otomatik başlatma)
   workflow_dispatch:
 
 permissions:
@@ -42,7 +45,7 @@ jobs:
           simdi = d.datetime.now(TR)
           R = os.environ["R"]
           dk = simdi.hour * 60 + simdi.minute
-          if simdi.weekday() > 4 or not (10 * 60 <= dk <= 17 * 60 + 50):
+          if simdi.weekday() > 4 or not (9 * 60 + 15 <= dk <= 17 * 60 + 50):
               print("Seans dışı, bakılmadı."); raise SystemExit
 
           def gh(*a):
@@ -76,6 +79,18 @@ jobs:
               canli = [i for i in isler if i["status"] in ("in_progress", "queued", "waiting", "pending", "requested")]
               if canli:
                   print(ad, ": zincir çalışıyor (", len(canli), "iş ).") ; continue
+              bugun_is = [i for i in isler if zaman(i.get("createdAt")) and zaman(i["createdAt"]).date() == simdi.date()]
+              if not bugun_is:
+                  if dk > 17 * 60 + 30:
+                      print(ad, ": bugün hiç başlatılmamış, saat geç; dokunulmadı."); continue
+                  k, _, hata = gh("workflow", "run", yml, "--repo", R, "--ref", "main", "-f", girdi)
+                  if k == 0:
+                      print(ad, ": sabah otomatik başlatıldı.")
+                      tg(token, sohbet, f"⏰ {ad} otomatik başlatıldı ({simdi:%H:%M}). Elle başlatmana gerek yok.")
+                  else:
+                      print(ad, ": otomatik başlatılamadı:", hata[:200])
+                      tg(token, sohbet, f"⚠️ {ad} otomatik başlatılamadı. GitHub > Actions > {elle} ile başlatın.")
+                  continue
               k, tarih, _ = gh("api", f"repos/{R}/commits/{dal}", "--jq", ".commit.committer.date")
               t_yedek = zaman(tarih) if k == 0 and tarih else None
               if not t_yedek or t_yedek.date() != simdi.date():
