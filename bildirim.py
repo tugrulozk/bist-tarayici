@@ -12,6 +12,7 @@ Sabit kurallar:
   k5 (28 Kas): 🚀 = hacim + yeşil mum, 🔸 = hacim yok ama yeşil mum var; 🔒📈🔵🌊 yalnız bilgi (karara girmez)
   k6 (28 Kas): zayıf hisse (6 ay göreli güç ≤ −10 puan) kırılımları bildirilmez (laboratuvar sonucu)
   k7 (6 Ara): günlük veri gün içi veriyle tutarsızsa (dünkü kapanış %15+ farklı; bozuk/donmuş veri) kırılım bildirilmez
+  k8 (7 Ara): yalnız 💪 güçlü hisse (6 ay göreli güç ≥ +10) kırılımları bildirilir; nötr olanlar elenen olarak kaydedilir
 - Fiyatın hâlâ altında kaldığı başka geçerli çizgi varsa mesaja uyarı satırı eklenir
 - Aynı mesajdaki hisseler en çok teyide göre sıralanır, ilki ⭐ ile işaretlenir
 - Aşırı satış tepkisi (🔻): app.py'deki beş göstergeli tarama, ekran görüntüsündeki ayarlarla
@@ -147,7 +148,7 @@ VERI_FILTRE = True      # k7 (6 Ara, kullanıcı onayı): günlük veri tutarsı
 TUTARSIZ_ESIK = 0.15    # 2 Ara: günlük veri ile gün içi veri dünkü kapanışta bundan fazla ayrışırsa günlük veri güvenilmez sayılır
 ONCEKI_KAPANIS = {"tarih": None, "fiyat": {}}   # 2 Ara: resmi dünkü kapanışlar (kapanış seansı dahil); günde bir kez toplu çekilir
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
-KURAL_SURUMU = "k7-6Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
+KURAL_SURUMU = "k8-7Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
 DIRENC_PERIYOT = "6mo"  # 4 saatlik düşen çizgi direnci için saatlik mum geçmişi (yalnızca sinyal veren hisselere çekilir)
 # app.py'deki "Gelişmiş ayarlar" varsayılanları
@@ -921,6 +922,10 @@ def gunluk_durum(df, fiyat):
 
 GG_GOSTER = True          # 28 Kas: mesajda 6 aylık göreli güç satırı (laboratuvar: güçlü hisselerdeki kırılımlar belirgin şekilde daha iyi)
 GG_ESIK = 10.0            # endeksten en az bu kadar puan iyi = güçlü (✅), bu kadar kötü = zayıf (⚠️)
+SADECE_GUCLU = True       # k8 (7 Ara, kullanıcı onayı 00:01): yalnız 💪 güçlü hisse (göreli güç 6 ay ≥ +GG_ESIK) kırılımı bildirilir; nötr
+                          # olanlar "elenen" (eleme=notr) kaydedilir. Dayanak lab-k2: 5g tüm hisselere göre 💪 +0,67 (t +2,7), nötr −0,21.
+                          # lab-sk1/g12/k3 (6 Ara): sektör, 12 ay güç, kaçan kırılım, temas, piyasa yönü 💪'ün üstüne bir şey katmadı.
+                          # Göreli güç hesaplanamazsa (veri yok/tutarsız) eski davranış: eleme yapılmaz.
 GG_FILTRE = True          # k6 (28 Kas): zayıf hisse (göreli güç ≤ −GG_ESIK) kırılımı BİLDİRİLMEZ; "elenen" (eleme=zayif) kaydedilir,
                           # raporda ayrıca ölçülür. Laboratuvar (2 yıl): zayıf hisselerdeki kırılımlar maliyetten sonra kazandırmadı.
 GG_GUN = 126              # ~6 ay işlem günü
@@ -1202,6 +1207,9 @@ def analiz(sembol, bugun):
             if GG_FILTRE and g <= -GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
                 tr_r["kademe"] = "elenen"        # bildirilmez; kaydedilir, raporda "zayıf hisse nedeniyle elenen" ayrı ölçülür
                 tr_r["eleme"] = "zayif"
+            elif SADECE_GUCLU and g < GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+                tr_r["kademe"] = "elenen"        # k8 (7 Ara): nötr hisse kırılımı bildirilmez; kaydedilir, raporda ayrı ölçülür
+                tr_r["eleme"] = "notr"
     if ZIRVE_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
         try:
             z = zirve52_hesap(veri_cek_gunluk(sembol), bugun)
@@ -1836,6 +1844,7 @@ def ozellik_satirlari(gecmis):
     blok("✔️ Tek tek teyit (hangisi işe yarıyor):", ciftler)
     blok("🌐 Endeks filtresi:", ((f"endeks nedeniyle elenen (BIST100 ≤ %{ENDEKS_ESIK:g})", lambda k: k.get("eleme") == "endeks"),))
     blok("💪 Göreli güç filtresi:", ((f"zayıf hisse nedeniyle elenen (göreli güç 6 ay ≤ −{GG_ESIK:g})", lambda k: k.get("eleme") == "zayif"),))
+    blok("💪 Yalnız güçlü kuralı:", ((f"nötr hisse nedeniyle elenen (göreli güç 6 ay −{GG_ESIK:g}…+{GG_ESIK:g})", lambda k: k.get("eleme") == "notr"),))
     blok("🧩 Veri filtresi:", (("günlük veri tutarsız diye elenen", lambda k: k.get("eleme") == "veri"),))
     return out
 
