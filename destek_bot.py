@@ -41,6 +41,11 @@ try:
 except Exception:
     kap_bilgi = None
 try:
+    import temel_kart             # 7 Ara: 📋 temel analiz kartı bilgi satırı (F/K, PD/DD, çeyreklik kâr); dosya yoksa bot yine çalışır
+except Exception:
+    temel_kart = None
+TEMEL_GOSTER = True
+try:
     import yedek                  # 6 Ara: gün içi kayıt yedeği (altyapı; çalışma ölse de "kimi bildirdim" kaydı kaybolmasın)
 except Exception:
     yedek = None
@@ -2002,6 +2007,10 @@ def mesaj_olustur(a, guncelleme=None):
     x = max_satiri(a)
     if x:
         satirlar.append(x)
+    if TEMEL_GOSTER and temel_kart is not None:
+        x = temel_kart.satir(a["sembol"], a.get("fiyat"))
+        if x:
+            satirlar.append(x)
     x = nw_satiri(a)
     if x:
         satirlar.append(x)

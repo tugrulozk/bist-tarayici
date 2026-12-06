@@ -55,6 +55,11 @@ try:
 except Exception:
     kap_bilgi = None
 try:
+    import temel_kart             # 7 Ara: 📋 temel analiz kartı bilgi satırı (F/K, PD/DD, çeyreklik kâr); dosya yoksa bot yine çalışır
+except Exception:
+    temel_kart = None
+TEMEL_GOSTER = True
+try:
     import yedek                  # 6 Ara: gün içi kayıt yedeği (altyapı; çalışma ölse de "kimi bildirdim" kaydı kaybolmasın)
 except Exception:
     yedek = None
@@ -1365,6 +1370,13 @@ def baglam_satirlari(r):
     return out
 
 
+def temel_satiri(r):
+    if not TEMEL_GOSTER or temel_kart is None:
+        return ""
+    x = temel_kart.satir(r["sembol"], r.get("fiyat"))
+    return x + "\n" if x else ""
+
+
 def blok_trend(r, yildiz):
     gun = f"gün {sayi(r['gunluk'], 1, True)}%" if r["gunluk"] is not None else "gün ?"
     hac = f" · hacim {sayi(r['hacim'], 1)}x" if r["hacim"] is not None else ""
@@ -1376,6 +1388,7 @@ def blok_trend(r, yildiz):
         f"{'  · eksik: ' + ', '.join(r['eksik']) if r['eksik'] else ''}\n"
         f"{goreli_satiri(r)}"
         f"{kap_satiri(r)}"
+        f"{temel_satiri(r)}"
         f"{zirve_satiri(r)}"
         f"{kama_satiri(r)}"
         f"{gunluk_satiri(r)}"
