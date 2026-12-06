@@ -1133,7 +1133,14 @@ def giris_satiri(fiyat, stop, hedef, dirence=False):
             f"şu an R/G {sayi(rg, 1)}{ek}\n")
 
 
+ESKI_STOP_GOSTER = False   # 6 Ara (görünüm, kullanıcı onayı): çizgiye göre eski "Stop" ve "Giriş sınırı / R/G" satırları kaldırıldı;
+                           # stop olarak 🛡 2×ATR kullanılıyor. Değerler kayıtta kalır (stop, rg).
+MUM_AYRINTI_GOSTER = False # 6 Ara (görünüm, kullanıcı onayı): 🕯 satırından gövde/ATR ve üst fitil kaldırıldı (canlıda fark yok); kapanış konumu kalır.
+
+
 def risk_getiri_satiri(r):
+    if not ESKI_STOP_GOSTER:
+        return ""
     hedef, dirence = hedef_bilgisi(r)
     return giris_satiri(r["fiyat"], r["stop"], hedef, dirence)
 
@@ -1284,7 +1291,7 @@ def sikisma_satiri(r):
 
 
 def stop_hedef_satirlari(r):
-    satir = f"Stop {sayi(r['stop'])} (-%{sayi(r['stop_uzak'], 1)})\n"
+    satir = f"Stop {sayi(r['stop'])} (-%{sayi(r['stop_uzak'], 1)})\n" if ESKI_STOP_GOSTER else ""
     if r["hedefler"]:
         satir += "Hedef " + " · ".join(sayi(sv) for _, sv in r["hedefler"]) + "\n"
     else:
@@ -1338,9 +1345,9 @@ def baglam_satirlari(r):
     parca = []
     if oz.get("kapkonum") is not None:
         parca.append(f"{'✅' if oz['kapkonum'] >= KAP_KONUM_ESIK else '⚠️'} kapanış mum aralığının %{int(round(oz['kapkonum'] * 100))}'inde")
-    if oz.get("govde_atr") is not None:
+    if MUM_AYRINTI_GOSTER and oz.get("govde_atr") is not None:
         parca.append(f"{'✅' if oz['govde_atr'] >= GOVDE_ATR_ESIK else '⚠️'} gövde {sayi(oz['govde_atr'], 1)} ATR")
-    if oz.get("ustfitil") is not None and oz["ustfitil"] >= 0.3:
+    if MUM_AYRINTI_GOSTER and oz.get("ustfitil") is not None and oz["ustfitil"] >= 0.3:
         parca.append(f"⚠️ üst fitil %{int(round(oz['ustfitil'] * 100))}")
     if parca:
         out += "🕯 " + " · ".join(parca) + "\n"
