@@ -1,0 +1,42 @@
+name: ATR Deneme
+
+# 🛡 Pozisyonların günlük ATR'si (7 Aralık 2026). Elle başlatılır, ~1 dk. Botlarla aynı hesap (bildirim.gunluk_atr, 14 gün).
+# Pano stoplarını 2×ATR'ye geçirmek için. Canlı botları etkilemez, depoya yazmaz.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hisseler:
+        description: "Boşluklu hisse kodları"
+        default: "SOKM INDES KCHOL AKCNS EGEEN AGESA METEN KRTEK"
+
+permissions:
+  contents: read
+
+jobs:
+  atr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas numpy
+      - name: ATR
+        env:
+          HISSELER: ${{ inputs.hisseler }}
+        run: |
+          python - <<'PY'
+          import os, datetime as dt
+          os.environ.setdefault("TELEGRAM_TOKEN", "x"); os.environ.setdefault("TELEGRAM_CHAT_ID", "x")
+          import bildirim as B
+          yarin = dt.date.today() + dt.timedelta(days=1)
+          for s in os.environ["HISSELER"].split():
+              df = B.veri_cek_gunluk(s)
+              if df is None:
+                  print(s, "veri yok"); continue
+              a = B.gunluk_atr(df, yarin)
+              son = df.index[-1].date()
+              print(f"ATR {s} son_gun={son} kapanis={float(df['Close'].iloc[-1]):.4f} atr14={a:.4f} yuzde={a / float(df['Close'].iloc[-1]) * 100:.2f}")
+          PY
