@@ -3,7 +3,7 @@
 🔎 Sektör verisi toplama (6 Aralık 2026) — canlı botlara DOKUNMAZ, test DEĞİL (yalnız veri).
 
 Amaç: 🏭 sektör gücü laboratuvarı (lab-sk1) için her hissenin sektörünü ve alt sektörünü toplamak.
-Kaynak: borsapy Ticker(sembol).info["sector"] / ["industry"] (İş Yatırım).
+Kaynak: Yahoo (yfinance Ticker(".IS").info sector / industry). (borsapy denendi: 582 hissenin 482'sinde sektör boş.)
 Çıktı: raporlar/lab_sektor.csv (sembol, sektor, alt_sektor) + raporlar/veri_deneme_sektor.txt (özet) + Telegram'a kısa "bitti".
 """
 import collections
@@ -11,7 +11,7 @@ import os
 import time
 import traceback
 
-import borsapy as bp
+import yfinance as yf
 
 RAPOR = "raporlar"
 SATIRLAR = []
@@ -23,11 +23,12 @@ def yaz(s=""):
 
 
 def bilgi(sembol):
+    """6 Ara: borsapy'de 582 hissenin 482'sinde sektör boş, dolular çok kaba (İMALAT) → Yahoo sector/industry."""
+    hata = ""
     for deneme in range(3):
         try:
-            i = bp.Ticker(sembol).info
-            get = (i.get if hasattr(i, "get") else (lambda k, v=None: getattr(i, k, v)))
-            return (get("sector") or "").strip(), (get("industry") or "").strip()
+            i = yf.Ticker(sembol + ".IS").info or {}
+            return (i.get("sector") or "").strip(), (i.get("industry") or "").strip()
         except Exception as e:  # noqa: BLE001
             hata = f"{type(e).__name__}: {str(e)[:80]}"
             time.sleep(1.5 * (deneme + 1))

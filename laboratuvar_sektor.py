@@ -7,7 +7,7 @@ Fikir   : güçlü sektördeki hissenin sinyali daha iyi gider mi? (sektör mome
           Momentum" 2021 — hisse momentumuyla birleşince iyileştiriyor. BIST: Demirer & Yüksel 2025, Borsa Istanbul Review —
           sektör getirileri piyasanın yönünü öngörüyor; BIST'te sektör momentumunu doğrudan sınayan çalışma bulunamadı.)
           Üç fikirlik dizinin ilki (🏭 sektör, 💪 12 aylık güç, 📊 kâr sürprizi) → t eşiği 2,4.
-Sektör  : raporlar/lab_sektor.csv (borsapy Ticker.info["sector"]; bugünkü sınıflama).
+Sektör  : raporlar/lab_sektor.csv (Yahoo sector; bugünkü sınıflama). [6 Ara 23:50, sonuç görülmeden: borsapy verisi boş çıktığı için kaynak Yahoo]
 🏭 tanımı: sinyal gününden ÖNCEKİ kapanışa kadar son 126 işlem günü (≈6 ay) getirisi. Hissenin sektöründeki ÖTEKİ hisselerin
           ortalaması (hisse kendisi hariç) − o gün tüm hisselerin ortalaması = sektör gücü. Yalnız o gün verisi olan en az 5
           hisseli sektörler. O gün sektör ortalamalarının en güçlü üçte birinin alt sınırı (67. yüzdelik) ve üstü → 🏭 güçlü sektör.

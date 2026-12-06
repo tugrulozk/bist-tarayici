@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install --prefer-binary borsapy pandas requests
+      - run: pip install --prefer-binary yfinance pandas requests
       - name: Sektör verisi
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
