@@ -1,0 +1,38 @@
+name: Temel Kart Deneme
+
+# 📋 Temel analiz kartı denemesi (7 Aralık 2026). Elle başlatılır, ~1 dk. Verilen hisselerin kart satırını yazdırır (Actions kaydında).
+# Canlı botları etkilemez, depoya bir şey yazmaz.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hisseler:
+        description: "Boşluklu hisse kodları"
+        default: "THYAO ASELS BIMAS SOKM KRTEK INDES METEN EGEEN AGESA AKCNS"
+
+permissions:
+  contents: read
+
+jobs:
+  kart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas
+      - name: Kart satırları
+        env:
+          HISSELER: ${{ inputs.hisseler }}
+        run: |
+          python - <<'PY'
+          import os, yfinance as yf, temel_kart as T
+          for s in os.environ["HISSELER"].split():
+              try:
+                  f = float(yf.Ticker(s + ".IS").history(period="5d")["Close"].iloc[-1])
+              except Exception as e:
+                  print(s, "fiyat alınamadı", type(e).__name__); continue
+              print(f"{s} {f:.2f} TL → {T.satir(s, f) or '(satır yok)'}")
+          PY
