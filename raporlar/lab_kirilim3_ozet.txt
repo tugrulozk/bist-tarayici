@@ -1,0 +1,59 @@
+Gerçek kırılım laboratuvarı (lab-k3) — 2026-12-06 · 5931 kırılım sinyali (🚀 + 🔸, zayıf hariç)
+Ölçü: sinyal günü kapanışından 5. gün, tüm hisselere göre (puan). Her bilgi ayrı sınanır, t eşiği 2,5.
+
+████ 🏃 kaçan kırılım (çizginin ≥ %2 üstünde) · bilgiyi taşıyan %23 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 337 sinyal: 5. gün tüm hisselere göre +0,09 · yok 1288: +0,04 · fark +0,05 puan · gün bazlı t=-0,6 (95 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,10 / yok -0,08 · 1. gün +0,48 / +0,17 · 10. gün +0,16 / -0,12
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 406 sinyal: 5. gün tüm hisselere göre +0,14 · yok 1291: +0,05 · fark +0,09 puan · gün bazlı t=-0,1 (97 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,14 / yok -0,04 · 1. gün +0,12 / -0,03 · 10. gün -0,44 / +0,04
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 1334 sinyal: 5. gün tüm hisselere göre -0,09 · yok 4550: +0,12 · fark -0,21 puan · gün bazlı t=-0,5 (382 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,19 / yok -0,09 · 1. gün +0,14 / +0,10 · 10. gün -0,59 / +0,12
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 642 sinyal: 5. gün tüm hisselere göre +0,08 · yok 1731: +0,31 · fark -0,23 puan · gün bazlı t=-0,8 (294 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,19 / yok -0,10 · 1. gün +0,30 / +0,16 · 10. gün -0,62 / +0,59
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 591 sinyal: 5. gün tüm hisselere göre -0,35 · yok 1971: +0,22 · fark -0,57 puan · gün bazlı t=-0,1 (190 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,29 / yok -0,13 · 1. gün -0,05 / +0,13 · 10. gün -1,13 / +0,34
+  KARAR: Ö1 daha iyi: tüm ❌, dönem 2/3 (Y1 ✅ Y2 ✅ kilitli ❌) ❌ · Ö2 t=-0,5 ≥ +2,5 ❌ · Ö3 sinyal 1334 ≥ 100 ✅ · Ö4 💪 içinde fark -0,23 > 0 ❌ → GEÇMEDİ (elendi)
+
+████ 📏 sağlam çizgi (≥ 4 temas) · bilgiyi taşıyan %28 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 460 sinyal: 5. gün tüm hisselere göre +0,17 · yok 1165: -0,00 · fark +0,17 puan · gün bazlı t=+0,2 (95 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,10 / yok -0,08 · 1. gün +0,12 / +0,28 · 10. gün +0,67 / -0,35
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 430 sinyal: 5. gün tüm hisselere göre +0,41 · yok 1267: -0,04 · fark +0,45 puan · gün bazlı t=+1,2 (97 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,00 / yok -0,09 · 1. gün +0,02 / +0,00 · 10. gün +0,69 / -0,34
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 1639 sinyal: 5. gün tüm hisselere göre +0,09 · yok 4245: +0,07 · fark +0,02 puan · gün bazlı t=+0,8 (375 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,11 / yok -0,11 · 1. gün +0,02 / +0,14 · 10. gün +0,39 / -0,20
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 584 sinyal: 5. gün tüm hisselere göre +0,19 · yok 1789: +0,27 · fark -0,08 puan · gün bazlı t=-1,1 (271 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,12 / yok -0,12 · 1. gün +0,21 / +0,19 · 10. gün +0,97 / +0,03
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 749 sinyal: 5. gün tüm hisselere göre -0,15 · yok 1813: +0,19 · fark -0,34 puan · gün bazlı t=+0,2 (183 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,19 / yok -0,16 · 1. gün -0,05 / +0,15 · 10. gün +0,03 / -0,02
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 2/3 (Y1 ✅ Y2 ✅ kilitli ❌) ✅ · Ö2 t=+0,8 ≥ +2,5 ❌ · Ö3 sinyal 1639 ≥ 100 ✅ · Ö4 💪 içinde fark -0,08 > 0 ❌ → GEÇMEDİ (elendi)
+
+████ 📈 piyasa yönü (BIST100 20 gün > 0) · bilgiyi taşıyan %51 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 705 sinyal: 5. gün tüm hisselere göre +0,02 · yok 920: +0,07 · fark -0,05 puan · gün bazlı t=+1,1 (104 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,14 / yok -0,04 · 1. gün +0,16 / +0,29 · 10. gün +0,26 / -0,31
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 1035 sinyal: 5. gün tüm hisselere göre +0,22 · yok 662: -0,16 · fark +0,38 puan · gün bazlı t=+1,7 (108 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,14 / yok +0,06 · 1. gün +0,03 / -0,03 · 10. gün +0,12 / -0,39
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 3002 sinyal: 5. gün tüm hisselere göre +0,19 · yok 2828: -0,05 · fark +0,24 puan · gün bazlı t=+0,8 (453 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,17 / yok -0,05 · 1. gün +0,11 / +0,11 · 10. gün +0,26 / -0,37
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 1230 sinyal: 5. gün tüm hisselere göre +0,34 · yok 1143: +0,15 · fark +0,19 puan · gün bazlı t=+0,7 (428 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,21 / yok -0,03 · 1. gün +0,19 / +0,21 · 10. gün +0,46 / +0,05
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 1262 sinyal: 5. gün tüm hisselere göre +0,26 · yok 1246: -0,07 · fark +0,33 puan · gün bazlı t=+0,0 (241 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,22 / yok -0,12 · 1. gün +0,14 / +0,05 · 10. gün +0,36 / -0,40
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 2/3 (Y1 ❌ Y2 ✅ kilitli ✅) ✅ · Ö2 t=+0,8 ≥ +2,5 ❌ · Ö3 sinyal 3002 ≥ 100 ✅ · Ö4 💪 içinde fark +0,19 > 0 ✅ → GEÇMEDİ (elendi)
+
+Not: bugünkü hisse listesi. Ölçü sinyal başına ortalama, portföy değil.
+Süre: 0.0 dk
