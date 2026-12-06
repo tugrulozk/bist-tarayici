@@ -11,6 +11,7 @@ Sabit kurallar:
 - Dönüş teyidi: 6 şart (yeşil mum, hacim, dip korunması, fiyat KAMA üstünde, MACD ve Wave Trend yukarı kesişimi son 5 mumda);
   k5 (28 Kas): 🚀 = hacim + yeşil mum, 🔸 = hacim yok ama yeşil mum var; 🔒📈🔵🌊 yalnız bilgi (karara girmez)
   k6 (28 Kas): zayıf hisse (6 ay göreli güç ≤ −10 puan) kırılımları bildirilmez (laboratuvar sonucu)
+  k7 (6 Ara): günlük veri gün içi veriyle tutarsızsa (dünkü kapanış %15+ farklı; bozuk/donmuş veri) kırılım bildirilmez
 - Fiyatın hâlâ altında kaldığı başka geçerli çizgi varsa mesaja uyarı satırı eklenir
 - Aynı mesajdaki hisseler en çok teyide göre sıralanır, ilki ⭐ ile işaretlenir
 - Aşırı satış tepkisi (🔻): app.py'deki beş göstergeli tarama, ekran görüntüsündeki ayarlarla
@@ -141,10 +142,12 @@ TEYIT_ADLARI = (("🟢", "yeşil mum"), ("🔒", "dip korundu"), ("📊", "hacim
 GUNLUK_DEG = {}         # sembol -> günlük değişim (%); analiz() doldurur
 SON_FIYAT = {}          # 2 Ara: sembol -> taramadaki son fiyat (resmi dünkü kapanışa göre değişim için)
 ONCEKI_15DK = {}        # 2 Ara: sembol -> dünün son 15 dk kapanışı (günlük verinin tutarlılık kontrolü için)
+VERI_FILTRE = True      # k7 (6 Ara, kullanıcı onayı): günlük veri tutarsızsa (aşağıdaki eşik) 🚀/🔸 BİLDİRİLMEZ; "elenen" (eleme=veri) kaydedilir.
+                        # Neden: DUNYH (2 Ara) donmuş veriden sinyal; ayrıca tutarsız hissede zayıf hisse elemesi çalışamıyordu.
 TUTARSIZ_ESIK = 0.15    # 2 Ara: günlük veri ile gün içi veri dünkü kapanışta bundan fazla ayrışırsa günlük veri güvenilmez sayılır
 ONCEKI_KAPANIS = {"tarih": None, "fiyat": {}}   # 2 Ara: resmi dünkü kapanışlar (kapanış seansı dahil); günde bir kez toplu çekilir
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
-KURAL_SURUMU = "k6-28Kas"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
+KURAL_SURUMU = "k7-6Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
 DIRENC_PERIYOT = "6mo"  # 4 saatlik düşen çizgi direnci için saatlik mum geçmişi (yalnızca sinyal veren hisselere çekilir)
 # app.py'deki "Gelişmiş ayarlar" varsayılanları
@@ -1182,6 +1185,9 @@ def analiz(sembol, bugun):
         if not gunluk_ok:
             tr_r.setdefault("ozellik", {})["gunluk_tutarsiz"] = True
             print(f"{sembol}: günlük veri gün içi veriyle tutarsız; göreli güç / 52h zirve / günlük çizgi / ATR atlandı")
+            if VERI_FILTRE and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+                tr_r["kademe"] = "elenen"        # k7 (6 Ara): bozuk veriye dayanan sinyal bildirilmez; kaydedilir, raporda ayrı ölçülür
+                tr_r["eleme"] = "veri"
     if GG_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
         g = goreli_guc(sembol, bugun)
         if g is not None:
@@ -1823,6 +1829,7 @@ def ozellik_satirlari(gecmis):
     blok("✔️ Tek tek teyit (hangisi işe yarıyor):", ciftler)
     blok("🌐 Endeks filtresi:", ((f"endeks nedeniyle elenen (BIST100 ≤ %{ENDEKS_ESIK:g})", lambda k: k.get("eleme") == "endeks"),))
     blok("💪 Göreli güç filtresi:", ((f"zayıf hisse nedeniyle elenen (göreli güç 6 ay ≤ −{GG_ESIK:g})", lambda k: k.get("eleme") == "zayif"),))
+    blok("🧩 Veri filtresi:", (("günlük veri tutarsız diye elenen", lambda k: k.get("eleme") == "veri"),))
     return out
 
 
