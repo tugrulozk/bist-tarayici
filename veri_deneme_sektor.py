@@ -39,19 +39,25 @@ def main():
     semboller = sorted(set(open("hisseler.txt", encoding="utf-8").read().split()))
     yaz(f"Sektör verisi · {len(semboller)} hisse · {time.strftime('%Y-%m-%d %H:%M')}")
     sonuc, hatalar = [], []
-    for n, s in enumerate(semboller, 1):
-        sek, alt = bilgi(s)
-        if sek is None:
-            hatalar.append(f"{s} ({alt})")
-        else:
-            sonuc.append((s, sek, alt))
-        if n % 50 == 0:
-            print(f"  {n}/{len(semboller)} · {time.time() - t0:.0f} sn", flush=True)
     os.makedirs(RAPOR, exist_ok=True)
-    with open(os.path.join(RAPOR, "lab_sektor.csv"), "w", encoding="utf-8") as f:
-        f.write("sembol,sektor,alt_sektor\n")
-        for s, sek, alt in sonuc:
-            f.write(f'{s},"{sek.replace(chr(34), "")}","{alt.replace(chr(34), "")}"\n')
+
+    def kaydet():
+        with open(os.path.join(RAPOR, "lab_sektor.csv"), "w", encoding="utf-8") as f:
+            f.write("sembol,sektor,alt_sektor\n")
+            for s, sek, alt in sorted(sonuc):
+                f.write(f'{s},"{sek.replace(chr(34), "")}","{alt.replace(chr(34), "")}"\n')
+
+    from concurrent.futures import ThreadPoolExecutor            # 6 Ara: sırayla çok yavaştı (30 dk sınırı) → 8 paralel, ara kayıt
+    with ThreadPoolExecutor(max_workers=8) as havuz:
+        for n, (s, (sek, alt)) in enumerate(zip(semboller, havuz.map(bilgi, semboller)), 1):
+            if sek is None:
+                hatalar.append(f"{s} ({alt})")
+            else:
+                sonuc.append((s, sek, alt))
+            if n % 50 == 0:
+                print(f"  {n}/{len(semboller)} · {time.time() - t0:.0f} sn", flush=True)
+                kaydet()
+    kaydet()
     bos = [s for s, sek, _ in sonuc if not sek]
     yaz(f"Alınan: {len(sonuc)} · hata: {len(hatalar)} · sektörü boş: {len(bos)} · süre {(time.time() - t0) / 60:.1f} dk")
     if hatalar:
