@@ -1,0 +1,16 @@
+🧪🌍 lab-y2 yabancı akışı · 2025-02-07 → 2026-11-20 · 438 gün · 529 hisse · gün başına ort. 315 hisse
+Ölçü: D kapanışı → D+5 kapanışı, aynı gün tüm hisselerin ortalamasına göre (puan). Q5 = Δ5 en çok artan beşte bir, Q1 = en çok azalan.
+
+── KARIŞTIRILMIŞ DENEME (anlamlı çıkmamalı): Q5 − Q1 -0.21 · t -1.43 · 88 gün
+
+══ T1 ANA TEST: Q5 − Q1 -0.10 puan · t -0.52 · 88 örtüşmeyen gün
+   D1       2025-01-02 → 2025-08-31: -0.21 · t -0.54 · 28 gün
+   D2       2025-09-01 → 2025-11-30: -0.12 · t -0.28 · 12 gün
+   KİLİTLİ  2025-12-01 → 2099-12-31: -0.04 · t -0.14 · 48 gün
+   🎲 karıştırılmış 20 koşu: medyan -0.01 · gerçek geçti 6/20
+   KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ → GEÇMEDİ (elendi)
+
+── İkincil (bilgi, karar vermez)
+   T3 Q5 tek başına (tüm hisselere göre): +0.03 · t +0.25
+   T4 10 gün ufku Q5 − Q1: -0.20 · t -0.43 · 44 gün
+   T2 destek sinyalleri: yabancı artan 13871 · fe_k5 +0.20 / azalan-aynı 12429 · +0.26 · 💪 içinde +0.37 / +0.37
