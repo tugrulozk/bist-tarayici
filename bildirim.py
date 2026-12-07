@@ -1002,7 +1002,7 @@ def gunluk_bilgi(sembol, fiyat):
 
 CIKIS_GOSTER = True       # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
 CIKIS_IZ = None          # 4 Ara: kullanıcı isteği, %8 iz stop satırı kaldırıldı (görünüm). Eski: 0.08
-CIKIS_ATR_KAT = 1.5       # 7 Ara 12:40 kullanıcı kararı: 2,0 → 1,5 (zarar toleransı; görünüm, kural değil). geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
+CIKIS_ATR_KAT = 2.0       # 7 Ara 20:09 kullanıcı kararı: 1,5 → 2,0 geri (lab-a2: 1,5× getiriyi düşürdü, düşüşü azaltmadı). 12:40 1,5 idi. geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
 CIKIS_GUN = None            # 4 Ara: süre yazılmaz (kalabalık yapmasın). Eski: 10
 CIKIS_NOT = ""            # simülatör sonucunun kısa notu (ör. "testte rastgeleyi iki yarıda geçti"); boşsa yazılmaz
 
