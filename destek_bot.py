@@ -2420,6 +2420,12 @@ def tara_calistir():
                             telegram_gonder(one_cikan_mesaji(a))
                         except Exception as e:
                             print(f"  {a['sembol']}: öne çıkan mesajı gönderilemedi ({type(e).__name__})")
+                    elif YILDIZ_EK_MESAJ and not a.get("_guncelleme") and guclu_nw_mi(a):   # 7 Ara: ⭐ kısa ek mesaj (görünüm)
+                        try:
+                            time.sleep(0.6)
+                            telegram_gonder(yildiz_mesaji(a))
+                        except Exception as e:
+                            print(f"  {a['sembol']}: ⭐ ek mesajı gönderilemedi ({type(e).__name__})")
                     n_guncelleme += 1 if a.get("_guncelleme") else 0
                     durum_yaz(durum)
                     time.sleep(0.6)
@@ -2602,6 +2608,23 @@ def one_cikan_mesaji(a):
             f"Laboratuvar (lab-d2): bu birleşim 5 günde tüm hisselerden ~+0,6 puan iyiydi (iki ayrı dönemde de). "
             f"Etki 3-5 günde geliyor, ertesi gün değil. Canlıda henüz doğrulanmadı.\n"
             f"Bilgi mesajıdır, kural değil; ayrıntı bir önceki destek mesajında. Karar senin.")
+
+
+YILDIZ_EK_MESAJ = True   # 7 Ara 18:50 kullanıcı onayı (GÖRÜNÜM, kural değil): ⭐ GÜÇLÜ + NW sinyallerine ayrıca kısa bir mesaj
+                         # (kalabalıkta gözden kaçmasın; 7 Ara'da 3 sinyalden biri görüldü). Yalnız ilk sinyalde; ÖNE ÇIKAN zaten
+                         # ek mesaj aldığı için onlara ikinci ek mesaj gitmez. Kural sürümü değişmez.
+
+
+def yildiz_mesaji(a):
+    ana = a.get("ana") or {}
+    g = (a.get("oz") or {}).get("gg126")
+    s = f"⭐ GÜÇLÜ + NW · {a['sembol']} {_t(a['fiyat'])} TL"
+    if ana.get("alt") is not None and ana.get("ust") is not None:
+        s += f"\n🎯 Ana destek {_t(ana['alt'])}-{_t(ana['ust'])} · ⛔ {_t(ana['alt'])} altı bozulma"
+    if g is not None:
+        s += f"\n💪 endeksten {g:+.0f} puan · 🌊 NW alt bandı ana destekte"
+    s += "\n⏳ Kapanışa kadar destek tutarsa değerlendir · ayrıntı bir önceki mesajda"
+    return s
 
 
 def guclu_nw_mi(a):
