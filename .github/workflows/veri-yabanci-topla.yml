@@ -1,0 +1,37 @@
+name: Veri Yabanci Topla
+
+# 7 Ara (araştırma): İş Yatırım günlük yabancı oranları PDF'lerinden hisse bazında yabancı payı veri seti.
+# Çıktı: raporlar/lab_yabanci_veri.csv.gz. Canlı botları etkilemez.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veri-yabanci-topla
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary requests pdfplumber pandas
+      - run: python veri_yabanci_topla.py
+      - name: Sonuçları depoya kaydet
+        if: ${{ always() }}
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar
+          git commit -q -m "Yabancı payı veri seti: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
+            sleep $((i * 5))
+          done
