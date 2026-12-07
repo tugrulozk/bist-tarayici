@@ -1,0 +1,9 @@
+🧪 lab-t2 · destek: 💪 güçlü + 2+ teyit 
+Veri: 2025-06-12 → 2026-11-20 · 💪 sinyal 15200 · A (2+ teyit) 2141 · B (0-1 teyit) 13059
+Ölçü: 5. gün, aynı kadar düşmüşlere göre (fk_k5, %). Gün ortalaması: A +0.73 · B +0.56
+TÜM DÖNEM: A − B +0.17 puan · t +0.56 · 346 ortak gün
+  G1       A   253 · B  2416 · A − B +2.24 · t +3.15 · 58 gün
+  G2       A   656 · B  3486 · A − B -0.96 · t -1.86 · 59 gün
+  kilitli  A  1232 · B  7157 · A − B -0.06 · t -0.16 · 229 gün
+🎲 rastgele 💪 grupları (20): medyan +0.57 · A +0.73 · A geçti 19/20
+KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ✅ · Ö4 ✅ → GEÇMEDİ
