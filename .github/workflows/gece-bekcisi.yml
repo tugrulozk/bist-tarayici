@@ -1,0 +1,31 @@
+name: Gece bekçisi
+
+# 7 Ara (altyapı, kural değil; kullanıcı onayı 18:58): GitHub zamanlayıcısı bu depoda güvenilir olmadığı için
+# kendini zincirleyen bekçi. Her iş başlarken halefini sıraya koyar (tek çalışan + tek bekleyen), seans içinde
+# 20 dk'da bir nöbetçiyi çalıştırır (sabah otomatik başlatma + kopan zinciri yeniden başlatma), seans dışında uyur.
+# Ayrıntı: gece_bekcisi.py. Durdurmak için: Actions > Gece bekçisi > çalışan ve bekleyen işi Cancel.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: gece-bekcisi
+  cancel-in-progress: false
+
+jobs:
+  bekci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bekle ve nöbetçiyi çalıştır
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -u gece_bekcisi.py
