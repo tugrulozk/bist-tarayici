@@ -23,3 +23,12 @@ for h in ("SOKM", "INDES", "KCHOL", "AKCNS", "THYAO", "GARAN", "ASELS", "BIMAS")
     if h in t.index:
         print(f"KONTROL {h} 12a {t.loc[h,'g12']:+.1f} 6a {t.loc[h,'g6']:+.1f} son {C[h].last_valid_index().date()} sat {C[h].notna().sum()}")
 print("KONTROL son satır tarihi", C.index[-1].date(), "dolu", int(C.iloc[-1].notna().sum()), "· 126 önce", C.index[-127].date(), "· 252 önce", C.index[-253].date())
+t["boy"] = pd.qcut(t.lik.rank(method="first"), 4, labels=["1 en küçük", "2", "3", "4 en büyük"])
+for b, r in t.groupby("boy", observed=True).agg(n=("g12", "size"), g12=("g12", "median"), g6=("g6", "median"), g3=("g3", "median")).iterrows():
+    print(f"BOYUT {b:11} n {int(r.n)} · 12a {r.g12:+.1f} · 6a {r.g6:+.1f} · 3a {r.g3:+.1f}")
+b100 = t.sort_values("lik", ascending=False).head(100)
+print("BUYUK100 medyan 12a", round(b100.g12.median(), 1), "6a", round(b100.g6.median(), 1), "3a", round(b100.g3.median(), 1))
+for k, r in b100.groupby(kol_s).agg(n=("g12", "size"), g12=("g12", "median"), g6=("g6", "median"), g3=("g3", "median")).sort_values("g12", ascending=False).iterrows():
+    if r.n >= 3:
+        print(f"B100SEK {k[:26]:26} n {int(r.n):2} · 12a {r.g12:+6.1f} · 6a {r.g6:+6.1f} · 3a {r.g3:+6.1f} · " +
+              ", ".join(f"{h}{b100.loc[h,'g12']:+.0f}" for h in b100[b100[kol_s] == k].sort_values("g12", ascending=False).index[:5]))
