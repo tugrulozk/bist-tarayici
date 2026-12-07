@@ -1,0 +1,86 @@
+Trend durumu laboratuvarı (lab-k4) — 2026-12-07 · 5931 kırılım sinyali (🚀 + 🔸, zayıf hariç) · fiyat verisi 532/532 hisse
+Ölçü: sinyal günü kapanışından 5. gün, tüm hisselere göre (puan). Her bilgi ayrı, t eşiği 2,4. Bilgi = önceki gün kapanışı.
+Eşleşen: Supertrend 5931 · Ichimoku 5923 sinyal
+
+── KARIŞTIRILMIŞ DENEME (anlamlı çıkmamalı) · 🟢 Supertrend (10, 3) günlük yeşil
+
+████ 🟢 Supertrend (10, 3) günlük yeşil [karışık] · bilgiyi taşıyan %33 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 502 sinyal: 5. gün tüm hisselere göre -0,46 · yok 1123: +0,28 · fark -0,74 puan · gün bazlı t=-2,0 (98 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,03 / yok -0,11 · 1. gün +0,12 / +0,29 · 10. gün -0,64 / +0,20
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 560 sinyal: 5. gün tüm hisselere göre -0,03 · yok 1137: +0,12 · fark -0,16 puan · gün bazlı t=-0,2 (101 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,01 / yok -0,09 · 1. gün -0,13 / +0,07 · 10. gün +0,08 / -0,16
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 1950 sinyal: 5. gün tüm hisselere göre -0,07 · yok 3934: +0,14 · fark -0,21 puan · gün bazlı t=-0,8 (401 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,06 / yok -0,14 · 1. gün +0,00 / +0,16 · 10. gün -0,07 / -0,02
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 786 sinyal: 5. gün tüm hisselere göre +0,07 · yok 1587: +0,34 · fark -0,27 puan · gün bazlı t=-0,6 (313 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,02 / yok -0,17 · 1. gün +0,15 / +0,22 · 10. gün +0,19 / +0,30
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 888 sinyal: 5. gün tüm hisselere göre +0,14 · yok 1674: +0,07 · fark +0,07 puan · gün bazlı t=+0,2 (202 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,11 / yok -0,20 · 1. gün +0,02 / +0,13 · 10. gün +0,15 / -0,08
+  KARAR: Ö1 daha iyi: tüm ❌, dönem 1/3 (Y1 ❌ Y2 ❌ kilitli ✅) ❌ · Ö2 t=-0,8 ≥ +2,4 ❌ · Ö3 sinyal 1950 ≥ 100 ✅ · Ö4 💪 içinde fark -0,27 > 0 ❌ → GEÇMEDİ (elendi)
+
+══ GERÇEK · 🟢 Supertrend (10, 3) günlük yeşil
+
+████ 🟢 Supertrend (10, 3) günlük yeşil · bilgiyi taşıyan %33 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 516 sinyal: 5. gün tüm hisselere göre -0,11 · yok 1109: +0,12 · fark -0,23 puan · gün bazlı t=-0,3 (99 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var +0,03 / yok -0,14 · 1. gün +0,36 / +0,18 · 10. gün +0,43 / -0,29
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 672 sinyal: 5. gün tüm hisselere göre +0,14 · yok 1025: +0,03 · fark +0,11 puan · gün bazlı t=+1,2 (105 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,09 / yok -0,05 · 1. gün +0,06 / -0,03 · 10. gün +0,07 / -0,17
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 1947 sinyal: 5. gün tüm hisselere göre +0,03 · yok 3937: +0,10 · fark -0,07 puan · gün bazlı t=+0,2 (393 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,11 / yok -0,12 · 1. gün +0,21 / +0,05 · 10. gün +0,27 / -0,19
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 949 sinyal: 5. gün tüm hisselere göre +0,10 · yok 1424: +0,35 · fark -0,25 puan · gün bazlı t=-0,7 (301 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,12 / yok -0,13 · 1. gün +0,23 / +0,18 · 10. gün +0,45 / +0,14
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 759 sinyal: 5. gün tüm hisselere göre +0,02 · yok 1803: +0,12 · fark -0,11 puan · gün bazlı t=-0,3 (189 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,23 / yok -0,14 · 1. gün +0,25 / +0,02 · 10. gün +0,34 / -0,14
+  KARAR: Ö1 daha iyi: tüm ❌, dönem 1/3 (Y1 ❌ Y2 ✅ kilitli ❌) ❌ · Ö2 t=+0,2 ≥ +2,4 ❌ · Ö3 sinyal 1947 ≥ 100 ✅ · Ö4 💪 içinde fark -0,25 > 0 ❌ → GEÇMEDİ (elendi)
+
+── KARIŞTIRILMIŞ DENEME (anlamlı çıkmamalı) · ☁️ Ichimoku: fiyat günlük bulutun üstünde
+
+████ ☁️ Ichimoku: fiyat günlük bulutun üstünde [karışık] · bilgiyi taşıyan %25 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 397 sinyal: 5. gün tüm hisselere göre -0,53 · yok 1221: +0,23 · fark -0,76 puan · gün bazlı t=-1,1 (97 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,01 / yok -0,11 · 1. gün +0,18 / +0,25 · 10. gün -0,67 / +0,14
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 412 sinyal: 5. gün tüm hisselere göre -0,24 · yok 1284: +0,19 · fark -0,43 puan · gün bazlı t=-0,8 (98 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,03 / yok -0,08 · 1. gün -0,03 / +0,02 · 10. gün -0,55 / +0,10
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 1471 sinyal: 5. gün tüm hisselere göre -0,09 · yok 4405: +0,13 · fark -0,22 puan · gün bazlı t=-0,7 (397 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,09 / yok -0,12 · 1. gün -0,03 / +0,15 · 10. gün -0,28 / +0,05
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 584 sinyal: 5. gün tüm hisselere göre -0,11 · yok 1789: +0,36 · fark -0,47 puan · gün bazlı t=-0,4 (286 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,08 / yok -0,14 · 1. gün +0,10 / +0,23 · 10. gün +0,20 / +0,28
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 662 sinyal: 5. gün tüm hisselere göre +0,28 · yok 1900: +0,03 · fark +0,25 puan · gün bazlı t=+0,3 (202 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,18 / yok -0,16 · 1. gün -0,15 / +0,17 · 10. gün +0,13 / -0,05
+  KARAR: Ö1 daha iyi: tüm ❌, dönem 1/3 (Y1 ❌ Y2 ❌ kilitli ✅) ❌ · Ö2 t=-0,7 ≥ +2,4 ❌ · Ö3 sinyal 1471 ≥ 100 ✅ · Ö4 💪 içinde fark -0,47 > 0 ❌ → GEÇMEDİ (elendi)
+
+══ GERÇEK · ☁️ Ichimoku: fiyat günlük bulutun üstünde
+
+████ ☁️ Ichimoku: fiyat günlük bulutun üstünde · bilgiyi taşıyan %25 ████
+  ━ GELİŞTİRME 1. yarı 2025-01-22 → 2025-06-27
+    var 320 sinyal: 5. gün tüm hisselere göre -0,60 · yok 1298: +0,20 · fark -0,81 puan · gün bazlı t=-0,6 (93 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var +0,05 / yok -0,12 · 1. gün +0,17 / +0,25 · 10. gün -0,42 / +0,03
+  ━ GELİŞTİRME 2. yarı 2025-06-28 → 2025-11-30
+    var 584 sinyal: 5. gün tüm hisselere göre +0,37 · yok 1112: -0,06 · fark +0,43 puan · gün bazlı t=+1,9 (102 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,11 / yok -0,04 · 1. gün -0,02 / +0,03 · 10. gün -0,14 / -0,02
+  ━ TÜM DÖNEM 2025-01-22 → 2026-11-20
+    var 1474 sinyal: 5. gün tüm hisselere göre +0,27 · yok 4402: +0,01 · fark +0,26 puan · gün bazlı t=+0,7 (380 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,09 / yok -0,12 · 1. gün +0,19 / +0,08 · 10. gün +0,40 / -0,18
+  ━ 💪 GÜÇLÜ HİSSELERİN İÇİNDE (tüm dönem)
+    var 901 sinyal: 5. gün tüm hisselere göre +0,43 · yok 1472: +0,14 · fark +0,30 puan · gün bazlı t=+0,4 (314 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,07 / yok -0,15 · 1. gün +0,22 / +0,19 · 10. gün +0,63 / +0,04
+  ━ 🔒 KİLİTLİ 2025-12-01 → 2026-11-20 (en sonda okunur)
+    var 570 sinyal: 5. gün tüm hisselere göre +0,66 · yok 1992: -0,07 · fark +0,73 puan · gün bazlı t=+0,1 (185 gün)
+    bilgi · aynı gün (girişten kapanışa, endekse göre) var -0,14 / yok -0,18 · 1. gün +0,42 / -0,00 · 10. gün +1,42 / -0,42
+  KARAR: Ö1 daha iyi: tüm ✅, dönem 2/3 (Y1 ❌ Y2 ✅ kilitli ✅) ✅ · Ö2 t=+0,7 ≥ +2,4 ❌ · Ö3 sinyal 1474 ≥ 100 ✅ · Ö4 💪 içinde fark +0,30 > 0 ✅ → GEÇMEDİ (elendi)
+
+SONUÇ: 🟢 Supertrend (10, 3) günlük yeşil: GEÇMEDİ · ☁️ Ichimoku: fiyat günlük bulutun üstünde: GEÇMEDİ
+Süre: 0.3 dk
