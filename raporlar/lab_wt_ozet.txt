@@ -1,0 +1,21 @@
+🧪 lab-t3 · destek: WaveTrend al · 2025-06-12 → 2026-11-20 · 43970 sinyal
+
+━━ KARIŞTIRILMIŞ DENEME (anlamlı çıkmamalı) · A (WaveTrend al) 4834 · B 39136 · gün ort. A +0.12 / B +0.29
+  TÜM: A − B -0.17 puan · t -1.40 · 364 gün
+  G1       A   838 · B  6603 · A − B +0.11 · t +0.44 · 61 gün
+  G2       A   999 · B  8183 · A − B -0.34 · t -1.45 · 59 gün
+  kilitli  A  2997 · B 24350 · A − B -0.20 · t -1.23 · 244 gün
+  💪 içinde: A 1632 · A − B -0.31 · t -1.20
+  🎲 rastgele 20 grup: medyan +0.30 · A +0.12 · geçti 0/20
+  KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ · Ö5 ❌ → GEÇMEDİ
+
+━━ GERÇEK · A (WaveTrend al) 4834 · B 39136 · gün ort. A +0.09 / B +0.29
+  TÜM: A − B -0.22 puan · t -1.18 · 356 gün
+  G1       A   519 · B  6922 · A − B -0.10 · t -0.15 · 61 gün
+  G2       A  1195 · B  7987 · A − B -0.44 · t -1.17 · 58 gün
+  kilitli  A  3120 · B 24227 · A − B -0.20 · t -0.97 · 237 gün
+  💪 içinde: A 1581 · A − B -0.62 · t -2.15
+  🎲 rastgele 20 grup: medyan +0.30 · A +0.09 · geçti 0/20
+  KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ · Ö5 ❌ → GEÇMEDİ
+
+SONUÇ: GEÇMEDİ (elendi)
