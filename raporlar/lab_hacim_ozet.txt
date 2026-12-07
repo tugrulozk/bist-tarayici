@@ -1,0 +1,39 @@
+🧪 lab-t4 · destek: 🔇 sessiz iniş + 🔻 sert düşüş günü · 2025-06-12 → 2026-11-27 · 44121 sinyal · t eşiği 2.4
+
+━━ 🔇 desteğe sessiz iniş (hacim < 0,8x) [KARIŞIK DENEME] · ölçü fk_k5 · A 21524 · B 22446 · gün ort. A +0.31 / B +0.24
+  TÜM: A − B +0.07 puan · t +0.86 · 364 gün
+  G1       A  3635 · B  3806 · A − B -0.33 · t -2.12 · 61 gün
+  G2       A  4543 · B  4639 · A − B +0.12 · t +0.68 · 59 gün
+  kilitli  A 13346 · B 14001 · A − B +0.16 · t +1.47 · 244 gün
+  💪 içinde: A 7465 · A − B +0.07 · t +0.41
+  🎲 rastgele 20 grup: medyan +0.28 · A +0.31 · geçti 16/20
+  KARAR: Ö1 ❌ · Ö2 ✅ · Ö3 ❌ · Ö4 ✅ · Ö5 ✅ → GEÇMEDİ
+
+━━ 🔇 desteğe sessiz iniş (hacim < 0,8x) [GERÇEK] · ölçü fk_k5 · A 21536 · B 22434 · gün ort. A +0.27 / B +0.30
+  TÜM: A − B -0.02 puan · t -0.25 · 364 gün
+  G1       A  3499 · B  3942 · A − B -0.05 · t -0.24 · 61 gün
+  G2       A  4837 · B  4345 · A − B -0.29 · t -1.48 · 59 gün
+  kilitli  A 13200 · B 14147 · A − B +0.05 · t +0.42 · 244 gün
+  💪 içinde: A 7765 · A − B +0.09 · t +0.54
+  🎲 rastgele 20 grup: medyan +0.28 · A +0.27 · geçti 8/20
+  KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ · Ö5 ✅ → GEÇMEDİ
+
+━━ 🔻 sert düşüş günü (gün ≤ −%5) [KARIŞIK DENEME] · ölçü fe_k5 · A 2865 · B 41105 · gün ort. A +0.28 / B +0.26
+  TÜM: A − B +0.01 puan · t +0.08 · 358 gün
+  G1       A   517 · B  6924 · A − B +0.05 · t +0.16 · 61 gün
+  G2       A   576 · B  8606 · A − B +0.19 · t +0.56 · 59 gün
+  kilitli  A  1772 · B 25575 · A − B -0.04 · t -0.19 · 238 gün
+  💪 içinde: A 988 · A − B +0.28 · t +0.81
+  🎲 rastgele 20 grup: medyan +0.31 · A +0.28 · geçti 8/20
+  KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ · Ö5 ✅ → GEÇMEDİ
+
+━━ 🔻 sert düşüş günü (gün ≤ −%5) [GERÇEK] · ölçü fe_k5 · A 2871 · B 41099 · gün ort. A -2.00 / B +0.41
+  TÜM: A − B -2.40 puan · t -6.56 · 354 gün
+  G1       A   303 · B  7138 · A − B -1.51 · t -1.53 · 56 gün
+  G2       A   586 · B  8596 · A − B -2.36 · t -2.80 · 59 gün
+  kilitli  A  1982 · B 25365 · A − B -2.61 · t -5.89 · 239 gün
+  💪 içinde: A 1680 · A − B -2.50 · t -5.66
+  🎲 rastgele 20 grup: medyan +0.21 · A -2.00 · geçti 0/20
+  KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ · Ö5 ❌ → GEÇMEDİ
+
+SONUÇ: 🔇 desteğe sessiz iniş (hacim < 0,8x): GEÇMEDİ · 🔻 sert düşüş günü (gün ≤ −%5): GEÇMEDİ
