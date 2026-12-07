@@ -1,0 +1,18 @@
+🧪📅 lab-o1 orta vade momentum · 2015-01 → 2026-12 · 582 hisse
+
+══ K=3 ay tutma (ANA TEST): Q5 − evren aylık -0.16 puan · t -0.60 · 133 ay · yıllık ≈ -3.8 puan
+   2016-2019: -0.25 · t -0.68 · 48 ay
+   2020-2022: -0.90 · t -1.84 · 36 ay
+   2023-son: +0.46 · t +0.84 · 48 ay
+   son 12 ay: +0.11 aylık
+   🎲 rastgele 20 sepet: medyan toplam fark -7.6 · gerçek -21.8 · geçti 1/20
+   KARAR: Ö1 ❌ · Ö2 ❌ · Ö3 ❌ · Ö4 ✅ → GEÇMEDİ (elendi)
+   (bilgi) Q1 en zayıf beşte bir − evren: -0.54 aylık · t -2.41
+
+══ K=6 ay tutma (ikincil): Q5 − evren aylık -0.23 puan · t -0.95 · 130 ay · yıllık ≈ -5.0 puan
+   2016-2019: -0.28 · t -0.89 · 46 ay
+   2020-2022: -0.73 · t -1.83 · 36 ay
+   2023-son: +0.18 · t +0.35 · 48 ay
+   son 12 ay: -0.17 aylık
+
+Not: bugünkü hisse listesi (borsadan çıkanlar yok) → sonuçlar iyimser. Süre 0.8 dk
