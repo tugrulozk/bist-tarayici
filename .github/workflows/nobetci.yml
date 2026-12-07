@@ -13,8 +13,9 @@ name: Zincir nöbetçisi
 
 on:
   schedule:
-    - cron: "7,27,47 7-14 * * 1-5"     # UTC; TR 10:07-17:47 hafta içi
-    - cron: "23,43 6 * * 1-5"          # UTC; TR 09:23 ve 09:43 (sabah otomatik başlatma)
+    - cron: "8,28,48 7-14 * * 1-5"     # UTC; TR 10:08-17:48 hafta içi
+    - cron: "24,44 6 * * 1-5"          # UTC; TR 09:24 ve 09:44 (sabah otomatik başlatma)
+# 7 Ara 11:55: zamanlayıcı hiç tetiklenmedi (0 zamanlı çalışma) → kaydı yenilemek için dakikalar 1 kaydırıldı (kullanıcı onayı).
   workflow_dispatch:
 
 permissions:
