@@ -1976,7 +1976,9 @@ def baglam_satirlari(a):
 
 
 SABAH_ETIKET = False  # 6 Ara: kapatıldı (kullanıcı onayı). lab-d1'de sabah sinyalleri en iyi grup (5g +0,33, t +4,4); canlıda öğleden sonrayla aynı.
-SERT_GUN_GOSTER = True  # 7 Ara 19:56 kullanıcı onayı (BİLGİ satırı, kural değil): lab-t4 — sinyal günü ≤ −%5 düşmüş hissede destek sinyali
+SERT_GUN_GOSTER = True  # 7 Ara 20:03 kullanıcı onayı: tanım ENDEKSE GÖRE (hisse − BIST100 ≤ −5 puan). lab-t4b keşfi: etki hisseye özgü
+                        #   düşüşten geliyor (−2,32, t −6,6, üç dönemde eksi); endeksle birlikte sert düşüşte zayıf (−1,11, t −1,8).
+                        # (ilk sürüm 19:56: BİLGİ satırı, kural değil): lab-t4 — sinyal günü ≤ −%5 düşmüş hissede destek sinyali
 SERT_GUN_ESIK = -5.0    #   5 günde tüm hisselere göre −2,40 puan (t −6,6; üç dönemde de eksi, kilitli −2,61, 💪 içinde −2,50). Ters yön önceden
                         #   kayıtlı değildi → canlı takip ölçütü: 30 ⚠️ sinyalin 5. gün sonucu (tüm hisselere göre) < 0 ise uyarı kalır.
 GUNSONU_GOSTER = True # 6 Ara: ⏳ gün sonu teyidi hatırlatması (lab-g1 destek bulgusu; bilgi satırı, kural değil)
@@ -2037,8 +2039,12 @@ def mesaj_olustur(a, guncelleme=None):
     if GUNSONU_GOSTER:
         satirlar.append("⏳ Kapanışa kadar destek tutarsa değerlendir")
     gg_ = (a.get("oz") or {}).get("gun_get")
-    if SERT_GUN_GOSTER and gg_ is not None and gg_ <= SERT_GUN_ESIK:
-        satirlar.append(f"⚠️ Bugün %{_t(abs(gg_), 1)} düştü: geçmişte böyle günlerde gelen destek sinyalleri 5 günde piyasanın ~2,4 puan gerisinde kaldı")
+    xu_ = BAGLAM.get("endeks")
+    if xu_ is None:
+        xu_ = BAGLAM.get("ort_degisim")              # endeks alınamadıysa: taranan hisselerin medyanı (piyasa yerine)
+    if SERT_GUN_GOSTER and gg_ is not None and xu_ is not None and gg_ - xu_ <= SERT_GUN_ESIK:
+        satirlar.append(f"⚠️ Bugün endeksten {_t(abs(gg_ - xu_), 1)} puan fazla düştü (hisse %{_t(gg_, 1)}, BIST100 %{_t(xu_, 1)}): "
+                        f"böyle sinyaller 5 günde piyasanın ~2,3 puan gerisinde kaldı")
     x = cikis_satiri(a)
     if x:
         satirlar.append(x)
