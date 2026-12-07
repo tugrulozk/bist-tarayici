@@ -1,0 +1,38 @@
+name: GG Deneme
+
+# 7 Ara: hisse adları ver → 6 aylık göreli güç (126 işlem günü getirisi − BIST100), son 5 gün, 52h zirveden uzaklık. Bilgi amaçlı.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hisseler:
+        description: "Boşluklu hisse kodları"
+        default: "SOKM INDES KCHOL AKCNS EGEEN"
+
+permissions:
+  contents: read
+
+jobs:
+  gg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas
+      - name: GG
+        env:
+          HISSELER: ${{ inputs.hisseler }}
+        run: |
+          python - <<'PY'
+          import os, yfinance as yf
+          x = yf.Ticker("XU100.IS").history(period="1y", auto_adjust=True)["Close"]
+          xg = (x.iloc[-1] / x.iloc[-127] - 1) * 100
+          for s in os.environ["HISSELER"].split():
+              c = yf.Ticker(s + ".IS").history(period="1y", auto_adjust=True)["Close"]
+              if len(c) < 130: print("GG", s, "veri az"); continue
+              g = (c.iloc[-1] / c.iloc[-127] - 1) * 100
+              print(f"GG {s} son={c.index[-1].date()} kapanis={c.iloc[-1]:.2f} getiri6a={g:+.1f} endeks6a={xg:+.1f} gg={g - xg:+.1f} "
+                    f"son5g={(c.iloc[-1]/c.iloc[-6]-1)*100:+.1f} son20g={(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f} zirve52={(c.iloc[-1]/c.max()-1)*100:+.1f}")
+          PY
