@@ -1,0 +1,30 @@
+name: Sektor Getiri2
+
+# 🧪🚀 lab-k4 (7 Ara 2026): kırılımda Supertrend / Ichimoku günlük trend durumu. Elle başlatılır, Yahoo'dan günlük veri indirir.
+# Canlı botları etkilemez. Sonuç: raporlar/lab_trend_ozet.txt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sektor-getiri2
+  cancel-in-progress: false
+
+jobs:
+  sektor2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas numpy requests
+      - name: Trend durumu laboratuvarı (lab-k4)
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python sektor_getiri.py
