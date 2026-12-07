@@ -19,3 +19,7 @@ for ad, kol, nmin in (("SEKTOR", kol_s, 5), ("ALT", kol_i, 4)):
     for k, r in o.iterrows():
         print(f"{ad} {k[:34]:34} n {int(r.n):3} · 12a {r.g12:+6.1f} · 6a {r.g6:+6.1f} · 3a {r.g3:+6.1f} · 1a {r.g1:+5.1f}")
 print("TUM likit medyan:", t.g12.median().round(1), t.g6.median().round(1), t.g3.median().round(1), "· hisse", len(t))
+for h in ("SOKM", "INDES", "KCHOL", "AKCNS", "THYAO", "GARAN", "ASELS", "BIMAS"):
+    if h in t.index:
+        print(f"KONTROL {h} 12a {t.loc[h,'g12']:+.1f} 6a {t.loc[h,'g6']:+.1f} son {C[h].last_valid_index().date()} sat {C[h].notna().sum()}")
+print("KONTROL son satır tarihi", C.index[-1].date(), "dolu", int(C.iloc[-1].notna().sum()), "· 126 önce", C.index[-127].date(), "· 252 önce", C.index[-253].date())
