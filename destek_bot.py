@@ -1064,6 +1064,7 @@ DURUM_DOSYASI = os.path.join("durum_destek", "durum.json")
 RSI_UZUNLUK = 14
 MFI_UZUNLUK = 14
 BB_UZUNLUK = 20
+WT_GOSTER = False        # 7 Ara 19:36 kullanıcı kararı (GÖRÜNÜM): lab-t3 — destekte WaveTrend al fayda sağlamadı (💪 içinde −0,62); teyit satırında gösterilmez, kayıtta kalır
 WT_KULLAN = True         # WaveTrend (LazyBear WT_CROSS 10 21) yukarı kesişim teyidi
 WT_N1, WT_N2, WT_SMA = 10, 21, 4
 WT_ASIRI_SATIM = -53     # kesişim bu değerin altındaysa mesajda 'aşırı satımda' denir (şart değil)
@@ -1478,6 +1479,8 @@ def teyit_hesapla(df4, simdi, nb=None):
 
     def ekle(kod, metin):
         anahtar.append(kod)
+        if kod == "wt" and not WT_GOSTER:      # 7 Ara: kayıtta kalır (ölçüm), mesajda gösterilmez
+            return
         satirlar.append(metin)
     yb = yutan_boga(df4, simdi)
     if yb:
