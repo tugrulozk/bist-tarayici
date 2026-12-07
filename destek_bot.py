@@ -2501,7 +2501,7 @@ MAX_PENCERE = 21
 ZIRVE_DIRENC = 0.97      # 30 Kas: zirveye %3'ten yakın -> eski zirve direnç; testte iki botta da zayıf (destek 10g −0,80, kırılım 5g −1,08)
 CIKIS_GOSTER = True         # 30 Kas: 🛡 çıkış planı BİLGİ satırı (sistem simülatörü lab-s1). Kural/filtre değil; kural sürümü değişmez.
 CIKIS_IZ = None          # 4 Ara: kullanıcı isteği, %8 iz stop satırı kaldırıldı (görünüm). Eski: 0.08
-CIKIS_ATR_KAT = 2.0         # geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
+CIKIS_ATR_KAT = 1.5         # 7 Ara 12:40 kullanıcı kararı: 2,0 → 1,5 (zarar toleransı; görünüm, kural değil). geniş stop = fiyat − KAT × günlük ATR14 (dünkü kapanışa kadar). None -> stop yazılmaz
 CIKIS_GUN = None            # 4 Ara: süre yazılmaz (kalabalık yapmasın). Eski: 10
 CIKIS_NOT = ""              # simülatör sonucunun kısa notu; boşsa yazılmaz
 BOLGE_TEPKI = 1.0          # bölge girişi için 'tepki' eşiği: girişten en az bu kadar % yükselme
