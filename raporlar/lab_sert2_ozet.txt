@@ -1,0 +1,5 @@
+🧪 lab-t4b keşif · sert düşüş: endekse göre mi? · 43851 sinyal (endeks verisi eşleşen)
+S1 hisse ≤ −5 VE endeks ≤ −2 (piyasayla birlikte): n 786 · 27 gün · 5 gün tüm hisselere göre +0.17 · diğerlerine göre fark -1.11 (t -1.8, 27 gün) · dönemler +0.37 / -2.17 / -1.10
+S2 hisse ≤ −5 VE endeks > −2 (hisseye özgü): n 2084 · 326 gün · 5 gün tüm hisselere göre -1.93 · diğerlerine göre fark -2.54 (t -6.5, 326 gün) · dönemler -1.58 / -2.37 / -2.83
+R  hisse − endeks ≤ −5 (endekse göre sert): n 2349 · 350 gün · 5 gün tüm hisselere göre -2.00 · diğerlerine göre fark -2.32 (t -6.6, 350 gün) · dönemler -1.57 / -2.13 / -2.55
+R2 hisse − endeks ≤ −5 VE endeks ≤ −2: n 149 · 23 gün · 5 gün tüm hisselere göre -1.49 · diğerlerine göre fark -2.60 (t -2.0, 23 gün) · dönemler +nan / -5.57 / -2.59
