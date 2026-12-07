@@ -1,0 +1,41 @@
+name: Sektor Getiri
+
+# 7 Ara: BIST sektör endekslerinin 12/6/3/1 aylık getirisi (bilgi amaçlı, makro istişare için).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sektor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas
+      - name: Sektörler
+        run: |
+          python - <<'PY'
+          import yfinance as yf, pandas as pd
+          K = {"XU100":"BIST100","XBANK":"Banka","XGMYO":"GYO","XUSIN":"Sınai","XHOLD":"Holding","XELKT":"Elektrik","XGIDA":"Gıda","XTRZM":"Turizm",
+               "XULAS":"Ulaştırma","XKMYA":"Kimya-petrol","XMANA":"Metal ana","XMESY":"Metal eşya-makine","XTCRT":"Ticaret","XILTM":"İletişim",
+               "XSGRT":"Sigorta","XINSA":"İnşaat","XTAST":"Taş-toprak (çimento)","XTEKS":"Tekstil","XUTEK":"Teknoloji","XSPOR":"Spor",
+               "XKAGT":"Kağıt","XFINK":"Fin.kiralama","XAKUR":"Aracı kurum","XUMAL":"Mali","XUHIZ":"Hizmetler","XBLSM":"Bilişim","XYORT":"Yatırım ort."}
+          sat = []
+          for k, ad in K.items():
+              try:
+                  c = yf.Ticker(k + ".IS").history(period="2y", auto_adjust=True)["Close"].dropna()
+                  if len(c) < 260: print("SEKTOR", k, "veri az", len(c)); continue
+                  g = lambda n: (c.iloc[-1] / c.iloc[-1 - n] - 1) * 100
+                  dd = (c.iloc[-252:] / c.iloc[-252:].cummax() - 1).min() * 100
+                  sat.append((ad, k, g(252), g(126), g(63), g(21), dd, c.index[-1].date()))
+              except Exception as e:
+                  print("SEKTOR", k, "hata", type(e).__name__)
+          sat.sort(key=lambda x: -x[2])
+          for s in sat:
+              print(f"SEKTOR {s[0]:22} {s[1]:6} 12a {s[2]:+7.1f} · 6a {s[3]:+7.1f} · 3a {s[4]:+7.1f} · 1a {s[5]:+6.1f} · 12a en büyük düşüş {s[6]:+6.1f} · son {s[7]}")
+          PY
