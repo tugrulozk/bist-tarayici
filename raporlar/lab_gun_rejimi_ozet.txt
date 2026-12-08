@@ -1,0 +1,17 @@
+🧪 lab-r1 KEŞİF · kötü piyasa gününde hangi bot? (8 Ara 2026) · SONUÇ: GEÇMEDİ — iki botta da kötü/normal gün farkı anlamlı değil
+piyasa günleri 369 · kötü 130 · normal 221 · iyi 18
+
+Destek (zayıf hariç): 27749 sinyal
+  kötü   n 11256 (127 gün) · ertesi gün +0.04 · 5 gün +0.38 (tüm hisselere göre)
+  normal n 15720 (219 gün) · ertesi gün -0.01 · 5 gün +0.22 (tüm hisselere göre)
+  iyi    n   773 (17 gün) · ertesi gün -0.14 · 5 gün -0.27 (tüm hisselere göre)
+  kötü − normal (5 gün): +0.26 (t +1.5) · dönemler +0.14 / +0.01 / +0.56
+  iyi − normal (5 gün): -0.58 (t -1.3) · dönemler -0.64 / -0.56 / +0.09
+
+Kırılım (yalnız 💪): 2021 sinyal
+  kötü   n   431 (111 gün) · ertesi gün +0.42 · 5 gün +0.57 (tüm hisselere göre)
+  normal n  1390 (216 gün) · ertesi gün +0.10 · 5 gün +0.29 (tüm hisselere göre)
+  iyi    n   200 (17 gün) · ertesi gün -0.04 · 5 gün +0.34 (tüm hisselere göre)
+  kötü − normal (5 gün): +0.01 (t +0.0) · dönemler -0.21 / +0.77 / -0.50
+  iyi − normal (5 gün): -0.73 (t -0.8) · dönemler -0.91 / -0.77 / +0.79
+Not: piyasa günü yaklaşık (destek sinyali hisselerinin medyanı; aşağı yanlı, gün sonu bilgisi içerir). Sonuçlar tüm hisselere göre (göreli).
