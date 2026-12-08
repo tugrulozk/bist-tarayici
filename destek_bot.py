@@ -1976,7 +1976,7 @@ def baglam_satirlari(a):
 
 
 SABAH_ETIKET = False  # 6 Ara: kapatıldı (kullanıcı onayı). lab-d1'de sabah sinyalleri en iyi grup (5g +0,33, t +4,4); canlıda öğleden sonrayla aynı.
-SERT_GUN_GOSTER = True  # 7 Ara 20:03 kullanıcı onayı: tanım ENDEKSE GÖRE (hisse − BIST100 ≤ −5 puan). lab-t4b keşfi: etki hisseye özgü
+SERT_GUN_GOSTER = True  # 8 Ara 21:05 görünüm: ⚠️ yerine 🚨, mesajın EN ÜSTÜNDE; ⭐ ve ÖNE ÇIKAN ek mesajlarında da (sert_bilgi/sert_satiri). 7 Ara 20:03 kullanıcı onayı: tanım ENDEKSE GÖRE (hisse − BIST100 ≤ −5 puan). lab-t4b keşfi: etki hisseye özgü
                         #   düşüşten geliyor (−2,32, t −6,6, üç dönemde eksi); endeksle birlikte sert düşüşte zayıf (−1,11, t −1,8).
                         # (ilk sürüm 19:56: BİLGİ satırı, kural değil): lab-t4 — sinyal günü ≤ −%5 düşmüş hissede destek sinyali
 SERT_GUN_ESIK = -5.0    #   5 günde tüm hisselere göre −2,40 puan (t −6,6; üç dönemde de eksi, kilitli −2,61, 💪 içinde −2,50). Ters yön önceden
@@ -2038,13 +2038,9 @@ def mesaj_olustur(a, guncelleme=None):
         satirlar.append(f"⛔ {_t(bozulma)} altına inerse destek bozulur")
     if GUNSONU_GOSTER:
         satirlar.append("⏳ Kapanışa kadar destek tutarsa değerlendir")
-    gg_ = (a.get("oz") or {}).get("gun_get")
-    xu_ = BAGLAM.get("endeks")
-    if xu_ is None:
-        xu_ = BAGLAM.get("ort_degisim")              # endeks alınamadıysa: taranan hisselerin medyanı (piyasa yerine)
-    if SERT_GUN_GOSTER and gg_ is not None and xu_ is not None and gg_ - xu_ <= SERT_GUN_ESIK:
-        satirlar.append(f"⚠️ Bugün endeksten {_t(abs(gg_ - xu_), 1)} puan fazla düştü (hisse %{_t(gg_, 1)}, BIST100 %{_t(xu_, 1)}): "
-                        f"böyle sinyaller 5 günde piyasanın ~2,3 puan gerisinde kaldı")
+    sb = sert_bilgi(a)
+    if sb:                                            # 8 Ara (görünüm): 🚨 en üste, başlığın da üstüne
+        satirlar.insert(0, sert_satiri(a, sb))
     x = cikis_satiri(a)
     if x:
         satirlar.append(x)
@@ -2617,7 +2613,9 @@ def one_cikan_mi(a):
 def one_cikan_mesaji(a):
     o = a["oz"]
     v = lambda x: f"{x:+.1f}".replace(".", ",")
-    return (f"🌊💪🔻 ÖNE ÇIKAN · {a['sembol']} {_t(a['fiyat'])} TL\n"
+    sb = sert_bilgi(a)
+    return ((sert_satiri(a, sb) + "\n" if sb else "") +
+            f"🌊💪🔻 ÖNE ÇIKAN · {a['sembol']} {_t(a['fiyat'])} TL\n"
             f"💪 güçlü hisse (göreli güç 6 ay: endeksten {o['gg126']:+.0f} puan)\n"
             f"🔻 sert geri çekilme: son 5 günde %{v(o['r5'])} (likit 150'nin en kötü %10'u; eşik %{v((SERT['esik'] or 0) * 100)})\n"
             f"🌊 ana destekte NW alt bant\n"
@@ -2631,10 +2629,35 @@ YILDIZ_EK_MESAJ = True   # 7 Ara 18:50 kullanıcı onayı (GÖRÜNÜM, kural de�
                          # ek mesaj aldığı için onlara ikinci ek mesaj gitmez. Kural sürümü değişmez.
 
 
+def sert_bilgi(a):
+    """Endekse göre sert düşüş: (fark, hisse %, endeks %) ya da None. Endeks yoksa taranan hisselerin medyanı."""
+    if not SERT_GUN_GOSTER:
+        return None
+    gg_ = (a.get("oz") or {}).get("gun_get")
+    xu_ = BAGLAM.get("endeks")
+    if xu_ is None:
+        xu_ = BAGLAM.get("ort_degisim")
+    if gg_ is None or xu_ is None or gg_ - xu_ > SERT_GUN_ESIK:
+        return None
+    return gg_ - xu_, gg_, xu_
+
+
+def sert_satiri(a, sb):
+    """🚨 yalnız sert düşüş için (8 Ara kullanıcı isteği: ⚠️ birçok yerde var, önemli olan kayboluyor)."""
+    fark, gg_, xu_ = sb
+    s = (f"🚨 DİKKAT: bugün endeksten {_t(abs(fark), 1)} puan fazla düştü (hisse %{_t(gg_, 1)}, BIST100 %{_t(xu_, 1)})")
+    if guclu_nw_mi(a):   # lab-y3 (8 Ara): ⭐ içinde sert −1,1 / sert değil +0,9 (fark −2,2, t −3,0, üç dönemde eksi)
+        return s + " · testte ⭐ + sert düşüş 5 günde piyasanın ~1 puan gerisinde kaldı (normal ⭐ ~1 puan önünde)"
+    return s + " · böyle sinyaller 5 günde piyasanın ~2,3 puan gerisinde kaldı"
+
+
 def yildiz_mesaji(a):
     ana = a.get("ana") or {}
     g = (a.get("oz") or {}).get("gg126")
     s = f"⭐ GÜÇLÜ + NW · {a['sembol']} {_t(a['fiyat'])} TL"
+    sb = sert_bilgi(a)
+    if sb:
+        s = sert_satiri(a, sb) + "\n" + s
     if ana.get("alt") is not None and ana.get("ust") is not None:
         s += f"\n🎯 Ana destek {_t(ana['alt'])}-{_t(ana['ust'])} · ⛔ {_t(ana['alt'])} altı bozulma"
     if g is not None:
