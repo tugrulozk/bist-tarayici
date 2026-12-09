@@ -1,0 +1,46 @@
+🧪🏔 lab-z1 · Kırılım-2: 52 haftalık zirve ve daralma sonrası kırılım (9 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-09
+
+━━━ Z1 🏔 52 haftalık zirve kırılımı ━━━
+  n 5030 sinyal · 1399 gün · 2019-01-15 → 2026-11-27 · yılda ~639
+  5 gün, tüm hisselerin ortalamasına göre: ort +1,10 puan (t +4,5) · artıda %47
+  Ö1 ort ≥ +1 ve t ≥ 2,5: ✅ · Ö2 dönemler +1,48 / +0,89 / +0,93: ✅ · Ö3 son 12 ay +1,63: ✅
+  Ö4 rastgele 20 setin 20'inden iyi (rastgele ort +0,02): ✅ · Ö5 n ≥ 100: ✅
+  SONUÇ: ✅ GEÇTİ → canlı sinyal adayı
+  · bilgi: 10 gün +1,53 (t +4,5) · 20 gün +2,29 (t +4,8)
+  · bilgi: ertesi gün açılışta girseydin 5 gün +0,27 · medyana göre 5 gün +2,01 (eski lablarla kıyas)
+  · bilgi: 💪 güçlü (≥ +10): n 3883 · 5 gün +1,33 (t +5,1)
+  · bilgi: güçlü değil: n 1145 · 5 gün -0,03 (t -0,1)
+  · bilgi: hacim ≥ 1,5×: n 3450 · 5 gün +0,83 (t +3,1)
+  · bilgi: hacim < 1,5×: n 1580 · 5 gün +1,85 (t +5,4)
+  · bilgi: 2×ATR stoplu 10 günlük işlem (maliyet dahil, mutlak): ort %+3,40 · kazanan %50
+
+━━━ Z2 🗜 daralma sonrası kırılım ━━━
+  n 3170 sinyal · 1019 gün · 2018-12-31 → 2026-11-25 · yılda ~401
+  5 gün, tüm hisselerin ortalamasına göre: ort -0,43 puan (t -1,9) · artıda %38
+  Ö1 ort ≥ +1 ve t ≥ 2,5: ❌ · Ö2 dönemler -0,55 / -0,81 / +0,08: ❌ · Ö3 son 12 ay +0,23: ✅
+  Ö4 rastgele 20 setin 0'inden iyi (rastgele ort +0,02): ❌ · Ö5 n ≥ 100: ✅
+  SONUÇ: ❌ GEÇMEDİ → elenir
+  · bilgi: 10 gün -0,81 (t -2,6) · 20 gün -0,79 (t -1,7)
+  · bilgi: ertesi gün açılışta girseydin 5 gün -1,05 · medyana göre 5 gün +0,47 (eski lablarla kıyas)
+  · bilgi: 💪 güçlü (≥ +10): n 1058 · 5 gün -0,16 (t -0,5)
+  · bilgi: güçlü değil: n 2110 · 5 gün -0,62 (t -2,5)
+  · bilgi: hacim ≥ 1,5×: n 2029 · 5 gün -0,93 (t -3,7)
+  · bilgi: hacim < 1,5×: n 1141 · 5 gün +0,71 (t +2,1)
+  · bilgi: 2×ATR stoplu 10 günlük işlem (maliyet dahil, mutlak): ort %+1,00 · kazanan %43
+
+━━━ Z3 🏔🗜 ikisi birlikte ━━━
+  n 109 sinyal · 105 gün · 2019-02-06 → 2026-11-17 · yılda ~14
+  5 gün, tüm hisselerin ortalamasına göre: ort +0,15 puan (t +0,2) · artıda %47
+  Ö1 ort ≥ +1 ve t ≥ 2,5: ❌ · Ö2 dönemler -1,10 / +0,58 / +0,97: ❌ · Ö3 son 12 ay +1,75: ✅
+  Ö4 rastgele 20 setin 10'inden iyi (rastgele ort +0,16): ❌ · Ö5 n ≥ 100: ✅
+  SONUÇ: ❌ GEÇMEDİ → elenir
+  · bilgi: 10 gün +0,63 (t +0,5) · 20 gün -1,95 (t -1,1)
+  · bilgi: ertesi gün açılışta girseydin 5 gün -0,48 · medyana göre 5 gün +1,20 (eski lablarla kıyas)
+  · bilgi: 💪 güçlü (≥ +10): n 91 · 5 gün +0,22 (t +0,2)
+  · bilgi: hacim ≥ 1,5×: n 73 · 5 gün -0,58 (t -0,5)
+  · bilgi: hacim < 1,5×: n 36 · 5 gün +1,38 (t +1,1)
+  · bilgi: 2×ATR stoplu 10 günlük işlem (maliyet dahil, mutlak): ort %+3,31 · kazanan %47
+
+Özet: Z1 GEÇTİ · Z2 geçmedi · Z3 geçmedi
+Kıyas (medyana göre ölçü): mevcut kırılım botu (💪, düşen trend) 5 günde ~+0,3 puan; destek ⭐ ~+0,85 puan (lab-s1).
