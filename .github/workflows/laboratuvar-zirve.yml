@@ -1,0 +1,41 @@
+name: Laboratuvar Zirve
+
+# 🧪🏔 lab-z1 (9 Ara 2026): Kırılım-2 — 52 haftalık zirve kırılımı, daralma sonrası kırılım, ikisi birlikte. Elle başlatılır.
+# Canlı botları etkilemez. Sonuç: raporlar/lab_zirve_ozet.txt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laboratuvar-zirve
+  cancel-in-progress: false
+
+jobs:
+  zirvelab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas numpy requests
+      - name: Kırılım-2 · 52h zirve ve daralma (lab-z1)
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python laboratuvar_zirve.py
+      - name: Sonuçları depoya kaydet
+        if: ${{ always() }}
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar
+          git commit -q -m "Laboratuvar Zirve: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
+            sleep $((i * 5))
+          done
