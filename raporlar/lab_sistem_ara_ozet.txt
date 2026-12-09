@@ -1,0 +1,17 @@
+🧪 lab-s1 (9 Ara 2026) · ön kayıtlı: D1 destekte yalnız ⭐ · K1-K3 kırılım filtreleri (eşik: fark ≥ +1, t ≥ 2,4, üç dönem aynı yön)
+== DESTEK (zayıf hariç) 27749 sinyal, 363 gün, 2025-06-12→2026-11-20
+D1 ⭐ (💪+🌊, 🚨 yok) vs geri kalan
+   var n 3479 · 5g +0.85 · artıda %49 | yok n 24270 · 5g +0.19 | fark +1.06 (t +4.4, 350 gün) · dönemler +0.65 / +0.70 / +1.91 → GEÇTİ
+
+== KIRILIM (yalnız 💪) 2577 sinyal, 435 gün, 2025-01-23→2026-11-19
+K1 ⏳ gün sonu kapanış çizginin üstünde
+   var n 1957 · 5g +0.27 · artıda %46 | yok n 620 · 5g +0.52 | fark +0.17 (t +0.4, 286 gün) · dönemler +0.58 / -0.15 / +0.03 → geçmedi
+K2 52 hafta zirvesine %10 yakın
+   var n 442 · 5g +0.87 · artıda %50 | yok n 2135 · 5g +0.22 | fark +0.53 (t +0.9, 252 gün) · dönemler +1.38 / +0.23 / -0.27 → geçmedi
+K3 trend şablonu (50 ve 200 günlük üstü, zirveye %25 yakın)
+   var n 1002 · 5g +0.18 · artıda %46 | yok n 1575 · 5g +0.42 | fark -0.68 (t -1.5, 332 gün) · dönemler -0.76 / -0.57 / -0.70 → geçmedi
+(keşif) K1+K2 birlikte
+   var n 331 · 5g +1.00 · artıda %50 | yok n 2246 · 5g +0.23 | fark +0.83 (t +1.2, 219 gün) · dönemler +1.32 / +0.75 / +0.19 → geçmedi
+
+Aynı gün: sinyalden kapanışa endekse göre (girişi kapanışa ertelemenin kazancı) — 💪: -0.13
+Not: 🚨 tanımında endeks yaklaşık (günün sinyal hisselerinin medyanı). K2 eski bir tabloda görülmüştü.
