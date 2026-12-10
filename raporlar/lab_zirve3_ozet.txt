@@ -1,0 +1,18 @@
+🧪🏔🚪 lab-z3 · 52h zirve kırılımında çıkış kuralı (10 Ara 2026)
+Sinyal: 5021 · 2019-01-15 → 2026-11-09
+
+Tüm 🏔 sinyaller (n 5021)
+  X1 5 gün: işlem başına +0,81 puan (t +3,3) · kazanan %45 · ort tutma 5.0 gün
+  X2 10 gün: işlem başına +1,27 puan (t +3,7) · kazanan %44 · ort tutma 10.0 gün
+  X3 20 gün: işlem başına +2,00 puan (t +4,2) · kazanan %44 · ort tutma 20.0 gün
+  X4 2×ATR stop, ≤20 gün: işlem başına +1,94 puan (t +4,6) · kazanan %37 · ort tutma 14.1 gün
+  X5 zirve altına kapanışta çık, ≤20 gün: işlem başına +2,19 puan (t +5,7) · kazanan %30 · ort tutma 9.5 gün
+
+KARAR: en iyi X5 · X1'e göre +1,38 puan (t +4,4) · 1. yarı +1,27 / 2. yarı +1,49 → ✅ X5 SEÇİLDİ
+
+Bilgi: yalnız 💪 (6 ay göreli güç ≥ +10) (n 3876)
+  X1 5 gün: işlem başına +1,03 puan (t +3,9) · kazanan %47 · ort tutma 5.0 gün
+  X2 10 gün: işlem başına +1,54 puan (t +4,2) · kazanan %46 · ort tutma 10.0 gün
+  X3 20 gün: işlem başına +2,30 puan (t +4,5) · kazanan %46 · ort tutma 20.0 gün
+  X4 2×ATR stop, ≤20 gün: işlem başına +2,17 puan (t +4,8) · kazanan %38 · ort tutma 14.1 gün
+  X5 zirve altına kapanışta çık, ≤20 gün: işlem başına +2,46 puan (t +6,0) · kazanan %31 · ort tutma 9.6 gün
