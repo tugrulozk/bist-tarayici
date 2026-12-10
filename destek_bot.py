@@ -2150,7 +2150,7 @@ def takip_kontrol(kayit, gunluk, sinyaller, simdi):
     ⛔ bozuldu mesajı atar (bir kez). Bölge içinde kapanırsa sonraki mumu bekler. Kapanış mesajı yatırım tavsiyesi değildir."""
     dk = simdi.hour * 60 + simdi.minute
     for sem, k in list(kayit.items()):
-        if k.get("eski") or k.get("takip") or not k.get("girdi") or k.get("destek_ust") is None or k.get("destek_alt") is None:
+        if k.get("eski") or k.get("sessiz") or k.get("takip") or not k.get("girdi") or k.get("destek_ust") is None or k.get("destek_alt") is None:
             continue
         t_girdi = pd.Timestamp.fromtimestamp(k["girdi"], tz="Europe/Istanbul")
         t_dk = t_girdi.hour * 60 + t_girdi.minute
@@ -2431,6 +2431,7 @@ def tara_calistir():
                     sinyal_ekle(sinyaller, a, 1 if yeni_bolge or not a.get("_guncelleme") else a["_guncelleme"]["n"], time.time())
                     if sessiz:
                         sinyaller["kayitlar"][-1]["sessiz"] = True
+                        kayit[a["sembol"]]["sessiz"] = True      # 10 Ara: gönderilmeyen sinyale 🔄/⛔ takip mesajı gitmesin
                     sinyal_yaz(sinyaller)
                     if sessiz:
                         durum_yaz(durum)
