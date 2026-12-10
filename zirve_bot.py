@@ -126,6 +126,28 @@ def calistir(gonder=None, simdi=None, deneme=False):
     if len(fiyat) < 50:
         cikti.append("⚠️ bugünkü veri yetersiz; tarama yapılmadı")
         return "\n".join(cikti)
+    if deneme:   # doğrulama: zirveye en yakınlar ve son 20 günde kural kaç sinyal verirdi
+        yakin = []
+        for s_, d_ in veri.items():
+            if s_.startswith("XU") or len(d_) < 255 or d_.index[-1].date() != bugun:
+                continue
+            z_ = d_.High.to_numpy()[-253:-1].max()
+            yakin.append((d_.Close.iloc[-1] / z_ - 1) * 100)
+            yakin[-1] = (yakin[-1], s_)
+        yakin.sort(reverse=True)
+        cikti.append("En yakın 8 (fiyat / önceki 252 gün zirvesi): " + ", ".join(f"{n} {v:+.1f}%" for v, n in yakin[:8]))
+        say = []
+        for k in range(1, 21):
+            n = 0
+            for s_, d_ in veri.items():
+                if s_.startswith("XU") or len(d_) < 255 + k:
+                    continue
+                C_, H_, V_ = d_.Close.to_numpy()[:-k], d_.High.to_numpy()[:-k], (d_.Close * d_.Volume).to_numpy()[:-k]
+                if C_[-1] > H_[-253:-1].max() and C_[-2] <= H_[-254:-2].max() and V_[-21:-1].mean() >= LIK_MIN:
+                    n += 1
+            say.append(n)
+        cikti.append("Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): " + " ".join(map(str, say))
+                     + f" · ort {np.mean(say):.1f}")
     mesajlar = []
     # 🚪 çıkış / ⌛ süre
     for p in d.get("acik", []):
