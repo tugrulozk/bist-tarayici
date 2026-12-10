@@ -104,6 +104,75 @@ def tara(veri, bugun):
     return aday, fiyat, xu_g
 
 
+IZLE_BAS = (10, 15)
+
+
+def seviye_hazirla(d, bugun):
+    """Günde bir kez: her hissenin dünkü veriye göre 52h zirve seviyesi, likidite, 💪, 'dün zaten üstünde mi'."""
+    semboller = open("hisseler.txt", encoding="utf-8").read().split()
+    veri = indir(semboller + ["XU100"])
+
+    def gecmis(df):
+        return df.iloc[:-1] if df.index[-1].date() == bugun else df
+
+    xu = veri.get("XU100")
+    xu_g = None
+    if xu is not None:
+        xh = gecmis(xu)
+        if len(xh) > 126:
+            xu_g = (xh.Close.iloc[-1] / xh.Close.iloc[-126] - 1) * 100
+    sev = {}
+    for s_, df in veri.items():
+        if s_.startswith("XU"):
+            continue
+        h = gecmis(df)
+        if len(h) < 254:
+            continue
+        H, C, V = h.High.to_numpy(), h.Close.to_numpy(), (h.Close * h.Volume).to_numpy()
+        sev[s_] = dict(z=round(float(H[-252:].max()), 4), dun_ustu=bool(C[-1] > H[-253:-1].max()),
+                       likit=bool(V[-20:].mean() >= LIK_MIN),
+                       gg=round(float((C[-1] / C[-126] - 1) * 100 - (xu_g or 0.0)), 1))
+    d["seviyeler"], d["seviye_gun"], d["izlenen"] = sev, str(bugun), []
+    return len(sev)
+
+
+def izle(gonder, fiyatlar, simdi=None):
+    """Gün içi 👀: 💪 likit hisse 52h zirveyi ilk kez geçince BİLGİ mesajı (al sinyali değil). Her hisse günde bir kez."""
+    simdi = simdi or dt.datetime.now(TR)
+    if simdi.weekday() >= 5 or not (IZLE_BAS <= (simdi.hour, simdi.minute) < ZIRVE_SAAT):
+        return None
+    bugun = simdi.date()
+    d = oku()
+    if d.get("seviye_gun") != str(bugun):
+        n = seviye_hazirla(d, bugun)
+        yaz(d)
+        if n < 50:
+            return f"👀 seviye verisi yetersiz ({n})"
+    izlenen = set(d.get("izlenen", []))
+    gonderilen = []
+    for s_, v in d.get("seviyeler", {}).items():
+        if s_ in izlenen or v["dun_ustu"] or not v["likit"] or v["gg"] < GG_ESIK:
+            continue
+        son = d.get("soguma", {}).get(s_)
+        if son and _isgunu(son, str(bugun)) <= SOGUMA_IS_GUNU:
+            continue
+        f = fiyatlar.get(s_)
+        if f is None or not np.isfinite(f) or f <= v["z"]:
+            continue
+        metin = (f"👀 ZİRVE İZLE · {s_} {_t(f)} TL: 52 haftalık zirve {_t(v['z'])} gün içinde geçildi · 💪 6 ay: endeksten {v['gg']:+.0f} puan\n"
+                 f"AL sinyali DEĞİL. {ZIRVE_SAAT[0]}:{ZIRVE_SAAT[1]:02d}'ta hâlâ {_t(v['z'])} üstündeyse 🏔 sinyali gelir. "
+                 f"Testte gün içi kırılımların ~%27'si kapanışa kadar geri düşüyor ve bunlar 5 günde ~−3 puan kaybettiriyor.")
+        if gonder:
+            gonder(metin)
+            time.sleep(0.6)
+        izlenen.add(s_)
+        gonderilen.append(s_)
+    if gonderilen:
+        d["izlenen"] = sorted(izlenen)
+        yaz(d)
+    return f"👀 izle: {', '.join(gonderilen) or '—'}"
+
+
 def giris_mesaji(a, son_gun):
     return (f"🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
             f"52 haftalık zirve {_t(a['seviye'])} aşıldı (ilk gün) · 💪 6 ay: endeksten {a['gg']:+.0f} puan\n"
