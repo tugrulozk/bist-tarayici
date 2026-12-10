@@ -13,3 +13,4 @@ Bilgi · tüm 🏔 sinyaller: 5024 sinyal · tümü işlem başına +1,71 puan �
   F2 gün ≥ +%6: var n 2790 +2,62 (kazanan %31, 10.2 gün) | yok n 2234 +0,57 | fark +2,25 (t +3,4) · yarılar +3,74 / +0,88
   F3 🎰 21 günde ≥ %9,5 gün: var n 2567 +2,68 (kazanan %29, 9.6 gün) | yok n 2457 +0,69 | fark +2,03 (t +3,1) · yarılar +3,39 / +0,75
   F4 herhangi FOMO belirtisi: var n 3843 +2,04 (kazanan %29, 9.7 gün) | yok n 1181 +0,62 | fark +1,57 (t +2,6) · yarılar +2,42 / +0,79
+Not: kod silindi (hiçbir belirti elenmedi); sonuç bu dosyada.
