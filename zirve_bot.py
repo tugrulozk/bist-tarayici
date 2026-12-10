@@ -1,0 +1,194 @@
+# -*- coding: utf-8 -*-
+"""
+🏔 Zirve kırılımı sinyali + 🚪 çıkış uyarısı (z1-11Ara). Kırılım botu (bildirim.py dongu) her işlem günü ZIRVE_SAAT'ten
+sonra BİR KEZ çağırır; hata kırılım taramasını etkilemez (çağıran try/except içinde).
+
+Kurallar (laboratuvar):
+  lab-z1 (9 Ara): kapanış > önceki 252 günün en yükseği, dün değildi → 5 gün +1,10 / 20 gün +2,29 puan (t 4,5–4,8), GEÇTİ.
+          💪 (6 ay göreli güç ≥ +10) içinde +1,33; güçlü değilse ~0 → canlıda YALNIZ 💪 gönderilir, diğerleri kaydedilir.
+  lab-z2 (10 Ara): gün içi kırıldığı saatte almak, kapanışı beklemekten kötü (−0,42, t −2,2) → giriş KAPANIŞTA.
+  lab-z3 (10 Ara): çıkış = kapanış kırılan zirve seviyesinin altına inerse (en çok 20 iş günü): işlem başına +2,19 puan
+          (t 5,7; 5 gün çıkışından +1,38, t 4,4), kazanan ~%30, ort. tutma 9,5 gün.
+Evren: önceki 20 gün ort. işlem tutarı ≥ 10 mn TL; aynı hissede 20 iş günü soğuma; tavandaki hisse (≥ +%9,5) bildirilmez
+(kullanıcı tavanda almıyor; kaydedilir).
+Kayıt: durum/zirve.json (acik = takip edilen 🏔 sinyalleri; kayitlar = tüm adaylar, gönderilmeyenler sessiz=True).
+Deneme: python zirve_bot.py deneme  → mesaj göndermez, raporlar/zirve_deneme.txt yazar.
+"""
+import datetime as dt
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+
+TR = ZoneInfo("Europe/Istanbul")
+KURAL_SURUMU = "z1-11Ara"
+ZIRVE_SAAT = (17, 40)
+DOSYA = Path("durum") / "zirve.json"
+LIK_MIN = 10e6
+SOGUMA_IS_GUNU = 20
+TUTMA_IS_GUNU = 20
+GG_ESIK = 10.0
+TAVAN_ESIK = 9.5
+MAX_MESAJ = 8
+
+
+def _t(x, b=2):
+    return f"{x:,.{b}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _isgunu(a, b):
+    return int(np.busday_count(a, b))
+
+
+def oku():
+    try:
+        return json.loads(DOSYA.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {"son_tarama": None, "acik": [], "kayitlar": [], "soguma": {}}
+
+
+def yaz(d):
+    DOSYA.parent.mkdir(parents=True, exist_ok=True)
+    DOSYA.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def indir(semboller):
+    import yfinance as yf
+
+    def tek(s):
+        kod = s + ".IS"   # XU100 da .IS ile (XU100 tek başına 404)
+        for deneme in range(3):
+            try:
+                df = yf.Ticker(kod).history(period="2y", interval="1d", auto_adjust=True)
+                if df is not None and len(df) > 30:
+                    df = df[["Open", "High", "Low", "Close", "Volume"]].dropna()
+                    df.index = (df.index.tz_localize(None) if df.index.tz is not None else df.index).normalize()
+                    return s, df[~df.index.duplicated(keep="last")]
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(1.5 * (deneme + 1))
+        return s, None
+
+    with ThreadPoolExecutor(8) as ex:
+        return {s: d for s, d in ex.map(tek, semboller) if d is not None}
+
+
+def tara(veri, bugun):
+    """Bugünkü (kısmi) gün çubuğuna göre 🏔 adayları ve tüm hisselerin bugünkü fiyatı."""
+    xu = veri.get("XU100")
+    xu_g = None
+    if xu is not None and len(xu) > 127 and xu.index[-1].date() == bugun:
+        xu_g = (xu.Close.iloc[-1] / xu.Close.iloc[-127] - 1) * 100
+    aday, fiyat = [], {}
+    for s, d in veri.items():
+        if s.startswith("XU") or len(d) < 255 or d.index[-1].date() != bugun:
+            continue
+        C, H, V = d.Close.to_numpy(), d.High.to_numpy(), (d.Close * d.Volume).to_numpy()
+        c0, c1 = C[-1], C[-2]
+        fiyat[s] = float(c0)
+        z = H[-253:-1].max()          # önceki 252 gün (bugün hariç)
+        z_dun = H[-254:-2].max()      # dün için önceki 252 gün
+        if not (c0 > z and c1 <= z_dun):
+            continue
+        tut = V[-21:-1].mean()
+        degisim = (c0 / c1 - 1) * 100
+        gg = (c0 / C[-127] - 1) * 100 - (xu_g if xu_g is not None else 0.0)
+        aday.append(dict(sembol=s, fiyat=round(float(c0), 4), seviye=round(float(z), 4), degisim=round(float(degisim), 2),
+                         gg=round(float(gg), 1), likit=bool(tut >= LIK_MIN), tutar=round(float(tut)),
+                         bozuk=bool(abs(degisim) > 11)))
+    return aday, fiyat, xu_g
+
+
+def giris_mesaji(a, son_gun):
+    return (f"🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
+            f"52 haftalık zirve {_t(a['seviye'])} aşıldı (ilk gün) · 💪 6 ay: endeksten {a['gg']:+.0f} puan\n"
+            f"⏳ Giriş: kapanışta hâlâ {_t(a['seviye'])} üstündeyse kapanış seansında al (testte gün içi giriş daha kötü)\n"
+            f"🚪 Çıkış: herhangi bir gün kapanış {_t(a['seviye'])} altına inerse sat · inmezse en geç {son_gun:%d.%m} kapanışı\n"
+            f"🧪 Testte (2019-26, ~5.000 sinyal): işlem başına ~+2,2 puan (piyasaya göre, maliyet dahil); "
+            f"kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal.")
+
+
+def calistir(gonder=None, simdi=None, deneme=False):
+    simdi = simdi or dt.datetime.now(TR)
+    bugun = simdi.date()
+    d = oku()
+    if not deneme and d.get("son_tarama") == str(bugun):
+        return "bugün yapıldı"
+    semboller = open("hisseler.txt", encoding="utf-8").read().split()
+    veri = indir(semboller + ["XU100"])
+    aday, fiyat, xu_g = tara(veri, bugun)
+    cikti = [f"🏔 zirve taraması {simdi:%Y-%m-%d %H:%M} · veri {len(veri)} hisse · bugün fiyatı olan {len(fiyat)} · aday {len(aday)}"]
+    if len(fiyat) < 50:
+        cikti.append("⚠️ bugünkü veri yetersiz; tarama yapılmadı")
+        return "\n".join(cikti)
+    mesajlar = []
+    # 🚪 çıkış / ⌛ süre
+    for p in d.get("acik", []):
+        if p.get("bitti"):
+            continue
+        f = fiyat.get(p["sembol"])
+        if f is None:
+            continue
+        gecen = _isgunu(p["gun"], str(bugun))
+        r = (f / p["giris"] - 1) * 100
+        if f < p["seviye"]:
+            mesajlar.append(f"🚪 ÇIKIŞ · {p['sembol']} {_t(f)} TL: zirve seviyesi {_t(p['seviye'])} altında. "
+                            f"Kural: kapanışta hâlâ altındaysa SAT (🏔 {p['gun'][8:10]}.{p['gun'][5:7]}, girişten %{_t(r, 1)}, {gecen}. gün)")
+            p.update(bitti=True, cikis_gun=str(bugun), cikis=f, neden="seviye")
+        elif gecen >= TUTMA_IS_GUNU:
+            mesajlar.append(f"⌛ SÜRE DOLDU · {p['sembol']} {_t(f)} TL: {gecen}. iş günü. Kural: bugün kapanışta SAT "
+                            f"(🏔 {p['gun'][8:10]}.{p['gun'][5:7]}, girişten %{_t(r, 1)})")
+            p.update(bitti=True, cikis_gun=str(bugun), cikis=f, neden="sure")
+    # 🏔 giriş
+    yeni = []
+    for a in sorted(aday, key=lambda a: -a["gg"]):
+        son = d.get("soguma", {}).get(a["sembol"])
+        neden = None
+        if not a["likit"]:
+            neden = "likidite"
+        elif a["bozuk"]:
+            neden = "veri"
+        elif son and _isgunu(son, str(bugun)) <= SOGUMA_IS_GUNU:
+            neden = "soguma"
+        elif a["degisim"] >= TAVAN_ESIK:
+            neden = "tavan"
+        elif a["gg"] < GG_ESIK:
+            neden = "guclu_degil"
+        kay = dict(a, gun=str(bugun), surum=KURAL_SURUMU, sessiz=neden is not None, eleme=neden)
+        d.setdefault("kayitlar", []).append(kay)
+        if neden in (None, "tavan", "guclu_degil"):
+            d.setdefault("soguma", {})[a["sembol"]] = str(bugun)
+        if neden is None:
+            yeni.append(a)
+    for a in yeni[:MAX_MESAJ]:
+        son_gun = np.busday_offset(str(bugun), TUTMA_IS_GUNU, roll="forward").item()
+        mesajlar.append(giris_mesaji(a, son_gun))
+        d.setdefault("acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], seviye=a["seviye"], gg=a["gg"]))
+    if len(yeni) > MAX_MESAJ:
+        mesajlar.append("🏔 Ayrıca (mesaj sınırı): " + ", ".join(f"{a['sembol']} {_t(a['fiyat'])}" for a in yeni[MAX_MESAJ:]))
+    elenen = [k for k in d["kayitlar"] if k["gun"] == str(bugun) and k["sessiz"]]
+    cikti.append(f"gönderilecek 🏔 {min(len(yeni), MAX_MESAJ)} · sessiz {len(elenen)} ("
+                 + ", ".join(f"{k['sembol']}:{k['eleme']}" for k in elenen[:30]) + ")")
+    cikti += ["", *mesajlar] if mesajlar else ["(bugün mesaj yok)"]
+    if not deneme:
+        for m in mesajlar:
+            if gonder:
+                gonder(m)
+                time.sleep(0.6)
+        d["son_tarama"] = str(bugun)
+        d["kayitlar"] = d["kayitlar"][-3000:]
+        yaz(d)
+    return "\n".join(cikti)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "deneme":
+        metin = calistir(deneme=True)
+        print(metin)
+        Path("raporlar").mkdir(exist_ok=True)
+        Path("raporlar/zirve_deneme.txt").write_text(metin + "\n", encoding="utf-8")

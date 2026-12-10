@@ -1,0 +1,38 @@
+name: Zirve Deneme
+
+# 10 Ara: 🏔 zirve taramasını (zirve_bot.py) gerçek veriyle BİR KEZ çalıştırır; Telegram'a mesaj GÖNDERMEZ.
+# Sonuç: raporlar/zirve_deneme.txt. Tetik ya da elle.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zirve-deneme
+  cancel-in-progress: false
+
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas numpy
+      - name: Zirve taraması (deneme, mesaj yok)
+        run: python zirve_bot.py deneme
+      - name: Sonuçları depoya kaydet
+        if: ${{ always() }}
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar
+          git commit -q -m "Zirve deneme: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
+            sleep $((i * 5))
+          done
