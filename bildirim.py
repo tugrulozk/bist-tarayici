@@ -64,6 +64,12 @@ try:
 except Exception:
     yedek = None
 YEDEK_DAL = "durum-yedek-kirilim"
+ZIRVE_SINYAL = True     # 10 Ara (kullanıcı onayı 16:01): 🏔 zirve kırılımı sinyali + 🚪 çıkış uyarısı (zirve_bot.py; lab-z1/z2/z3)
+try:
+    import zirve_bot
+except Exception as _e:  # noqa: BLE001
+    zirve_bot = None
+    print(f"zirve_bot yüklenemedi ({type(_e).__name__}); 🏔 kapalı")
 try:
     import nabiz                  # ortak modül (🧭 piyasa nabzı mesajı); dosya depoda yoksa bot yine çalışır
 except Exception:
@@ -156,7 +162,7 @@ VERI_FILTRE = True      # k7 (6 Ara, kullanıcı onayı): günlük veri tutarsı
 TUTARSIZ_ESIK = 0.15    # 2 Ara: günlük veri ile gün içi veri dünkü kapanışta bundan fazla ayrışırsa günlük veri güvenilmez sayılır
 ONCEKI_KAPANIS = {"tarih": None, "fiyat": {}}   # 2 Ara: resmi dünkü kapanışlar (kapanış seansı dahil); günde bir kez toplu çekilir
 BAGLAM = {}             # tarama anının bağlamı: endeks (BIST100 günlük %), genislik (0-1); main() doldurur
-KURAL_SURUMU = "k9-7Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
+KURAL_SURUMU = "k10-11Ara"   # kuralları ya da mum ızgarasını değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar "eski" sayılır)
 GIRIS_MIN_RG = 1.5   # "en fazla bu fiyata kadar gir" sınırı için istenen en düşük risk/getiri (kazanç ≥ risk x bu)
 DIRENC_PERIYOT = "6mo"  # 4 saatlik düşen çizgi direnci için saatlik mum geçmişi (yalnızca sinyal veren hisselere çekilir)
 # app.py'deki "Gelişmiş ayarlar" varsayılanları
@@ -930,6 +936,9 @@ def gunluk_durum(df, fiyat):
 
 GG_GOSTER = True          # 28 Kas: mesajda 6 aylık göreli güç satırı (laboratuvar: güçlü hisselerdeki kırılımlar belirgin şekilde daha iyi)
 GG_ESIK = 10.0            # endeksten en az bu kadar puan iyi = güçlü (✅), bu kadar kötü = zayıf (⚠️)
+RADAR_GG_ESIK = 40.0      # k10 (11 Ara, kullanıcı isteği 17:03): düşen trend kırılımı artık 📡 RADAR; yalnız 6 ay göreli güç ≥ +40
+                          # (💪 içinde en güçlü ~üçte bir; lab-k5 K4 +0,64 / +0,17, t 1,1 — kanıt zayıf, GÜRÜLTÜ azaltma tercihi).
+                          # +10…+40 arası bildirilmez, eleme="radar_esik" kaydedilir (canlıda ölçülür).
 SADECE_GUCLU = True       # k8 (7 Ara, kullanıcı onayı 00:01): yalnız 💪 güçlü hisse (göreli güç 6 ay ≥ +GG_ESIK) kırılımı bildirilir; nötr
                           # olanlar "elenen" (eleme=notr) kaydedilir. Dayanak lab-k2: 5g tüm hisselere göre 💪 +0,67 (t +2,7), nötr −0,21.
                           # lab-sk1/g12/k3 (6 Ara): sektör, 12 ay güç, kaçan kırılım, temas, piyasa yönü 💪'ün üstüne bir şey katmadı.
@@ -1218,6 +1227,9 @@ def analiz(sembol, bugun):
             elif SADECE_GUCLU and g < GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
                 tr_r["kademe"] = "elenen"        # k8 (7 Ara): nötr hisse kırılımı bildirilmez; kaydedilir, raporda ayrı ölçülür
                 tr_r["eleme"] = "notr"
+            elif SADECE_GUCLU and g < RADAR_GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+                tr_r["kademe"] = "elenen"        # k10 (11 Ara): radar eşiği altı güçlü hisse; kaydedilir
+                tr_r["eleme"] = "radar_esik"
     if ZIRVE_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
         try:
             z = zirve52_hesap(veri_cek_gunluk(sembol), bugun)
@@ -1861,6 +1873,7 @@ def ozellik_satirlari(gecmis):
     blok("🌐 Endeks filtresi:", ((f"endeks nedeniyle elenen (BIST100 ≤ %{ENDEKS_ESIK:g})", lambda k: k.get("eleme") == "endeks"),))
     blok("💪 Göreli güç filtresi:", ((f"zayıf hisse nedeniyle elenen (göreli güç 6 ay ≤ −{GG_ESIK:g})", lambda k: k.get("eleme") == "zayif"),))
     blok("💪 Yalnız güçlü kuralı:", ((f"nötr hisse nedeniyle elenen (göreli güç 6 ay −{GG_ESIK:g}…+{GG_ESIK:g})", lambda k: k.get("eleme") == "notr"),))
+    blok("📡 Radar eşiği (k10):", ((f"güçlü ama +{RADAR_GG_ESIK:g} altı, bildirilmeyen (göreli güç 6 ay +{GG_ESIK:g}…+{RADAR_GG_ESIK:g})", lambda k: k.get("eleme") == "radar_esik"),))
     blok("🔺 Tavan filtresi:", ((f"tavan/tavana yakın diye elenen (gün ≥ %{TAVAN_ESIK:g})", lambda k: k.get("eleme") == "tavan"),))
     blok("🧩 Veri filtresi:", (("günlük veri tutarsız diye elenen", lambda k: k.get("eleme") == "veri"),))
     return out
@@ -2367,8 +2380,8 @@ def main(mod=None):
     hacimsizler = [r for r in trend_liste if r["kademe"] == "hacimsiz"]
     erkenler = [r for r in trend_liste if r["kademe"] == "erken"] if ERKEN_GOSTER else []
     erkenler.sort(key=lambda r: (abs(r["kirilim"]), -r["temas"], r["sembol"]))   # çizgiye en yakın önce
-    BASLIK_G, BASLIK_E, BASLIK_A = "🚀 Düşen trend kırılımı" + ETIKET, "⏳ Kırılım adayı (çizgiye yakın, henüz kırılmadı)" + ETIKET, "🔻 Aşırı satış tepkisi"
-    BASLIK_H = "🔸 Hacimsiz kırılım (çizgi kırıldı, hacim henüz teyit etmedi)" + ETIKET
+    BASLIK_G, BASLIK_E, BASLIK_A = "📡 RADAR · 🚀 Düşen trend kırılımı" + ETIKET, "⏳ Kırılım adayı (çizgiye yakın, henüz kırılmadı)" + ETIKET, "🔻 Aşırı satış tepkisi"
+    BASLIK_H = "📡 RADAR · 🔸 Hacimsiz kırılım (çizgi kırıldı, hacim henüz teyit etmedi)" + ETIKET
 
     def bolumleri_kur(g, h, e, a):
         sonuc = []
@@ -2473,6 +2486,21 @@ def dongu_calistir():
                 print(f"Tarama hata koduyla bitti ({e.code}); döngü devam ediyor.")
             except Exception as e:
                 print(f"Tarama beklenmedik hata verdi ({type(e).__name__}: {e}); döngü devam ediyor.")
+            # 10 Ara: 🏔 zirve kırılımı + 🚪 çıkış uyarısı, günde bir kez ZIRVE_SAAT sonrası (ayrı dosya; hata taramayı etkilemez)
+            if ZIRVE_SINYAL and zirve_bot is not None:
+                _s = dt.datetime.now(TR)
+                if (_s.hour, _s.minute) < zirve_bot.ZIRVE_SAAT:
+                    try:                                            # 👀 gün içi bilgi (al sinyali değil)
+                        _r = zirve_bot.izle(telegram_gonder, dict(SON_FIYAT), _s)
+                        if _r:
+                            print(_r)
+                    except Exception as e:
+                        print(f"👀 zirve izleme hata verdi ({type(e).__name__}: {e}); kırılım taraması etkilenmez.")
+                if (_s.hour, _s.minute) >= zirve_bot.ZIRVE_SAAT:
+                    try:
+                        print(zirve_bot.calistir(telegram_gonder, _s))
+                    except Exception as e:
+                        print(f"🏔 zirve taraması hata verdi ({type(e).__name__}: {e}); kırılım taraması etkilenmez.")
             if yedek is not None:
                 yedek.yedekle(str(DURUM_DOSYASI.parent), YEDEK_DAL)
         bellek_yaz()

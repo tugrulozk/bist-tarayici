@@ -1999,7 +1999,9 @@ def mesaj_olustur(a, guncelleme=None):
     else:
         satirlar = [f"📍 {a['sembol']} {son}"]
     if guclu_nw_mi(a):   # 4 Ara: kullanıcı isteği, göze çarpsın diye (bilgi, kural değil)
-        satirlar[0] = "⭐ GÜÇLÜ + NW · " + satirlar[0]
+        _g = (a.get("oz") or {}).get("gg126")
+        _ust = "🔝 " if (_g is not None and _g >= UST_GUC_ESIK) else ""   # 10 Ara v6: en güçlü üçte bir (lab-d3)
+        satirlar[0] = _ust + "⭐ GÜÇLÜ + NW · " + satirlar[0]
     try:
         _sa = _simdi()
         if SABAH_ETIKET and _sa.hour * 60 + _sa.minute < 12 * 60:
@@ -2413,6 +2415,8 @@ def tara_calistir():
                     a["_guncelleme"] = dict(n=k.get("nb", k["n"]) + 1, degisim=dg)
                     sonuclar.append(a)
             sonuclar.sort(key=lambda a: -a["puan"])
+            if YALNIZ_YILDIZ:                                # 10 Ara v6: ⭐ olanlar önce (mesaj tavanı onları ertelemesin)
+                sonuclar.sort(key=lambda a: not yildiz_v6(a))
             # 4) gönder
             gonderilen = 0
             n_guncelleme = 0
@@ -2420,11 +2424,17 @@ def tara_calistir():
             for a in sonuclar[MAX_MESAJ:]:                   # tavan dışında kalanlar: sonraki turda yeniden bakılsın
                 bakildi.pop(a["sembol"], None)
             for a in gonderilecek:
-                if telegram_gonder(mesaj_olustur(a, a.get("_guncelleme"))):
+                sessiz = YALNIZ_YILDIZ and not yildiz_v6(a)          # 10 Ara v6: ⭐ değilse ya da 🚨 ise gönderme, kaydet
+                if sessiz or telegram_gonder(mesaj_olustur(a, a.get("_guncelleme"))):
                     yeni_bolge = bool(a.get("_guncelleme") and a["_guncelleme"].get("yeni"))
                     kayit_yaz(kayit, a, time.time(), kayit.get(a["sembol"]), yeni_bolge=yeni_bolge)
                     sinyal_ekle(sinyaller, a, 1 if yeni_bolge or not a.get("_guncelleme") else a["_guncelleme"]["n"], time.time())
+                    if sessiz:
+                        sinyaller["kayitlar"][-1]["sessiz"] = True
                     sinyal_yaz(sinyaller)
+                    if sessiz:
+                        durum_yaz(durum)
+                        continue
                     gonderilen += 1
                     if not a.get("_guncelleme") and one_cikan_mi(a):          # 2 Ara: bilgi ek mesajı (yalnız ilk sinyalde)
                         try:
@@ -2490,7 +2500,13 @@ HIZLI_DUSUS = -5.0          # son 3 günde bu kadar % ya da daha fazla düşüş
 KIRMIZI_SERI = 3            # art arda bu kadar kırmızı gün (⚠️, rapor grubu)
 GENIS_BOLGE = 3.0           # bölge genişliği % olarak bundan büyükse ⚠️ (rapor grubu)
 BAGLAM = {}                 # endeks: BIST100 gün içi %, genislik: artıda hisse oranı (0-1); tara_calistir() günceller
-KURAL_SURUMU = "v5-29Kas"   # kuralları değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar 'eski' sayılır)
+KURAL_SURUMU = "v6-11Ara"   # kuralları değiştirdiğinde bunu da değiştir: rapor sinyalleri sürüme göre ayırır (eski kayıtlar 'eski' sayılır)
+# v6 (11 Ara 2026, kullanıcı onayı 10 Ara 16:01, hafta içi istisna): YALNIZ ⭐ (💪 güçlü + 🌊 NW ana destek, 🚨 sert düşüş YOK)
+# Telegram'a gider; diğer sinyaller AYNEN kaydedilir (rapor/ölçüm değişmez) ama gönderilmez (kayıtta sessiz=True).
+# Dayanak: lab-s1 D1 ⭐ vs geri kalan +1,06 (t 4,4, üç dönem); lab-y3 ⭐+sert −2,2 (t −3,0). 🔝 = ⭐ içinde 6 ay gücü ≥ +66
+# (lab-d3 D3: en güçlü üçte bir +1,52 / diğer ⭐ +0,52, t 3,4). Ayrı ⭐ kısa mesajı kapatıldı (her mesaj zaten ⭐).
+YALNIZ_YILDIZ = True
+UST_GUC_ESIK = 66.0
 # v5 (29 Kas, laboratuvar lab-d1 sonucu): mesaja 💪 6 aylık göreli güç satırı; ZAYIF hisse (göreli güç ≤ −10) ilk sinyalleri
 # BİLDİRİLMEZ, n=0 + eleme="zayif" olarak kaydedilir ve raporda ayrıca ölçülür; ana destekte NW alt bant varsa 🌊 bilgi satırı.
 GG_GOSTER = True            # mesajda 6 aylık göreli güç satırı
@@ -2624,9 +2640,14 @@ def one_cikan_mesaji(a):
             f"Bilgi mesajıdır, kural değil; ayrıntı bir önceki destek mesajında. Karar senin.")
 
 
-YILDIZ_EK_MESAJ = True   # 7 Ara 18:50 kullanıcı onayı (GÖRÜNÜM, kural değil): ⭐ GÜÇLÜ + NW sinyallerine ayrıca kısa bir mesaj
+YILDIZ_EK_MESAJ = False  # 10 Ara v6: kapatıldı (her mesaj ⭐). 7 Ara 18:50 kullanıcı onayı (GÖRÜNÜM, kural değil): ⭐ GÜÇLÜ + NW sinyallerine ayrıca kısa bir mesaj
                          # (kalabalıkta gözden kaçmasın; 7 Ara'da 3 sinyalden biri görüldü). Yalnız ilk sinyalde; ÖNE ÇIKAN zaten
                          # ek mesaj aldığı için onlara ikinci ek mesaj gitmez. Kural sürümü değişmez.
+
+
+def yildiz_v6(a):
+    """v6: gönderilecek sinyal = ⭐ (💪 + 🌊 NW ana destek) ve 🚨 sert düşüş değil."""
+    return guclu_nw_mi(a) and not sert_bilgi(a)
 
 
 def sert_bilgi(a):
