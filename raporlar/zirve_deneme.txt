@@ -1,5 +1,6 @@
-🏔 zirve taraması 2026-12-10 16:07 · veri 583 hisse · bugün fiyatı olan 543 · aday 0
-En yakın 8 (fiyat / önceki 252 gün zirvesi): ENERY +0.6%, DOCO -0.4%, AHGAZ -3.3%, OZYSR -3.4%, THYAO -11.5%, CELHA -12.0%, ALARK -13.0%, MPARK -14.6%
+🏔 zirve taraması 2026-12-10 16:12 · veri 583 hisse · bugün fiyatı olan 543 · aday 0
+En yakın 8 (fiyat / önceki 252 gün zirvesi): ENERY +0.6%, DOCO -0.3%, AHGAZ -3.3%, OZYSR -3.4%, THYAO -11.4%, CELHA -12.0%, ALARK -12.7%, MPARK -14.5%
+Ek satır denemesi (ENERY): 📋 F/K 19,0 · PD/DD 1,6 · 2026Q3 kârı geçen yılın aynı çeyreğine göre +%43 | 🟢 Şirket kendi payını geri alıyor (son 09.12) · testte sonraki günler ortalama olumlu | 📰 KAP (7 gün): 09.12 Özel durum (Bağlı Ortaklık Lisans Genişlemesi H)
 Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): 1 0 0 0 1 1 0 0 1 0 0 0 0 0 0 1 2 0 0 0 · ort 0.3
 gönderilecek 🏔 0 · sessiz 0 ()
 (bugün mesaj yok)
