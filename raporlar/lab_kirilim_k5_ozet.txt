@@ -1,0 +1,7 @@
+🧪 lab-k5 (10 Ara 2026) · eski düşen trend kırılımlarına sıkı süzgeç (yalnız 💪) · SONUÇ: üçü de GEÇMEDİ
+💪 kırılım: 2577 sinyal, 435 gün · 5g ort +0.33
+K4 6 ay gücü en üst üçte bir (≥ 41): var n 859 5g +0.64 | yok n 1718 5g +0.17 | fark +0.56 (t +1.1, 324 gün) · dönem +0.93 / +1.16 / -0.46 → geçmedi
+K5 hacim ≥ 2×: var n 921 5g -0.01 | yok n 1656 5g +0.52 | fark -0.63 (t -1.4, 328 gün) · dönem -0.07 / -1.00 / -0.87 → geçmedi
+K6 kırılım ≥ %2: var n 684 5g +0.17 | yok n 1893 5g +0.39 | fark -0.55 (t -1.1, 301 gün) · dönem -0.35 / -0.77 / -0.51 → geçmedi
+Bilgi: 💪 kırılım ve aynı anda 52h zirvede/üstünde (zirve52≥0,999): n 2 5g -0.71 · diğer +0.33
+Not: K5 (yüksek hacim) ve K6 (büyük kırılım) ters yönde — aşırı sıçrayan kırılım daha kötü (anlamlı değil). Kod geçmeyen test olduğu için depoya eklenmedi.
