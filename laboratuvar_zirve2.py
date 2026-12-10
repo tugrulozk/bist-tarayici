@@ -20,6 +20,10 @@ GEÇME (erken giriş için; dördü birden): Ö1 ort fark ≥ +0,5 ve t ≥ 2,5 
 Bilgi   : tutma oranı; yalnız tutanlarda erken − kapanış; kırılım saatine göre; tutmayanların 5 günü; lab-z1 bu 2 yılda.
 Deneme  : SAHTE=1 rastgele yürüyüş (fark ≈ −maliyet farkı, yani küçük eksi çıkmalı).
 Çıktı   : raporlar/lab_zirve2_ozet.txt
+DÜZELTME (10 Ara 15:15, ilk sonuç GÖRÜLDÜKTEN sonra, yalnız veri tutarlılığı; kural/eşik DEĞİŞMEDİ):
+          Yahoo saatlik veri temettü/bedelsize göre düzeltilmemiş, günlük veri düzeltilmiş → saatlik fiyat düzeltilmiş
+          52h zirvenin üstünde görünüp sahte "kırılım" üretti (olayların %60'ı 10:00'da; tutmayanlar −9,5 puan).
+          Çözüm: her günün saatlik fiyatları, o günün günlük kapanışı / son saatlik kapanış oranıyla ölçeklenir.
 """
 import os
 import time
@@ -101,6 +105,11 @@ def olaylar(veri):
         if s not in C:
             continue
         hs = h.Close
+        hgun = hs.index.normalize()
+        # 15:15 düzeltme: saatliği günlük (düzeltilmiş) kapanışa ölçekle
+        son = hs.groupby(hgun).transform("last")
+        gk = pd.Series(hgun, index=hs.index).map(C[s])
+        hs = (hs * (gk / son)).dropna()
         hgun = hs.index.normalize()
         son_olay = None
         gun_index = {d: i for i, d in enumerate(C.index)}
