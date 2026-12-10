@@ -1,0 +1,7 @@
+🧪 lab-d3 (10 Ara 2026) · ⭐ içinde iyileştirme · ön kayıtlı D2/D3/D4, eşik fark ≥ +1, t ≥ 2,4, üç dönem pozitif
+⭐ (🚨 hariç): 3463 sinyal, 350 gün · zirve52 aralığı 0.16-1.00 · kademe [np.int64(-1), np.int64(0), np.int64(1), np.int64(2), np.int64(3)]
+D2 🧱 52h zirveye %10 yakın: var n 1243 5g +1.14 | yok n 2220 5g +0.69 | fark +0.85 (t +2.0, 293 gün) · dönem +1.06 / +1.06 / +0.35 → geçmedi
+D3 6 ay gücü en üst üçte bir (≥ 66): var n 1155 5g +1.52 | yok n 2308 5g +0.52 | fark +1.55 (t +3.4, 304 gün) · dönem +0.99 / +1.61 / +2.16 → GEÇTİ
+D4 ilk kademe: var n 169 5g +0.93 | yok n 3294 5g +0.85 | fark -0.36 (t -0.6, 126 gün) · dönem -0.28 / -0.08 / -0.78 → geçmedi
+Bilgi ⭐ fazla getiri (tüm hisselere göre, medyan): 1 gün +0.15 (artıda %47) · 3 gün +0.53 (artıda %49) · 5 gün +0.85 (artıda %49) · 10 gün +0.94 (artıda %47)
+SONUÇ: D3 GEÇTİ (⭐ içinde 6 ay gücü en üst üçte bir: +1,52 / diğer ⭐ +0,52; fark +1,55, t 3,4, dönemler artan). D2 yakın ama geçmedi (t 2,0). D4 geçmedi.
