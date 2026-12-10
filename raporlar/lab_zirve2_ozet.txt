@@ -1,19 +1,19 @@
 🧪🏔⏱ lab-z2 · 52h zirve kırılımında giriş zamanı: kırıldığı saat mi, kapanış mı? (10 Ara 2026)
 Veri: 484 hisse (saatlik + günlük)
-Olay: 2418 · 2024-01-11 → 2026-11-18 · kapanışa kadar tutan %46
-E1 erken (her olay): ort -4,83 · E2 kapanış (yalnız tutanlar, tutmayan 0): ort +0,19
-Fark E1 − E2: -4,94 puan (t -15,4, 617 gün) · 1. yıl -7,19 / 2. yıl -2,70
+Olay: 1995 · 2024-01-11 → 2026-11-18 · kapanışa kadar tutan %73
+E1 erken (her olay): ort -0,06 · E2 kapanış (yalnız tutanlar, tutmayan 0): ort +0,21
+Fark E1 − E2: -0,42 puan (t -2,2, 586 gün) · 1. yıl -0,14 / 2. yıl -0,70
 Ö1 ≥ +0,5 ve t ≥ 2,5: ❌ · Ö2 iki yıl > 0: ❌ · Ö3 n ≥ 200: ✅
 SONUÇ: ❌ erken giriş üstün değil → KAPANIŞ girişi kalır (🏔 sinyali kapanışa yakın)
 
-· bilgi: tutanlarda kırılım anından kapanışa getiri ort %+0,51 (erken girenin tutanlardaki avantajı)
-· bilgi: tutmayanlar (erken girip kapanışta zirve altında kalan) 5 gün: -9,53 puan (maliyet hariç)
-· bilgi: lab-z1 kuralı bu 2 yılda (kapanış girişi, maliyet hariç): +0,58 puan (t +1,3, n 1122)
-· bilgi: kırılım saati 10:00 · n 1455 · tutma %41 · E1−E2 -7,02
-· bilgi: kırılım saati 11:00 · n 191 · tutma %48 · E1−E2 -2,28
-· bilgi: kırılım saati 12:00 · n 147 · tutma %59 · E1−E2 -1,26
-· bilgi: kırılım saati 13:00 · n 138 · tutma %56 · E1−E2 -2,67
-· bilgi: kırılım saati 14:00 · n 114 · tutma %54 · E1−E2 -2,17
-· bilgi: kırılım saati 15:00 · n 149 · tutma %49 · E1−E2 -1,63
-· bilgi: kırılım saati 16:00 · n 148 · tutma %58 · E1−E2 -1,68
-· bilgi: kırılım saati 17:00 · n 76 · tutma %70 · E1−E2 -2,43
+· bilgi: tutanlarda kırılım anından kapanışa getiri ort %+0,85 (erken girenin tutanlardaki avantajı)
+· bilgi: tutmayanlar (erken girip kapanışta zirve altında kalan) 5 gün: -3,01 puan (maliyet hariç)
+· bilgi: lab-z1 kuralı bu 2 yılda (kapanış girişi, maliyet hariç): +0,75 puan (t +1,9, n 1449)
+· bilgi: kırılım saati 10:00 · n 1020 · tutma %71 · E1−E2 -0,38
+· bilgi: kırılım saati 11:00 · n 190 · tutma %65 · E1−E2 -0,55
+· bilgi: kırılım saati 12:00 · n 158 · tutma %66 · E1−E2 -0,65
+· bilgi: kırılım saati 13:00 · n 137 · tutma %79 · E1−E2 +0,17
+· bilgi: kırılım saati 14:00 · n 129 · tutma %66 · E1−E2 -0,27
+· bilgi: kırılım saati 15:00 · n 150 · tutma %73 · E1−E2 +0,48
+· bilgi: kırılım saati 16:00 · n 133 · tutma %86 · E1−E2 -0,02
+· bilgi: kırılım saati 17:00 · n 78 · tutma %97 · E1−E2 +0,12
