@@ -1,0 +1,39 @@
+name: Tetik
+# 10 Ara 2026 (kullanıcı onayı 14:49: "izin veriyorum ... kalıcı olsun, sen girip ne gerekiyorsa yapabil"):
+# Claude, oturumda "Run workflow" iznine sahip olmadığı için laboratuvar/deneme işlerini depoya dosya yazarak başlatır.
+# .github/tetik/<iş-adı>.txt eklenir/değişir → aynı adlı iş akışı (workflow_dispatch) başlatılır.
+# YALNIZ izin listesindekiler: laboratuvar*, *-deneme, sektor-getiri2, veri-yabanci-topla.
+# Canlı botlar (bildirim, destek-tara), nöbetçi ve gece bekçisi bu yolla BAŞLATILAMAZ.
+on:
+  push:
+    branches: [main]
+    paths: [".github/tetik/**"]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  baslat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Değişen tetik dosyalarındaki işleri başlat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          dosyalar=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- .github/tetik/ || true)
+          if [ -z "$dosyalar" ]; then echo "tetik dosyası yok"; exit 0; fi
+          for f in $dosyalar; do
+            ad=$(basename "$f" .txt)
+            if ! echo "$ad" | grep -Eq '^(laboratuvar(-[a-z0-9]+)?|[a-z0-9-]+-deneme|sektor-getiri2|veri-yabanci-topla)$'; then
+              echo "İZİN YOK: $ad (yalnız laboratuvar/deneme işleri)"; continue
+            fi
+            if [ ! -f ".github/workflows/$ad.yml" ]; then echo "İş akışı yok: $ad"; continue; fi
+            echo "Başlatılıyor: $ad.yml"
+            gh workflow run "$ad.yml" --ref main
+          done
