@@ -2436,7 +2436,7 @@ def tara_calistir():
                         durum_yaz(durum)
                         continue
                     gonderilen += 1
-                    if not a.get("_guncelleme") and one_cikan_mi(a):          # 2 Ara: bilgi ek mesajı (yalnız ilk sinyalde)
+                    if ONE_CIKAN_MESAJ and not a.get("_guncelleme") and one_cikan_mi(a):   # 2 Ara: bilgi ek mesajı (yalnız ilk sinyalde)
                         try:
                             time.sleep(0.6)
                             telegram_gonder(one_cikan_mesaji(a))
@@ -2617,6 +2617,10 @@ def r5_hesapla(fiyat, gunluk_s, bugun):
         return r if k5 > 0 and abs(r) <= 0.6 else None
     except Exception:
         return None
+
+
+ONE_CIKAN_MESAJ = False  # 10 Ara 19:33 kullanıcı kararı (GÖRÜNÜM): 🌊💪🔻 ÖNE ÇIKAN ek mesajı kapatıldı. Dayanak zayıf (lab-d2 B: t 1,2/1,6),
+                         # "en iyi" işareti artık 🔝 (lab-d3 t 3,4); 🎰 ile çelişebiliyordu. Hisse zaten ⭐ olarak gidiyor. Rapor ölçümü sürer.
 
 
 def one_cikan_mi(a):
