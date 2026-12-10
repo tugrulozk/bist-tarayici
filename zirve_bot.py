@@ -107,6 +107,25 @@ def tara(veri, bugun):
 IZLE_BAS = (10, 15)
 
 
+def ek_satirlar(sembol, fiyat, kapanis=None, xu_kapanis=None):
+    """📋 temel kart + 🟢/📰 KAP bilgi satırları (kullanıcı isteği 10 Ara 16:11). Hata olursa boş; mesaj yine gider."""
+    satir = []
+    try:
+        import temel_kart
+        x = temel_kart.satir(sembol, fiyat)
+        if x:
+            satir.append(x)
+    except Exception as e:  # noqa: BLE001
+        print(f"🏔 temel kart eklenemedi: {sembol} ({type(e).__name__})")
+    try:
+        import kap_bilgi
+        k, _ = kap_bilgi.bilgi(sembol, kapanis, xu_kapanis)
+        satir += [x for x in (k or []) if x]
+    except Exception as e:  # noqa: BLE001
+        print(f"🏔 KAP bilgisi eklenemedi: {sembol} ({type(e).__name__})")
+    return satir
+
+
 def seviye_hazirla(d, bugun):
     """Günde bir kez: her hissenin dünkü veriye göre 52h zirve seviyesi, likidite, 💪, 'dün zaten üstünde mi'."""
     semboller = open("hisseler.txt", encoding="utf-8").read().split()
@@ -162,6 +181,9 @@ def izle(gonder, fiyatlar, simdi=None):
         metin = (f"👀 ZİRVE İZLE · {s_} {_t(f)} TL: 52 haftalık zirve {_t(v['z'])} gün içinde geçildi · 💪 6 ay: endeksten {v['gg']:+.0f} puan\n"
                  f"AL sinyali DEĞİL. {ZIRVE_SAAT[0]}:{ZIRVE_SAAT[1]:02d}'ta hâlâ {_t(v['z'])} üstündeyse 🏔 sinyali gelir. "
                  f"Testte gün içi kırılımların ~%27'si kapanışa kadar geri düşüyor ve bunlar 5 günde ~−3 puan kaybettiriyor.")
+        ek = ek_satirlar(s_, f)
+        if ek:
+            metin += "\n" + "\n".join(ek)
         if gonder:
             gonder(metin)
             time.sleep(0.6)
@@ -173,13 +195,13 @@ def izle(gonder, fiyatlar, simdi=None):
     return f"👀 izle: {', '.join(gonderilen) or '—'}"
 
 
-def giris_mesaji(a, son_gun):
-    return (f"🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
+def giris_mesaji(a, son_gun, ek=()):
+    return "\n".join([(f"🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
             f"52 haftalık zirve {_t(a['seviye'])} aşıldı (ilk gün) · 💪 6 ay: endeksten {a['gg']:+.0f} puan\n"
             f"⏳ Giriş: kapanışta hâlâ {_t(a['seviye'])} üstündeyse kapanış seansında al (testte gün içi giriş daha kötü)\n"
             f"🚪 Çıkış: herhangi bir gün kapanış {_t(a['seviye'])} altına inerse sat · inmezse en geç {son_gun:%d.%m} kapanışı\n"
             f"🧪 Testte (2019-26, ~5.000 sinyal): işlem başına ~+2,2 puan (piyasaya göre, maliyet dahil); "
-            f"kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal.")
+            f"kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal."), *ek])
 
 
 def calistir(gonder=None, simdi=None, deneme=False):
@@ -205,6 +227,9 @@ def calistir(gonder=None, simdi=None, deneme=False):
             yakin[-1] = (yakin[-1], s_)
         yakin.sort(reverse=True)
         cikti.append("En yakın 8 (fiyat / önceki 252 gün zirvesi): " + ", ".join(f"{n} {v:+.1f}%" for v, n in yakin[:8]))
+        if yakin:   # 📋/KAP satırlarını gerçek veriyle dene (en yakın hisse)
+            n0 = yakin[0][1]
+            cikti.append(f"Ek satır denemesi ({n0}): " + " | ".join(ek_satirlar(n0, fiyat.get(n0), veri[n0].Close, veri["XU100"].Close if "XU100" in veri else None) or ["(boş)"]))
         say = []
         for k in range(1, 21):
             n = 0
@@ -258,7 +283,10 @@ def calistir(gonder=None, simdi=None, deneme=False):
             yeni.append(a)
     for a in yeni[:MAX_MESAJ]:
         son_gun = np.busday_offset(str(bugun), TUTMA_IS_GUNU, roll="forward").item()
-        mesajlar.append(giris_mesaji(a, son_gun))
+        df_ = veri.get(a["sembol"])
+        xu_ = veri.get("XU100")
+        ek = ek_satirlar(a["sembol"], a["fiyat"], None if df_ is None else df_.Close, None if xu_ is None else xu_.Close)
+        mesajlar.append(giris_mesaji(a, son_gun, ek))
         d.setdefault("acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], seviye=a["seviye"], gg=a["gg"]))
     if len(yeni) > MAX_MESAJ:
         mesajlar.append("🏔 Ayrıca (mesaj sınırı): " + ", ".join(f"{a['sembol']} {_t(a['fiyat'])}" for a in yeni[MAX_MESAJ:]))
