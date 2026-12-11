@@ -1,0 +1,514 @@
+📊 Gün sonu raporu · 11.12.2026
+Bugün 1 sinyal (+ 60 elenen kırılım)
+📉 BIST100 bugün: %-0,86 (dünkü kapanışa göre)
+📉 Kapanışta artıda: 0/1 · ort. kapanış %-1,1 · medyan %-1,1
+↩️ Kırdığı seviyenin altına kapanışla inenlerde (1): artıda kapanan 0/1 · ort. kapanış %-1,1
+🆚 Hisse − BIST100 (aynı saatlerde): ort %-0,4 · endeksi geçen 0/1
+🔁 Geri test (seviyenin %0,5 üstü): sinyal seviyeden uzakta gelen 1 sinyalin 1'i geri döndü (tuttu 0 · altına kapandı 1), 0'i dönmedi
+   Geri dönüp altına kapananlar: sinyal anında ort %-1,1 · geri testte ort %-1,0
+
+🚀 Düşen trend kırılımı · 1 hisse
+
+CELHA  14:50 · 32,40 TL
+en yüksek %+1,1 · en düşük %-1,2 · kapanış %-1,1
+↩️ 15:00 mumunda kapanışla kırılım seviyesinin (32,20) altına indi
+Gün sonu seviyenin %0,5 altında
+🔁 15:00 mumunda seviyeye geri döndü, sonra altına kapandı
+
+
+🚫 Elenen kırılımlar (teyit yetmedi, bildirilmedi) · 60 hisse
+
+TURSG  10:10 · 2,74 TL · teyit 2/6 🔒📈
+en yüksek %+0,4 · en düşük %-1,8 · kapanış %-1,1
+↩️ 16:15 mumunda kapanışla kırılım seviyesinin (2,70) altına indi
+Gün sonu seviyenin %0,3 üstünde
+🔁 12:00 mumunda seviyeye geri döndü, sonra altına kapandı
+
+THYAO  10:10 · 315,75 TL · teyit 1/6 🔒
+en yüksek %+5,8 · en düşük %+0,6 · kapanış %+5,7
+✅ gün içinde kırılım seviyesinin (312,94) altına inmedi
+Gün sonu seviyenin %6,7 üstünde
+🔁 Geri test yapmadı (seviyenin %0,5 üstüne inmedi)
+
+ULUUN  10:10 · 5,12 TL · teyit 1/6 🔒
+en yüksek %-1,4 · en düşük %-2,5 · kapanış %-2,3
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (5,08) altına indi
+Gün sonu seviyenin %1,5 altında
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+ULUSE  10:10 · 116,00 TL · teyit 1/6 🔒
+en yüksek %-0,4 · en düşük %-2,1 · kapanış %-1,3
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (114,68) altına indi
+Gün sonu seviyenin %0,2 altında
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+TRGYO  10:10 · 78,75 TL · teyit 0/6 
+en yüksek %+1,7 · en düşük %-1,1 · kapanış %+0,2
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (78,55) altına indi
+Gün sonu seviyenin %0,4 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+AEFES  10:15 · 15,34 TL · teyit 4/6 🟢📈🔵🌊
+en yüksek %+0,7 · en düşük %-1,7 · kapanış %-0,8
+✅ gün içinde kırılım seviyesinin (15,01) altına inmedi
+Gün sonu seviyenin %1,4 üstünde
+🔁 17:30 mumunda seviyeye geri döndü ve tuttu
+
+ONRYT  10:15 · 7,00 TL · teyit 3/6 🔒🔵🌊
+en yüksek %+2,4 · en düşük %-1,9 · kapanış %+2,1
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (6,96) altına indi
+Gün sonu seviyenin %2,8 üstünde
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+GARFA  10:15 · 19,89 TL · teyit 2/6 🔒📈
+en yüksek %+1,1 · en düşük %-3,0 · kapanış %+0,5
+〰️ 10:15 mumunda seviyeyi (19,35) fitille deldi, kapanışla altına inmedi
+Gün sonu seviyenin %3,2 üstünde
+🔁 10:15 mumunda seviyeye geri döndü ve tuttu
+
+ISGSY  10:15 · 10,45 TL · teyit 2/6 🔵🌊
+en yüksek %+0,4 · en düşük %-1,1 · kapanış %-0,4
+✅ gün içinde kırılım seviyesinin (10,29) altına inmedi
+Gün sonu seviyenin %1,2 üstünde
+🔁 12:00 mumunda seviyeye geri döndü ve tuttu
+
+PGSUS  10:15 · 150,80 TL · teyit 2/6 🟢🔒
+en yüksek %+6,9 · en düşük %-0,5 · kapanış %+5,6
+✅ gün içinde kırılım seviyesinin (146,48) altına inmedi
+Gün sonu seviyenin %8,7 üstünde
+🔁 Geri test yapmadı (seviyenin %0,5 üstüne inmedi)
+
+ANSGR  10:15 · 20,76 TL · teyit 2/6 🔒🌊
+en yüksek %+0,0 · en düşük %-2,9 · kapanış %-2,7
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (20,73) altına indi
+Gün sonu seviyenin %2,6 altında
+🔁 Sinyal zaten seviyeye yakındı
+
+🚫 Elenen kırılımlar (teyit yetmedi, bildirilmedi) (devam)
+
+ARASE  10:15 · 47,70 TL · teyit 2/6 🔒🌊
+en yüksek %+1,5 · en düşük %-0,9 · kapanış %+0,7
+↩️ 10:30 mumunda kapanışla kırılım seviyesinin (47,42) altına indi
+Gün sonu seviyenin %1,3 üstünde
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+EDIP  10:15 · 20,20 TL · teyit 2/6 🔒🔵
+en yüksek %+1,0 · en düşük %-1,2 · kapanış %+0,3
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (20,17) altına indi
+Gün sonu seviyenin %0,5 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+GLCVY  10:15 · 31,36 TL · teyit 2/6 🔒🌊
+en yüksek %+1,0 · en düşük %-0,9 · kapanış %-0,2
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (31,23) altına indi
+Gün sonu seviyenin %0,2 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+ISMEN  10:15 · 24,60 TL · teyit 2/6 🔒📈
+en yüksek %+2,5 · en düşük %-0,1 · kapanış %+1,1
+✅ gün içinde kırılım seviyesinin (24,50) altına inmedi
+Gün sonu seviyenin %1,6 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+OTKAR  10:15 · 292,50 TL · teyit 2/6 🔒🌊
+en yüksek %+0,5 · en düşük %-1,4 · kapanış %-0,5
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (290,49) altına indi
+Gün sonu seviyenin %0,2 üstünde
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+CUSAN  10:15 · 12,86 TL · teyit 1/6 🔒
+en yüksek %+0,9 · en düşük %-0,8 · kapanış %-0,2
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (12,83) altına indi
+Gün sonu seviyenin %0,0 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+PNLSN  10:15 · 27,88 TL · teyit 1/6 🔒
+en yüksek %-0,3 · en düşük %-2,7 · kapanış %-1,4
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (27,61) altına indi
+Gün sonu seviyenin %0,4 altında
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+SKBNK  10:15 · 2,89 TL · teyit 1/6 🔒
+en yüksek %+3,8 · en düşük %+0,0 · kapanış %+3,1
+✅ gün içinde kırılım seviyesinin (2,88) altına inmedi
+Gün sonu seviyenin %3,4 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+RYSAS  10:15 · 22,18 TL · teyit 0/6 
+en yüksek %+2,1 · en düşük %-2,5 · kapanış %+2,0
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (22,00) altına indi
+Gün sonu seviyenin %2,8 üstünde
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+BAKAB  10:15 · 23,44 TL · teyit 0/6 
+en yüksek %+1,7 · en düşük %-2,7 · kapanış %+0,1
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (23,42) altına indi
+Gün sonu seviyenin %0,2 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+ORGE  10:15 · 16,85 TL · teyit 0/6 
+en yüksek %+2,2 · en düşük %-0,9 · kapanış %+1,2
+〰️ 10:15 mumunda seviyeyi (16,77) fitille deldi, kapanışla altına inmedi
+Gün sonu seviyenin %1,7 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+GWIND  10:15 · 17,08 TL · teyit 0/6 
+en yüksek %+0,2 · en düşük %-1,2 · kapanış %-0,9
+↩️ 10:15 mumunda kapanışla kırılım seviyesinin (16,97) altına indi
+Gün sonu seviyenin %0,3 altında
+🔁 10:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+PNSUT  10:15 · 7,94 TL · teyit 0/6 
+en yüksek %+0,8 · en düşük %-0,6 · kapanış %+0,3
+↩️ 12:15 mumunda kapanışla kırılım seviyesinin (7,92) altına indi
+Gün sonu seviyenin %0,5 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+HRKET  10:20 · 7,42 TL · teyit 1/6 📈
+en yüksek %+3,5 · en düşük %-4,0 · kapanış %+3,0
+↩️ 10:30 mumunda kapanışla kırılım seviyesinin (7,42) altına indi
+Gün sonu seviyenin %3,0 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+LOGO  10:25 · 121,40 TL · teyit 3/6 🟢📈🔵
+en yüksek %-0,2 · en düşük %-3,8 · kapanış %-3,4
+↩️ 10:30 mumunda kapanışla kırılım seviyesinin (121,20) altına indi
+Gün sonu seviyenin %3,2 altında
+🔁 Sinyal zaten seviyeye yakındı
+
+🚫 Elenen kırılımlar (teyit yetmedi, bildirilmedi) (devam)
+
+PATEK  11:10 · 8,24 TL · teyit 3/6 🟢📊📈
+en yüksek %+0,7 · en düşük %-1,2 · kapanış %+0,7
+↩️ 11:30 mumunda kapanışla kırılım seviyesinin (8,19) altına indi
+Gün sonu seviyenin %1,3 üstünde
+🔁 11:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+GSDHO  11:15 · 3,79 TL · teyit 4/6 🟢📊🔒🌊
+en yüksek %+5,0 · en düşük %-0,3 · kapanış %+3,4
+✅ gün içinde kırılım seviyesinin (3,77) altına inmedi
+Gün sonu seviyenin %4,1 üstünde
+🔁 11:15 mumunda seviyeye geri döndü ve tuttu
+
+GUBRF  11:30 · 277,00 TL · teyit 3/6 🟢📊🔵
+en yüksek %+2,4 · en düşük %-0,9 · kapanış %+0,2
+↩️ 11:30 mumunda kapanışla kırılım seviyesinin (276,55) altına indi
+Gün sonu seviyenin %0,3 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+LILAK  12:20 · 18,04 TL · teyit 3/6 🟢🔒📈
+en yüksek %+0,8 · en düşük %-2,2 · kapanış %-0,9
+✅ gün içinde kırılım seviyesinin (17,56) altına inmedi
+Gün sonu seviyenin %1,8 üstünde
+🔁 Geri test yapmadı (seviyenin %0,5 üstüne inmedi)
+
+ALCAR  12:55 · 624,50 TL · teyit 3/6 🟢🔒📈
+en yüksek %+8,9 · en düşük %-0,2 · kapanış %+6,0
+✅ gün içinde kırılım seviyesinin (620,70) altına inmedi
+Gün sonu seviyenin %6,7 üstünde
+🔁 13:45 mumunda seviyeye geri döndü ve tuttu
+
+GSDDE  13:10 · 8,99 TL · teyit 4/6 🟢📊🔒📈
+en yüksek %-0,2 · en düşük %-2,3 · kapanış %-1,4
+↩️ 13:15 mumunda kapanışla kırılım seviyesinin (8,90) altına indi
+Gün sonu seviyenin %0,5 altında
+🔁 13:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+PENGD  13:10 · 5,16 TL · teyit 2/6 🟢🔒
+en yüksek %+3,1 · en düşük %+0,2 · kapanış %+1,9
+✅ gün içinde kırılım seviyesinin (5,13) altına inmedi
+Gün sonu seviyenin %2,5 üstünde
+🔁 Geri test yapmadı (seviyenin %0,5 üstüne inmedi)
+
+KRDMA  13:15 · 29,06 TL · teyit 2/6 🟢🔒
+en yüksek %+1,9 · en düşük %-0,4 · kapanış %+0,2
+✅ gün içinde kırılım seviyesinin (28,91) altına inmedi
+Gün sonu seviyenin %0,7 üstünde
+🔁 13:15 mumunda seviyeye geri döndü ve tuttu
+
+EKOS  13:15 · 2,23 TL · teyit 2/6 🟢🔒
+en yüksek %+0,4 · en düşük %-2,7 · kapanış %-0,9
+↩️ 14:00 mumunda kapanışla kırılım seviyesinin (2,21) altına indi
+Gün sonu seviyenin %0,2 altında
+🔁 13:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+CRFSA  13:25 · 129,10 TL · teyit 4/6 🟢📊🔒🔵
+en yüksek %+2,4 · en düşük %-2,4 · kapanış %-0,9
+↩️ 15:45 mumunda kapanışla kırılım seviyesinin (128,40) altına indi
+Gün sonu seviyenin %0,4 altında
+🔁 13:30 mumunda seviyeye geri döndü, sonra altına kapandı
+
+KLKIM  13:30 · 17,59 TL · teyit 2/6 🟢🔒
+en yüksek %+0,2 · en düşük %-1,6 · kapanış %-1,0
+↩️ 13:30 mumunda kapanışla kırılım seviyesinin (17,49) altına indi
+Gün sonu seviyenin %0,4 altında
+🔁 13:30 mumunda seviyeye geri döndü, sonra altına kapandı
+
+PCILT  13:35 · 24,92 TL · teyit 4/6 🟢📊🔒🔵
+en yüksek %+0,6 · en düşük %-1,3 · kapanış %+0,1
+〰️ 14:30 mumunda seviyeyi (24,74) fitille deldi, kapanışla altına inmedi
+Gün sonu seviyenin %0,8 üstünde
+🔁 13:45 mumunda seviyeye geri döndü ve tuttu
+
+ASELS  13:35 · 351,50 TL · teyit 3/6 🟢📊📈
+en yüksek %+0,1 · en düşük %-1,6 · kapanış %-0,7
+↩️ 15:00 mumunda kapanışla kırılım seviyesinin (349,07) altına indi
+Gün sonu seviyenin %0,0 altında
+🔁 13:45 mumunda seviyeye geri döndü, sonra altına kapandı
+
+KARTN  14:00 · 95,10 TL · teyit 3/6 🟢🔒📈
+en yüksek %+3,3 · en düşük %-2,2 · kapanış %-1,6
+〰️ 16:45 mumunda seviyeyi (93,47) fitille deldi, kapanışla altına inmedi
+Gün sonu seviyenin %0,1 üstünde
+🔁 16:15 mumunda seviyeye geri döndü ve tuttu
+
+🚫 Elenen kırılımlar (teyit yetmedi, bildirilmedi) (devam)
+
+TATEN  14:35 · 3,16 TL · teyit 2/6 🟢🔒
+en yüksek %+1,6 · en düşük %-0,6 · kapanış %+1,3
+↩️ 15:00 mumunda kapanışla kırılım seviyesinin (3,16) altına indi
+Gün sonu seviyenin %1,3 üstünde
+🔁 Sinyal zaten seviyeye yakındı
+
+HUNER  14:40 · 3,91 TL · teyit 6/6 🟢📊🔒📈🔵🌊
+en yüksek %+1,3 · en düşük %-2,8 · kapanış %-0,8
+↩️ 15:45 mumunda kapanışla kırılım seviyesinin (3,89) altına indi
+Gün sonu seviyenin %0,2 altında
+🔁 15:45 mumunda seviyeye geri döndü, sonra altına kapandı
+
+AKFYE  14:45 · 2,63 TL · teyit 3/6 🟢🔒🔵
+en yüksek %+0,4 · en düşük %-0,8 · kapanış %-0,8
+↩️ 15:00 mumunda kapanışla kırılım seviyesinin (2,63) altına indi
+Gün sonu seviyenin %0,6 altında
+🔁 Sinyal zaten seviyeye yakındı
+
+GARAN  15:00 · 138,30 TL · teyit 3/6 🟢📊🌊
+en yüksek %+0,8 · en düşük %-0,2 · kapanış %+0,4
+✅ gün içinde kırılım seviyesinin (137,55) altına inmedi
+Gün sonu seviyenin %0,9 üstünde
+🔁 16:45 mumunda seviyeye geri döndü ve tuttu
+
+AKBNK  15:05 · 56,35 TL · teyit 2/6 🟢📊
+en yüksek %+0,8 · en düşük %-0,4 · kapanış %+0,4
+✅ gün içinde kırılım seviyesinin (55,90) altına inmedi
+Gün sonu seviyenin %1,2 üstünde
+🔁 16:45 mumunda seviyeye geri döndü ve tuttu
+
+ALBRK  15:05 · 6,98 TL · teyit 2/6 🟢📈
+en yüksek %+0,7 · en düşük %-0,9 · kapanış %+0,3
+↩️ 16:30 mumunda kapanışla kırılım seviyesinin (6,94) altına indi
+Gün sonu seviyenin %0,9 üstünde
+🔁 15:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+BURCE  15:10 · 15,55 TL · teyit 3/6 🟢📊🔒
+en yüksek %-0,7 · en düşük %-2,3 · kapanış %-1,1
+↩️ 15:15 mumunda kapanışla kırılım seviyesinin (15,47) altına indi
+Gün sonu seviyenin %0,6 altında
+🔁 15:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+CEMTS  15:10 · 5,62 TL · teyit 2/6 🟢🔵
+en yüksek %+0,0 · en düşük %-0,5 · kapanış %-0,2
+↩️ 15:15 mumunda kapanışla kırılım seviyesinin (5,62) altına indi
+Gün sonu seviyenin %0,2 altında
+🔁 Sinyal zaten seviyeye yakındı
+
+ICBCT  15:15 · 10,23 TL · teyit 3/6 🟢📊🔒
+en yüksek %+0,0 · en düşük %-1,4 · kapanış %-1,0
+↩️ 15:15 mumunda kapanışla kırılım seviyesinin (10,21) altına indi
+Gün sonu seviyenin %0,8 altında
+🔁 Sinyal zaten seviyeye yakındı
+
+TARKM  15:15 · 280,00 TL · teyit 2/6 🟢🔒
+en yüksek %-0,4 · en düşük %-1,4 · kapanış %-0,9
+↩️ 15:15 mumunda kapanışla kırılım seviyesinin (278,55) altına indi
+Gün sonu seviyenin %0,4 altında
+🔁 15:15 mumunda seviyeye geri döndü, sonra altına kapandı
+
+GOZDE  16:00 · 14,10 TL · teyit 6/6 🟢📊🔒📈🔵🌊
+en yüksek %+3,4 · en düşük %-1,3 · kapanış %+0,7
+✅ gün içinde kırılım seviyesinin (13,90) altına inmedi
+Gün sonu seviyenin %2,2 üstünde
+🔁 16:30 mumunda seviyeye geri döndü ve tuttu
+
+DCTTR  16:20 · 3,12 TL · teyit 5/6 🟢📊🔒🔵🌊
+en yüksek %+0,3 · en düşük %-1,9 · kapanış %-1,0
+〰️ 16:45 mumunda seviyeyi (3,07) fitille deldi, kapanışla altına inmedi
+Gün sonu seviyenin %0,7 üstünde
+🔁 16:30 mumunda seviyeye geri döndü ve tuttu
+
+PINSU  16:20 · 5,94 TL · teyit 2/6 🟢🔒
+en yüksek %+1,0 · en düşük %-0,3 · kapanış %+0,7
+✅ gün içinde kırılım seviyesinin (5,91) altına inmedi
+Gün sonu seviyenin %1,2 üstünde
+🔁 16:30 mumunda seviyeye geri döndü ve tuttu
+
+TSKB  16:25 · 8,55 TL · teyit 4/6 🟢🔒🔵🌊
+en yüksek %+0,8 · en düşük %-0,6 · kapanış %+0,6
+〰️ 16:45 mumunda seviyeyi (8,50) fitille deldi, kapanışla altına inmedi
+Gün sonu seviyenin %1,2 üstünde
+🔁 16:30 mumunda seviyeye geri döndü ve tuttu
+
+🚫 Elenen kırılımlar (teyit yetmedi, bildirilmedi) (devam)
+
+ADGYO  17:00 · 44,78 TL · teyit 4/6 🟢📊🔒🔵
+en yüksek %+2,5 · en düşük %+0,8 · kapanış %+1,8
+✅ gün içinde kırılım seviyesinin (44,48) altına inmedi
+Gün sonu seviyenin %2,5 üstünde
+🔁 Geri test yapmadı (seviyenin %0,5 üstüne inmedi)
+
+VAKFA  17:00 · 7,92 TL · teyit 3/6 🟢📊🔒
+en yüksek %+0,5 · en düşük %-0,4 · kapanış %-0,3
+✅ gün içinde kırılım seviyesinin (7,88) altına inmedi
+Gün sonu seviyenin %0,3 üstünde
+🔁 17:00 mumunda seviyeye geri döndü ve tuttu
+
+BFREN  17:00 · 90,65 TL · teyit 2/6 🟢🔒
+en yüksek %+0,3 · en düşük %-0,3 · kapanış %+0,1
+✅ gün içinde kırılım seviyesinin (90,14) altına inmedi
+Gün sonu seviyenin %0,7 üstünde
+🔁 17:00 mumunda seviyeye geri döndü ve tuttu
+
+DOFRB  17:50 · 48,06 TL · teyit 2/6 🟢🔒
+mum verisi alınamadı
+
+INVEO  18:05 · 3,24 TL · teyit 3/6 🟢🔒🌊
+mum verisi alınamadı
+
+BSOKE  18:05 · 4,98 TL · teyit 2/6 🟢🔒
+mum verisi alınamadı
+
+📈 Genel toplam (10 işlem günü)
+🚀 91 sinyal · artıda kapanan 33/91 · kırdığı seviyenin altına kapanışla inen 39/91
+   ort. en yüksek %+1,4 · ort. en düşük %-1,5 · ort. kapanış %-0,3
+🔸 68 sinyal · artıda kapanan 28/68 · kırdığı seviyenin altına kapanışla inen 34/68
+   ort. en yüksek %+1,3 · ort. en düşük %-1,4 · ort. kapanış %-0,2
+🚫 elenen 423 sinyal · artıda kapanan 170/423 · kırdığı seviyenin altına kapanışla inen 243/423
+   ort. en yüksek %+1,4 · ort. en düşük %-2,0 · ort. kapanış %-0,5
+🚀 2/6 teyitli 1 sinyal · artıda kapanan 0/1 · kırdığı seviyenin altına kapanışla inen 1/1
+   ort. en yüksek %+0,6 · ort. en düşük %-2,6 · ort. kapanış %-0,9
+🚀 3/6 teyitli 24 sinyal · artıda kapanan 5/24 · kırdığı seviyenin altına kapanışla inen 13/24
+   ort. en yüksek %+0,9 · ort. en düşük %-1,4 · ort. kapanış %-0,4
+🚀 4/6 teyitli 45 sinyal · artıda kapanan 17/45 · kırdığı seviyenin altına kapanışla inen 18/45
+   ort. en yüksek %+1,5 · ort. en düşük %-1,5 · ort. kapanış %-0,1
+🚀 5/6 teyitli 16 sinyal · artıda kapanan 9/16 · kırdığı seviyenin altına kapanışla inen 6/16
+   ort. en yüksek %+1,7 · ort. en düşük %-1,9 · ort. kapanış %-0,5
+🚀 6/6 teyitli 5 sinyal · artıda kapanan 2/5 · kırdığı seviyenin altına kapanışla inen 1/5
+   ort. en yüksek %+1,9 · ort. en düşük %-1,3 · ort. kapanış %-0,1
+🔸 1/6 teyitli 4 sinyal · artıda kapanan 3/4 · kırdığı seviyenin altına kapanışla inen 1/4
+   ort. en yüksek %+1,3 · ort. en düşük %-0,3 · ort. kapanış %+0,7
+🔸 2/6 teyitli 10 sinyal · artıda kapanan 3/10 · kırdığı seviyenin altına kapanışla inen 5/10
+   ort. en yüksek %+0,9 · ort. en düşük %-1,2 · ort. kapanış %-0,7
+🔸 3/6 teyitli 42 sinyal · artıda kapanan 17/42 · kırdığı seviyenin altına kapanışla inen 24/42
+   ort. en yüksek %+1,3 · ort. en düşük %-1,5 · ort. kapanış %-0,2
+🔸 4/6 teyitli 9 sinyal · artıda kapanan 4/9 · kırdığı seviyenin altına kapanışla inen 2/9
+   ort. en yüksek %+1,7 · ort. en düşük %-1,5 · ort. kapanış %-0,1
+🔸 5/6 teyitli 3 sinyal · artıda kapanan 1/3 · kırdığı seviyenin altına kapanışla inen 2/3
+   ort. en yüksek %+0,6 · ort. en düşük %-1,7 · ort. kapanış %-0,7
+⚠️ üstte çizgi uyarılı 🚀🔸⏳ 53 sinyal · artıda kapanan 20/53 · kırdığı seviyenin altına kapanışla inen 33/53
+   ort. en yüksek %+1,4 · ort. en düşük %-1,2 · ort. kapanış %-0,1
+üstte çizgi uyarısız 🚀🔸⏳ 106 sinyal · artıda kapanan 41/106 · kırdığı seviyenin altına kapanışla inen 40/106
+   ort. en yüksek %+1,3 · ort. en düşük %-1,6 · ort. kapanış %-0,3
+R/G ≥ 1,5 olanlar 47 sinyal · artıda kapanan 18/47 · kırdığı seviyenin altına kapanışla inen 20/47
+   ort. en yüksek %+1,4 · ort. en düşük %-1,7 · ort. kapanış %-0,0
+⚠️ R/G < 1,5 olanlar 79 sinyal · artıda kapanan 30/79 · kırdığı seviyenin altına kapanışla inen 39/79
+   ort. en yüksek %+1,3 · ort. en düşük %-1,3 · ort. kapanış %-0,3
+Kural sürümüne göre (🚀🔸 bildirilenler):
+  k10-11Ara: 1 sinyal · artıda kapanan 0/1 · kırdığı seviyenin altına kapanışla inen 1/1
+   ort. en yüksek %+1,1 · ort. en düşük %-1,2 · ort. kapanış %-1,1
+     🆚 endeksi geçen 0/1 · hisse − endeks ort %-0,4
+  k6-28Kas: 117 sinyal · artıda kapanan 44/117 · kırdığı seviyenin altına kapanışla inen 50/117
+   ort. en yüksek %+1,3 · ort. en düşük %-1,1 · ort. kapanış %-0,1
+     🆚 endeksi geçen 67/117 · hisse − endeks ort %+0,3
+  k9-7Ara: 41 sinyal · artıda kapanan 17/41 · kırdığı seviyenin altına kapanışla inen 22/41
+   ort. en yüksek %+1,5 · ort. en düşük %-2,5 · ort. kapanış %-0,6
+     🆚 endeksi geçen 13/41 · hisse − endeks ort %-0,9
+🆚 Hisse − BIST100 (bildirilenler): 159 sinyal · ort %-0,0 · endeksi geçen 80/159
+🔁 Geri test (bildirilenler, 155 sinyal): döndü ve tuttu 28 · döndü, altına kapandı 69 · dönmedi 58
+   Tutanlarda: sinyal anında ort %+0,7 · geri testte ort %+1,1
+
+ℹ️ Değerlendirme, sinyalden sonraki ilk 15 dk sınırından günün sonuna kadarki 15 dakikalık mumlarla yapıldı. Sinyal fiyatı gecikmeli veriden geldiği için gerçek girişin biraz farklı olabilir. Stop/hedef kullanılmadı: kırılım sinyallerinde kırılan çizginin değerine göre bakıldı (↩️ = bir 15 dakikalık mum kapanışla seviyenin altına indi).
+
+🔬 KIRILIM ÖZELLİK ANALİZİ (bilgi amaçlı; örnek az olabilir, şans eseri farklar çıkar)
+⏰ Saate göre (🚀🔸🚫 hepsi):
+  10:00-12:00: 317 · artıda 121/317 · ort. kapanış %-0,7 · seviye altı 196/317 · endeksi geçen 129/317
+  12:00-15:00: 139 · artıda 61/139 · ort. kapanış %-0,0 · seviye altı 74/139 · endeksi geçen 67/139
+  15:00 sonrası: 126 · artıda 49/126 · ort. kapanış %-0,2 · seviye altı 46/126 · endeksi geçen 56/126
+🔬 Özelliğe göre (bildirilen + elenen):
+  hacim ≥ 1.5x (saatine göre): 159 · artıda 64/159 · ort. kapanış %-0,4 · seviye altı 84/159 · endeksi geçen 70/159
+  hacim < 1.5x: 423 · artıda 167/423 · ort. kapanış %-0,4 · seviye altı 232/423 · endeksi geçen 182/423
+  💪 göreli güç 6 ay ≥ +10 (güçlü): 78 · artıda 30/78 · ort. kapanış %-0,3 · seviye altı 40/78 · endeksi geçen 35/78
+  göreli güç 6 ay nötr: 173 · artıda 82/173 · ort. kapanış %+0,1 · seviye altı 80/173 · endeksi geçen 85/173
+  göreli güç 6 ay ≤ −10 (zayıf): 297 · artıda 104/297 · ort. kapanış %-0,8 · seviye altı 181/297 · endeksi geçen 113/297
+  🏔 52 hafta zirvesinin %3-15 altında: 23 · artıda 10/23 · ort. kapanış %-0,6 · seviye altı 10/23 · endeksi geçen 7/23
+  🏚 52 hafta zirvesinden %40+ aşağıda: 376 · artıda 144/376 · ort. kapanış %-0,5 · seviye altı 216/376 · endeksi geçen 150/376
+  hisse endeksten güçlü (gün içi): 461 · artıda 187/461 · ort. kapanış %-0,4 · seviye altı 245/461 · endeksi geçen 191/461
+  hisse endeksten zayıf: 121 · artıda 44/121 · ort. kapanış %-0,4 · seviye altı 71/121 · endeksi geçen 61/121
+  kapanış mum üst %25'inde: 415 · artıda 177/415 · ort. kapanış %-0,3 · seviye altı 218/415 · endeksi geçen 188/415
+  kapanış mumun altında/ortasında: 126 · artıda 42/126 · ort. kapanış %-0,7 · seviye altı 71/126 · endeksi geçen 46/126
+  gövde ≥ 1 ATR: 115 · artıda 41/115 · ort. kapanış %-0,6 · seviye altı 56/115 · endeksi geçen 46/115
+  gövde < 1 ATR: 467 · artıda 190/467 · ort. kapanış %-0,4 · seviye altı 260/467 · endeksi geçen 206/467
+  piyasa genişliği ≥ %50: 195 · artıda 98/195 · ort. kapanış %+0,2 · seviye altı 96/195 · endeksi geçen 90/195
+  piyasa genişliği < %50: 387 · artıda 133/387 · ort. kapanış %-0,7 · seviye altı 220/387 · endeksi geçen 162/387
+  endeks gün içi ≥ 0: 279 · artıda 111/279 · ort. kapanış %-0,3 · seviye altı 145/279 · endeksi geçen 141/279
+  endeks gün içi < 0: 303 · artıda 120/303 · ort. kapanış %-0,5 · seviye altı 171/303 · endeksi geçen 111/303
+✔️ Tek tek teyit (hangisi işe yarıyor):
+  🟢 yeşil mum VAR: 386 · artıda 154/386 · ort. kapanış %-0,4 · seviye altı 209/386 · endeksi geçen 173/386
+  🟢 yeşil mum yok: 186 · artıda 69/186 · ort. kapanış %-0,6 · seviye altı 101/186 · endeksi geçen 74/186
+  🔒 dip korundu VAR: 497 · artıda 190/497 · ort. kapanış %-0,5 · seviye altı 268/497 · endeksi geçen 210/497
+  🔒 dip korundu yok: 75 · artıda 33/75 · ort. kapanış %-0,2 · seviye altı 42/75 · endeksi geçen 37/75
+  📊 hacim VAR: 188 · artıda 73/188 · ort. kapanış %-0,3 · seviye altı 95/188 · endeksi geçen 88/188
+  📊 hacim yok: 384 · artıda 150/384 · ort. kapanış %-0,5 · seviye altı 215/384 · endeksi geçen 159/384
+  📈 KAMA üstü VAR: 321 · artıda 122/321 · ort. kapanış %-0,5 · seviye altı 169/321 · endeksi geçen 144/321
+  📈 KAMA üstü yok: 251 · artıda 101/251 · ort. kapanış %-0,3 · seviye altı 141/251 · endeksi geçen 103/251
+  🔵 MACD VAR: 134 · artıda 60/134 · ort. kapanış %-0,4 · seviye altı 69/134 · endeksi geçen 51/134
+  🔵 MACD yok: 438 · artıda 163/438 · ort. kapanış %-0,4 · seviye altı 241/438 · endeksi geçen 196/438
+
+  🌊 WaveTrend VAR: 190 · artıda 76/190 · ort. kapanış %-0,6 · seviye altı 104/190 · endeksi geçen 76/190
+  🌊 WaveTrend yok: 382 · artıda 147/382 · ort. kapanış %-0,3 · seviye altı 206/382 · endeksi geçen 171/382
+💪 Göreli güç filtresi:
+  zayıf hisse nedeniyle elenen (göreli güç 6 ay ≤ −10): 177 · artıda 65/177 · ort. kapanış %-0,7 · seviye altı 112/177 · endeksi geçen 71/177
+💪 Yalnız güçlü kuralı:
+  nötr hisse nedeniyle elenen (göreli güç 6 ay −10…+10): 44 · artıda 26/44 · ort. kapanış %+0,7 · seviye altı 20/44 · endeksi geçen 20/44
+📡 Radar eşiği (k10):
+  güçlü ama +40 altı, bildirilmeyen (göreli güç 6 ay +10…+40): 5 · artıda 1/5 · ort. kapanış %-1,1 · seviye altı 4/5 · endeksi geçen 1/5
+
+⏭ ERTESİ GÜNLER (sinyal günü KAPANIŞINDAN sonrası; endeks farkı = hisse − BIST100; tüm hisselere göre = hisse − bütün hisselerin medyanı; bilgi amaçlı, örnek az olabilir)
+🚀🔸🚫 hepsi (539 sinyal):
+  ertesi gün açılış (n=539): ort -0,5% · endeksten fark -0,5% · tüm hisselere göre -0,4% (geçen 247/539) · artıda 217/539
+  ertesi gün 12:00 (n=539): ort -0,9% · endeksten fark -0,6% · tüm hisselere göre -0,2% (geçen 271/539) · artıda 179/539
+  ertesi gün kapanış (n=539): ort -1,1% · endeksten fark -0,7% · tüm hisselere göre -0,2% (geçen 275/539) · artıda 181/539
+  3. gün kapanış (n=383): ort -2,8% · endeksten fark -1,5% · tüm hisselere göre +0,1% (geçen 197/383) · artıda 102/383
+  5. gün kapanış (n=301): ort -4,4% · endeksten fark -2,0% · tüm hisselere göre +0,3% (geçen 155/301) · artıda 54/301
+  sinyal anından ertesi kapanışa toplam (n=524): ort -1,6% · artıda 164/524
+🚀 düşen trend kırılımı (92 sinyal):
+  ertesi gün açılış (n=92): ort -1,7% · endeksten fark -1,7% · tüm hisselere göre -1,7% (geçen 47/92) · artıda 45/92
+  ertesi gün 12:00 (n=92): ort -2,1% · endeksten fark -1,9% · tüm hisselere göre -1,5% (geçen 45/92) · artıda 34/92
+  ertesi gün kapanış (n=92): ort -2,0% · endeksten fark -1,6% · tüm hisselere göre -0,9% (geçen 50/92) · artıda 37/92
+  3. gün kapanış (n=77): ort -3,6% · endeksten fark -2,1% · tüm hisselere göre -0,6% (geçen 43/77) · artıda 24/77
+  5. gün kapanış (n=69): ort -4,4% · endeksten fark -1,9% · tüm hisselere göre +0,4% (geçen 42/69) · artıda 18/69
+  sinyal anından ertesi kapanışa toplam (n=90): ort -2,2% · artıda 35/90
+🔸 hacimsiz kırılım (72 sinyal):
+  ertesi gün açılış (n=72): ort -1,2% · endeksten fark -1,2% · tüm hisselere göre -1,1% (geçen 36/72) · artıda 33/72
+  ertesi gün 12:00 (n=72): ort -1,5% · endeksten fark -1,4% · tüm hisselere göre -1,0% (geçen 37/72) · artıda 26/72
+  ertesi gün kapanış (n=72): ort -1,8% · endeksten fark -1,4% · tüm hisselere göre -0,7% (geçen 40/72) · artıda 25/72
+  3. gün kapanış (n=59): ort -3,1% · endeksten fark -1,5% · tüm hisselere göre +0,1% (geçen 37/59) · artıda 19/59
+  5. gün kapanış (n=53): ort -3,9% · endeksten fark -1,3% · tüm hisselere göre +1,0% (geçen 37/53) · artıda 13/53
+  sinyal anından ertesi kapanışa toplam (n=68): ort -2,1% · artıda 22/68
+🚫 elenen kırılım (375 sinyal):
+  ertesi gün açılış (n=375): ort +0,0% · endeksten fark +0,0% · tüm hisselere göre +0,1% (geçen 164/375) · artıda 139/375
+  ertesi gün 12:00 (n=375): ort -0,4% · endeksten fark -0,1% · tüm hisselere göre +0,3% (geçen 189/375) · artıda 119/375
+  ertesi gün kapanış (n=375): ort -0,7% · endeksten fark -0,4% · tüm hisselere göre +0,1% (geçen 185/375) · artıda 119/375
+  3. gün kapanış (n=247): ort -2,5% · endeksten fark -1,3% · tüm hisselere göre +0,3% (geçen 117/247) · artıda 59/247
+  5. gün kapanış (n=179): ort -4,6% · endeksten fark -2,3% · tüm hisselere göre +0,0% (geçen 76/179) · artıda 23/179
+  sinyal anından ertesi kapanışa toplam (n=366): ort -1,3% · artıda 107/366
+💪 güçlü hisse (göreli güç 6 ay ≥ +10) (72 sinyal):
+  ertesi gün açılış (n=72): ort -1,0% · endeksten fark -1,0% · tüm hisselere göre -1,0% (geçen 37/72) · artıda 33/72
+  ertesi gün 12:00 (n=72): ort -1,7% · endeksten fark -1,4% · tüm hisselere göre -1,0% (geçen 35/72) · artıda 21/72
+  ertesi gün kapanış (n=72): ort -1,7% · endeksten fark -1,3% · tüm hisselere göre -0,9% (geçen 40/72) · artıda 26/72
+  3. gün kapanış (n=51): ort -3,2% · endeksten fark -2,0% · tüm hisselere göre -0,6% (geçen 31/51) · artıda 20/51
+  5. gün kapanış (n=39): ort -4,9% · endeksten fark -2,6% · tüm hisselere göre -0,3% (geçen 24/39) · artıda 12/39
+  sinyal anından ertesi kapanışa toplam (n=68): ort -2,3% · artıda 20/68
+⚠️ zayıf hisse (göreli güç 6 ay ≤ −10) (273 sinyal):
+  ertesi gün açılış (n=273): ort +0,1% · endeksten fark +0,1% · tüm hisselere göre +0,1% (geçen 120/273) · artıda 103/273
+  ertesi gün 12:00 (n=273): ort -0,4% · endeksten fark -0,2% · tüm h
+
