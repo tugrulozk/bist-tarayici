@@ -2000,7 +2000,7 @@ def mesaj_olustur(a, guncelleme=None):
         satirlar = [f"📍 {a['sembol']} {son}"]
     if guclu_nw_mi(a):   # 4 Ara: kullanıcı isteği, göze çarpsın diye (bilgi, kural değil)
         _g = (a.get("oz") or {}).get("gg126")
-        _ust = "🔝 " if (_g is not None and _g >= UST_GUC_ESIK) else ""   # 10 Ara v6: en güçlü üçte bir (lab-d3)
+        _ust = "🥇 " if (_g is not None and _g >= UST_GUC_ESIK) else ""   # 10 Ara v6: en güçlü üçte bir (lab-d3); 11 Ara görünüm: 🔝 → 🥇 (gözden kaçıyordu, kullanıcı onayı)
         satirlar[0] = _ust + "⭐ GÜÇLÜ + NW · " + satirlar[0]
     try:
         _sa = _simdi()
