@@ -2142,6 +2142,45 @@ def _bugun_alt_ham(a):
     return a.get("_bugun_alt", float("inf"))
 
 
+KAPANIS_HATIRLAT = True      # 11 Ara (GÖRÜNÜM, kullanıcı onayı 21:04): 17:30'da o gün gönderilen ⭐'ler için ⏳ kapanış kontrolü (kural yok, mevcut ⏳ kuralını hatırlatır)
+KAPANIS_HATIRLAT_DK = 17 * 60 + 30
+
+
+def kapanis_hatirlatma(sinyaller, fiyatlar, simdi, durum):
+    """Günde bir kez, 17:30'dan sonraki ilk turda: bugün gönderilen (sessiz olmayan) her ⭐ için güncel fiyat destek
+    bozulma seviyesinin (destek_alt) üstünde mi? Bir mesajda toplar. Gönderilen yoksa mesaj atmaz. Kural/ölçüm değiştirmez."""
+    if not KAPANIS_HATIRLAT or durum.get("kapanis_hatirlatma"):
+        return
+    if simdi.hour * 60 + simdi.minute < KAPANIS_HATIRLAT_DK:
+        return
+    gun = f"{simdi:%Y-%m-%d}"
+    son = {}
+    for x in sinyaller.get("kayitlar", []):
+        if x.get("gun") == gun and not x.get("sessiz") and x.get("n", 0) >= 1 and x.get("destek_alt") is not None:
+            son[x["sembol"]] = x                         # aynı hisseye birden çok gönderilen ⭐ varsa en sonuncusu geçerli
+    satirlar = []
+    for sem, x in son.items():
+        if sem not in fiyatlar:
+            satirlar.append(f"• {sem}: güncel fiyat alınamadı · bozulma seviyesi {_t(x['destek_alt'])} → kapanışta Midas'tan kontrol et")
+            continue
+        f = float(fiyatlar[sem][0])
+        alt = float(x["destek_alt"])
+        gg = (x.get("oz") or {}).get("gg126")
+        ik = "🥇 ⭐" if gg is not None and gg >= UST_GUC_ESIK else "⭐"
+        _y = f"{(f / alt - 1) * 100:+.1f}".replace(".", ",")
+        if f >= alt:
+            satirlar.append(f"• {ik} {sem} {_t(f)} · destek {_t(alt)} üstünde (%{_y}) → kural: kapanış seansında (18:00-18:10) hâlâ {_t(alt)} üstündeyse değerlendir")
+        else:
+            satirlar.append(f"• {ik} {sem} {_t(f)} · destek {_t(alt)} ALTINDA (%{_y}) → kural: alma (destek bozuldu)")
+    if satirlar:
+        metin = ("⏳ KAPANIŞ KONTROLÜ · bugünkü ⭐ sinyaller (fiyatlar ~15 dk gecikmeli)\n" + "\n".join(satirlar)
+                 + "\nSon kontrolü kapanış seansında Midas'ta yap. Bilgi mesajıdır, karar senin.")
+        if not telegram_gonder(metin):
+            return                                        # gönderilemedi: sonraki turda yeniden denenir
+    durum["kapanis_hatirlatma"] = True
+    durum_yaz(durum)
+
+
 TAKIP_MUMLAR = ((8 * 60, 12 * 60, 12 * 60 + 3), (12 * 60, 16 * 60, 16 * 60 + 3), (16 * 60, 18 * 60 + 10, 18 * 60 + 16))   # (mum başlangıcı, kapanışı, kontrol zamanı) dakika
 
 
@@ -2285,6 +2324,11 @@ def tara_calistir():
                 kap_bilgi.isindir()            # KAP önbelleğini doldur/yenile (hata vermez; ilk turda ~1 dk, sonra 5 dk'da bir 1 sorgu)
             if nabiz is not None and not zorla:
                 nabiz.nabiz_isle("durum_destek", simdi, BAGLAM.get("endeks"), BAGLAM.get("ort_degisim"), BAGLAM.get("genislik"), telegram_gonder)
+            if not zorla:
+                try:
+                    kapanis_hatirlatma(sinyaller, fiyatlar, simdi, durum)
+                except Exception as e:
+                    print(f"⏳ kapanış hatırlatması hata verdi ({type(e).__name__}: {e}); tarama etkilenmez.")
             if BAGLAM.get("ort_degisim") is not None:
                 sinyaller.setdefault("kontrol", {})[f"{simdi:%Y-%m-%d}"] = round(BAGLAM["ort_degisim"], 3)   # günün son değeri ≈ gün sonu (rapor kontrol grubu için)
                 if tur % 3 == 1:
