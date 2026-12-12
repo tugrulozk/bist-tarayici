@@ -2023,6 +2023,24 @@ def ileri_isle(simdi, bugun):
     return ileri_olcum.ileri_satirlari(gruplar)
 
 
+def zirve_rapor_gonder(bugun):
+    """12 Ara (GÖRÜNÜM/ÖLÇÜM): gün sonu raporuna 🏔 bölümü (zirve_bot.rapor_satirlari). Hata raporu etkilemez."""
+    if not ZIRVE_SINYAL or zirve_bot is None:
+        return
+    try:
+        satirlar = zirve_bot.rapor_satirlari(bugun)
+        parca = ""
+        for s in satirlar:
+            if parca and len(parca) + len(s) + 1 > 3500:
+                telegram_gonder(parca.strip())
+                parca = ""
+            parca += s + "\n"
+        if parca.strip():
+            telegram_gonder(parca.strip())
+    except Exception as e:
+        print(f"🏔 rapor bölümü gönderilemedi ({type(e).__name__}: {e})")
+
+
 def rapor_calistir(simdi, bugun):
     rapor_kaydi_baslat(str(bugun), "kirilim")
     kayitlar = kayit_oku(str(bugun))
@@ -2030,6 +2048,7 @@ def rapor_calistir(simdi, bugun):
         print(f"{bugun} için bildirilmiş sinyal kaydı yok, rapor gönderilmedi.")
         telegram_gonder(f"📊 Gün sonu raporu · {bugun:%d.%m.%Y}: bu tarih için kayıtlı sinyal yok "
                         "(o gün sinyal gelmedi ya da kayıt dosyası bulunamadı).")
+        zirve_rapor_gonder(bugun)
         return
     semboller = sorted({k["sembol"] for k in kayitlar})
     with ThreadPoolExecutor(max_workers=4) as havuz:
@@ -2114,6 +2133,7 @@ def rapor_calistir(simdi, bugun):
             telegram_gonder("\n".join(ileri_satirlar)[:3900])
     except Exception as e:
         print(f"İleri ölçüm gönderilemedi ({type(e).__name__}: {e})")
+    zirve_rapor_gonder(bugun)
     if not ok:
         print("Rapor mesajı gönderilemedi.")
         sys.exit(1)

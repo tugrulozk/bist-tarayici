@@ -3164,6 +3164,14 @@ GG_GRUPLARI = (
 )   # v5 (29 Kas): laboratuvarda en belirgin gruplar; canlıda izlenir
 
 
+_v6 = lambda k: str(k.get("surum", "")).startswith("v6")
+V6_GRUPLARI = (   # 12 Ara (GÖRÜNÜM/ÖLÇÜM): v6 canlı ölçütü — gönderilen ⭐'lerin 5. gün sonucu sessizlerden iyi mi? (30 ⭐ sonra karar)
+    ("⭐ Telegram'a giden (v6)", lambda k: _v6(k) and not k.get("sessiz")),
+    ("   sessiz kaydedilen (v6, gönderilmedi)", lambda k: _v6(k) and bool(k.get("sessiz"))),
+    (f"🥇 ⭐ içinde en güçlü (6 ay ≥ +{UST_GUC_ESIK:g})", lambda k: _v6(k) and not k.get("sessiz") and _gg(k) is not None and _gg(k) >= UST_GUC_ESIK),
+)
+
+
 def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None, kontrol_son=None, elenen=None):
     """olcumlu: sonucu hesaplanmış ilk sinyaller. elenen: sonucu hesaplanmış, v5 zayıf hisse filtresiyle bildirilmeyenler.
     Telegram'a gidecek metin satırları (liste)."""
@@ -3177,6 +3185,9 @@ def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=Non
     boz = sum(1 for k in olcumlu if k["sonuc"]["destek_bozuldu"])
     sat = [f"📊 GÜN SONU RAPORU – {gun_etiket}",
            f"Sinyal veren hisse: {n} (ilk mesajdaki fiyat baz alındı)",
+           *([f"📨 Telegram'a giden ⭐: {sum(1 for k in olcumlu if _v6(k) and not k.get('sessiz'))} · sessiz kaydedilen: "
+              f"{sum(1 for k in olcumlu if _v6(k) and k.get('sessiz'))} (v6: yalnız ⭐ gönderilir; aşağıdaki sayılar ikisini birlikte gösterir)"]
+             if any(_v6(k) for k in olcumlu) else []),
            f"Gün sonu fiyatı sinyal fiyatının üstünde: {yuk}/{n} (%{yuk * 100 // n})",
            f"Ortalama: gün sonu {_yz(ort_k)}% · sinyalden sonra en yüksek {_yz(ort_y)}% · en düşük {_yz(ort_d)}%",
            f"Destek bölgesinin altına inen: {boz} hisse"]
@@ -3223,6 +3234,12 @@ def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=Non
         sat.append("Kural sürümüne göre:")
         for sv in surumler:
             x = _grup_satiri(sv, [k for k in olcumlu if k.get("surum", "eski") == sv])
+            if x:
+                sat.append(x)
+    if any(_v6(k) for k in olcumlu):
+        sat.append("Gönderime göre (v6):")
+        for ad, f in V6_GRUPLARI:
+            x = _grup_satiri(ad, [k for k in olcumlu if f(k)])
             if x:
                 sat.append(x)
     sat.append("Araca göre:")
@@ -3300,6 +3317,7 @@ def ileri_isle_destek(sd, bugun):
                ("   yükselen trend çizgisi YOK", cift([k for k in olcumlu if "Yükselen trend" not in k.get("araclar", [])])),
                ("⏰ sabah sinyalleri (12:00 öncesi)", cift([k for k in olcumlu if k["saat"] < "12:00"])),
                ("⏰ 12:00 sonrası sinyaller", cift([k for k in olcumlu if k["saat"] >= "12:00"]))]
+    gruplar += [(ad, cift([k for k in olcumlu if f(k)])) for ad, f in V6_GRUPLARI]   # 12 Ara: v6 canlı ölçütü
     gruplar += [(ad, cift([k for k in olcumlu if f(k)])) for ad, f in GG_GRUPLARI]
     _o = lambda k, x: (k.get("oz") or {}).get(x)
     gruplar += [("🧱 52 hafta zirvesine %3 içinde", cift([k for k in olcumlu if (_o(k, "zirve52") or 0) >= ZIRVE_DIRENC])),

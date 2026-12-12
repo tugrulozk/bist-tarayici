@@ -195,6 +195,84 @@ def izle(gonder, fiyatlar, simdi=None):
     return f"👀 izle: {', '.join(gonderilen) or '—'}"
 
 
+MALIYET_GIDIS_DONUS = 0.30   # %; lab-z3 ile aynı (tek yön %0,15)
+
+
+def rapor_satirlari(bugun, veri=None):
+    """12 Ara (GÖRÜNÜM/ÖLÇÜM, kural değil): kırılım gün sonu raporuna 🏔 bölümü. Bugünkü adaylar, açık takipler, kapananlar ve
+    canlı ölçüt (ilk 30 💪 🏔: X5 sonucu, piyasaya göre, maliyet dahil > 0 ise sistem sürer). veri: {sembol: günlük df}, XU100 dahil;
+    None ise indirilir. Çıkış fiyatı: çıkış günü KAPANIŞI (veri varsa), yoksa 17:40'taki fiyat."""
+    d = oku()
+    bugun = str(bugun)
+    sat = ["", f"🏔 ZİRVE SİSTEMİ ({KURAL_SURUMU})"]
+    sat.append("Bugünkü tarama: " + ("yapıldı" if d.get("son_tarama") == bugun else f"YAPILMADI (son tarama {d.get('son_tarama')})"))
+    bk = [k for k in d.get("kayitlar", []) if k.get("gun") == bugun]
+    gid = [k for k in bk if not k.get("sessiz")]
+    ses = [k for k in bk if k.get("sessiz")]
+    sat.append(f"Bugünkü adaylar: {len(bk)} · gönderilen 🏔 {len(gid)}" + (" (" + ", ".join(k["sembol"] for k in gid) + ")" if gid else "")
+               + f" · sessiz {len(ses)}" + (" (" + ", ".join(f"{k['sembol']}:{k.get('eleme')}" for k in ses[:15]) + ")" if ses else ""))
+    acik = [p for p in d.get("acik", []) if not p.get("bitti")]
+    bit = [p for p in d.get("acik", []) if p.get("bitti")]
+    if veri is None and (acik or bit):
+        try:
+            veri = indir(sorted({p["sembol"] for p in acik + bit} | {"XU100"}))
+        except Exception:  # noqa: BLE001
+            veri = {}
+    veri = veri or {}
+
+    def kap(sem, gun):
+        df = veri.get(sem)
+        if df is None:
+            return None
+        x = df[df.index <= np.datetime64(gun)]
+        return float(x.Close.iloc[-1]) if len(x) else None
+
+    def xu(gun1, gun2):
+        a, b = kap("XU100", gun1), kap("XU100", gun2)
+        return None if a is None or b is None else (b / a - 1) * 100
+
+    if acik:
+        sat.append(f"Açık takip: {len(acik)}")
+        for p in sorted(acik, key=lambda p: p["gun"]):
+            f = kap(p["sembol"], bugun)
+            g = _isgunu(p["gun"], bugun)
+            if f is None:
+                sat.append(f"• {p['sembol']} (🏔 {p['gun'][8:10]}.{p['gun'][5:7]}, giriş {_t(p['giris'])}): bugünkü kapanış alınamadı · {g}. iş günü")
+                continue
+            r = (f / p["giris"] - 1) * 100
+            sat.append(f"• {p['sembol']} (🏔 {p['gun'][8:10]}.{p['gun'][5:7]}): {_t(p['giris'])} → {_t(f)} ({'+' if r >= 0 else ''}{_t(r, 1)}%) · "
+                       f"seviye {_t(p['seviye'])} {'üstünde' if f >= p['seviye'] else 'ALTINDA'} · {g}. iş günü (en çok {TUTMA_IS_GUNU})")
+    else:
+        sat.append("Açık takip: yok")
+    sonuc = []
+    for p in sorted(bit, key=lambda p: p.get("cikis_gun") or ""):
+        cg = p.get("cikis_gun")
+        c = kap(p["sembol"], cg) if cg else None
+        c = c if c is not None else p.get("cikis")
+        if c is None:
+            continue
+        r = (c / p["giris"] - 1) * 100
+        e = xu(p["gun"], cg)
+        net = None if e is None else r - e - MALIYET_GIDIS_DONUS
+        sonuc.append((p, c, r, net))
+    son20 = [x for x in sonuc if _isgunu(x[0]["cikis_gun"], bugun) <= 20]
+    if son20:
+        sat.append("Kapanan (son 20 iş günü):")
+        for p, c, r, net in son20:
+            sat.append(f"• {'🚪' if p.get('neden') == 'seviye' else '⌛'} {p['sembol']}: {_t(p['giris'])} → {_t(c)} ({'+' if r >= 0 else ''}{_t(r, 1)}%"
+                       + (f"; piyasaya göre, maliyet dahil {'+' if net >= 0 else ''}{_t(net, 1)} puan" if net is not None else "") + f") · {_isgunu(p['gun'], p['cikis_gun'])} gün")
+    olc = sorted([x for x in sonuc if x[3] is not None and (x[0].get("gg") or 0) >= GG_ESIK], key=lambda x: x[0]["gun"])[:30]   # giriş sırasına göre ilk 30
+    if olc:
+        ort = float(np.mean([x[3] for x in olc]))
+        kaz = sum(1 for x in olc if x[3] > 0)
+        sat.append(f"📏 Canlı ölçüt (ilk 30 💪 🏔): kapanan {len(olc)}/30 · işlem başına ort {'+' if ort >= 0 else ''}{_t(ort, 2)} puan "
+                   f"(piyasaya göre, maliyet dahil) · kazanan {kaz}/{len(olc)} · test beklentisi ~+2,2, kazanan ~%30"
+                   + (" · 30'a ulaşınca karar" if len(olc) < 30 else (" → SÜRER" if ort > 0 else " → hafta sonu gözden geçir")))
+    else:
+        sat.append("📏 Canlı ölçüt (ilk 30 💪 🏔): henüz kapanan işlem yok")
+    return sat
+
+
 def giris_mesaji(a, son_gun, ek=()):
     return "\n".join([(f"🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
             f"52 haftalık zirve {_t(a['seviye'])} aşıldı (ilk gün) · 💪 6 ay: endeksten {a['gg']:+.0f} puan\n"
