@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# SONUÇ (12 Ara 21:50): GEÇMEDİ — 🔻 YENİ +1,03 / ilk +0,64; aynı günlerde fark +0,02 (t 0,1), dönemler −0,51/+0,20/+0,43. Fikir 8 elendi, değişiklik yok.
 # lab-d5 (12 Ara 2026) — Fikir 8: "🔻 YENİ DESTEK" ⭐ sinyalleri ilk desteklerden daha mı zayıf?
 #
 # ÖN KAYIT (sonuç görülmeden yazıldı, 12 Ara 21:30):
