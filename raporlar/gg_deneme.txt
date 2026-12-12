@@ -1,0 +1,8 @@
+GG KCHOL son=2026-12-11 kapanis=178.60 getiri6a=-10.7 endeks6a=-25.6 gg=+14.9 son5g=-5.3 son20g=-13.9 zirve52=-20.8
+GG AKCNS son=2026-12-11 kapanis=157.10 getiri6a=-30.4 endeks6a=-25.6 gg=-4.8 son5g=-2.5 son20g=-18.4 zirve52=-37.0
+GG METRO son=2026-12-11 kapanis=7.42 getiri6a=-13.0 endeks6a=-25.6 gg=+12.6 son5g=-14.7 son20g=-18.0 zirve52=-23.3
+GG RYGYO son=2026-12-11 kapanis=39.08 getiri6a=+19.4 endeks6a=-25.6 gg=+45.0 son5g=-3.7 son20g=-17.1 zirve52=-27.9
+GG CELHA son=2026-12-11 kapanis=32.10 getiri6a=+132.4 endeks6a=-25.6 gg=+158.1 son5g=+2.2 son20g=+5.3 zirve52=-3.9
+GG TKFEN son=2026-12-11 kapanis=186.60 getiri6a=+37.4 endeks6a=-25.6 gg=+63.1 son5g=-2.9 son20g=-1.8 zirve52=-32.8
+GG KRTEK son=2026-12-11 kapanis=3.94 getiri6a=-83.6 endeks6a=-25.6 gg=-57.9 son5g=-4.4 son20g=-12.1 zirve52=-87.0
+GG TUPRS son=2026-12-11 kapanis=317.50 getiri6a=+43.4 endeks6a=-25.6 gg=+69.0 son5g=-5.2 son20g=-11.6 zirve52=-22.5
