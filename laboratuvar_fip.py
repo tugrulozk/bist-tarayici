@@ -23,6 +23,8 @@ Geçerse yalnız ÖNERİ: ⭐ mesajına 🐸 bilgi satırı / öncelik (canlı d
 Bilgi (karar vermez): 1/3/10 gün; ID ile 6 ay gücü ilişkisi; 💪 🏔 sinyallerinde (lab_zirve_sinyaller) aynı bölme g5/g20.
 Deneme  : SAHTE=1 rastgele yürüyüş fiyatı (fark ≈ 0 çıkmalı) · ETKI=1 sahte fiyata yapay etki eklenir (kod etkiyi bulmalı).
 Çıktı   : raporlar/lab_fip_ozet.txt
+Teknik not (12 Ara, sonuç görülmeden): ilk çalışma bilgi satırındaki Spearman (scipy yok) yüzünden çöktü; sıra korelasyonu
+          scipy'siz hesaplanacak şekilde değiştirildi, hata olursa dosyaya yazılır. Karar kuralları aynı.
 """
 import os
 
@@ -137,7 +139,7 @@ def main():
     for c, k in (("fe_k1", 1), ("fe_k3", 3), ("fe_k10", 10)):
         fb, tb, _ = karsi(a.dropna(subset=[c]), b.dropna(subset=[c]), c)
         yaz(f"  {k} gün: 🐸 {v(a[c].mean())} / diğer {v(b[c].mean())} · fark {v(fb)} (t {v(tb, 1)})")
-    yaz(f"  ID ile 6 ay gücü sıra ilişkisi (Spearman): {Y.ID.corr(Y.gg126, method='spearman'):+.2f}".replace(".", ","))
+    yaz(f"  ID ile 6 ay gücü sıra ilişkisi (Spearman): {Y.ID.rank().corr(Y.gg126.rank()):+.2f}".replace(".", ","))
     for etiket, lo, hi in (("ID en düşük üçte bir", -9, q), ("orta", q, Y.ID.quantile(2 / 3)), ("en yüksek üçte bir", Y.ID.quantile(2 / 3), 9)):
         s = Y[(Y.ID > lo) & (Y.ID <= hi)] if lo > -9 else Y[Y.ID <= hi]
         yaz(f"  {etiket}: n {len(s)} 5g {v(s.fe_k5.mean())} · 6 ay gücü medyan {s.gg126.median():.0f}")
@@ -157,4 +159,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:  # noqa: BLE001  (teknik: çökse de o ana kadarki satırlar + hata dosyaya yazılsın)
+        import traceback
+        yaz("⚠️ HATA:\n" + traceback.format_exc())
+        if not SAHTE:
+            os.makedirs(RAPOR, exist_ok=True)
+            open(f"{RAPOR}/lab_fip_ozet.txt", "w", encoding="utf-8").write("\n".join(SAT) + "\n")
+        raise
