@@ -7,16 +7,17 @@ on:
     inputs:
       hisseler:
         description: "Boşluklu hisse kodları"
-        default: "SOKM INDES KCHOL AKCNS EGEEN"
+        default: "KCHOL AKCNS METRO RYGYO CELHA TKFEN KRTEK TUPRS"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   gg:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -25,7 +26,7 @@ jobs:
         env:
           HISSELER: ${{ inputs.hisseler }}
         run: |
-          python - <<'PY'
+          python - <<'PY' | tee raporlar/gg_deneme.txt
           import os, yfinance as yf
           x = yf.Ticker("XU100.IS").history(period="1y", auto_adjust=True)["Close"]
           xg = (x.iloc[-1] / x.iloc[-127] - 1) * 100
@@ -36,3 +37,13 @@ jobs:
               print(f"GG {s} son={c.index[-1].date()} kapanis={c.iloc[-1]:.2f} getiri6a={g:+.1f} endeks6a={xg:+.1f} gg={g - xg:+.1f} "
                     f"son5g={(c.iloc[-1]/c.iloc[-6]-1)*100:+.1f} son20g={(c.iloc[-1]/c.iloc[-21]-1)*100:+.1f} zirve52={(c.iloc[-1]/c.max()-1)*100:+.1f}")
           PY
+      - name: "Sonucu depoya kaydet (12 Ara: günlük okunamadığı için dosyaya)"
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar/gg_deneme.txt
+          git commit -q -m "GG deneme: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || exit 0
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then break; fi
+            sleep $((i * 5))
+          done
