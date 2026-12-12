@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-# SONUÇ (12 Ara 22:50): ÜÇÜ DE GEÇMEDİ — T1 −0,27 (t −1,1) · T3 +0,03 (t 0,2; düşmüş rastgele hisseden 19/20 iyi ama fark küçük) · T2 −0,18, fark −0,29. Karıştırılmış kontrol ~0. Elendi; eşik/pencere değiştirilip yeniden denenmez.
+# SONUÇ (12 Ara ~21:46): ÜÇÜ DE GEÇMEDİ — T1 −0,27 (t −1,1) · T3 +0,03 (t 0,2; düşmüş rastgele hisseden 19/20 iyi ama fark küçük) · T2 −0,18, fark −0,29. Karıştırılmış kontrol ~0. Elendi; eşik/pencere değiştirilip yeniden denenmez.
 🧪📈 Düşen trend dönüşü laboratuvarı (lab-t1/t2/t3, 12 Aralık 2026) — canlı botlara DOKUNMAZ. 🏔 sistemine dokunmaz.
 
-━━━ ÖNCEDEN KAYITLI KURALLAR (12 Ara 2026 22:15, veri İNMEDEN yazıldı; kullanıcı 21:40 "üçünü de deneyelim") ━━━
+━━━ ÖNCEDEN KAYITLI KURALLAR (12 Ara 2026 ~21:40, veri İNMEDEN yazıldı [saat düzeltmesi: commit acd9c98 21:43]; kullanıcı 21:40 "üçünü de deneyelim") ━━━
 Neden   : mevcut düşen trend kırılımı (4 saatlik çizgi) canlıda ve testte zayıf; ~15 süzgeçten yalnız 💪 işe yaradı. Kullanıcının
           hedefi: "dip yapıp trendi bozup yukarı dönen" hisseyi yakalamak. Üç kural tanımı sınanıyor (günlük grafik):
 Veri    : lab-z1 ile aynı (Yahoo günlük, hisseler.txt, 2018-01 → bugün; |günlük getiri| > %11 gün bozuk; ileri 20 günde bozuk gün

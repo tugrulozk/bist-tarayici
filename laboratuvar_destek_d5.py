@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-# SONUÇ (12 Ara 21:50): GEÇMEDİ — 🔻 YENİ +1,03 / ilk +0,64; aynı günlerde fark +0,02 (t 0,1), dönemler −0,51/+0,20/+0,43. Fikir 8 elendi, değişiklik yok.
+# SONUÇ (12 Ara ~21:26): GEÇMEDİ — 🔻 YENİ +1,03 / ilk +0,64; aynı günlerde fark +0,02 (t 0,1), dönemler −0,51/+0,20/+0,43. Fikir 8 elendi, değişiklik yok.
 # lab-d5 (12 Ara 2026) — Fikir 8: "🔻 YENİ DESTEK" ⭐ sinyalleri ilk desteklerden daha mı zayıf?
 #
-# ÖN KAYIT (sonuç görülmeden yazıldı, 12 Ara 21:30):
+# ÖN KAYIT (sonuç görülmeden yazıldı, 12 Ara ~21:22; commit d1bd2d7 21:24):
 #   Evren   : ⭐ = 💪 gg126 ≥ +10 · 🌊 NW alt bant ana destekte · 🚨 değil (gün getirisi − günün medyanı > −5). lab-d3 ile aynı.
 #   Grup    : 🔻 YENİ = aynı gün, aynı hissede DAHA ÖNCE kaydedilmiş bir sinyal var ve o sinyalin destek_alt'ı bu sinyalin
 #             destek_ust'ünden yüksek (yani üstteki destek bozuldu, fiyat alttaki desteğe geldi). Botun 🔻 YENİ DESTEK mantığı
 #             (günlük kayıt, f < önceki destek_alt) ile aynı. Karşı grup: geri kalan ⭐'ler.
-#   DÜZELTME (12 Ara 21:40, sonuç görülmeden; sahte veri yakaladı): veri seti hisse başına günde YALNIZ İLK sinyali tutuyor
+#   DÜZELTME (12 Ara ~21:25, sonuç görülmeden; commit fd5e2b5; sahte veri yakaladı): veri seti hisse başına günde YALNIZ İLK sinyali tutuyor
 #             (laboratuvar_destek.py satır ~239) → aynı gün tanımıyla 🔻 YENİ hiç yok. Tanım şöyle değişti:
 #             🔻 YENİ = aynı hissede SON 5 İŞ GÜNÜ İÇİNDE (bugün hariç) bir sinyal var ve onun destek_alt'ı bu sinyalin
 #             destek_ust'ünden yüksek. Bu, botun gün içi 🔻 YENİ DESTEK'inin birebir aynısı değil, yakın bir vekili

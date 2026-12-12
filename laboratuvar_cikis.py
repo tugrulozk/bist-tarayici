@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-# SONUÇ (12 Ara 22:35): GEÇMEDİ — 20 gün (canlı) en iyi: Sharpe 2,21 / toplam +%128; 10 gün 0,87 / +%34; 5 gün 1,68 / +%82. Fikir 12 elendi, canlı kural kalır.
+# SONUÇ (12 Ara ~21:32): GEÇMEDİ — 20 gün (canlı) en iyi: Sharpe 2,21 / toplam +%128; 10 gün 0,87 / +%34; 5 gün 1,68 / +%82. Fikir 12 elendi, canlı kural kalır.
 🧪⏱ ⭐ tutma süresi laboratuvarı (lab-c1, 12 Aralık 2026) — canlı botlara DOKUNMAZ.
 
-━━━ ÖNCEDEN KAYITLI KURALLAR (12 Ara 2026 22:20 yazıldı, sonuç görülmeden; sonradan DEĞİŞTİRİLMEZ) ━━━
+━━━ ÖNCEDEN KAYITLI KURALLAR (12 Ara 2026 ~21:28 yazıldı [saat düzeltmesi: commit ea2f1ee 21:30], sonuç görülmeden; sonradan DEĞİŞTİRİLMEZ) ━━━
 Soru    : ⭐ avantajı çoğunlukla ilk 5-10 günde geliyor (lab-d3 bilgi: 5g +0,85 · 10g +0,94). Canlı çıkış kuralı "sabit 2×ATR stop,
           en geç 20. gün". Daha kısa tutmak (5 ya da 10 gün) portföy sonucunu iyileştirir mi? (fikir havuzu 12; kullanıcı 11 Ara:
           "önümüzdeki 5 gün hangi stopu izleyeyim?")
