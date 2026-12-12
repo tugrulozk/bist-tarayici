@@ -1,0 +1,53 @@
+🧪📈 lab-t1/t2/t3 · Düşen trend dönüşü (12 Ara 2026) — 🏔'ye dokunmaz
+Veri: 582 hisse · 2018-01-01 → 2026-12-11
+Endeks (T2): XU100 · D yapısındaki hisse-gün oranı %39
+
+━━━ T1 🔄 Dow dönüşü: yükselen dip + son tepeyi aşma ━━━
+  n 2313 sinyal · 930 gün · 2018-12-28 → 2026-12-04 · yılda ~291
+  5 gün, tüm hisselerin ortalamasına göre: ort -0,27 puan (t -1,1) · artıda %39
+  Ö1 ort ≥ +1 ve t ≥ 2,5: ❌ · Ö2 dönemler -0,52 / -0,36 / +0,08: ❌ · Ö3 son 12 ay +0,93: ✅
+  Ö4 rastgele 20 setin 2'inden iyi (rastgele ort +0,01): ❌ · Ö5 n ≥ 100: ✅
+  SONUÇ: ❌ GEÇMEDİ → elenir
+  · bilgi: 10 gün -0,81 (t -2,5) · 20 gün -0,79 (t -1,6)
+  · bilgi: ertesi gün açılışta girseydin 5 gün -0,90 · medyana göre 5 gün +0,60 (eski lablarla kıyas)
+  · bilgi: 💪 güçlü (≥ +10): n 635 · 5 gün +0,04 (t +0,1)
+  · bilgi: güçlü değil: n 1676 · 5 gün -0,39 (t -1,5)
+  · bilgi: hacim ≥ 1,5×: n 1658 · 5 gün -0,59 (t -2,2)
+  · bilgi: hacim < 1,5×: n 655 · 5 gün +0,65 (t +1,7)
+  Ö6 düşüşteki hisselerden rastgele 20 setin 12'inden iyi (rastgele ort -0,29): ❌
+  NİHAİ (T1, Ö1-Ö6): ❌ GEÇMEDİ
+  · bilgi: 2×ATR stoplu 10 günlük işlem (maliyet dahil, mutlak): ort %+1,28 · kazanan %46
+
+━━━ T3 📉➚ günlük düşen trend çizgisi kırılımı ━━━
+  n 3565 sinyal · 1144 gün · 2018-12-28 → 2026-12-04 · yılda ~449
+  5 gün, tüm hisselerin ortalamasına göre: ort +0,03 puan (t +0,2) · artıda %42
+  Ö1 ort ≥ +1 ve t ≥ 2,5: ❌ · Ö2 dönemler -0,12 / +0,27 / -0,05: ❌ · Ö3 son 12 ay +0,13: ✅
+  Ö4 rastgele 20 setin 11'inden iyi (rastgele ort -0,04): ❌ · Ö5 n ≥ 100: ✅
+  SONUÇ: ❌ GEÇMEDİ → elenir
+  · bilgi: 10 gün -0,18 (t -0,7) · 20 gün -0,52 (t -1,5)
+  · bilgi: ertesi gün açılışta girseydin 5 gün -0,25 · medyana göre 5 gün +0,84 (eski lablarla kıyas)
+  · bilgi: 💪 güçlü (≥ +10): n 838 · 5 gün +0,39 (t +1,2)
+  · bilgi: güçlü değil: n 2720 · 5 gün +0,01 (t +0,0)
+  · bilgi: hacim ≥ 1,5×: n 1555 · 5 gün -0,17 (t -0,7)
+  · bilgi: hacim < 1,5×: n 2010 · 5 gün +0,39 (t +2,1)
+  Ö6 düşüşteki hisselerden rastgele 20 setin 19'inden iyi (rastgele ort -0,19): ✅
+  NİHAİ (T3, Ö1-Ö6): ❌ GEÇMEDİ
+  · bilgi: 2×ATR stoplu 10 günlük işlem (maliyet dahil, mutlak): ort %+1,27 · kazanan %47
+
+━━━ T2 📊 göreli güç önce dönmüş T3 kırılımları ━━━
+  n 249 sinyal · 176 gün · 2018-12-28 → 2026-12-04 · yılda ~31
+  5 gün, tüm hisselerin ortalamasına göre: ort -0,18 puan (t -0,3) · artıda %43
+  Ö1 ort ≥ +1 ve t ≥ 2,5: ❌ · Ö2 dönemler -1,60 / +0,22 / +0,87: ❌ · Ö3 son 12 ay +0,14: ✅
+  Ö4 rastgele 20 setin 4'inden iyi (rastgele ort +0,16): ❌ · Ö5 n ≥ 100: ✅
+  SONUÇ: ❌ GEÇMEDİ → elenir
+  · bilgi: 10 gün -0,55 (t -0,8) · 20 gün +0,28 (t +0,2)
+  · bilgi: ertesi gün açılışta girseydin 5 gün -0,75 · medyana göre 5 gün +0,50 (eski lablarla kıyas)
+  · bilgi: 💪 güçlü (≥ +10): n 85 · 5 gün -0,44 (t -0,5)
+  · bilgi: güçlü değil: n 164 · 5 gün -0,00 (t -0,0)
+  · bilgi: hacim ≥ 1,5×: n 167 · 5 gün -0,12 (t -0,2)
+  · bilgi: hacim < 1,5×: n 82 · 5 gün -0,22 (t -0,3)
+  T2 fark (RS dönmüş n 249 − dönmemiş n 3316): -0,29 puan (t -0,5) · dönemler -1,48 / -1,66 / +1,58 → ❌
+  NİHAİ (T2): ❌ GEÇMEDİ
+
+Özet: T1 geçmedi · T3 geçmedi · T2 geçmedi
+Kıyas: 🏔 lab-z1 5 gün +1,10 (t 4,5) · mevcut radar (💪, 4 saatlik çizgi) ~+0,3 (medyana göre).
