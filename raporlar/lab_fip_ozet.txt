@@ -1,0 +1,21 @@
+🧪🐸 lab-f1 · Sessiz yükseliş (Frog in the Pan) ⭐ içinde (12 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-11
+⭐ (🚨 hariç): 3463 sinyal, 350 gün (ID hesaplanamayan 0 atıldı) · 🐸 sınırı ID ≤ -0.143 · ID aralığı -0.54 … 0.22
+
+KARAR · 🐸 n 1188 5g +1,66 | diğer ⭐ n 2275 5g +0,43 | fark +1,06 (t +2,3, 297 gün)
+  dönemler: +0,96 / +0,82 / +1,43
+  güç kontrolü: 🥇 içinde fark +1,33 (n 552/608) · 🥇 dışı fark +0,91 (n 636/1667)
+  plasebo (300 rastgele bölme): t ortalama -0,01, %95 sınırı +1,47
+  şartlar (fark ≥ +1 · t ≥ 2,6 · 3 dönem + · güç kontrolü + · t > plasebo %95): ✅ ❌ ✅ ✅ ✅
+SONUÇ: GEÇMEDİ → değişiklik yok, fikir 14 elenir
+
+Bilgi (karar vermez):
+  1 gün: 🐸 +0,21 / diğer +0,12 · fark +0,29 (t +1,6)
+  3 gün: 🐸 +1,13 / diğer +0,21 · fark +0,99 (t +2,9)
+  10 gün: 🐸 +2,28 / diğer +0,24 · fark +1,80 (t +2,6)
+  ID ile 6 ay gücü sıra ilişkisi (Spearman): -0,30
+  ID en düşük üçte bir: n 1188 5g +1,66 · 6 ay gücü medyan 59
+  orta: n 1175 5g +0,53 · 6 ay gücü medyan 47
+  en yüksek üçte bir: n 1100 5g +0,32 · 6 ay gücü medyan 32
+  💪 🏔 g5: 🐸 n 1678 +1,14 / diğer n 3339 +0,66 · fark +0,48 (t +1,5) — 🏔'ye dokunulmaz, yalnız bilgi
+  💪 🏔 g20: 🐸 n 1678 +2,18 / diğer n 3339 +1,50 · fark +0,68 (t +1,0) — 🏔'ye dokunulmaz, yalnız bilgi
