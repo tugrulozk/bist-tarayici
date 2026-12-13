@@ -1,0 +1,5 @@
+🧪🏔🥇 lab-z5 ek · 🥇 sınırının canlı ölçüye (BIST100'e göre) çevrilmesi (13 Ara 2026)
+Lab 💪 🏔 (medyana göre ≥10): n 3881 · en üst üçte bir sınırı (medyana göre) 75.5
+Canlı 💪 🏔 (BIST100'e göre ≥10): n 3798 · en üst üçte bir sınırı (BIST100'e göre) 78.9 → 🥇 EŞİK = 79
+Doğrulama (bilgi): 🥇 n 1260 X5 +4,27 · diğer n 2538 X5 +1,41
+Örtüşme (lab havuzunda iki sınıflama aynı): %92
