@@ -1,0 +1,30 @@
+🧪🏔 lab-z5 · 🏔 zirve kırılımını güçlendirme: 4 fikir (13 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-11
+💪 🏔 sinyal: 3879 · 1328 gün · 2019-01-15 → 2026-11-09
+Hepsi: X5 işlem başına +2,26 puan · kazanan %31 · ort tutma 9.5 gün · X1 +0,77
+
+H1 💪 güç derecesi (en üst üçte bir)
+  A n 1293: X5 +4,12 (kazanan %34, 10.1 gün) | B n 2586: X5 +1,34 (kazanan %30, 9.3 gün)
+  fark +2,78 (t +3,5) · dönemler +2,23 / +1,61 / +4,64 · plasebo %95 +1,42
+  şartlar (fark ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · n ≥ 100): ✅ ✅ ✅ ✅ ✅ → ✅ GEÇTİ (öneri; 🏔 kuralı 30 canlı sinyalden önce değişmez)
+  bilgi X1 (5 gün): fark +1,42 (t +3,3)
+
+H2 piyasa ortamı (BIST100 200g ortalama üstü)
+  A n 3563: X5 +2,20 (kazanan %31, 9.5 gün) | B n 316: X5 +2,98 (kazanan %29, 9.7 gün)
+  fark -0,78 (t -0,4) · dönemler -6,61 / -24,52 / +2,21 · plasebo %95 +1,92
+  şartlar (fark ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · n ≥ 100): ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+  bilgi X1 (5 gün): fark -0,09 (t -0,1)
+
+H3 uzun taban (önceki zirve ≥ 63 iş günü önce)
+  A n 684: X5 +2,25 (kazanan %29, 9.3 gün) | B n 3195: X5 +2,27 (kazanan %32, 9.6 gün)
+  fark -0,02 (t -0,0) · dönemler -2,57 / +1,60 / -0,08 · plasebo %95 +1,37
+  şartlar (fark ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · n ≥ 100): ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+  bilgi X1 (5 gün): fark +0,30 (t +0,6)
+
+H4 📅 aynı ay (geçmiş aynı ay en üst üçte bir)
+  A n 1095: X5 +2,15 (kazanan %32, 9.7 gün) | B n 2190: X5 +1,75 (kazanan %31, 9.3 gün)
+  fark +0,40 (t +0,6) · dönemler -0,57 / +0,02 / +1,39 · plasebo %95 +1,67
+  şartlar (fark ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · n ≥ 100): ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+  bilgi X1 (5 gün): fark +0,37 (t +0,9)
+
+ÖZET: H1 GEÇTİ · H2 geçmedi · H3 geçmedi · H4 geçmedi
