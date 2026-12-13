@@ -182,7 +182,9 @@ def izle(gonder, fiyatlar, simdi=None):
         f = fiyatlar.get(s_)
         if f is None or not np.isfinite(f) or f <= v["z"]:
             continue
-        metin = (f"👀 ZİRVE İZLE · {s_} {_t(f)} TL: 52 haftalık zirve {_t(v['z'])} gün içinde geçildi · 💪 6 ay: endeksten {v['gg']:+.0f} puan\n"
+        ust = v["gg"] >= UST_GUC_ESIK   # 13 Ara GÖRÜNÜM: dünkü güce göre 🥇 adayı (kesin 🥇 17:40'ta bugünkü güçle)
+        metin = (f"{'🥇 ' if ust else ''}👀 ZİRVE İZLE · {s_} {_t(f)} TL: 52 haftalık zirve {_t(v['z'])} gün içinde geçildi · 💪 6 ay: endeksten {v['gg']:+.0f} puan"
+                 + (f" (🥇 en güçlü üçte bir, ≥ +{UST_GUC_ESIK:.0f})" if ust else "") + "\n"
                  f"AL sinyali DEĞİL. {ZIRVE_SAAT[0]}:{ZIRVE_SAAT[1]:02d}'ta hâlâ {_t(v['z'])} üstündeyse 🏔 sinyali gelir. "
                  f"Testte gün içi kırılımların ~%27'si kapanışa kadar geri düşüyor ve bunlar 5 günde ~−3 puan kaybettiriyor.")
         ek = ek_satirlar(s_, f)
