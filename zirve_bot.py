@@ -9,6 +9,9 @@ Kurallar (laboratuvar):
   lab-z2 (10 Ara): gün içi kırıldığı saatte almak, kapanışı beklemekten kötü (−0,42, t −2,2) → giriş KAPANIŞTA.
   lab-z3 (10 Ara): çıkış = kapanış kırılan zirve seviyesinin altına inerse (en çok 20 iş günü): işlem başına +2,19 puan
           (t 5,7; 5 gün çıkışından +1,38, t 4,4), kazanan ~%30, ort. tutma 9,5 gün.
+  lab-z5 (13 Ara): 💪 🏔 içinde 6 ay gücü en üst üçte bir: işlem başına +4,12 / diğerleri +1,34 (fark +2,78, t 3,5; eşik 2,8)
+          → GÖRÜNÜM (kural değil, kullanıcı onayı 13 Ara 22:08): bu 🏔'lerin başına 🥇 (canlı eşik BIST100'e göre ≥ +79,
+          lab-z5 ek). Gönderilen sinyaller DEĞİŞMEZ. Raporda 🥇 / diğer ayrı ölçülür.
 Evren: önceki 20 gün ort. işlem tutarı ≥ 10 mn TL; aynı hissede 20 iş günü soğuma; tavandaki hisse (≥ +%9,5) bildirilmez
 (kullanıcı tavanda almıyor; kaydedilir).
 Kayıt: durum/zirve.json (acik = takip edilen 🏔 sinyalleri; kayitlar = tüm adaylar, gönderilmeyenler sessiz=True).
@@ -35,6 +38,7 @@ TUTMA_IS_GUNU = 20
 GG_ESIK = 10.0
 TAVAN_ESIK = 9.5
 MAX_MESAJ = 8
+UST_GUC_ESIK = 79.0   # 13 Ara (GÖRÜNÜM): 🥇 = 💪 🏔 içinde 6 ay gücü (BIST100'e göre) ≥ 79 (lab-z5 H1 + lab-z5 ek). Mesaj sayısı/kuralı değişmez.
 
 
 def _t(x, b=2):
@@ -270,16 +274,25 @@ def rapor_satirlari(bugun, veri=None):
                    + (" · 30'a ulaşınca karar" if len(olc) < 30 else (" → SÜRER" if ort > 0 else " → hafta sonu gözden geçir")))
     else:
         sat.append("📏 Canlı ölçüt (ilk 30 💪 🏔): henüz kapanan işlem yok")
+    # 13 Ara (ÖLÇÜM, karar vermez): aynı ilk 30 içinde 🥇 / diğer. Ön kayıt: 30 dolunca 🥇 ort > diğer ort ise 🥇 işareti sürer.
+    if olc:
+        u = [x[3] for x in olc if (x[0].get("gg") or 0) >= UST_GUC_ESIK]
+        o = [x[3] for x in olc if (x[0].get("gg") or 0) < UST_GUC_ESIK]
+        f = lambda xs: (f"{'+' if np.mean(xs) >= 0 else ''}{_t(float(np.mean(xs)), 2)}" if xs else "—")
+        sat.append(f"🥇 ayrımı (aynı 30 içinde): 🥇 🏔 {len(u)} işlem ort {f(u)} · diğer 💪 🏔 {len(o)} işlem ort {f(o)} "
+                   f"(test: 🥇 ~+4,1 / diğer ~+1,3)")
     return sat
 
 
 def giris_mesaji(a, son_gun, ek=()):
-    return "\n".join([(f"🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
+    ust = a["gg"] >= UST_GUC_ESIK
+    return "\n".join([(f"{'🥇 ' if ust else ''}🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
             f"52 haftalık zirve {_t(a['seviye'])} aşıldı (ilk gün) · 💪 6 ay: endeksten {a['gg']:+.0f} puan\n"
             f"⏳ Giriş: kapanışta hâlâ {_t(a['seviye'])} üstündeyse kapanış seansında al (testte gün içi giriş daha kötü)\n"
             f"🚪 Çıkış: herhangi bir gün kapanış {_t(a['seviye'])} altına inerse sat · inmezse en geç {son_gun:%d.%m} kapanışı\n"
             f"🧪 Testte (2019-26, ~5.000 sinyal): işlem başına ~+2,2 puan (piyasaya göre, maliyet dahil); "
-            f"kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal."), *ek])
+            f"kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal."
+            + (f"\n🥇 En güçlü üçte bir (6 ay ≥ +{UST_GUC_ESIK:.0f}): testte işlem başına ~+4,1 puan (diğer 🏔 ~+1,3); öncelik bunda" if ust else "")), *ek])
 
 
 def calistir(gonder=None, simdi=None, deneme=False):
