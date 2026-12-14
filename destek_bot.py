@@ -3172,7 +3172,7 @@ V6_GRUPLARI = (   # 12 Ara (GÖRÜNÜM/ÖLÇÜM): v6 canlı ölçütü — gönd
 )
 
 
-def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None, kontrol_son=None, elenen=None):
+def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=None, kontrol_son=None, elenen=None, tum=None):
     """olcumlu: sonucu hesaplanmış ilk sinyaller. elenen: sonucu hesaplanmış, v5 zayıf hisse filtresiyle bildirilmeyenler.
     Telegram'a gidecek metin satırları (liste)."""
     n = len(olcumlu)
@@ -3185,9 +3185,12 @@ def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=Non
     boz = sum(1 for k in olcumlu if k["sonuc"]["destek_bozuldu"])
     sat = [f"📊 GÜN SONU RAPORU – {gun_etiket}",
            f"Sinyal veren hisse: {n} (ilk mesajdaki fiyat baz alındı)",
-           *([f"📨 Telegram'a giden ⭐: {sum(1 for k in olcumlu if _v6(k) and not k.get('sessiz'))} · sessiz kaydedilen: "
-              f"{sum(1 for k in olcumlu if _v6(k) and k.get('sessiz'))} (v6: yalnız ⭐ gönderilir; aşağıdaki sayılar ikisini birlikte gösterir)"]
-             if any(_v6(k) for k in olcumlu) else []),
+           # 14 Ara (GÖRÜNÜM): sayım ölçülemeyenleri de içerir (tum); 18:17 gibi son mumdan sonra gelen ⭐ "0" görünmesin (DOCO 14 Ara)
+           *([f"📨 Telegram'a giden ⭐: {sum(1 for k in (tum or olcumlu) if _v6(k) and not k.get('sessiz'))} · sessiz kaydedilen: "
+              f"{sum(1 for k in (tum or olcumlu) if _v6(k) and k.get('sessiz'))} (v6: yalnız ⭐ gönderilir; aşağıdaki sayılar ikisini birlikte gösterir"
+              + (f"; {sum(1 for k in tum if _v6(k) and not k.get('sessiz') and not k.get('sonuc'))} ⭐ ölçülemedi, ileri ölçümde sayılır"
+                 if tum and any(_v6(k) and not k.get('sessiz') and not k.get('sonuc') for k in tum) else "") + ")"]
+             if any(_v6(k) for k in (tum or olcumlu)) else []),
            f"Gün sonu fiyatı sinyal fiyatının üstünde: {yuk}/{n} (%{yuk * 100 // n})",
            f"Ortalama: gün sonu {_yz(ort_k)}% · sinyalden sonra en yüksek {_yz(ort_y)}% · en düşük {_yz(ort_d)}%",
            f"Destek bölgesinin altına inen: {boz} hisse"]
@@ -3373,7 +3376,7 @@ def rapor_calistir(hedef=None, gonder=True):
                 metin = [f"📊 GÜN SONU RAPORU – {etiket}", "Bu gün için kayıtlı sinyal yok (bot çalışmadı ya da hiç mesaj atılmadı)."]
             else:
                 metin = rapor_metni(olcumlu, etiket, True, eksik=len(ilk) - len(olcumlu), endeks=endeks, kontrol_son=(sd.get("kontrol") or {}).get(gun),
-                                    elenen=[k for k in elen if k.get("sonuc")])
+                                    elenen=[k for k in elen if k.get("sonuc")], tum=ilk)
             print("\n".join(metin))
             if gonder:
                 telegram_parcali(metin)

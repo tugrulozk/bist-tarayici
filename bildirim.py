@@ -942,7 +942,9 @@ RADAR_GG_ESIK = 40.0      # k10 (11 Ara, kullanıcı isteği 17:03): düşen tre
 SADECE_GUCLU = True       # k8 (7 Ara, kullanıcı onayı 00:01): yalnız 💪 güçlü hisse (göreli güç 6 ay ≥ +GG_ESIK) kırılımı bildirilir; nötr
                           # olanlar "elenen" (eleme=notr) kaydedilir. Dayanak lab-k2: 5g tüm hisselere göre 💪 +0,67 (t +2,7), nötr −0,21.
                           # lab-sk1/g12/k3 (6 Ara): sektör, 12 ay güç, kaçan kırılım, temas, piyasa yönü 💪'ün üstüne bir şey katmadı.
-                          # Göreli güç hesaplanamazsa (veri yok/tutarsız) eski davranış: eleme yapılmaz.
+                          # Göreli güç hesaplanamazsa: 14 Ara itibarıyla GG_YOK_ELE ile elenir (eleme="gg_yok"); kapatılırsa eski davranış (eleme yok).
+GG_YOK_ELE = True         # 14 Ara (kullanıcı onayı 18:50): göreli güç hesaplanamazsa radar BİLDİRİLMEZ, eleme="gg_yok" kaydedilir
+                          # (eskiden eleme yapılmıyordu; KARCL 14 Ara gücü bilinmeden radar mesajı aldı).
 GG_FILTRE = True          # k6 (28 Kas): zayıf hisse (göreli güç ≤ −GG_ESIK) kırılımı BİLDİRİLMEZ; "elenen" (eleme=zayif) kaydedilir,
                           # raporda ayrıca ölçülür. Laboratuvar (2 yıl): zayıf hisselerdeki kırılımlar maliyetten sonra kazandırmadı.
 GG_GUN = 126              # ~6 ay işlem günü
@@ -1219,6 +1221,9 @@ def analiz(sembol, bugun):
                 tr_r["eleme"] = "veri"
     if GG_GOSTER and gunluk_ok and tr_r and tr_r.get("kademe") in ("guclu", "hacimsiz", "elenen"):
         g = goreli_guc(sembol, bugun)
+        if g is None and SADECE_GUCLU and GG_YOK_ELE and tr_r.get("kademe") in ("guclu", "hacimsiz"):
+            tr_r["kademe"] = "elenen"            # k10 düzeltme (14 Ara): güç hesaplanamadı → 📡 radar (+40) şartı doğrulanamaz; kaydedilir (KARCL 14 Ara)
+            tr_r["eleme"] = "gg_yok"
         if g is not None:
             tr_r.setdefault("ozellik", {})["gg126"] = round(float(g), 1)
             if GG_FILTRE and g <= -GG_ESIK and tr_r.get("kademe") in ("guclu", "hacimsiz"):
