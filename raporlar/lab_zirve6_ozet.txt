@@ -1,0 +1,29 @@
+🧪🏔 lab-z6 · 🏔'de 🥇'ye ek bilgi: arındırılmış güç + belirsizlik (16 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-16
+💪 🏔 sinyal: 3883 · 1329 gün · 2019-01-15 → 2026-11-18
+Hepsi: X5 işlem başına +2,26 puan · kazanan %31 · 🥇 +4,08 / diğer +1,34
+Piyasa modeli hesaplanan: skor 3883 · IVOL 3883 · ort beta +0,75
+
+H1 arındırılmış güç (en üst üçte bir)
+  A n 1295: X5 +2,54 (kazanan %31, 9.4 gün) | B n 2588: X5 +2,11 (kazanan %31, 9.6 gün)
+  KARAR ölçüsü — 🥇 sabitken A'nın katkısı: -0,54 (t -0,7) · dönemler -0,58 / +0,49 / -1,90 · plasebo %95 +1,72
+  şartlar (katkı ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · n ≥ 100): ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+  bilgi: 🥇 kontrolsüz A − B +0,43 (t +0,6)
+  bilgi: 🥇 içinde: A n 718 +3,69 | B n 577 +4,57
+  bilgi: 🥇 dışında: A n 577 +1,11 | B n 2011 +1,41
+  bilgi: ham güçle sıra korelasyonu +0,46 · A içinde 🥇 payı %55
+  bilgi X1 (5 gün): 🥇 sabitken katkı +0,05 (t +0,1)
+  bilgi (baş başa): yalnız arındırılmış üst üçte bir n 577 +1,11 · yalnız 🥇 n 577 +4,57 · ikisi de n 718 +3,69 · hiçbiri n 2011 +1,41
+
+H2 belirsizlik / hisseye özgü oynaklık (en üst üçte bir)
+  A n 1295: X5 +3,83 (kazanan %30, 9.4 gün) | B n 2588: X5 +1,47 (kazanan %32, 9.6 gün)
+  KARAR ölçüsü — 🥇 sabitken A'nın katkısı: +1,53 (t +1,6) · dönemler +5,60 / +1,02 / -0,09 · plasebo %95 +1,65
+  şartlar (katkı ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · n ≥ 100): ✅ ❌ ❌ ❌ ✅ → GEÇMEDİ
+  bilgi: 🥇 kontrolsüz A − B +2,35 (t +2,7)
+  bilgi: 🥇 içinde: A n 760 +4,87 | B n 535 +2,97
+  bilgi: 🥇 dışında: A n 535 +2,34 | B n 2053 +1,08
+  bilgi: ham güçle sıra korelasyonu +0,50 · A içinde 🥇 payı %59
+  bilgi X1 (5 gün): 🥇 sabitken katkı +0,36 (t +0,7)
+
+⚠️ H2 notu: lab-z4'te (10 Ara) oynaklıkla ilişkili belirtiler (son ayda sert gün, sinyal günü ≥ +%6) daha iyi çıkmıştı; H2 tamamen kör değildir.
+ÖZET: H1 geçmedi · H2 geçmedi
