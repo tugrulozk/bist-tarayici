@@ -3165,10 +3165,32 @@ GG_GRUPLARI = (
 
 
 _v6 = lambda k: str(k.get("surum", "")).startswith("v6")
+# 16 Ara (ÖLÇÜM DÜZELTMESİ): ⭐ günün ilk mesajında değil, aynı günün güncelleme mesajında (n ≥ 2) gönderilebilir (16 Ara DOCO 11:47).
+# Rapor/ölçüm yalnız n == 1 kayda baktığı için böyle bir ⭐ 'sessiz' sayılıyordu. Artık o gün o hissede HERHANGİ bir mesaj
+# gönderildiyse, o güne ait n == 1 kayıtlarından biri (önce gönderilmiş olan, yoksa en erken olan) 'gun_gitti' = True işaretlenir.
+# Sinyal kuralları ve mesajlar DEĞİŞMEDİ; yalnız sayım.
+_gitti = lambda k: k["gun_gitti"] if "gun_gitti" in k else not k.get("sessiz")
+
+
+def gonderim_isaretle(sd):
+    gruplar = {}
+    for k in sd.get("kayitlar", []):
+        if k.get("n", 0) >= 1:
+            gruplar.setdefault((k.get("gun"), k.get("sembol")), []).append(k)
+    for kayitlar in gruplar.values():
+        ilkler = sorted([k for k in kayitlar if k.get("n") == 1], key=lambda k: k.get("zaman") or 0)
+        if not ilkler:
+            continue
+        gitti = any(not k.get("sessiz") for k in kayitlar)
+        secilen = next((k for k in ilkler if not k.get("sessiz")), ilkler[0]) if gitti else None
+        for k in ilkler:
+            k["gun_gitti"] = k is secilen
+
+
 V6_GRUPLARI = (   # 12 Ara (GÖRÜNÜM/ÖLÇÜM): v6 canlı ölçütü — gönderilen ⭐'lerin 5. gün sonucu sessizlerden iyi mi? (30 ⭐ sonra karar)
-    ("⭐ Telegram'a giden (v6)", lambda k: _v6(k) and not k.get("sessiz")),
-    ("   sessiz kaydedilen (v6, gönderilmedi)", lambda k: _v6(k) and bool(k.get("sessiz"))),
-    (f"🥇 ⭐ içinde en güçlü (6 ay ≥ +{UST_GUC_ESIK:g})", lambda k: _v6(k) and not k.get("sessiz") and _gg(k) is not None and _gg(k) >= UST_GUC_ESIK),
+    ("⭐ Telegram'a giden (v6)", lambda k: _v6(k) and _gitti(k)),
+    ("   sessiz kaydedilen (v6, gönderilmedi)", lambda k: _v6(k) and not _gitti(k)),
+    (f"🥇 ⭐ içinde en güçlü (6 ay ≥ +{UST_GUC_ESIK:g})", lambda k: _v6(k) and _gitti(k) and _gg(k) is not None and _gg(k) >= UST_GUC_ESIK),
 )
 
 
@@ -3186,10 +3208,10 @@ def rapor_metni(olcumlu, gun_etiket, hisse_listesi_yaz=True, eksik=0, endeks=Non
     sat = [f"📊 GÜN SONU RAPORU – {gun_etiket}",
            f"Sinyal veren hisse: {n} (ilk mesajdaki fiyat baz alındı)",
            # 14 Ara (GÖRÜNÜM): sayım ölçülemeyenleri de içerir (tum); 18:17 gibi son mumdan sonra gelen ⭐ "0" görünmesin (DOCO 14 Ara)
-           *([f"📨 Telegram'a giden ⭐: {sum(1 for k in (tum or olcumlu) if _v6(k) and not k.get('sessiz'))} · sessiz kaydedilen: "
-              f"{sum(1 for k in (tum or olcumlu) if _v6(k) and k.get('sessiz'))} (v6: yalnız ⭐ gönderilir; aşağıdaki sayılar ikisini birlikte gösterir"
-              + (f"; {sum(1 for k in tum if _v6(k) and not k.get('sessiz') and not k.get('sonuc'))} ⭐ ölçülemedi, ileri ölçümde sayılır"
-                 if tum and any(_v6(k) and not k.get('sessiz') and not k.get('sonuc') for k in tum) else "") + ")"]
+           *([f"📨 Telegram'a giden ⭐: {sum(1 for k in (tum or olcumlu) if _v6(k) and _gitti(k))} · sessiz kaydedilen: "
+              f"{sum(1 for k in (tum or olcumlu) if _v6(k) and not _gitti(k))} (v6: yalnız ⭐ gönderilir; aşağıdaki sayılar ikisini birlikte gösterir"
+              + (f"; {sum(1 for k in tum if _v6(k) and _gitti(k) and not k.get('sonuc'))} ⭐ ölçülemedi, ileri ölçümde sayılır"
+                 if tum and any(_v6(k) and _gitti(k) and not k.get('sonuc') for k in tum) else "") + ")"]
              if any(_v6(k) for k in (tum or olcumlu)) else []),
            f"Gün sonu fiyatı sinyal fiyatının üstünde: {yuk}/{n} (%{yuk * 100 // n})",
            f"Ortalama: gün sonu {_yz(ort_k)}% · sinyalden sonra en yüksek {_yz(ort_y)}% · en düşük {_yz(ort_d)}%",
@@ -3341,6 +3363,7 @@ def ileri_isle_destek(sd, bugun):
 def rapor_calistir(hedef=None, gonder=True):
     """hedef: None -> bugün; 'toplu' -> kayıtlı tüm günlerin özeti; 'YYYY-MM-DD' -> o gün. Ölçülen sonuçlar kayda yazılır."""
     sd = sinyal_oku()
+    gonderim_isaretle(sd)   # 16 Ara: gün içinde güncelleme mesajıyla giden ⭐ de 'gönderilen' sayılsın (yalnız ölçüm)
     bugun = _simdi().strftime("%Y-%m-%d")
     if gonder:
         rapor_kaydi_baslat("toplu" if hedef == "toplu" else (hedef or bugun), "destek")
