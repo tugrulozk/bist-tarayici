@@ -1,0 +1,20 @@
+🧪⚠️ lab-g1 · zayıfı tutma: güçlüyken alınan hisse en zayıf beşte bire düşünce (16 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-16
+Olay (güçlüyken alınmış → en zayıf beşte bire düştü): 2234 · 1263 gün · 2019-01-24 → 2026-11-18
+
+KARAR · 20 gün tutmaya devam etseydin (piyasaya göre, puan):
+  ortalama -1,85 (t -4,8) · toparlanan (artıda) %37 · dönemler -1,02 / -1,64 / -2,67 · plasebo %5 -0,56
+  şartlar (ort ≤ −1 · t ≤ −2,8 · 3 dönem − · plasebo · n ≥ 100): ✅ ✅ ✅ ✅ ✅ → ✅ GEÇTİ: zayıfa düşeni satmak doğru (öneri: panoya uyarı satırı)
+
+Bilgi (karar vermez):
+  5 gün: -0,74 (t -3,8)
+  10 gün: -0,91 (t -2,9)
+  💪 şartı olmadan tüm 'en zayıf beşte bire giriş': n 5222 · 20 gün -0,90 (t -4,3)
+  2019: n 66 · 20 gün -2,30
+  2020: n 161 · 20 gün -0,02
+  2021: n 231 · 20 gün -0,33
+  2022: n 223 · 20 gün -2,72
+  2023: n 363 · 20 gün -0,58
+  2024: n 455 · 20 gün -2,34
+  2025: n 370 · 20 gün -0,98
+  2026: n 365 · 20 gün -4,57
