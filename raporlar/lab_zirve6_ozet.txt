@@ -27,3 +27,5 @@ H2 belirsizlik / hisseye özgü oynaklık (en üst üçte bir)
 
 ⚠️ H2 notu: lab-z4'te (10 Ara) oynaklıkla ilişkili belirtiler (son ayda sert gün, sinyal günü ≥ +%6) daha iyi çıkmıştı; H2 tamamen kör değildir.
 ÖZET: H1 geçmedi · H2 geçmedi
+
+Not: kod silindi (iki fikir de geçmedi; kurallar commit 580c551, 16 Ara 14:11); sonuç bu dosyada.
