@@ -38,6 +38,9 @@ TUTMA_IS_GUNU = 20
 GG_ESIK = 10.0
 TAVAN_ESIK = 9.5
 MAX_MESAJ = 8
+ZAYIF_UYARI = True    # 20 Ara (GÖRÜNÜM/BİLGİ, kullanıcı onayı 16 Ara): portföydeki hisse güç sırasında en zayıf beşte bire düşerse ⚠️ mesajı.
+ZAYIF_YUZDE = 20.0    # lab-g1 (16 Ara, GEÇTİ): güçlüyken alınıp en zayıf beşte bire düşen hisse sonraki 20 günde −1,85 puan (t −4,8).
+PORTFOY_DOSYA = Path("portfoy.txt")   # Claude her akşam ekran görüntülerinden günceller; bir satıra bir hisse, # sonrası not.
 UST_GUC_ESIK = 79.0   # 13 Ara (GÖRÜNÜM): 🥇 = 💪 🏔 içinde 6 ay gücü (BIST100'e göre) ≥ 79 (lab-z5 H1 + lab-z5 ek). Mesaj sayısı/kuralı değişmez.
 
 
@@ -286,6 +289,47 @@ def rapor_satirlari(bugun, veri=None):
     return sat
 
 
+def portfoy_oku():
+    try:
+        return [x.split("#")[0].strip().upper() for x in PORTFOY_DOSYA.read_text(encoding="utf-8").splitlines() if x.split("#")[0].strip()]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def zayif_kontrol(veri, bugun, xu_g):
+    """⚠️ ZAYIFA DÜŞTÜ (20 Ara): portföydeki hisselerin bugünkü 6 ay gücünün, likit hisseler içindeki sırası.
+    Sıra = hissenin gücü likit hisselerin yüzde kaçından yüksek. %20 altı = en zayıf beşte bir → mesaj.
+    🏔 kurallarına DOKUNMAZ. Döner: (mesajlar, satırlar, kayıt)."""
+    portfoy = portfoy_oku()
+    if not portfoy:
+        return [], ["⚠️ zayıf kontrolü: portföy listesi boş"], []
+    gg = {}
+    for s_, df in veri.items():
+        if s_.startswith("XU") or len(df) < 130 or df.index[-1].date() != bugun:
+            continue
+        C, V = df.Close.to_numpy(), (df.Close * df.Volume).to_numpy()
+        if not np.isfinite(C[-1]) or not np.isfinite(C[-127]) or C[-127] <= 0:
+            continue
+        gg[s_] = (float((C[-1] / C[-127] - 1) * 100 - (xu_g or 0.0)), bool(np.nanmean(V[-21:-1]) >= LIK_MIN))
+    likit = np.array([g for g, l in gg.values() if l])
+    if len(likit) < 100:
+        return [], [f"⚠️ zayıf kontrolü: likit hisse az ({len(likit)}), yapılmadı"], []
+    mesajlar, satirlar, kayit = [], [], []
+    for h in portfoy:
+        if h not in gg:
+            satirlar.append(f"{h}: bugün veri yok")
+            continue
+        g = gg[h][0]
+        sira = float((likit < g).mean() * 100)
+        kayit.append(dict(sembol=h, gun=str(bugun), gg=round(g, 1), sira=round(sira, 1)))
+        satirlar.append(f"{h}: 6 ay gücü {g:+.1f} · güç sırası %{sira:.0f}")
+        if sira < ZAYIF_YUZDE:
+            mesajlar.append(f"⚠️ ZAYIFA DÜŞTÜ · {h} (portföyde) · 6 ay gücü {_t(g, 1)} · güç sırası %{sira:.0f} "
+                            f"(likit hisselerin en zayıf beşte biri: %{ZAYIF_YUZDE:.0f} altı). Testte (lab-g1) bu durumdaki hisseyi "
+                            f"tutmaya devam etmek sonraki 20 günde piyasadan ~1,9 puan geride kaldı. Bilgi; karar senin.")
+    return mesajlar, satirlar, kayit
+
+
 def giris_mesaji(a, son_gun, ek=()):
     ust = a["gg"] >= UST_GUC_ESIK
     return "\n".join([(f"{'🥇 ' if ust else ''}🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
@@ -309,6 +353,14 @@ def calistir(gonder=None, simdi=None, deneme=False):
     cikti = [f"🏔 zirve taraması {simdi:%Y-%m-%d %H:%M} · veri {len(veri)} hisse · bugün fiyatı olan {len(fiyat)} · aday {len(aday)}"]
     if len(fiyat) < 50:
         cikti.append("⚠️ bugünkü veri yetersiz; tarama yapılmadı")
+        if deneme and ZAYIF_UYARI:   # 20 Ara: hafta sonu denemesi → zayıf kontrolü son işlem gününün verisiyle
+            try:
+                son = max(df.index[-1].date() for df in veri.values())
+                _, _, xu_s = tara(veri, son)
+                zm, zs, _ = zayif_kontrol(veri, son, xu_s)
+                cikti += [f"⚠️ zayıf kontrolü (deneme, {son}): " + " · ".join(zs), *zm]
+            except Exception as e:  # noqa: BLE001
+                cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
         return "\n".join(cikti)
     if deneme:   # doğrulama: zirveye en yakınlar ve son 20 günde kural kaç sinyal verirdi
         yakin = []
@@ -383,6 +435,15 @@ def calistir(gonder=None, simdi=None, deneme=False):
         d.setdefault("acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], seviye=a["seviye"], gg=a["gg"]))
     if len(yeni) > MAX_MESAJ:
         mesajlar.append("🏔 Ayrıca (mesaj sınırı): " + ", ".join(f"{a['sembol']} {_t(a['fiyat'])}" for a in yeni[MAX_MESAJ:]))
+    if ZAYIF_UYARI:   # 20 Ara: ayrı bölüm; hata 🏔'yi etkilemez
+        try:
+            zm, zs, zk = zayif_kontrol(veri, bugun, xu_g)
+            mesajlar += zm
+            cikti.append("⚠️ zayıf kontrolü (portföy): " + (" · ".join(zs) if zs else "—"))
+            d.setdefault("zayif", []).extend(zk)
+            d["zayif"] = d["zayif"][-500:]
+        except Exception as e:  # noqa: BLE001
+            cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
     elenen = [k for k in d["kayitlar"] if k["gun"] == str(bugun) and k["sessiz"]]
     cikti.append(f"gönderilecek 🏔 {min(len(yeni), MAX_MESAJ)} · sessiz {len(elenen)} ("
                  + ", ".join(f"{k['sembol']}:{k['eleme']}" for k in elenen[:30]) + ")")
