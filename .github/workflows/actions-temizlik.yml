@@ -1,0 +1,88 @@
+name: Actions Temizlik
+
+# 🧹 Actions çalışma geçmişini temizler (20 Ara 2026, kullanıcı onayı 23:51). Tetik ya da elle.
+# Canlı botları etkilemez; yalnız BİTMİŞ çalışma kayıtlarını siler (çalışan işe dokunmaz). Silme geri alınamaz.
+# Kurallar:
+#   - İş akışı dosyası artık olmayan kayıtlar → silinir.
+#   - Canlı botlar (bildirim, destek-tara) → son 14 gün kalır (nöbetçi son 15 çalışmaya, gece bekçisi bugüne bakar).
+#   - Nöbetçi, gece bekçisi, tetik, bu temizlik işi → son 7 gün kalır.
+#   - Diğer (laboratuvar/deneme) → her iş akışının yalnız en son kaydı kalır.
+# Sonuç: raporlar/actions_temizlik.txt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: actions-temizlik
+  cancel-in-progress: false
+
+jobs:
+  temizlik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bitmiş eski çalışma kayıtlarını sil
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, collections, datetime as d
+          R = os.environ["R"]
+          def api(*a):
+              r = subprocess.run(["gh", "api", *a], capture_output=True, text=True)
+              return r.returncode, r.stdout, r.stderr
+          runs, sayfa = [], 1
+          while True:
+              k, o, h = api(f"repos/{R}/actions/runs?per_page=100&page={sayfa}")
+              if k != 0: print("liste hatası:", h[:300]); break
+              w = json.loads(o)["workflow_runs"]; runs += w
+              if len(w) < 100: break
+              sayfa += 1
+          simdi = d.datetime.now(d.timezone.utc)
+          s14 = (simdi - d.timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
+          s7 = (simdi - d.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+          var = set(os.listdir(".github/workflows"))
+          canli = {"bildirim.yml", "destek-tara.yml"}
+          izleme = {"nobetci.yml", "gece-bekcisi.yml", "tetik.yml", "actions-temizlik.yml"}
+          son = {}
+          for r in sorted(runs, key=lambda r: r["created_at"], reverse=True):
+              son.setdefault(r["path"].split("/")[-1].split("@")[0], r["id"])
+          sil, kal = collections.Counter(), collections.Counter()
+          hata = 0
+          for r in runs:
+              y = r["path"].split("/")[-1].split("@")[0]
+              if r["status"] != "completed" or r["id"] == int(os.environ.get("GITHUB_RUN_ID", 0)):
+                  kal[y] += 1; continue
+              if y not in var: s = True
+              elif y in canli: s = r["created_at"] < s14
+              elif y in izleme: s = r["created_at"] < s7
+              else: s = r["id"] != son[y]
+              if not s: kal[y] += 1; continue
+              k, o, h = api("-X", "DELETE", f"repos/{R}/actions/runs/{r['id']}")
+              if k == 0: sil[y] += 1
+              else: hata += 1; kal[y] += 1; print("silinemedi", r["id"], h[:200])
+          tr = simdi + d.timedelta(hours=3)
+          S = [f"🧹 Actions temizlik {tr:%Y-%m-%d %H:%M} · toplam {len(runs)} kayıt · silinen {sum(sil.values())} · kalan {sum(kal.values())} · hata {hata}"]
+          for y in sorted(set(sil) | set(kal)):
+              S.append(f"  {y:32s} silinen {sil[y]:4d} · kalan {kal[y]:4d}")
+          os.makedirs("raporlar", exist_ok=True)
+          open("raporlar/actions_temizlik.txt", "w", encoding="utf-8").write("\n".join(S) + "\n")
+          print("\n".join(S))
+          PY
+      - name: Sonucu depoya kaydet
+        if: ${{ always() }}
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar
+          git commit -q -m "Actions temizlik: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
+            sleep $((i * 5))
+          done
