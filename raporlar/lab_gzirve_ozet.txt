@@ -1,0 +1,23 @@
+🧪📈 lab-g2 · göreli zirve kırılımı (20 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-18
+Sinyal (fiyat zirvesinde olmayan 💪 göreli zirve): 2399 · 1154 gün · 2019-01-03 → 2026-11-20
+
+KARAR · işlem başına X (piyasaya göre, maliyet dahil): +1,92 puan (t +4,6) · kazanan %25 · ort. tutma 7.3 gün
+  dönemler +1,30 / +1,88 / +2,40 · plasebo (rastgele 💪, aynı süre) ort -0,06 · %95 +0,33
+  düşen piyasa (XU100 200g altı): n 536 · X +2,26
+  şartlar (ort ≥ +1 · t ≥ 2,8 · 3 dönem + · plasebo · düşen piyasada + · n ≥ 300): ✅ ✅ ✅ ✅ ✅ ✅ → ✅ GEÇTİ (öneri; canlıya almadan önce kullanıcıyla karar)
+
+Bilgi (karar vermez):
+  XU100 200g üstü: n 1863 · X +1,81
+  son 20 günde düşen piyasa: n 1108 · X +2,16
+  son 20 günde yükselen piyasa: n 1291 · X +1,70
+  🥇 (6 ay gücü en üst üçte bir): n 800 · X +3,28 | diğer n 1599 · X +1,23
+  5 gün sabit tutma: X5 +0,56 (t +2,4)
+  2019: n 84 · X -0,04
+  2020: n 359 · X +0,87
+  2021: n 231 · X +2,38
+  2022: n 192 · X +0,91
+  2023: n 303 · X +1,79
+  2024: n 370 · X +2,10
+  2025: n 553 · X +2,63
+  2026: n 307 · X +2,56
