@@ -1,7 +1,7 @@
 name: Laboratuvar Gzirve
 
-# 🧪📈 lab-g2 ön sayım (20 Ara 2026): göreli zirve kırılımı sinyal sayısı. Tetik ya da elle.
-# Canlı botları etkilemez. Sonuç: raporlar/lab_gzirve_sayim.txt
+# 🧪📈 lab-g2 (20 Ara 2026): göreli zirve kırılımı TESTİ. Tetik ya da elle.
+# Canlı botları etkilemez. Sonuç: raporlar/lab_gzirve_ozet.txt
 
 on:
   workflow_dispatch:
@@ -23,11 +23,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install --prefer-binary yfinance pandas numpy requests
-      - name: "Göreli zirve ön sayım (lab-g2)"
+      - name: "Göreli zirve testi (lab-g2)"
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python laboratuvar_gzirve.py
+        run: python laboratuvar_gzirve_test.py
       - name: Sonuçları depoya kaydet
         if: ${{ always() }}
         run: |
