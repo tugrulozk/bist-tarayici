@@ -2013,6 +2013,9 @@ def ileri_isle(simdi, bugun):
                ("🚀 düşen trend kırılımı", cift([k for k in olcumlu if k["tur"] == "g"])),
                ("🔸 hacimsiz kırılım", cift([k for k in olcumlu if k["tur"] == "h"])),
                ("🚫 elenen kırılım", cift([k for k in olcumlu if k["tur"] == "x"])),
+               # 20 Ara (ÖLÇÜM, kullanıcı onayı 21:13): 📡 radar eşiği canlı ölçütü — +40 altı kesilenlerin 5. gün sonucu gönderilenlerden iyi mi?
+               (f"📡 radar gönderilen (k10, 6 ay ≥ +{RADAR_GG_ESIK:g})", cift([k for k in olcumlu if str(k.get("surum", "")).startswith("k10") and k["tur"] in ("g", "h")])),
+               (f"📡 +{RADAR_GG_ESIK:g} altı kesilen (k10, bildirilmedi)", cift([k for k in olcumlu if k.get("eleme") == "radar_esik"])),
                ("💪 güçlü hisse (göreli güç 6 ay ≥ +10)", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or -999) >= GG_ESIK])),
                ("⚠️ zayıf hisse (göreli güç 6 ay ≤ −10)", cift([k for k in olcumlu if ((k.get("oz") or {}).get("gg126") or 999) <= -GG_ESIK])),
                ("🧱 52 hafta zirvesine %3 içinde", cift([k for k in olcumlu if ((k.get("oz") or {}).get("zirve52") or 0) >= ZIRVE_DIRENC])),
