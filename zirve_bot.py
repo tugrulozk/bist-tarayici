@@ -38,6 +38,9 @@ TUTMA_IS_GUNU = 20
 GG_ESIK = 10.0
 TAVAN_ESIK = 9.5
 MAX_MESAJ = 8
+GORELI_SINYAL = True  # 20 Ara (kullanıcı onayı 21:59): 📈 GÖRELİ ZİRVE + 👀 gün içi izle + 🚪/⌛ çıkış. 🏔 kurallarına DOKUNMAZ.
+G_SURUM = "g1-20Ara"  # lab-g2 (20 Ara, GEÇTİ): fiyatı 52h zirvesinde değilken hisse/BIST100 oranı 1 yılın zirvesini kıran 💪 hisse
+                      # → işlem başına +1,92 puan (t 4,6; 3 dönem +; plasebo ✅; düşen piyasada +2,26). Çıkış: oran seviye altı / 20 gün.
 ZAYIF_UYARI = True    # 20 Ara (GÖRÜNÜM/BİLGİ, kullanıcı onayı 16 Ara): portföydeki hisse güç sırasında en zayıf beşte bire düşerse ⚠️ mesajı.
 ZAYIF_YUZDE = 20.0    # lab-g1 (16 Ara, GEÇTİ): güçlüyken alınıp en zayıf beşte bire düşen hisse sonraki 20 günde −1,85 puan (t −4,8).
 PORTFOY_DOSYA = Path("portfoy.txt")   # Claude her akşam ekran görüntülerinden günceller; bir satıra bir hisse, # sonrası not.
@@ -148,6 +151,7 @@ def seviye_hazirla(d, bugun):
         if len(xh) > 126:
             xu_g = (xh.Close.iloc[-1] / xh.Close.iloc[-126] - 1) * 100
     sev = {}
+    xc = gecmis(xu).Close if xu is not None else None
     for s_, df in veri.items():
         if s_.startswith("XU"):
             continue
@@ -158,7 +162,14 @@ def seviye_hazirla(d, bugun):
         sev[s_] = dict(z=round(float(H[-252:].max()), 4), dun_ustu=bool(C[-1] > H[-253:-1].max()),
                        likit=bool(V[-20:].mean() >= LIK_MIN),
                        gg=round(float((C[-1] / C[-126] - 1) * 100 - (xu_g or 0.0)), 1))
-    d["seviyeler"], d["seviye_gun"], d["izlenen"] = sev, str(bugun), []
+        if GORELI_SINYAL and xc is not None:   # 20 Ara: göreli seviye = son 252 günün en yüksek hisse/BIST100 oranı (dün dahil)
+            try:
+                R = (h.Close / xc.reindex(h.index)).dropna().to_numpy()
+                if len(R) >= 254:
+                    sev[s_].update(g=float(R[-252:].max()), g_dun_ustu=bool(R[-1] > R[-253:-1].max()))
+            except Exception:  # noqa: BLE001
+                pass
+    d["seviyeler"], d["seviye_gun"], d["izlenen"], d["g_izlenen"] = sev, str(bugun), [], []
     return len(sev)
 
 
@@ -201,7 +212,53 @@ def izle(gonder, fiyatlar, simdi=None):
     if gonderilen:
         d["izlenen"] = sorted(izlenen)
         yaz(d)
-    return f"👀 izle: {', '.join(gonderilen) or '—'}"
+    g_gon = goreli_izle(d, gonder, fiyatlar, bugun) if GORELI_SINYAL else []
+    return f"👀 izle: {', '.join(gonderilen) or '—'}" + (f" · 👀📈 göreli: {', '.join(g_gon)}" if g_gon else "")
+
+
+def xu_anlik(bugun):
+    """BIST100'ün bugünkü son fiyatı (5 dk). Alınamazsa None."""
+    import yfinance as yf
+    try:
+        x = yf.Ticker("XU100.IS").history(period="1d", interval="5m")["Close"].dropna()
+        if len(x) and x.index[-1].date() == bugun:
+            return float(x.iloc[-1])
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def goreli_izle(d, gonder, fiyatlar, bugun):
+    """20 Ara: gün içi 👀📈 — 💪 likit hisse, fiyatı 52h zirvesinde değilken hisse/BIST100 oranı 1 yılın zirvesini geçince BİLGİ."""
+    adaylar = [(s_, v) for s_, v in d.get("seviyeler", {}).items()
+               if v.get("g") and not v.get("g_dun_ustu") and v["likit"] and v["gg"] >= GG_ESIK and s_ not in set(d.get("g_izlenen", []))]
+    if not adaylar:
+        return []
+    x = xu_anlik(bugun)
+    if not x:
+        return []
+    gon = []
+    for s_, v in adaylar:
+        son = d.get("g_soguma", {}).get(s_)
+        if son and _isgunu(son, str(bugun)) <= SOGUMA_IS_GUNU:
+            continue
+        f = fiyatlar.get(s_)
+        if f is None or not np.isfinite(f) or f > v["z"] or f / x <= v["g"]:
+            continue
+        esik_tl = v["g"] * x
+        metin = (f"👀📈 GÖRELİ ZİRVE İZLE (bilgi, al değil) · {s_} {_t(f)} TL\n"
+                 f"Hisse, endekse (BIST100) göre son 1 yılın en güçlü noktasını gün içinde geçti · fiyat 52 haftalık zirvenin "
+                 f"%{_t((1 - f / v['z']) * 100, 1)} altında · 💪 güçlü: 6 ay endeksten {v['gg']:+.0f} puan\n"
+                 f"AL sinyali DEĞİL. {ZIRVE_SAAT[0]}:{ZIRVE_SAAT[1]:02d}'ta hâlâ geçiyorsa 📈 GÖRELİ ZİRVE sinyali gelir "
+                 f"(BIST100 şimdiki seviyesindeyken eşik ~{_t(esik_tl)} TL). Bu arada incelemeni yapabilirsin.")
+        if gonder:
+            gonder(metin)
+            time.sleep(0.6)
+        gon.append(s_)
+    if gon:
+        d["g_izlenen"] = sorted(set(d.get("g_izlenen", [])) | set(gon))
+        yaz(d)
+    return gon
 
 
 MALIYET_GIDIS_DONUS = 0.30   # %; lab-z3 ile aynı (tek yön %0,15)
@@ -222,9 +279,10 @@ def rapor_satirlari(bugun, veri=None):
                + f" · sessiz {len(ses)}" + (" (" + ", ".join(f"{k['sembol']}:{k.get('eleme')}" for k in ses[:15]) + ")" if ses else ""))
     acik = [p for p in d.get("acik", []) if not p.get("bitti")]
     bit = [p for p in d.get("acik", []) if p.get("bitti")]
-    if veri is None and (acik or bit):
+    g_hepsi = d.get("g_acik", []) if GORELI_SINYAL else []
+    if veri is None and (acik or bit or g_hepsi):
         try:
-            veri = indir(sorted({p["sembol"] for p in acik + bit} | {"XU100"}))
+            veri = indir(sorted({p["sembol"] for p in acik + bit + g_hepsi} | {"XU100"}))
         except Exception:  # noqa: BLE001
             veri = {}
     veri = veri or {}
@@ -286,6 +344,155 @@ def rapor_satirlari(bugun, veri=None):
         f = lambda xs: (f"{'+' if np.mean(xs) >= 0 else ''}{_t(float(np.mean(xs)), 2)}" if xs else "—")
         sat.append(f"🥇 ayrımı (aynı 30 içinde): 🥇 🏔 {len(u)} işlem ort {f(u)} · diğer 💪 🏔 {len(o)} işlem ort {f(o)} "
                    f"(test: 🥇 ~+4,1 / diğer ~+1,3)")
+    if GORELI_SINYAL:
+        try:
+            sat += goreli_rapor(d, bugun, kap, xu)
+        except Exception as e:  # noqa: BLE001
+            sat.append(f"📈 göreli rapor hata: {e!r}")
+    return sat
+
+
+def tara_goreli(veri, bugun, xu_g):
+    """20 Ara: 17:40 📈 adayları. Bugün hisse/BIST100 oranı önceki 252 günün en yükseğini geçti, dün geçmemişti;
+    fiyat 52h zirvesinin üstünde DEĞİL (o zaman 🏔). Döner: (adaylar, bugünkü BIST100)."""
+    xu = veri.get("XU100")
+    if xu is None or xu.index[-1].date() != bugun:
+        return [], None
+    xc = xu.Close
+    aday = []
+    for s_, df in veri.items():
+        if s_.startswith("XU") or len(df) < 256 or df.index[-1].date() != bugun:
+            continue
+        R = (df.Close / xc.reindex(df.index)).to_numpy()
+        C, H, V = df.Close.to_numpy(), df.High.to_numpy(), (df.Close * df.Volume).to_numpy()
+        if not (np.isfinite(R[-1]) and np.isfinite(R[-2])):
+            continue
+        lvl, lvl_dun = np.nanmax(R[-253:-1]), np.nanmax(R[-254:-2])
+        if not (R[-1] > lvl and R[-2] <= lvl_dun) or C[-1] > H[-253:-1].max():
+            continue
+        degisim = (C[-1] / C[-2] - 1) * 100
+        aday.append(dict(sembol=s_, fiyat=round(float(C[-1]), 4), seviye_g=float(lvl), z=round(float(H[-253:-1].max()), 4),
+                         degisim=round(float(degisim), 2), gg=round(float((C[-1] / C[-127] - 1) * 100 - (xu_g or 0.0)), 1),
+                         likit=bool(V[-21:-1].mean() >= LIK_MIN), bozuk=bool(abs(degisim) > 11)))
+    return aday, float(xc.iloc[-1])
+
+
+def goreli_mesaj(a, son_gun, x):
+    esik = a["seviye_g"] * x
+    return (f"📈 GÖRELİ ZİRVE · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
+            f"Hisse, endekse (BIST100) göre son 1 yılın en güçlü noktasını kırdı (ilk gün) · fiyat 52 haftalık zirvenin "
+            f"%{_t((1 - a['fiyat'] / a['z']) * 100, 1)} altında · 💪 güçlü: 6 ay endeksten {a['gg']:+.0f} puan\n"
+            f"⏳ Giriş (kapanış kontrolü): kapanış seansında al\n"
+            f"🚪 Çıkış (sat): hisse endekse göre bu seviyenin altına inerse bot 17:40'ta 🚪 mesajı atar, o gün kapanışta sat. "
+            f"BIST100 bugünkü seviyesinde kalırsa bu ~{_t(esik)} TL demek (endeks düşerse eşik de düşer) · "
+            f"inmezse en geç {son_gun:%d.%m} kapanışı (⌛ süre doldu)\n"
+            f"🧪 Testte (2019-26, 2.399 sinyal): işlem başına ~+1,9 puan (piyasaya göre, maliyet dahil); düşen piyasada ~+2,3. "
+            f"Kazanan ~%25, ort. 7 gün. Art arda küçük zararlar normal; kâr birkaç büyük hareketten gelir, kurala sadık kal.")
+
+
+def goreli_calistir(d, veri, bugun, xu_g, fiyat):
+    """20 Ara: 17:40 📈 giriş + 🚪/⌛ çıkış. Döner: (mesajlar, çıktı satırları)."""
+    mesajlar, cikti = [], []
+    aday, x = tara_goreli(veri, bugun, xu_g)
+    if x is None:
+        return [], ["📈 göreli: bugünkü BIST100 verisi yok, yapılmadı"]
+    for p in d.get("g_acik", []):
+        if p.get("bitti"):
+            continue
+        f = fiyat.get(p["sembol"])
+        if f is None:
+            continue
+        gecen = _isgunu(p["gun"], str(bugun))
+        r = (f / p["giris"] - 1) * 100
+        if f / x < p["seviye_g"]:
+            mesajlar.append(f"🚪 GÖRELİ ÇIKIŞ (sat) · {p['sembol']} {_t(f)} TL: hisse endekse göre kırdığı seviyenin altına indi "
+                            f"(bugünkü eşik ~{_t(p['seviye_g'] * x)} TL). Kural: kapanışta hâlâ altındaysa SAT "
+                            f"(📈 {p['gun'][8:10]}.{p['gun'][5:7]}, girişten %{_t(r, 1)}, {gecen}. gün)")
+            p.update(bitti=True, cikis_gun=str(bugun), cikis=f, cikis_xu=x, neden="seviye")
+        elif gecen >= TUTMA_IS_GUNU:
+            mesajlar.append(f"⌛ SÜRE DOLDU (sat) · {p['sembol']} {_t(f)} TL: {gecen}. iş günü. Kural: bugün kapanışta SAT "
+                            f"(📈 {p['gun'][8:10]}.{p['gun'][5:7]}, girişten %{_t(r, 1)})")
+            p.update(bitti=True, cikis_gun=str(bugun), cikis=f, cikis_xu=x, neden="sure")
+    yeni = []
+    for a in sorted(aday, key=lambda a: -a["gg"]):
+        son = d.get("g_soguma", {}).get(a["sembol"])
+        neden = None
+        if not a["likit"]:
+            neden = "likidite"
+        elif a["bozuk"]:
+            neden = "veri"
+        elif son and _isgunu(son, str(bugun)) <= SOGUMA_IS_GUNU:
+            neden = "soguma"
+        elif a["degisim"] >= TAVAN_ESIK:
+            neden = "tavan"
+        elif a["gg"] < GG_ESIK:
+            neden = "guclu_degil"
+        d.setdefault("g_kayitlar", []).append(dict(a, gun=str(bugun), surum=G_SURUM, sessiz=neden is not None, eleme=neden))
+        if neden in (None, "tavan", "guclu_degil"):
+            d.setdefault("g_soguma", {})[a["sembol"]] = str(bugun)
+        if neden is None:
+            yeni.append(a)
+    for a in yeni[:MAX_MESAJ]:
+        son_gun = np.busday_offset(str(bugun), TUTMA_IS_GUNU, roll="forward").item()
+        mesajlar.append(goreli_mesaj(a, son_gun, x))
+        d.setdefault("g_acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], giris_xu=x,
+                                               seviye_g=a["seviye_g"], gg=a["gg"]))
+    if len(yeni) > MAX_MESAJ:
+        mesajlar.append("📈 Ayrıca (mesaj sınırı): " + ", ".join(f"{a['sembol']} {_t(a['fiyat'])}" for a in yeni[MAX_MESAJ:]))
+    el = [k for k in d.get("g_kayitlar", []) if k["gun"] == str(bugun) and k["sessiz"]]
+    cikti.append(f"📈 göreli: aday {len(aday)} · gönderilecek {min(len(yeni), MAX_MESAJ)} · sessiz {len(el)} ("
+                 + ", ".join(f"{k['sembol']}:{k['eleme']}" for k in el[:20]) + ")")
+    d["g_kayitlar"] = d.get("g_kayitlar", [])[-3000:]
+    return mesajlar, cikti
+
+
+def goreli_rapor(d, bugun, kap, xu):
+    """20 Ara (ÖLÇÜM): rapora 📈 bölümü. Canlı ölçüt (önceden yazıldı): ilk 30 📈 işleminin sonucu (piyasaya göre, maliyet dahil)
+    ortalaması > 0 ise sinyal sürer."""
+    sat = ["", f"📈 GÖRELİ ZİRVE ({G_SURUM})"]
+    bk = [k for k in d.get("g_kayitlar", []) if k.get("gun") == bugun]
+    gid = [k for k in bk if not k.get("sessiz")]
+    sat.append(f"Bugünkü adaylar: {len(bk)} · gönderilen 📈 {len(gid)}" + (" (" + ", ".join(k["sembol"] for k in gid) + ")" if gid else "")
+               + f" · sessiz {len(bk) - len(gid)}")
+    acik = [p for p in d.get("g_acik", []) if not p.get("bitti")]
+    bit = [p for p in d.get("g_acik", []) if p.get("bitti")]
+    if acik:
+        sat.append(f"Açık takip: {len(acik)}")
+        for p in sorted(acik, key=lambda p: p["gun"]):
+            f, x = kap(p["sembol"], bugun), kap("XU100", bugun)
+            if f is None or x is None:
+                sat.append(f"• {p['sembol']} (📈 {p['gun'][8:10]}.{p['gun'][5:7]}, giriş {_t(p['giris'])}): bugünkü kapanış alınamadı")
+                continue
+            r = (f / p["giris"] - 1) * 100
+            sat.append(f"• {p['sembol']} (📈 {p['gun'][8:10]}.{p['gun'][5:7]}): {_t(p['giris'])} → {_t(f)} ({'+' if r >= 0 else ''}{_t(r, 1)}%) · "
+                       f"çıkış eşiği bugün ~{_t(p['seviye_g'] * x)} TL ({'üstünde' if f / x >= p['seviye_g'] else 'ALTINDA'}) · "
+                       f"{_isgunu(p['gun'], bugun)}. iş günü (en çok {TUTMA_IS_GUNU})")
+    else:
+        sat.append("Açık takip: yok")
+    sonuc = []
+    for p in bit:
+        cg = p.get("cikis_gun")
+        c = kap(p["sembol"], cg) if cg else None
+        c = c if c is not None else p.get("cikis")
+        e = xu(p["gun"], cg) if cg else None
+        if c is None:
+            continue
+        r = (c / p["giris"] - 1) * 100
+        sonuc.append((p, c, r, None if e is None else r - e - MALIYET_GIDIS_DONUS))
+    son20 = [x for x in sonuc if _isgunu(x[0]["cikis_gun"], bugun) <= 20]
+    if son20:
+        sat.append("Kapanan (son 20 iş günü):")
+        for p, c, r, net in sorted(son20, key=lambda x: x[0]["cikis_gun"]):
+            sat.append(f"• {'🚪' if p.get('neden') == 'seviye' else '⌛'} {p['sembol']}: {_t(p['giris'])} → {_t(c)} ({'+' if r >= 0 else ''}{_t(r, 1)}%"
+                       + (f"; piyasaya göre, maliyet dahil {'+' if net >= 0 else ''}{_t(net, 1)} puan" if net is not None else "") + ")")
+    olc = sorted([x for x in sonuc if x[3] is not None], key=lambda x: x[0]["gun"])[:30]
+    if olc:
+        ort = float(np.mean([x[3] for x in olc]))
+        sat.append(f"📏 Canlı ölçüt (ilk 30 📈): kapanan {len(olc)}/30 · işlem başına ort {'+' if ort >= 0 else ''}{_t(ort, 2)} puan · "
+                   f"kazanan {sum(1 for x in olc if x[3] > 0)}/{len(olc)} · test beklentisi ~+1,9, kazanan ~%25"
+                   + (" · 30'a ulaşınca karar" if len(olc) < 30 else (" → SÜRER" if ort > 0 else " → hafta sonu gözden geçir")))
+    else:
+        sat.append("📏 Canlı ölçüt (ilk 30 📈): henüz kapanan işlem yok")
     return sat
 
 
@@ -359,6 +566,13 @@ def calistir(gonder=None, simdi=None, deneme=False):
                 _, _, xu_s = tara(veri, son)
                 zm, zs, _ = zayif_kontrol(veri, son, xu_s)
                 cikti += [f"⚠️ zayıf kontrolü (deneme, {son}): " + " · ".join(zs), *zm]
+                if GORELI_SINYAL:
+                    ga, gx = tara_goreli(veri, son, xu_s)
+                    cikti.append(f"📈 göreli adaylar (deneme, {son}): " + (", ".join(f"{a['sembol']} gg {a['gg']:+.0f}{' likit' if a['likit'] else ''}" for a in ga) or "—"))
+                    gs = [a for a in ga if a["likit"] and not a["bozuk"] and a["gg"] >= GG_ESIK and a["degisim"] < TAVAN_ESIK]
+                    if gs:
+                        son_gun = np.busday_offset(str(son), TUTMA_IS_GUNU, roll="forward").item()
+                        cikti += ["Örnek mesaj:", goreli_mesaj(gs[0], son_gun, gx)]
             except Exception as e:  # noqa: BLE001
                 cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
         return "\n".join(cikti)
@@ -435,6 +649,13 @@ def calistir(gonder=None, simdi=None, deneme=False):
         d.setdefault("acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], seviye=a["seviye"], gg=a["gg"]))
     if len(yeni) > MAX_MESAJ:
         mesajlar.append("🏔 Ayrıca (mesaj sınırı): " + ", ".join(f"{a['sembol']} {_t(a['fiyat'])}" for a in yeni[MAX_MESAJ:]))
+    if GORELI_SINYAL:   # 20 Ara: 📈 ayrı bölüm; hata 🏔'yi etkilemez
+        try:
+            gm, gc = goreli_calistir(d, veri, bugun, xu_g, fiyat)
+            mesajlar += gm
+            cikti += gc
+        except Exception as e:  # noqa: BLE001
+            cikti.append(f"📈 göreli hata: {e!r}")
     if ZAYIF_UYARI:   # 20 Ara: ayrı bölüm; hata 🏔'yi etkilemez
         try:
             zm, zs, zk = zayif_kontrol(veri, bugun, xu_g)
