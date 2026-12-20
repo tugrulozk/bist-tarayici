@@ -1,0 +1,51 @@
+name: Fiyat Deneme
+
+# 20 Ara: gölge işlem tablosu için bütün hisselerin (hisseler.txt) son 30 işlem gününün günlük kapanış/yüksek/düşük
+# fiyatı + XU100 → raporlar/fiyat_deneme.csv.gz. Hisse listesinin tamamı çekilir (portföy bilgisi dosyaya yazılmaz).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --prefer-binary yfinance pandas
+      - name: Fiyatlar
+        run: |
+          python - <<'PY'
+          import traceback, pandas as pd, yfinance as yf
+          try:
+              s = open("hisseler.txt", encoding="utf-8").read().split()
+              t = [x + ".IS" for x in s] + ["XU100.IS"]
+              d = yf.download(t, period="3mo", interval="1d", auto_adjust=True, group_by="ticker", threads=True, progress=False)
+              r = []
+              for x in t:
+                  if x not in d.columns.get_level_values(0):
+                      continue
+                  k = d[x][["Close", "High", "Low"]].dropna().tail(30)
+                  for g, row in k.iterrows():
+                      r.append((x.replace(".IS", ""), g.date(), round(row.Close, 4), round(row.High, 4), round(row.Low, 4)))
+              pd.DataFrame(r, columns=["sembol", "tarih", "kapanis", "yuksek", "dusuk"]).to_csv("raporlar/fiyat_deneme.csv.gz", index=False)
+              open("raporlar/fiyat_deneme.txt", "w").write(f"tamam: {len(r)} satır, {len({a[0] for a in r})} sembol\n")
+          except Exception:
+              open("raporlar/fiyat_deneme.txt", "w").write("HATA\n" + traceback.format_exc())
+          PY
+      - name: Sonucu depoya kaydet
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raporlar/fiyat_deneme.txt raporlar/fiyat_deneme.csv.gz 2>/dev/null || git add raporlar/fiyat_deneme.txt
+          git commit -q -m "Fiyat deneme: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || exit 0
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then break; fi
+            sleep $((i * 5))
+          done
