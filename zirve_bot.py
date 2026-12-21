@@ -44,6 +44,7 @@ G_SURUM = "g1-20Ara"  # lab-g2 (20 Ara, GEÇTİ): fiyatı 52h zirvesinde değilk
 ZAYIF_UYARI = True    # 20 Ara (GÖRÜNÜM/BİLGİ, kullanıcı onayı 16 Ara): portföydeki hisse güç sırasında en zayıf beşte bire düşerse ⚠️ mesajı.
 ZAYIF_YUZDE = 20.0    # lab-g1 (16 Ara, GEÇTİ): güçlüyken alınıp en zayıf beşte bire düşen hisse sonraki 20 günde −1,85 puan (t −4,8).
 PORTFOY_DOSYA = Path("portfoy.txt")   # Claude her akşam ekran görüntülerinden günceller; bir satıra bir hisse, # sonrası not.
+IZLE_OZET = True      # 21 Ara (GÖRÜNÜM, kullanıcı onayı 20:23): 17:40'ta o gün 👀/👀📈 gelip sinyale dönüşmeyen hisseler tek mesajda (kural değişmez)
 UST_GUC_ESIK = 79.0   # 13 Ara (GÖRÜNÜM): 🥇 = 💪 🏔 içinde 6 ay gücü (BIST100'e göre) ≥ 79 (lab-z5 H1 + lab-z5 ek). Mesaj sayısı/kuralı değişmez.
 
 
@@ -537,6 +538,30 @@ def zayif_kontrol(veri, bugun, xu_g):
     return mesajlar, satirlar, kayit
 
 
+IZLE_NEDEN = {"tavan": "tavana yakın (kural: tavandaki hisse alınmaz)", "soguma": "son 20 iş günü içinde sinyal vermişti (soğuma)",
+              "guclu_degil": "6 ay gücü yetmedi", "likidite": "işlem hacmi düşük", "veri": "veri sorunlu"}
+
+
+def izle_ozeti(d, bugun):
+    """21 Ara (görünüm): bugün 👀 ZİRVE İZLE / 👀📈 GÖRELİ ZİRVE İZLE gelip 17:40'ta sinyale dönüşmeyenler. Yoksa None."""
+    gun = str(bugun)
+    if d.get("seviye_gun") != gun:   # izleme listeleri başka güne aitse (gün içi tarama olmadıysa) özet yok
+        return None
+    bugunku = [k for k in d.get("kayitlar", []) + d.get("g_kayitlar", []) if k.get("gun") == gun]
+    giden = {k["sembol"] for k in bugunku if not k.get("sessiz")}
+    neden = {k["sembol"]: k.get("eleme") for k in bugunku if k.get("sessiz")}
+    satirlar = []
+    for e, liste in (("👀", d.get("izlenen", [])), ("👀📈", d.get("g_izlenen", []))):
+        for s_ in liste:
+            if s_ in giden:
+                continue
+            n = neden.get(s_)
+            satirlar.append(f"{e} {s_}: " + (IZLE_NEDEN.get(n, n) if n else "kapanışa yakın fiyat şartı sağlamadı"))
+    if not satirlar:
+        return None
+    return "👀 BUGÜN İZLENENLER · 17:40 sonucu: sinyal YOK (al değil)\n" + "\n".join(satirlar)
+
+
 def giris_mesaji(a, son_gun, ek=()):
     ust = a["gg"] >= UST_GUC_ESIK
     return "\n".join([(f"{'🥇 ' if ust else ''}🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
@@ -665,6 +690,13 @@ def calistir(gonder=None, simdi=None, deneme=False):
             d["zayif"] = d["zayif"][-500:]
         except Exception as e:  # noqa: BLE001
             cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
+    if IZLE_OZET:   # 21 Ara: ayrı bölüm; hata 🏔'yi etkilemez
+        try:
+            om = izle_ozeti(d, bugun)
+            if om:
+                mesajlar.append(om)
+        except Exception as e:  # noqa: BLE001
+            cikti.append(f"👀 izleme özeti hata: {e!r}")
     elenen = [k for k in d["kayitlar"] if k["gun"] == str(bugun) and k["sessiz"]]
     cikti.append(f"gönderilecek 🏔 {min(len(yeni), MAX_MESAJ)} · sessiz {len(elenen)} ("
                  + ", ".join(f"{k['sembol']}:{k['eleme']}" for k in elenen[:30]) + ")")

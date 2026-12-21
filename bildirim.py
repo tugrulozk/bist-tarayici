@@ -944,6 +944,8 @@ SADECE_GUCLU = True       # k8 (7 Ara, kullanıcı onayı 00:01): yalnız 💪 g
                           # lab-sk1/g12/k3 (6 Ara): sektör, 12 ay güç, kaçan kırılım, temas, piyasa yönü 💪'ün üstüne bir şey katmadı.
                           # Göreli güç hesaplanamazsa: 14 Ara itibarıyla GG_YOK_ELE ile elenir (eleme="gg_yok"); kapatılırsa eski davranış (eleme yok).
 GG_YOK_ELE = True         # 14 Ara (kullanıcı onayı 18:50): göreli güç hesaplanamazsa radar BİLDİRİLMEZ, eleme="gg_yok" kaydedilir
+RADAR_GONDER = False      # 21 Ara (kullanıcı isteği 20:20, onay 20:23): 📡 radar mesajları Telegram'a GÖNDERİLMEZ; sinyaller aynı kurallarla
+                          # kaydedilmeye devam eder (rapordaki "📡 radar gönderilen" grubu = gönderilecek olanlar, sessiz ölçüm)
                           # (eskiden eleme yapılmıyordu; KARCL 14 Ara gücü bilinmeden radar mesajı aldı).
 GG_FILTRE = True          # k6 (28 Kas): zayıf hisse (göreli güç ≤ −GG_ESIK) kırılımı BİLDİRİLMEZ; "elenen" (eleme=zayif) kaydedilir,
                           # raporda ayrıca ölçülür. Laboratuvar (2 yıl): zayıf hisselerdeki kırılımlar maliyetten sonra kazandırmadı.
@@ -2455,7 +2457,11 @@ def main(mod=None):
     if not (yeni_g or yeni_h or yeni_e or yeni_a):
         return
 
-    gitti, hata = gonder(bolumleri_kur(yeni_g, yeni_h, yeni_e, yeni_a), simdi, ek_satir=sabah_satiri(simdi))
+    if RADAR_GONDER:
+        gitti, hata = gonder(bolumleri_kur(yeni_g, yeni_h, yeni_e, yeni_a), simdi, ek_satir=sabah_satiri(simdi))
+    else:   # 21 Ara: sessiz kayıt — mesaj yok, kayıt ve ölçüm aynen sürer
+        gitti = {(t, r["sembol"]) for t, liste in (("g", yeni_g), ("h", yeni_h), ("e", yeni_e), ("a", yeni_a)) for r in liste}
+        hata = False
     g_gitti |= {s for t, s in gitti if t == "g"}
     h_gitti |= {s for t, s in gitti if t == "h"}
     e_gitti |= {s for t, s in gitti if t == "e"}
