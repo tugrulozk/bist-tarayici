@@ -1,4 +1,14 @@
-🏔 zirve taraması 2026-12-20 22:03 · veri 583 hisse · bugün fiyatı olan 0 · aday 0
-⚠️ bugünkü veri yetersiz; tarama yapılmadı
-⚠️ zayıf kontrolü (deneme, 2026-12-18): DOCO: 6 ay gücü +41.0 · güç sırası %97 · DZGYO: 6 ay gücü +7.0 · güç sırası %85 · AGESA: 6 ay gücü +4.5 · güç sırası %83
-📈 göreli adaylar (deneme, 2026-12-18): —
+🏔 zirve taraması 2026-12-21 20:26 · veri 583 hisse · bugün fiyatı olan 543 · aday 2
+En yakın 8 (fiyat / önceki 252 gün zirvesi): OZYSR +8.0%, DOCO +0.1%, ENERY -3.4%, THYAO -4.5%, AHGAZ -5.4%, BIMAS -9.7%, KRGYO -10.5%, ALARK -10.5%
+Ek satır denemesi (OZYSR): 📋 F/K yok (son 4 çeyrek zarar) · PD/DD 1,6 · 2026Q3 kârı geçen yılın aynı çeyreğine göre +%10 | ⚡ Devre kesici: son 30 günde 3 kez (son 21.12) · oynak hisse; testte bu hisselerde sinyaller daha zayıftı | 🟢 Şirket kendi payını geri alıyor (son 17.12) · testte sonraki günler ortalama olumlu
+Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): 0 0 0 0 0 0 0 1 0 0 0 1 1 0 0 1 0 0 0 0 · ort 0.2
+📈 göreli: aday 0 · gönderilecek 0 · sessiz 0 ()
+⚠️ zayıf kontrolü (portföy): DOCO: 6 ay gücü +39.3 · güç sırası %97 · DZGYO: 6 ay gücü +4.9 · güç sırası %84 · ENERY: 6 ay gücü +84.0 · güç sırası %99 · AGESA: 6 ay gücü +6.3 · güç sırası %85 · OZYSR: 6 ay gücü +59.2 · güç sırası %98 · KRTEK: 6 ay gücü -58.3 · güç sırası %9
+gönderilecek 🏔 1 · sessiz 1 (OZYSR:tavan)
+
+🏔 ZİRVE KIRILIMI · DOCO 13.550,00 TL (bugün %1,8)
+52 haftalık zirve 13.540,00 aşıldı (ilk gün) · 💪 6 ay: endeksten +39 puan
+⏳ Giriş: kapanışta hâlâ 13.540,00 üstündeyse kapanış seansında al (testte gün içi giriş daha kötü)
+🚪 Çıkış: herhangi bir gün kapanış 13.540,00 altına inerse sat · inmezse en geç 18.01 kapanışı
+🧪 Testte (2019-26, ~5.000 sinyal): işlem başına ~+2,2 puan (piyasaya göre, maliyet dahil); kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal.
+⚠️ ZAYIFA DÜŞTÜ · KRTEK (portföyde) · 6 ay gücü -58,3 · güç sırası %9 (likit hisselerin en zayıf beşte biri: %20 altı). Testte (lab-g1) bu durumdaki hisseyi tutmaya devam etmek sonraki 20 günde piyasadan ~1,9 puan geride kaldı. Bilgi; karar senin.
