@@ -2143,6 +2143,7 @@ def _bugun_alt_ham(a):
 
 
 KAPANIS_HATIRLAT = True      # 11 Ara (GÖRÜNÜM, kullanıcı onayı 21:04): 17:30'da o gün gönderilen ⭐'ler için ⏳ kapanış kontrolü (kural yok, mevcut ⏳ kuralını hatırlatır)
+NABIZ_GONDER = False         # 21 Ara (GÖRÜNÜM, kullanıcı isteği 17:30): 🧭 piyasa nabzı yalnız kırılım botundan gelir; destek botu göndermez (aynı mesaj iki kez geliyordu)
 KAPANIS_HATIRLAT_DK = 17 * 60 + 30
 
 
@@ -2322,7 +2323,7 @@ def tara_calistir():
                     print(f"sert düşüş eşiği hesaplanamadı ({type(e).__name__})")
             if KAP_GOSTER and kap_bilgi is not None:
                 kap_bilgi.isindir()            # KAP önbelleğini doldur/yenile (hata vermez; ilk turda ~1 dk, sonra 5 dk'da bir 1 sorgu)
-            if nabiz is not None and not zorla:
+            if NABIZ_GONDER and nabiz is not None and not zorla:
                 nabiz.nabiz_isle("durum_destek", simdi, BAGLAM.get("endeks"), BAGLAM.get("ort_degisim"), BAGLAM.get("genislik"), telegram_gonder)
             if not zorla:
                 try:
