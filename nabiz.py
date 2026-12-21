@@ -15,7 +15,7 @@ import json
 import os
 import time
 
-NABIZ_SAATLER = ("10:45", "12:00", "13:00", "14:30", "16:00", "17:30")
+NABIZ_SAATLER = ("11:00", "13:00", "15:00", "17:00")   # 21 Ara (kullanıcı isteği 17:32): 2 saatte bir. Önceki: 10:45, 12:00, 13:00, 14:30, 16:00, 17:30
 GEC_KALMA_DK = 20       # bot o saatte çalışmıyorduysa en fazla bu kadar dakika geç gönderilir; daha geçse o saat atlanır
 LIDER_ESIK = 1.0        # medyan − BIST100 farkı bu kadar puanı geçince "önde" sayılır (liderlik değişimi için)
 DEGISIM_MAX = 3         # günde en fazla bu kadar "liderlik değişti" mesajı
