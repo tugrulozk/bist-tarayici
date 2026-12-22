@@ -1,8 +1,10 @@
 # Portföydeki hisseler (Claude her akşam ekran görüntülerinden günceller). ⚠️ ZAYIFA DÜŞTÜ kontrolü bunlara bakar.
-# Son güncelleme: 21 Ara 2026 akşamı
+# Son güncelleme: 22 Ara 2026 akşamı
 DOCO
 DZGYO
 ENERY
 AGESA
-OZYSR
 KRTEK
+OZYSR
+POLHO
+ASELS
