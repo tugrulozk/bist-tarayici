@@ -1,0 +1,29 @@
+🧪⏳ lab-u2 · kazananları daha uzun tutma (23 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-23 · ön kayıt raporlar/lab_u2_plan.txt
+Puan = getiri − aynı süre evren ortalaması − %0,3 (işlem başına). Fark = T40/T60 − T20, aynı işlemler.
+
+⭐ güçlü + NW destek (⏳ geçen): 2556 işlem · 2025-06-12 → 2026-09-29
+  T20: X +2,23 (t +5,0) · ort. tutma 17.1 gün · kazanan %43 · gün başına -0,204 · en kötü %10 ort -20,3
+  T40: X +3,27 (t +4,6) · ort. tutma 29.0 gün · kazanan %36 · gün başına -0,347 · en kötü %10 ort -24,3
+       fark +1,03 (t +2,1) · dönemler +0,18 / +2,10 / +1,52 · son 12 ay +0,94 → GEÇMEDİ
+  T60: X +3,82 (t +4,9) · ort. tutma 38.4 gün · kazanan %33 · gün başına -0,417 · en kötü %10 ort -27,1
+       fark +1,59 (t +2,5) · dönemler +1,07 / +4,69 / +0,20 · son 12 ay +1,48 → GEÇMEDİ
+
+🏔 zirve kırılımı (💪): 3988 işlem · 2019-01-15 → 2026-09-29
+  T20: X +2,17 (t +6,5) · ort. tutma 9.6 gün · kazanan %31 · gün başına -1,324 · en kötü %10 ort -13,7
+  T40: X +3,24 (t +5,9) · ort. tutma 15.4 gün · kazanan %27 · gün başına -1,443 · en kötü %10 ort -17,7
+       fark +1,07 (t +2,7) · dönemler +1,91 / +0,83 / +0,74 · son 12 ay +0,68 → GEÇMEDİ
+  T60: X +3,13 (t +5,7) · ort. tutma 20.3 gün · kazanan %25 · gün başına -1,507 · en kötü %10 ort -20,8
+       fark +0,96 (t +2,2) · dönemler +1,59 / +0,35 / +1,25 · son 12 ay +1,64 → GEÇMEDİ
+
+📈 göreli zirve: 2284 işlem · 2019-01-03 → 2026-09-29
+  T20: X +2,01 (t +4,6) · ort. tutma 7.3 gün · kazanan %25 · gün başına -1,500 · en kötü %10 ort -10,5
+  T40: X +2,66 (t +4,3) · ort. tutma 11.2 gün · kazanan %21 · gün başına -1,619 · en kötü %10 ort -11,8
+       fark +0,65 (t +1,8) · dönemler +0,65 / +0,58 / +0,70 · son 12 ay +0,80 → GEÇMEDİ
+  T60: X +2,68 (t +4,2) · ort. tutma 14.2 gün · kazanan %19 · gün başına -1,671 · en kötü %10 ort -12,3
+       fark +0,67 (t +1,4) · dönemler +0,49 / -0,09 / +1,38 · son 12 ay +0,64 → GEÇMEDİ
+
+Bilgi · portföy simülasyonu (🏔 + 📈, 2019-02-01 → 2026-09-28, N=10, canlı sıklığı ~14/ay, 200 tekrar, ortanca):
+  T20: yıllık +69,5% · ayda ort +4,85% · en büyük düşüş -18,8% · ort. dolu 4.7
+  T40: yıllık +82,0% · ayda ort +5,70% · en büyük düşüş -25,5% · ort. dolu 5.8
+  T60: yıllık +72,3% · ayda ort +5,23% · en büyük düşüş -31,1% · ort. dolu 6.3
