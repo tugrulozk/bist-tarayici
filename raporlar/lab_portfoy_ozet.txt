@@ -1,0 +1,24 @@
+🧪📊 lab-p1 · sistem portföy simülasyonu (23 Ara 2026) — BİLGİ, karar vermez
+Veri: 582 hisse · 2018-01-01 → 2026-12-23
+Sinyal: ⭐ 2630 · 🏔 4106 · 📈 2379
+Mutlak = TL getirisi (enflasyon dahil) · XU100'e göre = aynı ayda endeksin üstü/altı. Boş para getirisiz.
+Kıyas: bugünkü nema %31 yıllık ≈ ayda %2,27 (risksiz).
+
+━━ A) 2019 → 2026-11 (🏔 + 📈) · 2019-02-01 → 2026-11-24 · laboratuvarda günde 3.30 sinyal (canlı ~0.67)
+  N=8 · tüm sinyaller: ayda ort +9,14% · ortanca +8,43% · zararlı ay %24 · en kötü ay -17,3% · en büyük düşüş -31,4% · yıllık +166,5% (XU100 +35,5%) · XU100'e göre ayda +6,20 puan · ort. dolu 6.8
+  N=8 · CANLI SIKLIĞI (~14/ay, 200 tekrar, ortanca [%10–%90]): ayda ort +5,24% [+4,29 – +6,21] · zararlı ay %35 · en kötü ay -13,5% · en büyük düşüş -22,1% [-27,5 – -18,7] · yıllık +73,6% [+58,1 – +92,3] · XU100'e göre ayda +2,30 puan [+1,35 – +3,27] · ort. dolu 4.2
+  N=10 · tüm sinyaller: ayda ort +8,62% · ortanca +6,23% · zararlı ay %25 · en kötü ay -15,0% · en büyük düşüş -27,2% · yıllık +152,9% (XU100 +35,5%) · XU100'e göre ayda +5,69 puan · ort. dolu 8.2
+  N=10 · CANLI SIKLIĞI (~14/ay, 200 tekrar, ortanca [%10–%90]): ayda ort +4,57% [+3,83 – +5,50] · zararlı ay %35 · en kötü ay -12,3% · en büyük düşüş -19,6% [-23,7 – -16,4] · yıllık +63,4% [+50,7 – +79,5] · XU100'e göre ayda +1,63 puan [+0,89 – +2,57] · ort. dolu 4.7
+  N=15 · tüm sinyaller: ayda ort +7,51% · ortanca +5,23% · zararlı ay %27 · en kötü ay -14,0% · en büyük düşüş -24,1% · yıllık +124,3% (XU100 +35,5%) · XU100'e göre ayda +4,57 puan · ort. dolu 11.3
+  N=15 · CANLI SIKLIĞI (~14/ay, 200 tekrar, ortanca [%10–%90]): ayda ort +3,58% [+2,92 – +4,13] · zararlı ay %35 · en kötü ay -9,2% · en büyük düşüş -15,1% [-18,2 – -12,9] · yıllık +48,4% [+37,8 – +57,7] · XU100'e göre ayda +0,65 puan [-0,02 – +1,20] · ort. dolu 5.4
+  Yıllara göre (N=10, tüm sinyaller; yıl içi): 2019: +15% (XU100 +11%) · 2020: +260% (XU100 +27%) · 2021: +81% (XU100 +24%) · 2022: +330% (XU100 +186%) · 2023: +129% (XU100 +32%) · 2024: +183% (XU100 +29%) · 2025: +177% (XU100 +13%) · 2026: +131% (XU100 -5%)
+
+━━ B) 2025-06 → 2026-11 (⭐ + 🏔 + 📈) · 2025-06-12 → 2026-11-24 · laboratuvarda günde 11.69 sinyal (canlı ~0.67)
+  N=8 · tüm sinyaller: ayda ort +7,53% · ortanca +7,96% · zararlı ay %24 · en kötü ay -23,4% · en büyük düşüş -35,5% · yıllık +129,2% (XU100 +10,2%) · XU100'e göre ayda +6,58 puan · ort. dolu 7.9
+  N=8 · CANLI SIKLIĞI (~14/ay, 200 tekrar, ortanca [%10–%90]): ayda ort +3,40% [+1,11 – +5,82] · zararlı ay %35 · en kötü ay -13,0% · en büyük düşüş -21,5% [-28,7 – -15,8] · yıllık +49,3% [+15,0 – +90,1] · XU100'e göre ayda +2,45 puan [+0,15 – +4,87] · ort. dolu 5.8
+  N=10 · tüm sinyaller: ayda ort +7,29% · ortanca +9,77% · zararlı ay %29 · en kötü ay -30,5% · en büyük düşüş -39,6% · yıllık +121,0% (XU100 +10,2%) · XU100'e göre ayda +6,34 puan · ort. dolu 9.8
+  N=10 · CANLI SIKLIĞI (~14/ay, 200 tekrar, ortanca [%10–%90]): ayda ort +2,92% [+0,72 – +5,42] · zararlı ay %35 · en kötü ay -11,6% · en büyük düşüş -18,1% [-24,2 – -13,5] · yıllık +40,5% [+8,9 – +82,6] · XU100'e göre ayda +1,97 puan [-0,23 – +4,47] · ort. dolu 6.7
+  N=15 · tüm sinyaller: ayda ort +7,74% · ortanca +10,84% · zararlı ay %24 · en kötü ay -28,0% · en büyük düşüş -38,5% · yıllık +127,4% (XU100 +10,2%) · XU100'e göre ayda +6,79 puan · ort. dolu 14.6
+  N=15 · CANLI SIKLIĞI (~14/ay, 200 tekrar, ortanca [%10–%90]): ayda ort +2,27% [+1,10 – +3,99] · zararlı ay %35 · en kötü ay -9,0% · en büyük düşüş -14,1% [-19,0 – -10,6] · yıllık +31,5% [+13,5 – +58,3] · XU100'e göre ayda +1,32 puan [+0,15 – +3,04] · ort. dolu 7.8
+  N=10 · CANLI SIKLIĞI + boş para %31 nemada: ayda ort +3,85% [+2,06 – +5,75] · en büyük düşüş -16,2% · yıllık +57,7% (hepsi nemada: yıllık +31,0%)
+  Yıllara göre (N=10, tüm sinyaller; yıl içi): 2025: +74% (XU100 +18%) · 2026: +78% (XU100 -5%)
