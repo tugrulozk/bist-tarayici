@@ -1,0 +1,32 @@
+🧪🎯 lab-p2 · sinyal başına fırsat (23 Ara 2026) — BİLGİ
+Her işlem: kapanışta al, stop/çıkış kuralı ya da en geç 20. iş günü kapanışında sat; %0,3 maliyet düşüldü. Portföy/nema/pozisyon sayısı yok.
+
+━━ SON 36 AY (2023-11-24 → 2026-11-24)
+  🏔: 1863 işlem (2023-11-24 →) · işlem başına MUTLAK ort +3,36% · ortanca -3,13% · piyasaya göre +2,53 puan · kazanan %28 (ort +25,5%) · kaybeden ort -5,2% · ort. tutma 8.9 gün
+     aylara göre işlem başı ortalama: ort +1,97% · ortanca +1,86% · eksi ay %27 · en kötü ay -9,1% · en iyi ay +12,3% · 37 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +47% (her sinyale 1 birim, birimler toplanır)
+  📈: 1249 işlem (2023-11-24 →) · işlem başına MUTLAK ort +2,90% · ortanca -2,48% · piyasaya göre +2,46 puan · kazanan %29 (ort +21,4%) · kaybeden ort -4,6% · ort. tutma 7.4 gün
+     aylara göre işlem başı ortalama: ort +2,66% · ortanca +2,08% · eksi ay %30 · en kötü ay -4,0% · en iyi ay +17,0% · 37 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +41% (her sinyale 1 birim, birimler toplanır)
+  ⭐: 2627 işlem (2025-06-12 →) · işlem başına MUTLAK ort +2,73% · ortanca -2,08% · piyasaya göre +2,27 puan · kazanan %45 (ort +19,0%) · kaybeden ort -10,7% · ort. tutma 17.0 gün
+     aylara göre işlem başı ortalama: ort +3,06% · ortanca +2,20% · eksi ay %22 · en kötü ay -9,6% · en iyi ay +14,1% · 18 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +38% (her sinyale 1 birim, birimler toplanır)
+  HEPSİ (🏔+📈): 3112 işlem (2023-11-24 →) · işlem başına MUTLAK ort +3,18% · ortanca -2,88% · piyasaya göre +2,51 puan · kazanan %28 (ort +23,8%) · kaybeden ort -5,0% · ort. tutma 8.3 gün
+     aylara göre işlem başı ortalama: ort +2,45% · ortanca +2,06% · eksi ay %22 · en kötü ay -4,5% · en iyi ay +13,7% · 37 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +44% (her sinyale 1 birim, birimler toplanır)
+  Yıllara göre (🏔+📈, işlem başı mutlak ort): 2023: +0,1% (n 80) · 2024: +3,1% (n 929) · 2025: +3,9% (n 1224) · 2026: +2,5% (n 879)
+
+━━ 2019 → (2019-01-01 → 2026-11-24)
+  🏔: 4108 işlem (2019-01-15 →) · işlem başına MUTLAK ort +4,82% · ortanca -2,89% · piyasaya göre +2,06 puan · kazanan %32 (ort +26,5%) · kaybeden ort -5,3% · ort. tutma 9.5 gün
+     aylara göre işlem başı ortalama: ort +3,38% · ortanca +2,21% · eksi ay %32 · en kötü ay -9,1% · en iyi ay +40,6% · 95 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +67% (her sinyale 1 birim, birimler toplanır)
+  📈: 2377 işlem (2019-01-03 →) · işlem başına MUTLAK ort +2,99% · ortanca -2,26% · piyasaya göre +1,85 puan · kazanan %30 (ort +20,3%) · kaybeden ort -4,6% · ort. tutma 7.3 gün
+     aylara göre işlem başı ortalama: ort +2,86% · ortanca +1,87% · eksi ay %33 · en kötü ay -4,5% · en iyi ay +34,1% · 95 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +42% (her sinyale 1 birim, birimler toplanır)
+  ⭐: 2627 işlem (2025-06-12 →) · işlem başına MUTLAK ort +2,73% · ortanca -2,08% · piyasaya göre +2,27 puan · kazanan %45 (ort +19,0%) · kaybeden ort -10,7% · ort. tutma 17.0 gün
+     aylara göre işlem başı ortalama: ort +3,06% · ortanca +2,20% · eksi ay %22 · en kötü ay -9,6% · en iyi ay +14,1% · 18 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +38% (her sinyale 1 birim, birimler toplanır)
+  HEPSİ (🏔+📈): 6485 işlem (2019-01-03 →) · işlem başına MUTLAK ort +4,15% · ortanca -2,69% · piyasaya göre +1,98 puan · kazanan %31 (ort +24,3%) · kaybeden ort -5,0% · ort. tutma 8.7 gün
+     aylara göre işlem başı ortalama: ort +3,14% · ortanca +2,19% · eksi ay %25 · en kötü ay -4,5% · en iyi ay +17,7% · 95 ay
+     ayda ~14 onaylı sinyal × işlem başı ortalama = aylık toplam fırsat ≈ +58% (her sinyale 1 birim, birimler toplanır)
+  Yıllara göre (🏔+📈, işlem başı mutlak ort): 2019: +1,3% (n 182) · 2020: +5,9% (n 729) · 2021: +3,3% (n 540) · 2022: +6,1% (n 1004) · 2023: +4,6% (n 998) · 2024: +3,1% (n 929) · 2025: +3,9% (n 1224) · 2026: +2,5% (n 879)
