@@ -1,0 +1,15 @@
+LAB-U2 · KAZANANLARI DAHA UZUN TUTMA — ÖN KAYIT (23 Ara 2026 21:15, sonuç görülmeden yazıldı)
+
+Gerekçe: kazancın %75-82'si en iyi %10 işlemden geliyor (lab-kk1); 52h zirve etkisi literatürde 6-12 ay ufukta (George-Hwang 2004).
+Soru: Çıkış kuralı AYNI kalıp yalnız "en geç 20. iş günü" sınırı uzatılırsa sonuç iyileşir mi?
+Sinyaller ve çıkışlar lab-kk1 ile aynı: ⭐ (stop giriş − 2×ATR), 🏔 (kapanış < kırılan seviye), 📈 (hisse/XU100 < kırılan göreli seviye).
+Varyantlar: T20 (bugünkü) · T40 · T60 (en geç 40. / 60. iş günü). Aynı işlem kümesi (60 gün ileri verisi olanlar).
+Ölçü: işlem başına X (puan) = getiri − aynı süre evren ortalaması − %0,3. Fark = T40/T60 − T20 (eşleştirilmiş).
+Not: canlıda sermaye bağlayıcı değil (canlı sıklığında ortalama dolu pozisyon ~5/10, lab-p1) → işlem başı fark doğru ölçü.
+KARAR (her sinyal türü × varyant; bu ay 17. test → t eşiği 3,0):
+  ÜSTÜN: fark > 0 · t ≥ 3,0 (gün kümeli) · 3 dönemin en az 2'sinde fark > 0 · son 12 ay (kilitli) fark > 0
+         → canlı kural adayı (hafta sonu, kullanıcı onayıyla; önce canlı takip).
+  aksi → GEÇMEDİ (elenir; 30/50 gün gibi ara ayar DENENMEZ).
+Bilgi (karar vermez): ort. tutma, kazanan %, gün başına getiri (X / tutma), en kötü %10 işlem ort.,
+  portföy simülasyonu (lab-p1 yöntemi, N=10, canlı sıklığı, 200 tekrar) yıllık getiri ve en büyük düşüş T20/T40/T60.
+Deneme: SAHTE=1 (fark ≈ 0) · ETKI=1 sahte veride 20. günden sonra açık kalan işlemlere +3 puan (T40/T60 farkı > 0 bulmalı).
