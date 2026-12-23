@@ -1,0 +1,26 @@
+LAB-KK1 · KISMİ KÂR ALMA — ÖN KAYIT (23 Ara 2026 14:05, sonuç görülmeden yazıldı)
+
+Soru: Sinyal sonrası "güzel kârda / tavanda kârın bir kısmını almak" sistemin sonucunu bozuyor mu?
+Kullanıcının amacı: kurala uyarken kâr alma isteğine meşru bir yol bulmak.
+
+Sinyaller (laboratuvar veri setleri, 2019→):
+  S1 ⭐  (destek: 💪 + NW alt bant + 🚨 yok; giriş kapanış; ⏳ geçenler)
+  S2 🏔  (zirve kırılımı, 💪)
+  S3 📈  (göreli zirve)
+Temel çıkış (bugünkü kural): ⭐ = giriş − 2×ATR sabit stop (kapanışa göre) / 20. iş günü;
+  🏔 = kapanış kırılan seviyenin altı / 20. gün; 📈 = oran kırılan seviyenin altı / 20. gün.
+
+Denenecek 3 varyant (önceden sabit, sonradan ayar YOK):
+  H1  Kâr +2×ATR'ye ulaştığı ilk kapanışta pozisyonun YARISI satılır; kalan yarı temel kurala göre.
+  H2  Tavan / çok güçlü gün: günlük kapanış değişimi ≥ +%9,5 olduğu ilk gün YARISI satılır; kalan yarı temel kurala göre.
+  H3  (fikir havuzu #17) Kâr +3×ATR'ye ulaştığı ilk kapanışta TAMAMI satılır.
+  Satışlar kapanış fiyatından; maliyet %0,15 tek yön; sonuç piyasaya (XU100 / evren medyanı) göre, işlem başına puan.
+
+Ölçütler (her varyant, her sinyal türü için temel kurala karşı eşleştirilmiş fark):
+  ÜSTÜN   : fark > 0 ve t ≥ 2,8 (bu dönemde 15. test → eşik yükseltildi) ve 3 dönemin (2019-21 / 2022-24 / 2025-26) en az 2'sinde fark > 0
+            → canlı kural adayı (hafta sonu onayla).
+  ZARARSIZ: fark ≥ −0,25 puan/işlem ve 3 dönemin en az 2'sinde fark ≥ −0,25
+            → kullanıcı isterse "isteğe bağlı kâr alma" olarak kullanabilir (sistemin beklenen sonucu korunur).
+  ZARARLI : diğer → kâr alma yapılmaz; rakam kullanıcıya gösterilir.
+Bilgi (karar vermez): kazanan oranı, en büyük düşüş, getiri dağılımının sağ kuyruğu (en iyi %10 işlemin payı).
+Plasebo gerekmez (karşılaştırma aynı işlemler üzerinde eşleştirilmiş); önce SAHTE=1 / ETKI=1 ile kod denenir.
