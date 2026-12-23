@@ -1,0 +1,26 @@
+🧪💰 lab-kk1 · kısmi kâr alma (23 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-23 · ön kayıt raporlar/lab_kk1_plan.txt
+Puan = piyasaya (evren ortalamasına) göre, maliyet dahil, işlem başına. Fark = varyant − bugünkü kural (aynı işlemler).
+
+S1 ⭐ güçlü + NW destek (⏳ geçen): 2630 işlem · 349 gün · 2025-06-12 → 2026-11-25
+  TEMEL kural: X +2,28 puan (t +5,3) · kazanan %43 · ort. tutma 17.0 gün · en iyi %10 işlemin toplam kazanç içindeki payı %62
+  H1 +2×ATR'de yarısı: X +1,69 · fark -0,59 (t -3,9) · dönemler -0,55 / -0,56 / -0,68 · tetiklenen %40 · kazanan %48 → ❌ ZARARLI
+  H2 ≥ +%9,5 günde yarısı: X +1,76 · fark -0,52 (t -3,6) · dönemler -0,90 / -0,13 / -0,23 · tetiklenen %31 · kazanan %47 → ❌ ZARARLI
+  H3 +3×ATR'de tamamı: X +1,17 · fark -1,11 (t -4,1) · dönemler -1,31 / -0,49 / -1,29 · tetiklenen %26 · kazanan %46 → ❌ ZARARLI
+
+S2 🏔 zirve kırılımı (💪): 4107 işlem · 1346 gün · 2019-01-15 → 2026-11-18
+  TEMEL kural: X +2,11 puan (t +6,4) · kazanan %31 · ort. tutma 9.5 gün · en iyi %10 işlemin toplam kazanç içindeki payı %75
+  H1 +2×ATR'de yarısı: X +1,43 · fark -0,68 (t -4,8) · dönemler -0,95 / -0,34 / -0,91 · tetiklenen %40 · kazanan %38 → ❌ ZARARLI
+  H2 ≥ +%9,5 günde yarısı: X +1,51 · fark -0,60 (t -4,4) · dönemler -0,87 / -0,31 / -0,77 · tetiklenen %24 · kazanan %36 → ❌ ZARARLI
+  H3 +3×ATR'de tamamı: X +0,93 · fark -1,18 (t -4,5) · dönemler -1,55 / -0,73 / -1,48 · tetiklenen %32 · kazanan %38 → ❌ ZARARLI
+
+S3 📈 göreli zirve: 2380 işlem · 1150 gün · 2019-01-03 → 2026-11-25
+  TEMEL kural: X +1,93 puan (t +4,6) · kazanan %25 · ort. tutma 7.3 gün · en iyi %10 işlemin toplam kazanç içindeki payı %82
+  H1 +2×ATR'de yarısı: X +1,18 · fark -0,75 (t -4,2) · dönemler -0,68 / -0,64 / -0,90 · tetiklenen %26 · kazanan %31 → ❌ ZARARLI
+  H2 ≥ +%9,5 günde yarısı: X +1,28 · fark -0,65 (t -3,6) · dönemler -0,50 / -0,64 / -0,79 · tetiklenen %17 · kazanan %29 → ❌ ZARARLI
+  H3 +3×ATR'de tamamı: X +0,75 · fark -1,18 (t -3,4) · dönemler -0,94 / -1,06 / -1,46 · tetiklenen %21 · kazanan %28 → ❌ ZARARLI
+
+ÖZET (ÜSTÜN → kural adayı · ZARARSIZ → isteğe bağlı kâr alma kullanılabilir · ZARARLI → kâr alma yapılmaz):
+  S1 ⭐ güçlü + NW destek (⏳ geçen): H1 ❌ ZARARLI · H2 ❌ ZARARLI · H3 ❌ ZARARLI
+  S2 🏔 zirve kırılımı (💪): H1 ❌ ZARARLI · H2 ❌ ZARARLI · H3 ❌ ZARARLI
+  S3 📈 göreli zirve: H1 ❌ ZARARLI · H2 ❌ ZARARLI · H3 ❌ ZARARLI
