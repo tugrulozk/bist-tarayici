@@ -1,0 +1,10 @@
+LAB-G3 · 📈 GÖRELİ ZİRVEDE 🥇 (EN GÜÇLÜ ÜÇTE BİR) — ÖN KAYIT (23 Ara 2026 21:45, sonuç görülmeden; fikir havuzu #18)
+
+Gerekçe: lab-g2 bilgi satırı 🥇 +3,28 / diğer +1,23 (karar vermemişti, eşik aynı veriden). 🏔'de 🥇 lab-z5 H1 ile geçti, ⭐'de lab-d3.
+Sinyal ve çıkış lab-g2 / lab-kk1 ile aynı (📈, oran seviye altı / 20 gün). X = getiri − aynı süre evren ortalaması − %0,3.
+EŞİK ÖNCEDEN, ÖRNEK DIŞI: 🥇 eşiği = 2019-2022 📈 sinyallerinin 6 ay göreli gücünün (evren medyanına göre) üst üçte bir sınırı.
+Test dönemi = 2023-01 → (bu eşik hiç görülmemiş veri).
+KARAR (bu ay 18. test → t ≥ 3,0): test döneminde fark (🥇 X − diğer X) > 0 · t ≥ 3,0 (gün kümeli, iki grup) ·
+  test döneminin iki yarısında da fark > 0 · 🥇 grubunda n ≥ 150 → GEÇTİ: 📈 mesajında 🥇 işareti (görünüm; canlıda BIST100'e göre eşik
+  ayrıca hesaplanır, önce canlı takip). Aksi → GEÇMEDİ (elenir).
+Bilgi: öğrenme dönemindeki fark, eşik değeri, 🥇 / diğer kazanan oranı.
