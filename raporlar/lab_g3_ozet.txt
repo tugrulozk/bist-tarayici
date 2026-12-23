@@ -1,0 +1,6 @@
+🧪📈🥇 lab-g3 · göreli zirvede 🥇 (23 Ara 2026)
+📈 sinyal: 2379 · öğrenme (2019-2022) 867 · test (2023 →) 1512 · 🥇 eşiği (öğrenmeden) 6 ay göreli güç ≥ 81.5
+  ÖĞRENME (bilgi): 🥇 n 289 X +1,49 (kazanan %25) · diğer n 578 X +1,04 (kazanan %24) · fark +0,46 (t +0,3)
+  TEST (karar): 🥇 n 609 X +3,86 (kazanan %26) · diğer n 903 X +1,32 (kazanan %25) · fark +2,54 (t +2,2)
+  test yarıları fark: +1,24 / +3,73
+  şartlar (fark > 0 · t ≥ 3,0 · iki yarı + · 🥇 n ≥ 150): ✅ ❌ ✅ ✅ → GEÇMEDİ (elenir)
