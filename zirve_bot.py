@@ -53,8 +53,19 @@ def _t(x, b=2):
     return f"{x:,.{b}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+# 24 Ara (HATA DÜZELTMESİ): hafta içine denk gelen Borsa İstanbul tam gün tatilleri iş günü sayılmaz (lab da yalnız seans günlerini sayıyordu).
+# Her yıl Aralık'ta Borsa İstanbul tatil tablosundan yenilenir. Yarım günler (8 Mart, 28 Ekim 2027) seans günüdür, listede yok.
+TATILLER = ["2027-01-01", "2027-03-09", "2027-03-10", "2027-03-11", "2027-04-23", "2027-05-17", "2027-05-18", "2027-05-19",
+            "2027-07-15", "2027-08-30", "2027-10-29"]
+
+
 def _isgunu(a, b):
-    return int(np.busday_count(a, b))
+    return int(np.busday_count(a, b, holidays=TATILLER))
+
+
+def _son_gun(gun):
+    """Giriş gününden sonraki TUTMA_IS_GUNU'nuncu seans günü (⌛)."""
+    return np.busday_offset(str(gun), TUTMA_IS_GUNU, roll="forward", holidays=TATILLER).item()
 
 
 def oku():
@@ -435,7 +446,7 @@ def goreli_calistir(d, veri, bugun, xu_g, fiyat):
         if neden is None:
             yeni.append(a)
     for a in yeni[:MAX_MESAJ]:
-        son_gun = np.busday_offset(str(bugun), TUTMA_IS_GUNU, roll="forward").item()
+        son_gun = _son_gun(bugun)
         mesajlar.append(goreli_mesaj(a, son_gun, x))
         d.setdefault("g_acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], giris_xu=x,
                                                seviye_g=a["seviye_g"], gg=a["gg"]))
@@ -630,7 +641,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
                     cikti.append(f"📈 göreli adaylar (deneme, {son}): " + (", ".join(f"{a['sembol']} gg {a['gg']:+.0f}{' likit' if a['likit'] else ''}" for a in ga) or "—"))
                     gs = [a for a in ga if a["likit"] and not a["bozuk"] and a["gg"] >= GG_ESIK and a["degisim"] < TAVAN_ESIK]
                     if gs:
-                        son_gun = np.busday_offset(str(son), TUTMA_IS_GUNU, roll="forward").item()
+                        son_gun = _son_gun(son)
                         cikti += ["Örnek mesaj:", goreli_mesaj(gs[0], son_gun, gx)]
             except Exception as e:  # noqa: BLE001
                 cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
@@ -700,7 +711,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
         if neden is None:
             yeni.append(a)
     for a in yeni[:MAX_MESAJ]:
-        son_gun = np.busday_offset(str(bugun), TUTMA_IS_GUNU, roll="forward").item()
+        son_gun = _son_gun(bugun)
         df_ = veri.get(a["sembol"])
         xu_ = veri.get("XU100")
         ek = ek_satirlar(a["sembol"], a["fiyat"], None if df_ is None else df_.Close, None if xu_ is None else xu_.Close)
