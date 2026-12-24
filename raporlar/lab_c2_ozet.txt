@@ -1,0 +1,55 @@
+🧪🛡 lab-c2 · 🏔/📈 çıkışında 2×ATR (24 Ara 2026)
+
+🏔 zirve kırılımı: 4105 işlem
+⚠️ HATA:
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py", line 596, in _ensure_numeric
+    return filled.astype(np.complex128)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: must be real number, not Timestamp
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/bist-tarayici/bist-tarayici/laboratuvar_c2.py", line 65, in <module>
+    main()
+  File "/home/runner/work/bist-tarayici/bist-tarayici/laboratuvar_c2.py", line 54, in main
+    yaz(f"  TEMEL (seviye altı): {bil(df.T, df.k0)}")
+                                  ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bist-tarayici/bist-tarayici/laboratuvar_c2.py", line 52, in bil
+    return f"X {v(x.mean())} · kazanan %{(x > 0).mean()*100:.0f} · ort. tutma {k.mean():.1f} gün · en kötü %10 {v(np.sort(x.to_numpy())[:max(1, len(x)//10)].mean(), 1)}"
+                  ^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/util/_decorators.py", line 335, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 18066, in mean
+    result = super().mean(
+             ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/generic.py", line 12028, in mean
+    return self._stat_function(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/generic.py", line 11982, in _stat_function
+    return self._reduce(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 17136, in _reduce
+    res = df._mgr.reduce(blk_func)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/internals/managers.py", line 1727, in reduce
+    res_blocks = [blk.reduce(func) for blk in self.blocks]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/internals/managers.py", line 1727, in <listcomp>
+    res_blocks = [blk.reduce(func) for blk in self.blocks]
+                  ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/internals/blocks.py", line 365, in reduce
+    result = func(self.values)
+             ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 16996, in blk_func
+    return op(values, axis=axis, skipna=skipna, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py", line 643, in new_func
+    return func(_ensure_numeric(values), **kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/nanops.py", line 599, in _ensure_numeric
+    raise TypeError(
+TypeError: Could not convert Timestamp('2019-01-15 00:00:00') to numeric
+
