@@ -22,6 +22,7 @@ import json
 import os
 import sys
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -607,6 +608,28 @@ def izle_ozeti(d, bugun):
     return "👀 BUGÜN İZLENENLER · 17:40 sonucu: sinyal YOK (al değil)\n" + "\n".join(satirlar)
 
 
+def ozel_gonder(metin):
+    """24 Ara (GİZLİLİK, kullanıcı isteği 22:28): portföyü belli eden mesajlar yalnız kullanıcının kendi sohbetine (destek botu) gider.
+    Token ve sohbet hiçbir yere yazdırılmaz. Döner: gönderildi mi."""
+    token = os.environ.get("DESTEK_TELEGRAM_TOKEN", "").strip()
+    sohbet = os.environ.get("DESTEK_TELEGRAM_SOHBET", "").strip()
+    if not token or not sohbet:
+        print("🔒 özel mesaj: destek sohbeti bilgisi tanımlı değil")
+        return False
+    veri = json.dumps({"chat_id": sohbet, "text": metin, "disable_web_page_preview": True}).encode("utf-8")
+    for deneme in range(3):
+        try:
+            istek = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=veri,
+                                           headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(istek, timeout=20) as yanit:
+                if json.load(yanit).get("ok"):
+                    return True
+        except Exception as e:  # noqa: BLE001
+            print(f"🔒 özel mesaj hatası: {type(e).__name__}")
+        time.sleep(2 * (deneme + 1))
+    return False
+
+
 def giris_mesaji(a, son_gun, ek=()):
     ust = a["gg"] >= UST_GUC_ESIK
     return "\n".join([(f"{'🥇 ' if ust else ''}🏔 ZİRVE KIRILIMI · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
@@ -672,6 +695,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
         cikti.append("Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): " + " ".join(map(str, say))
                      + f" · ort {np.mean(say):.1f}")
     mesajlar = []
+    ozel = []   # 24 Ara: portföyü belli eden mesajlar (⚠️ / ⭐ 🛡 ⌛) → gruba DEĞİL, ozel_gonder ile kullanıcıya
     # 🚪 çıkış / ⌛ süre
     for p in d.get("acik", []):
         if p.get("bitti"):
@@ -729,7 +753,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
     if ZAYIF_UYARI:   # 20 Ara: ayrı bölüm; hata 🏔'yi etkilemez
         try:
             zm, zs, zk = zayif_kontrol(veri, bugun, xu_g)
-            mesajlar += zm
+            ozel += zm
             cikti.append("⚠️ zayıf kontrolü (portföy): " + (" · ".join(zs) if zs else "—"))
             d.setdefault("zayif", []).extend(zk)
             d["zayif"] = d["zayif"][-500:]
@@ -738,7 +762,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
     if YILDIZ_CIKIS:   # 24 Ara: ayrı bölüm; hata 🏔'yi etkilemez
         try:
             ym, ys = yildiz_cikis_kontrol(fiyat, bugun)
-            mesajlar += ym
+            ozel += ym
             cikti.append("⭐ çıkış kontrolü (portföy): " + (" · ".join(ys) if ys else "—"))
         except Exception as e:  # noqa: BLE001
             cikti.append(f"⭐ çıkış kontrolü hata: {e!r}")
@@ -753,7 +777,17 @@ def calistir(gonder=None, simdi=None, deneme=False):
     cikti.append(f"gönderilecek 🏔 {min(len(yeni), MAX_MESAJ)} · sessiz {len(elenen)} ("
                  + ", ".join(f"{k['sembol']}:{k['eleme']}" for k in elenen[:30]) + ")")
     cikti += ["", *mesajlar] if mesajlar else ["(bugün mesaj yok)"]
+    if ozel:
+        cikti += ["🔒 yalnız kullanıcıya:", *ozel]
     if not deneme:
+        if gonder and ozel:
+            giden = 0
+            for m in ozel:
+                giden += bool(ozel_gonder(m))
+                time.sleep(0.6)
+            if giden < len(ozel):   # gruba yalnız genel uyarı: hisse adı / portföy bilgisi YAZILMAZ
+                gonder("⚠️ Bot: bir bilgi mesajı iletilemedi, kayıtlara bakılmalı.")
+            cikti.append(f"🔒 özel mesaj: {giden}/{len(ozel)} gönderildi")
         for m in mesajlar:
             if gonder:
                 gonder(m)
@@ -765,6 +799,8 @@ def calistir(gonder=None, simdi=None, deneme=False):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "ozel-deneme":   # tek deneme mesajı, yalnız kullanıcının sohbetine
+        sys.exit(0 if ozel_gonder("🔒 Deneme: portföy mesajların (⚠️ zayıfa düştü, 🛡 stop altında, ⌛ süre doldu) artık buraya gelecek. Gruba gitmeyecek.") else 1)
     if len(sys.argv) > 1 and sys.argv[1] == "deneme":
         metin = calistir(deneme=True)
         print(metin)

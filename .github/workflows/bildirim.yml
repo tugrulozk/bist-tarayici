@@ -63,6 +63,8 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}     # 24 Ara: yalnız portföy mesajları (zirve_bot.ozel_gonder)
+          DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
           MOD: ${{ github.event.inputs.mod }}
           DONGU_ARA: "5"
           RAPOR_KAYDET: "1"
