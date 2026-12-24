@@ -45,6 +45,7 @@ ZAYIF_UYARI = True    # 20 Ara (GÖRÜNÜM/BİLGİ, kullanıcı onayı 16 Ara): 
 ZAYIF_YUZDE = 20.0    # lab-g1 (16 Ara, GEÇTİ): güçlüyken alınıp en zayıf beşte bire düşen hisse sonraki 20 günde −1,85 puan (t −4,8).
 PORTFOY_DOSYA = Path("portfoy.txt")   # Claude her akşam ekran görüntülerinden günceller; bir satıra bir hisse, # sonrası not.
 IZLE_OZET = True      # 21 Ara (GÖRÜNÜM, kullanıcı onayı 20:23): 17:40'ta o gün 👀/👀📈 gelip sinyale dönüşmeyen hisseler tek mesajda (kural değişmez)
+YILDIZ_CIKIS = True   # 24 Ara (GÖRÜNÜM, kullanıcı onayı 20:54): 17:40'ta portfoy.txt'deki ⭐ pozisyonlarının stop / son gün kontrolü (kural değişmez)
 UST_GUC_ESIK = 79.0   # 13 Ara (GÖRÜNÜM): 🥇 = 💪 🏔 içinde 6 ay gücü (BIST100'e göre) ≥ 79 (lab-z5 H1 + lab-z5 ek). Mesaj sayısı/kuralı değişmez.
 
 
@@ -499,7 +500,7 @@ def goreli_rapor(d, bugun, kap, xu):
 
 def portfoy_oku():
     try:
-        return [x.split("#")[0].strip().upper() for x in PORTFOY_DOSYA.read_text(encoding="utf-8").splitlines() if x.split("#")[0].strip()]
+        return [x.split("#")[0].split()[0].strip().upper() for x in PORTFOY_DOSYA.read_text(encoding="utf-8").splitlines() if x.split("#")[0].strip()]
     except Exception:  # noqa: BLE001
         return []
 
@@ -540,6 +541,39 @@ def zayif_kontrol(veri, bugun, xu_g):
 
 IZLE_NEDEN = {"tavan": "tavana yakın (kural: tavandaki hisse alınmaz)", "soguma": "son 20 iş günü içinde sinyal vermişti (soğuma)",
               "guclu_degil": "6 ay gücü yetmedi", "likidite": "işlem hacmi düşük", "veri": "veri sorunlu"}
+
+
+def yildiz_cikis_kontrol(fiyat, bugun):
+    """24 Ara (görünüm): portfoy.txt satırı 'HİSSE STOP YYYY-AA-GG' ise 17:40 fiyatı stopun altındaysa 🛡, son gün geldiyse ⌛ mesajı.
+    Kural (destek ⭐): stop = alış − 2×ATR, sabit; en geç 20. iş günü; kapanış seansında sat. Döner: (mesajlar, satırlar)."""
+    mesajlar, satirlar = [], []
+    try:
+        satirlar_ham = PORTFOY_DOSYA.read_text(encoding="utf-8").splitlines()
+    except Exception:  # noqa: BLE001
+        return [], ["⭐ çıkış kontrolü: portföy dosyası okunamadı"]
+    for x in satirlar_ham:
+        p = x.split("#")[0].split()
+        if len(p) < 3:
+            continue
+        h = p[0].upper()
+        try:
+            stop = float(p[1].replace(",", "."))
+            son = dt.date.fromisoformat(p[2])
+        except ValueError:
+            satirlar.append(f"{h}: satır okunamadı")
+            continue
+        f = fiyat.get(h)
+        if f is None or not np.isfinite(f):
+            satirlar.append(f"{h}: bugün fiyat yok")
+            continue
+        mesafe = (f / stop - 1) * 100
+        satirlar.append(f"{h}: {_t(f)} · stop {_t(stop)} ({mesafe:+.1f}%) · son gün {son:%d.%m}")
+        if f < stop:
+            mesajlar.append(f"🛡 STOP ALTINDA · {h} (⭐ pozisyonu) · fiyat {_t(f)} < stop {_t(stop)}. "
+                            f"Kural: kapanış hâlâ stopun altındaysa kapanış seansında SAT.")
+        elif bugun >= son:
+            mesajlar.append(f"⌛ SÜRE DOLDU · {h} (⭐ pozisyonu) · bugün son gün ({son:%d.%m}). Kural: kapanış seansında SAT.")
+    return mesajlar, satirlar
 
 
 def izle_ozeti(d, bugun):
@@ -690,6 +724,13 @@ def calistir(gonder=None, simdi=None, deneme=False):
             d["zayif"] = d["zayif"][-500:]
         except Exception as e:  # noqa: BLE001
             cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
+    if YILDIZ_CIKIS:   # 24 Ara: ayrı bölüm; hata 🏔'yi etkilemez
+        try:
+            ym, ys = yildiz_cikis_kontrol(fiyat, bugun)
+            mesajlar += ym
+            cikti.append("⭐ çıkış kontrolü (portföy): " + (" · ".join(ys) if ys else "—"))
+        except Exception as e:  # noqa: BLE001
+            cikti.append(f"⭐ çıkış kontrolü hata: {e!r}")
     if IZLE_OZET:   # 21 Ara: ayrı bölüm; hata 🏔'yi etkilemez
         try:
             om = izle_ozeti(d, bugun)

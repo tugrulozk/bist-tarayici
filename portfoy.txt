@@ -1,10 +1,11 @@
-# Portföydeki hisseler (Claude her akşam ekran görüntülerinden günceller). ⚠️ ZAYIFA DÜŞTÜ kontrolü bunlara bakar.
+# Portföydeki hisseler (Claude her akşam ekran görüntülerinden günceller). ⚠️ ZAYIFA DÜŞTÜ kontrolü bütün satırlara bakar.
+# ⭐ pozisyonları: HİSSE STOP SON_GÜN → 17:40'ta 🛡 STOP ALTINDA / ⌛ SÜRE DOLDU kontrolü (🏔 / 📈 lotlarını bot kendisi takip eder)
 # Son güncelleme: 24 Ara 2026 akşamı
-DOCO
-DZGYO
-ENERY
-KRGYO
-ASELS
-POLHO
-AGESA
-KRTEK
+DOCO 12386.61 2027-01-13   # ⭐ 15 Ara
+DZGYO 6.15 2027-01-18      # ⭐ 18 Ara
+ENERY 15.19 2027-01-19     # ⭐ 21 Ara lotları (🏔 23 Ara lotları bot takibinde)
+POLHO 16.98 2027-01-20     # ⭐ 22 Ara (24 Ara geri dönüş)
+KRGYO 3.23 2027-01-21      # ⭐ 23 Ara lotları (📈 24 Ara lotları bot takibinde)
+ASELS                      # 📈 22 Ara (bot takibinde)
+AGESA                      # orta vade planı
+KRTEK                      # sinyalsiz
