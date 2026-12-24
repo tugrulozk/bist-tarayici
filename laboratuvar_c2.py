@@ -44,16 +44,16 @@ def main():
             r1_ = K.islem(i, j, Cn, A, U, lambda d, i=i, j=j, s=st: Cn[i + d, j] < s)
             r2 = K.islem(i, j, Cn, A, U, lambda d, i=i, j=j: tol(i, j, d))
             if r0 and r1_ and r2:
-                kay.append(dict(gun=C.index[i], T=r0["temel"], H1=r1_["temel"], H2=r2["temel"], k0=r0["kk"], k1=r1_["kk"], k2=r2["kk"]))
+                kay.append(dict(gun=C.index[i], TEM=r0["temel"], H1=r1_["temel"], H2=r2["temel"], k0=r0["kk"], k1=r1_["kk"], k2=r2["kk"]))
         df = pd.DataFrame(kay)
         gs = sorted(df.gun.unique()); p = np.array_split(gs, 3)
         dn = df.gun.map({g: k for k, a in enumerate(p) for g in a})
         def bil(x, k):
             return f"X {v(x.mean())} · kazanan %{(x > 0).mean()*100:.0f} · ort. tutma {k.mean():.1f} gün · en kötü %10 {v(np.sort(x.to_numpy())[:max(1, len(x)//10)].mean(), 1)}"
         yaz(f"\n{ad}: {len(df)} işlem")
-        yaz(f"  TEMEL (seviye altı): {bil(df.T, df.k0)}")
+        yaz(f"  TEMEL (seviye altı): {bil(df.TEM, df.k0)}")
         for h, ac, kk in (("H1", "2×ATR sabit stop", "k1"), ("H2", "seviye − 1×ATR tolerans", "k2")):
-            f = df[h] - df.T
+            f = df[h] - df.TEM
             m, t = K.kume_ort(f, df.gun)
             don = [f[dn == k].mean() for k in range(3)]
             kil = f[df.gun >= son12].mean()
