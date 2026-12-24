@@ -1,0 +1,18 @@
+🧪☁️ lab-i1 · Supertrend al / Ichimoku bulut kırılımı (24 Ara 2026)
+
+H1 Supertrend yeşile döndü: 2839 işlem (2019-01-07 → 2026-11-26, ayda ~30)
+  X +0,41 puan (t +0,9) · kazanan %40 · ort. tutma 16.7 gün · dönemler +1,47 / -0,66 / +0,76 · son 12 ay -0,27 · plasebo ort +0,12 (%95 +0,66)
+  bilgi: 🏔/📈 ile çakışan %13 → çakışmayan 2468 işlem X -0,39 · çakışan X +5,79
+  şartlar (X>0 · t≥3,0 · 2/3 dönem · son 12 ay · plasebo %95): ✅ ❌ ✅ ❌ ❌ → GEÇMEDİ
+
+H2 Ichimoku bulut kırılımı: 3250 işlem (2019-01-03 → 2026-11-26, ayda ~34)
+  X +0,48 puan (t +1,6) · kazanan %28 · ort. tutma 8.5 gün · dönemler +0,02 / +0,44 / +0,79 · son 12 ay +0,18 · plasebo ort -0,09 (%95 +0,31)
+  bilgi: 🏔/📈 ile çakışan %5 → çakışmayan 3077 işlem X +0,49 · çakışan X +0,26
+  şartlar (X>0 · t≥3,0 · 2/3 dönem · son 12 ay · plasebo %95): ✅ ❌ ✅ ✅ ✅ → GEÇMEDİ
+
+H3 ikisi birden (3 gün içinde): 1132 işlem (2019-01-07 → 2026-11-26, ayda ~12)
+  X +0,79 puan (t +1,5) · kazanan %31 · ort. tutma 10.1 gün · dönemler +1,11 / +0,48 / +0,84 · son 12 ay -1,17 · plasebo ort -0,03 (%95 +0,67)
+  bilgi: 🏔/📈 ile çakışan %10 → çakışmayan 1018 işlem X +0,74 · çakışan X +1,25
+  şartlar (X>0 · t≥3,0 · 2/3 dönem · son 12 ay · plasebo %95): ✅ ❌ ✅ ❌ ✅ → GEÇMEDİ
+
+ÖZET: H1 Supertrend yeşile döndü: GEÇMEDİ · H2 Ichimoku bulut kırılımı: GEÇMEDİ · H3 ikisi birden (3 gün içinde): GEÇMEDİ
