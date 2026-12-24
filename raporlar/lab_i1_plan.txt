@@ -1,0 +1,14 @@
+LAB-İ1 · SUPERTREND AL / ICHIMOKU BULUT KIRILIMI — AYRI YÖNTEM OLARAK — ÖN KAYIT (24 Ara 2026 11:55, sonuç görülmeden)
+
+Kullanıcı 11:43: "Ichimoku bulut geçişi, Supertrend al sinyali ya da ortak sinyalleri ayrı bir yöntem olarak sonuç verir mi?"
+Önceki: lab-k4 (7 Ara) "Supertrend yeşil / bulut üstü" DURUMUNU eski radar kırılımlarına SÜZGEÇ olarak denedi → geçmedi.
+Bu test farklı: dönüş anını GİRİŞ sinyali olarak (günlük, 2019 →) ayrı yöntem şeklinde dener.
+Ortak şartlar: evren (likit, temiz), 💪 (6 ay göreli güç evren medyanına göre ≥ +10), 20 iş günü soğuma, giriş kapanış.
+  H1 Supertrend(10, 3) bugün yeşile döndü (dün kırmızı) · çıkış: kapanış Supertrend altına (kırmızı) / en geç 20. gün
+  H2 Ichimoku (9/26/52): kapanış bugün bulutun üstüne çıktı (dün değildi) · çıkış: kapanış bulut tepesinin altı / 20. gün
+  H3 ikisi birden: H1 ve H2 son 3 gün içinde birlikte (ikincisinin geldiği gün giriş) · çıkış: ikisinden biri bozulunca / 20. gün
+Ölçü: X = getiri − aynı süre evren ortalaması − %0,3, işlem başına.
+KARAR (her H; bu ay 19. test → t ≥ 3,0): X > 0 · t ≥ 3,0 (gün kümeli) · 3 dönemin en az 2'sinde > 0 · son 12 ay > 0 ·
+  plasebo (rastgele 💪 hisse-gün, aynı tutma süresi, 300 deneme) %95'inden iyi → GEÇTİ: ayrı yöntem adayı (önce canlı ölçüm).
+  Aksi GEÇMEDİ (parametre ayarı YOK).
+Bilgi: 🏔/📈 ile çakışma (aynı hisse, aynı gün ya da önceki 5 iş günü; ileriye bakmaz), kazanan oranı, ort. tutma, ayda sinyal sayısı.
