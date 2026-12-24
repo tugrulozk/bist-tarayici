@@ -1,0 +1,8 @@
+LAB-C2 · 🏔 / 📈 ÇIKIŞINDA 2×ATR STOP — ÖN KAYIT (24 Ara 2026 21:05, sonuç görülmeden)
+Kullanıcı 20:51: "🏔/📈 çıkış eşikleri neden bu kadar yakın, 2×ATR'ye göre hesaplamıyor muyduk?"
+Temel (bugünkü): 🏔 kapanış < kırılan seviye · 📈 hisse/XU100 < kırılan göreli seviye · en geç 20. iş günü.
+  H1 yalnız 2×ATR sabit stop (kapanış < giriş − 2×ATR14) · en geç 20. gün (⭐ ile aynı çıkış)
+  H2 seviyeye 1×ATR tolerans: 🏔 kapanış < seviye − 1×ATR · 📈 kapanış < (göreli seviye × XU100) − 1×ATR · en geç 20. gün
+Ölçü: X = getiri − aynı süre evren ortalaması − %0,3; fark = H − temel (aynı işlemler).
+KARAR (bu ay 20. test → t ≥ 3,0): fark > 0 · t ≥ 3,0 · 3 dönemin en az 2'sinde > 0 · son 12 ay > 0 → ÜSTÜN (kural adayı); aksi GEÇMEDİ.
+Bilgi: ort. tutma, kazanan %, en kötü %10 işlem ortalaması.
