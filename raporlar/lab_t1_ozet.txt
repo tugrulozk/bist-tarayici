@@ -1,0 +1,62 @@
+🧪⏳ lab-t1 · en geç kaçıncı gün satmalı? (25 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-25 · ön kayıt raporlar/lab_t1_plan.txt
+Puan = getiri − aynı süre evren ortalaması − %0,3 (işlem başına). Fark = Tn − T20, aynı işlemler. t = gün/ay kümeli, küçük olanı.
+
+⭐ güçlü + NW destek (⏳ geçen): 2633 işlem · 2025-06-12 → 2026-11-27 · dönem başları 2025-06-12 / 2025-11-26 / 2026-05-20
+  T5: X +0,66 (t +3,5) · ort. tutma 4.9 gün · kazanan %46 · en kötü %10 ort -12,3 · 5. güne kadar açık kalan %93 · dönemlere göre X +0,05 / +0,68 / +1,61
+       fark -1,62 (t -3,7; gün -4,3 / ay -3,7) · dönemler -0,92 / -1,92 / -2,51 · son 12 ay -2,05 → ❌ KÖTÜ
+  T7: X +0,70 (t +3,2) · ort. tutma 6.7 gün · kazanan %46 · en kötü %10 ort -14,4 · 7. güne kadar açık kalan %89 · dönemlere göre X +0,17 / +0,15 / +2,00
+       fark -1,58 (t -3,9; gün -4,4 / ay -3,9) · dönemler -0,80 / -2,44 / -2,12 · son 12 ay -2,07 → ❌ KÖTÜ
+  T10: X +1,18 (t +4,0) · ort. tutma 9.4 gün · kazanan %45 · en kötü %10 ort -16,2 · 10. güne kadar açık kalan %84 · dönemlere göre X +0,64 / +0,60 / +2,53
+       fark -1,10 (t -3,4; gün -3,9 / ay -3,4) · dönemler -0,33 / -1,99 / -1,59 · son 12 ay -1,69 → ❌ KÖTÜ
+  T15: X +1,56 (t +4,6) · ort. tutma 13.4 gün · kazanan %45 · en kötü %10 ort -18,7 · 15. güne kadar açık kalan %76 · dönemlere göre X +0,46 / +1,87 / +3,08
+       fark -0,72 (t -3,9; gün -3,9 / ay -4,1) · dönemler -0,51 / -0,73 / -1,04 · son 12 ay -0,94 → ❌ KÖTÜ
+  T20: X +2,28 (t +5,3) · ort. tutma 17.0 gün · kazanan %43 · en kötü %10 ort -20,2 · 20. güne kadar açık kalan %69 · dönemlere göre X +0,97 / +2,59 / +4,13
+  Örnek dışı (bilgi): ilk 2 dönemin en iyisi T20 (+1,53) → 3. dönemde +4,13; 3. dönemin en iyisi T20 (+4,13), T20 +4,13
+
+🏔 zirve kırılımı (💪): 4110 işlem · 2019-01-15 → 2026-11-27 · dönem başları 2019-01-15 / 2022-06-30 / 2024-09-04
+  T5: X +1,16 (t +6,8) · ort. tutma 3.6 gün · kazanan %39 · en kötü %10 ort -10,1 · 5. güne kadar açık kalan %51 · dönemlere göre X +1,90 / +0,75 / +1,15
+       fark -0,94 (t -3,3; gün -3,5 / ay -3,3) · dönemler -0,96 / -0,58 / -1,40 · son 12 ay -1,03 → ❌ KÖTÜ
+  T7: X +1,39 (t +6,9) · ort. tutma 4.6 gün · kazanan %37 · en kötü %10 ort -10,6 · 7. güne kadar açık kalan %46 · dönemlere göre X +2,34 / +0,75 / +1,50
+       fark -0,72 (t -2,8; gün -2,9 / ay -2,8) · dönemler -0,53 / -0,57 / -1,05 · son 12 ay -0,78 → BELİRSİZ
+  T10: X +1,61 (t +6,9) · ort. tutma 5.9 gün · kazanan %35 · en kötü %10 ort -11,3 · 10. güne kadar açık kalan %41 · dönemlere göre X +2,43 / +0,95 / +1,85
+       fark -0,50 (t -2,3; gün -2,3 / ay -2,6) · dönemler -0,44 / -0,37 / -0,70 · son 12 ay -0,47 → BELİRSİZ
+  T15: X +1,75 (t +6,4) · ort. tutma 7.8 gün · kazanan %32 · en kötü %10 ort -12,6 · 15. güne kadar açık kalan %36 · dönemlere göre X +2,33 / +1,13 / +2,11
+       fark -0,36 (t -2,5; gün -2,5 / ay -2,7) · dönemler -0,54 / -0,19 / -0,44 · son 12 ay -0,38 → BELİRSİZ
+  T20: X +2,11 (t +6,4) · ort. tutma 9.5 gün · kazanan %31 · en kötü %10 ort -13,6 · 20. güne kadar açık kalan %33 · dönemlere göre X +2,86 / +1,32 / +2,55
+  Örnek dışı (bilgi): ilk 2 dönemin en iyisi T20 (+1,89) → 3. dönemde +2,55; 3. dönemin en iyisi T20 (+2,55), T20 +2,55
+
+📈 göreli zirve: 2382 işlem · 2019-01-03 → 2026-11-27 · dönem başları 2019-01-03 / 2022-02-24 / 2024-11-11
+  T5: X +0,87 (t +4,2) · ort. tutma 3.1 gün · kazanan %35 · en kötü %10 ort -9,2 · 5. güne kadar açık kalan %38 · dönemlere göre X +0,66 / +0,81 / +1,08
+       fark -1,06 (t -3,0; gün -3,0 / ay -3,3) · dönemler -0,67 / -1,06 / -1,36 · son 12 ay -1,51 → ❌ KÖTÜ
+  T7: X +0,98 (t +4,2) · ort. tutma 3.8 gün · kazanan %32 · en kötü %10 ort -9,6 · 7. güne kadar açık kalan %33 · dönemlere göre X +0,89 / +0,69 / +1,28
+       fark -0,96 (t -2,9; gün -2,9 / ay -3,3) · dönemler -0,44 / -1,18 / -1,16 · son 12 ay -1,62 → BELİRSİZ
+  T10: X +1,18 (t +4,3) · ort. tutma 4.8 gün · kazanan %29 · en kötü %10 ort -9,9 · 10. güne kadar açık kalan %29 · dönemlere göre X +0,82 / +0,86 / +1,72
+       fark -0,75 (t -2,7; gün -2,7 / ay -3,1) · dönemler -0,51 / -1,01 / -0,72 · son 12 ay -1,00 → BELİRSİZ
+  T15: X +1,50 (t +4,4) · ort. tutma 6.1 gün · kazanan %26 · en kötü %10 ort -10,4 · 15. güne kadar açık kalan %24 · dönemlere göre X +1,04 / +1,47 / +1,87
+       fark -0,43 (t -2,3; gün -2,4 / ay -2,3) · dönemler -0,29 / -0,40 / -0,57 · son 12 ay -0,59 → BELİRSİZ
+  T20: X +1,93 (t +4,6) · ort. tutma 7.3 gün · kazanan %25 · en kötü %10 ort -10,6 · 20. güne kadar açık kalan %22 · dönemlere göre X +1,33 / +1,87 / +2,44
+  Örnek dışı (bilgi): ilk 2 dönemin en iyisi T20 (+1,61) → 3. dönemde +2,44; 3. dönemin en iyisi T20 (+2,44), T20 +2,44
+
+ÖZET: ⭐ T5 ❌ KÖTÜ · ⭐ T7 ❌ KÖTÜ · ⭐ T10 ❌ KÖTÜ · ⭐ T15 ❌ KÖTÜ · 🏔 T5 ❌ KÖTÜ · 🏔 T7 BELİRSİZ · 🏔 T10 BELİRSİZ · 🏔 T15 BELİRSİZ · 📈 T5 ❌ KÖTÜ · 📈 T7 BELİRSİZ · 📈 T10 BELİRSİZ · 📈 T15 BELİRSİZ
+
+Bilgi · portföy A) 🏔 + 📈 (2019-02-01 → 2026-11-26, N=10, canlı sıklığı, 200 tekrar, ortanca, boş para getirisiz):
+  T5: yıllık +32,9% [+25 – +41] · ayda ort +2,54% · en büyük düşüş -14,0% · ort. dolu 2.2
+  T7: yıllık +40,3% [+30 – +49] · ayda ort +3,06% · en büyük düşüş -15,2% · ort. dolu 2.8
+  T10: yıllık +49,0% [+37 – +60] · ayda ort +3,60% · en büyük düşüş -16,2% · ort. dolu 3.4
+  T15: yıllık +57,6% [+45 – +71] · ayda ort +4,18% · en büyük düşüş -18,1% · ort. dolu 4.2
+  T20: yıllık +65,4% [+51 – +80] · ayda ort +4,67% · en büyük düşüş -19,3% · ort. dolu 4.7
+
+Bilgi · portföy B) ⭐ + 🏔 + 📈 (2025-06-12 → 2026-11-26, N=10, canlı sıklığı, 200 tekrar, ortanca, boş para getirisiz):
+  T5: yıllık +16,3% [+4 – +32] · ayda ort +1,24% · en büyük düşüş -10,6% · ort. dolu 2.8
+  T7: yıllık +21,3% [+7 – +38] · ayda ort +1,51% · en büyük düşüş -11,9% · ort. dolu 3.6
+  T10: yıllık +28,2% [+11 – +54] · ayda ort +2,00% · en büyük düşüş -13,4% · ort. dolu 4.6
+  T15: yıllık +30,6% [+11 – +61] · ayda ort +2,33% · en büyük düşüş -16,5% · ort. dolu 5.8
+  T20: yıllık +37,7% [+13 – +76] · ayda ort +2,78% · en büyük düşüş -18,2% · ort. dolu 6.6
+
+Bilgi · portföy B) ⭐ + 🏔 + 📈 (2025-06-12 → 2026-11-26, N=10, canlı sıklığı, 200 tekrar, ortanca, boş para %31 nemada):
+  T5: yıllık +41,6% [+26 – +61] · ayda ort +2,91% · en büyük düşüş -8,5% · ort. dolu 2.8
+  T7: yıllık +44,4% [+27 – +64] · ayda ort +2,99% · en büyük düşüş -9,6% · ort. dolu 3.6
+  T10: yıllık +47,8% [+28 – +77] · ayda ort +3,22% · en büyük düşüş -11,5% · ort. dolu 4.6
+  T15: yıllık +46,1% [+23 – +80] · ayda ort +3,23% · en büyük düşüş -14,7% · ort. dolu 5.8
+  T20: yıllık +49,8% [+25 – +91] · ayda ort +3,52% · en büyük düşüş -16,5% · ort. dolu 6.6
