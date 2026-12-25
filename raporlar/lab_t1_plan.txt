@@ -1,0 +1,22 @@
+LAB-T1 · EN GEÇ KAÇINCI GÜN SATMALI? (5 / 7 / 10 / 15 / 20) — ÖN KAYIT (25 Ara 2026, sonuç görülmeden yazıldı)
+
+Kullanıcı 16:42: "7, 10, 15. güne baktık mı?" · 16:50: "yap, en iyi günü bulmaya çalışalım".
+Önceki bilgi: ⭐ 5/10/20 denendi (lab-c1, 20 kaldı) · 🏔 5/10/20 sabit tutma denendi (lab-z3) · 📈 yalnız 5 gün bilgi (lab-g2)
+  · 40/60 gün denendi (lab-u2, geçmedi). 7 ve 15 hiç denenmedi. 20'den uzun süreler bu testte YOK (lab-u2: yalnız 2027 ortasında yeni veriyle).
+Soru: Çıkış kuralı AYNI kalıp yalnız "en geç 20. iş günü" sınırı kısaltılırsa sonuç iyileşir mi?
+Sinyaller ve çıkışlar lab-kk1 / lab-u2 ile aynı: ⭐ (kapanış < giriş − 2×ATR), 🏔 (kapanış < kırılan seviye),
+  📈 (hisse/XU100 < kırılan göreli seviye). Çıkış önce gelirse o gün satılır.
+Varyantlar: T5 · T7 · T10 · T15 · T20 (bugünkü). Aynı işlem kümesi (20 gün ileri verisi olanlar).
+Ölçü: işlem başına X (puan) = getiri − aynı süre evren ortalaması − %0,3. Fark = Tn − T20 (eşleştirilmiş).
+t = gün kümeli ve AY kümeli t'nin mutlak değerce KÜÇÜK olanı (20 günlük pencereler üst üste bindiği için gün kümesi iyimser kalır).
+KARAR (3 sinyal × 4 varyant = 12 karşılaştırma → eşik 3,0):
+  ÜSTÜN : fark > 0 · t ≥ 3,0 · 3 dönemin en az 2'sinde fark > 0 · son 12 ay fark > 0 → canlı kural adayı (hafta sonu, kullanıcı onayıyla)
+  KÖTÜ  : fark < 0 · t ≤ −3,0 · 3 dönemin en az 2'sinde fark < 0 → 20 gün bu süreden açıkça iyi
+  aksi  : BELİRSİZ → canlı kural (20 gün) kalır. Ara gün (6, 8, 12, 17…) DENENMEZ.
+Bilgi (karar vermez):
+  · örnek dışı kontrol: ilk 2 dönemde en iyi çıkan gün, 3. dönemde de en iyi mi?
+  · ort. tutma, kazanan %, en kötü %10 işlem ort., sınıra kadar açık kalan işlem %
+  · portföy simülasyonu (lab-p1 yöntemi, N=10, canlı sıklığı ~14/ay, 200 tekrar): A) 🏔+📈 2019 → · B) ⭐+🏔+📈 2025-06 →,
+    B'de ayrıca boş para %31 nemada (kısa tutmanın boşalttığı parayı hesaba katmak için).
+Deneme: SAHTE=1 (farklar ≈ 0, ÜSTÜN/KÖTÜ çıkmamalı) · ETKI=1 sahte veride 10. günden sonra açık kalan işlemlere −3 puan
+  (T5/T7/T10 ÜSTÜN bulunmalı, T15 bulunmamalı).
