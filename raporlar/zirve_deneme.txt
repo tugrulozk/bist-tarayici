@@ -1,23 +1,11 @@
-🏔 zirve taraması 2026-12-24 20:57 · veri 583 hisse · bugün fiyatı olan 544 · aday 1
-En yakın 8 (fiyat / önceki 252 gün zirvesi): ENERY +1.1%, AHGAZ +0.0%, DOCO -2.9%, THYAO -4.3%, OZYSR -5.8%, KRGYO -6.2%, BIMAS -10.4%, BAHKM -11.8%
-Ek satır denemesi (ENERY): 📋 F/K 20,2 · PD/DD 1,7 · 2026Q3 kârı geçen yılın aynı çeyreğine göre +%43 | ⚡ Devre kesici: son 30 günde 1 kez (son 18.12) · oynak hisse; testte bu hisselerde sinyaller daha zayıftı | 🟢 Şirket kendi payını geri alıyor (son 24.12) · testte sonraki günler ortalama olumlu
-Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): 1 0 2 0 0 0 0 0 0 0 1 0 0 0 1 1 0 0 1 0 · ort 0.3
-📈 göreli: aday 1 · gönderilecek 1 · sessiz 0 ()
-⚠️ zayıf kontrolü (portföy): DOCO: 6 ay gücü +35.4 · güç sırası %96 · DZGYO: 6 ay gücü +7.9 · güç sırası %86 · ENERY: 6 ay gücü +92.9 · güç sırası %100 · POLHO: 6 ay gücü +28.3 · güç sırası %95 · KRGYO: 6 ay gücü +65.5 · güç sırası %99 · ASELS: 6 ay gücü +24.1 · güç sırası %93 · AGESA: 6 ay gücü +5.9 · güç sırası %85 · KRTEK: 6 ay gücü -61.9 · güç sırası %7
-⭐ çıkış kontrolü (portföy): DOCO: 13.212,50 · stop 12.386,61 (+6.7%) · son gün 13.01 · DZGYO: 7,20 · stop 6,15 (+17.1%) · son gün 18.01 · ENERY: 16,70 · stop 15,19 (+9.9%) · son gün 19.01 · POLHO: 22,06 · stop 16,98 (+29.9%) · son gün 20.01 · KRGYO: 3,75 · stop 3,23 (+16.1%) · son gün 21.01
-gönderilecek 🏔 1 · sessiz 0 ()
-
-🏔 ZİRVE KIRILIMI · AHGAZ 49,32 TL (bugün %1,1)
-52 haftalık zirve 49,30 aşıldı (ilk gün) · 💪 6 ay: endeksten +55 puan
-⏳ Giriş: kapanışta hâlâ 49,30 üstündeyse kapanış seansında al (testte gün içi giriş daha kötü)
-🚪 Çıkış: herhangi bir gün kapanış 49,30 altına inerse sat · inmezse en geç 21.01 kapanışı
-🧪 Testte (2019-26, ~5.000 sinyal): işlem başına ~+2,2 puan (piyasaya göre, maliyet dahil); kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal.
-📋 F/K 14,9 · PD/DD 1,3 · 2026Q3 kârı geçen yılın aynı çeyreğine göre +%21
-⚡ Devre kesici: son 30 günde 1 kez (son 18.12) · oynak hisse; testte bu hisselerde sinyaller daha zayıftı
-🟢 Şirket kendi payını geri alıyor (son 24.12) · testte sonraki günler ortalama olumlu
-📈 GÖRELİ ZİRVE · KRGYO 3,75 TL (bugün %6,2)
-Hisse, endekse (BIST100) göre son 1 yılın en güçlü noktasını kırdı (ilk gün) · fiyat 52 haftalık zirvenin %6,2 altında · 💪 güçlü: 6 ay endeksten +66 puan
-⏳ Giriş (kapanış kontrolü): kapanış seansında al
-🚪 Çıkış (sat): hisse endekse göre bu seviyenin altına inerse bot 17:40'ta 🚪 mesajı atar, o gün kapanışta sat. BIST100 bugünkü seviyesinde kalırsa bu ~3,74 TL demek (endeks düşerse eşik de düşer) · inmezse en geç 21.01 kapanışı (⌛ süre doldu)
-🧪 Testte (2019-26, 2.399 sinyal): işlem başına ~+1,9 puan (piyasaya göre, maliyet dahil); düşen piyasada ~+2,3. Kazanan ~%25, ort. 7 gün. Art arda küçük zararlar normal; kâr birkaç büyük hareketten gelir, kurala sadık kal.
-⚠️ ZAYIFA DÜŞTÜ · KRTEK (portföyde) · 6 ay gücü -61,9 · güç sırası %7 (likit hisselerin en zayıf beşte biri: %20 altı). Testte (lab-g1) bu durumdaki hisseyi tutmaya devam etmek sonraki 20 günde piyasadan ~1,9 puan geride kaldı. Bilgi; karar senin.
+🏔 zirve taraması 2026-12-25 17:44 · veri 583 hisse · bugün fiyatı olan 543 · aday 0
+En yakın 8 (fiyat / önceki 252 gün zirvesi): ENERY +1.4%, AHGAZ +1.0%, DOCO -2.9%, THYAO -5.4%, OZYSR -6.6%, KRGYO -8.7%, BIMAS -10.8%, ALARK -11.9%
+Ek satır denemesi (ENERY): 📋 F/K 20,5 · PD/DD 1,8 · 2026Q3 kârı geçen yılın aynı çeyreğine göre +%43 | ⚡ Devre kesici: son 30 günde 2 kez (son 25.12) · oynak hisse; testte bu hisselerde sinyaller daha zayıftı | 🟢 Şirket kendi payını geri alıyor (son 24.12) · testte sonraki günler ortalama olumlu
+Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): 1 1 0 2 0 0 0 0 0 0 0 1 0 0 0 1 1 0 0 1 · ort 0.4
+📈 göreli: aday 2 · gönderilecek 0 · sessiz 2 (RTALB:tavan, KRONT:guclu_degil)
+⚠️ zayıf kontrolü (portföy): DOCO: 6 ay gücü +36.7 · güç sırası %97 · DZGYO: 6 ay gücü +11.0 · güç sırası %87 · ENERY: 6 ay gücü +79.8 · güç sırası %99 · POLHO: 6 ay gücü +28.6 · güç sırası %95 · KRGYO: 6 ay gücü +59.4 · güç sırası %99 · ASELS: 6 ay gücü +27.2 · güç sırası %94 · AGESA: 6 ay gücü +5.4 · güç sırası %85 · KRTEK: 6 ay gücü -61.8 · güç sırası %7
+⭐ çıkış kontrolü (portföy): DOCO: 13.217,50 · stop 12.386,61 (+6.7%) · son gün 13.01 · DZGYO: 7,52 · stop 6,15 (+22.3%) · son gün 18.01 · ENERY: 16,97 · stop 15,19 (+11.7%) · son gün 19.01 · POLHO: 22,16 · stop 16,98 (+30.5%) · son gün 20.01 · KRGYO: 3,65 · stop 3,23 (+13.0%) · son gün 21.01
+gönderilecek 🏔 0 · sessiz 0 ()
+(bugün mesaj yok)
+🔒 yalnız kullanıcıya:
+⚠️ ZAYIFA DÜŞTÜ · KRTEK (portföyde) · 6 ay gücü -61,8 · güç sırası %7 (likit hisselerin en zayıf beşte biri: %20 altı). Testte (lab-g1) bu durumdaki hisseyi tutmaya devam etmek sonraki 20 günde piyasadan ~1,9 puan geride kaldı. Bilgi; karar senin.
