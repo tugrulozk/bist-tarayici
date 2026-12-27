@@ -1,0 +1,39 @@
+🧪➕ lab-ek1 · açık pozisyona ekleme (27 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-25 · ön kayıt raporlar/lab_ek1_plan.txt
+XE = EKLENEN parçanın kendi sonucu (ekleme günü → çıkış; piyasaya göre puan, maliyet dahil). t = gün/ay kümeli, küçük olanı.
+
+⭐ güçlü + NW destek: 2633 işlem · 2025-06-12 → 2026-11-27 · ilk alım X +2,28 (t +4,0)
+  E1 +1×ATR'de ekle: XE +2,36 (t +3,6) · ekleme yapılan %56 (n 1469) · kazanan %44 · ilk parça bu işlemlerde +10,07 · dönemler +2,02 / +1,99 / +3,26 · son 12 ay +2,34 → ✅ YARARLI
+  E2 +2×ATR'de ekle: XE +2,25 (t +3,1) · ekleme yapılan %35 (n 934) · kazanan %45 · ilk parça bu işlemlerde +16,36 · dönemler +1,96 / +1,26 / +3,81 · son 12 ay +2,39 → ✅ YARARLI
+  E3 ertesi gün artıdaysa ekle: XE +3,14 (t +4,4) · ekleme yapılan %46 (n 1220) · kazanan %46 · ilk parça bu işlemlerde +6,01 · dönemler +2,00 / +3,52 / +4,74 · son 12 ay +4,00 → ✅ YARARLI
+  E4 −1×ATR'de ekle (düşene): XE +0,62 (t +1,2) · ekleme yapılan %48 (n 1262) · kazanan %36 · ilk parça bu işlemlerde -5,94 · dönemler -0,09 / +2,24 / +0,56 · son 12 ay +0,93 → BELİRSİZ
+
+🏔 zirve kırılımı: 4107 işlem · 2019-01-15 → 2026-11-27 · ilk alım X +2,12 (t +6,4)
+  E1 +1×ATR'de ekle: XE +2,18 (t +3,7) · ekleme yapılan %51 (n 2089) · kazanan %42 · ilk parça bu işlemlerde +8,84 · dönemler +2,95 / +0,89 / +3,32 · son 12 ay +2,39 → ✅ YARARLI
+  E2 +2×ATR'de ekle: XE +2,49 (t +3,3) · ekleme yapılan %38 (n 1573) · kazanan %46 · ilk parça bu işlemlerde +13,25 · dönemler +3,62 / +0,72 / +4,23 · son 12 ay +2,89 → ✅ YARARLI
+  E3 ertesi gün artıdaysa ekle: XE +1,63 (t +3,3) · ekleme yapılan %55 (n 2275) · kazanan %36 · ilk parça bu işlemlerde +5,79 · dönemler +2,49 / +0,16 / +2,89 · son 12 ay +2,93 → ✅ YARARLI
+  E4 −1×ATR'de ekle (düşene): XE +0,98 (t +1,0) · ekleme yapılan %4 (n 171) · kazanan %29 · ilk parça bu işlemlerde -5,19 · dönemler +1,37 / +1,53 / -0,33 · son 12 ay -0,33 → BELİRSİZ
+
+📈 göreli zirve: 2381 işlem · 2019-01-03 → 2026-11-27 · ilk alım X +1,93 (t +4,6)
+  E1 +1×ATR'de ekle: XE +3,57 (t +3,9) · ekleme yapılan %38 (n 912) · kazanan %42 · ilk parça bu işlemlerde +11,44 · dönemler +2,65 / +3,41 / +4,40 · son 12 ay +3,79 → ✅ YARARLI
+  E2 +2×ATR'de ekle: XE +4,52 (t +3,7) · ekleme yapılan %26 (n 611) · kazanan %50 · ilk parça bu işlemlerde +18,22 · dönemler +4,21 / +3,48 / +5,63 · son 12 ay +5,60 → ✅ YARARLI
+  E3 ertesi gün artıdaysa ekle: XE +2,44 (t +3,4) · ekleme yapılan %49 (n 1167) · kazanan %32 · ilk parça bu işlemlerde +6,51 · dönemler +1,61 / +2,42 / +3,11 · son 12 ay +3,20 → ✅ YARARLI
+  E4 −1×ATR'de ekle (düşene): XE -0,31 (t -0,4) · ekleme yapılan %6 (n 135) · kazanan %30 · ilk parça bu işlemlerde -1,16 · dönemler -1,37 / -0,30 / +0,83 · son 12 ay +2,98 → BELİRSİZ
+
+ÖZET: ⭐ E1 ✅ YARARLI · ⭐ E2 ✅ YARARLI · ⭐ E3 ✅ YARARLI · ⭐ E4 BELİRSİZ · 🏔 E1 ✅ YARARLI · 🏔 E2 ✅ YARARLI · 🏔 E3 ✅ YARARLI · 🏔 E4 BELİRSİZ · 📈 E1 ✅ YARARLI · 📈 E2 ✅ YARARLI · 📈 E3 ✅ YARARLI · 📈 E4 BELİRSİZ
+
+Portföy A) 🏔 + 📈 (2019-02-01 → 2026-11-26, canlı sıklığı, 200 tekrar, ortanca, boş para getirisiz):
+  ekleme yok N=10: yıllık +62,5% · en büyük düşüş -19,4% · getiri/düşüş 3.22
+  ekleme yok N=8: yıllık +70,3% · en büyük düşüş -22,4% · getiri/düşüş 3.14
+  E1 +1×ATR'de ekle N=10: yıllık +74,3% · en büyük düşüş -28,0% · getiri/düşüş 2.65
+  E2 +2×ATR'de ekle N=10: yıllık +73,4% · en büyük düşüş -26,3% · getiri/düşüş 2.80
+  E3 ertesi gün artıdaysa ekle N=10: yıllık +73,0% · en büyük düşüş -27,9% · getiri/düşüş 2.62
+  E4 −1×ATR'de ekle (düşene) N=10: yıllık +63,3% · en büyük düşüş -19,8% · getiri/düşüş 3.19
+
+Portföy B) ⭐ + 🏔 + 📈 (2025-06-12 → 2026-11-26, canlı sıklığı, 200 tekrar, ortanca, boş para getirisiz):
+  ekleme yok N=10: yıllık +38,2% · en büyük düşüş -18,2% · getiri/düşüş 2.10
+  ekleme yok N=8: yıllık +42,0% · en büyük düşüş -21,2% · getiri/düşüş 1.98
+  E1 +1×ATR'de ekle N=10: yıllık +41,0% · en büyük düşüş -23,5% · getiri/düşüş 1.75
+  E2 +2×ATR'de ekle N=10: yıllık +45,0% · en büyük düşüş -21,0% · getiri/düşüş 2.14
+  E3 ertesi gün artıdaysa ekle N=10: yıllık +45,7% · en büyük düşüş -22,4% · getiri/düşüş 2.05
+  E4 −1×ATR'de ekle (düşene) N=10: yıllık +38,4% · en büyük düşüş -20,9% · getiri/düşüş 1.83
