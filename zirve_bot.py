@@ -45,6 +45,10 @@ G_SURUM = "g1-20Ara"  # lab-g2 (20 Ara, GEÇTİ): fiyatı 52h zirvesinde değilk
 ZAYIF_UYARI = True    # 20 Ara (GÖRÜNÜM/BİLGİ, kullanıcı onayı 16 Ara): portföydeki hisse güç sırasında en zayıf beşte bire düşerse ⚠️ mesajı.
 ZAYIF_YUZDE = 20.0    # lab-g1 (16 Ara, GEÇTİ): güçlüyken alınıp en zayıf beşte bire düşen hisse sonraki 20 günde −1,85 puan (t −4,8).
 PORTFOY_DOSYA = Path("portfoy.txt")   # Claude her akşam ekran görüntülerinden günceller; bir satıra bir hisse, # sonrası not.
+GENC_SINYAL = True    # 27 Ara (kullanıcı onayı 19:57; mesaj GRUBA): 👶 GENÇ ZİRVE. 🏔 / 📈 kurallarına DOKUNMAZ.
+Y_SURUM = "y1-27Ara"  # lab-n1 (27 Ara, GEÇTİ): borsada 40-251 iş günüdür işlem gören hisse, kapanışta ilk kez bütün zamanların en yükseğini geçer
+                      # → işlem başına +4,1 puan (t 3,1; 3 dönem +; kazanan %35; ayda ~3). Çıkış: kapanış seviye altı / 20 gün. lab-n1b: 5/5 kontrol ✅.
+GENC_MIN, GENC_MAX = 40, 251   # borsadaki iş günü sayısı (bugün dahil)
 IZLE_OZET = True      # 21 Ara (GÖRÜNÜM, kullanıcı onayı 20:23): 17:40'ta o gün 👀/👀📈 gelip sinyale dönüşmeyen hisseler tek mesajda (kural değişmez)
 YILDIZ_CIKIS = True   # 24 Ara (GÖRÜNÜM, kullanıcı onayı 20:54): 17:40'ta portfoy.txt'deki ⭐ pozisyonlarının stop / son gün kontrolü (kural değişmez)
 UST_GUC_ESIK = 79.0   # 13 Ara (GÖRÜNÜM): 🥇 = 💪 🏔 içinde 6 ay gücü (BIST100'e göre) ≥ 79 (lab-z5 H1 + lab-z5 ek). Mesaj sayısı/kuralı değişmez.
@@ -383,6 +387,11 @@ def rapor_satirlari(bugun, veri=None):
             sat += goreli_rapor(d, bugun, kap, xu)
         except Exception as e:  # noqa: BLE001
             sat.append(f"📈 göreli rapor hata: {e!r}")
+    if GENC_SINYAL:
+        try:
+            sat += genc_rapor(d, bugun, kap, xu)
+        except Exception as e:  # noqa: BLE001
+            sat.append(f"👶 genç rapor hata: {e!r}")
     return sat
 
 
@@ -530,6 +539,107 @@ def goreli_rapor(d, bugun, kap, xu):
     return sat
 
 
+def genc_mi(df, bugun, xu):
+    """Gerçekten yeni halka arz mı: 40-251 gün geçmiş, geçmişi 2 yıllık pencerenin başından sonra başlıyor ve veri deliksiz."""
+    n = len(df)
+    if not (GENC_MIN <= n <= GENC_MAX) or df.index[-1].date() != bugun or xu is None:
+        return False
+    beklenen = int((xu.index >= df.index[0]).sum())
+    return df.index[0] > xu.index[min(10, len(xu) - 1)] and n >= 0.9 * beklenen
+
+
+def tara_genc(veri, bugun):
+    """27 Ara: 👶 adayları (lab-n1 N1 ile aynı): kapanış > o güne kadarki en yüksek, dün değildi. Döner: (adaylar, genç hisse fiyatları)."""
+    xu = veri.get("XU100")
+    aday, fiyat = [], {}
+    for s_, df in veri.items():
+        if s_.startswith("XU") or not genc_mi(df, bugun, xu):
+            continue
+        C, H, V = df.Close.to_numpy(), df.High.to_numpy(), (df.Close * df.Volume).to_numpy()
+        fiyat[s_] = float(C[-1])
+        z = H[:-1].max()
+        if not (C[-1] > z and C[-2] <= H[:-2].max()):
+            continue
+        degisim = (C[-1] / C[-2] - 1) * 100
+        aday.append(dict(sembol=s_, fiyat=round(float(C[-1]), 4), seviye=round(float(z), 4), degisim=round(float(degisim), 2), yas=len(df),
+                         likit=bool(V[-21:-1].mean() >= LIK_MIN), bozuk=bool(abs(degisim) > 11)))
+    return aday, fiyat
+
+
+def genc_mesaj(a, son_gun, ek=()):
+    return "\n".join([f"👶 GENÇ ZİRVE · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
+            f"Yeni hisse ({a['yas']} iş günüdür borsada) işlem gördüğünden beri en yüksek fiyatını aştı: {_t(a['seviye'])} TL (ilk gün)\n"
+            f"⏳ Giriş: kapanışta hâlâ {_t(a['seviye'])} üstündeyse kapanış seansında\n"
+            f"🚪 Çıkış: herhangi bir gün kapanış {_t(a['seviye'])} altına inerse sat · inmezse en geç {son_gun:%d.%m} kapanışı\n"
+            f"🧪 Testte (2019-26, 281 sinyal): işlem başına ~+4,1 puan (piyasaya göre, maliyet dahil), ama kazanan yalnız ~%35 ve "
+            f"2026'nın ilk 8 sinyali ort. −1,8. Yeni sinyal, canlıda henüz kanıtlanmadı; oynak hisse → küçük pozisyon.", *ek])
+
+
+def genc_calistir(d, veri, bugun, taranan, aday):
+    """27 Ara: 17:40 👶 giriş + 🚪/⌛ çıkış. Döner: (mesajlar, çıktı satırları)."""
+    mesajlar = []
+    for p in d.get("y_acik", []):
+        df = veri.get(p["sembol"])   # çıkış BIST100 verisine bağlı değil; hisse 1 yılını doldursa da takip sürer
+        if p.get("bitti") or df is None or df.index[-1].date() != bugun:
+            continue
+        f = float(df.Close.iloc[-1])
+        gecen = _isgunu(p["gun"], str(bugun))
+        r = (f / p["giris"] - 1) * 100
+        bilgi = f"(👶 {p['gun'][8:10]}.{p['gun'][5:7]}, girişten %{_t(r, 1)}"
+        if f < p["seviye"]:
+            mesajlar.append(f"🚪 ÇIKIŞ (sat) · {p['sembol']} {_t(f)} TL: genç zirve seviyesi {_t(p['seviye'])} altında. "
+                            f"Kural: kapanışta hâlâ altındaysa SAT {bilgi}, {gecen}. gün)")
+            p.update(bitti=True, cikis_gun=str(bugun), cikis=f, neden="seviye")
+        elif gecen >= TUTMA_IS_GUNU:
+            mesajlar.append(f"⌛ SÜRE DOLDU (sat) · {p['sembol']} {_t(f)} TL: {gecen}. iş günü. Kural: bugün kapanışta SAT {bilgi})")
+            p.update(bitti=True, cikis_gun=str(bugun), cikis=f, neden="sure")
+    gun_ = str(bugun)
+    for a in aday:
+        son = d.get("y_soguma", {}).get(a["sembol"])
+        neden = ("likidite" if not a["likit"] else "veri" if a["bozuk"] else "soguma" if son and _isgunu(son, gun_) <= SOGUMA_IS_GUNU
+                 else "tavan" if a["degisim"] >= TAVAN_ESIK else None)
+        d.setdefault("y_kayitlar", []).append(dict(a, gun=gun_, surum=Y_SURUM, sessiz=neden is not None, eleme=neden))
+        if neden is None:
+            d.setdefault("y_soguma", {})[a["sembol"]] = gun_
+            xu = veri.get("XU100")
+            mesajlar.append(genc_mesaj(a, _son_gun(bugun), ek_satirlar(a["sembol"], a["fiyat"], veri[a["sembol"]].Close, None if xu is None else xu.Close)))
+            d.setdefault("y_acik", []).append(dict(sembol=a["sembol"], gun=gun_, giris=a["fiyat"], seviye=a["seviye"], yas=a["yas"]))
+    d["y_kayitlar"] = d.get("y_kayitlar", [])[-1000:]
+    bk = [k for k in d["y_kayitlar"] if k["gun"] == gun_]
+    return mesajlar, [f"👶 genç: taranan {taranan} hisse · aday {len(bk)} · gönderilecek {sum(not k['sessiz'] for k in bk)} · sessiz ("
+                      + ", ".join(f"{k['sembol']}:{k['eleme']}" for k in bk if k["sessiz"]) + ")"]
+
+
+def genc_rapor(d, bugun, kap, xu):
+    """27 Ara (ÖLÇÜM): rapora 👶 bölümü. Canlı ölçüt (önceden yazıldı): ilk 20 👶 işleminin sonucu (piyasaya göre, maliyet dahil) ort > 0 ise sürer."""
+    bk = [k for k in d.get("y_kayitlar", []) if k.get("gun") == bugun]
+    gid = [k["sembol"] for k in bk if not k.get("sessiz")]
+    sat = ["", f"👶 GENÇ ZİRVE ({Y_SURUM})", f"Bugünkü adaylar: {len(bk)} · gönderilen 👶 {len(gid)}" + (f" ({', '.join(gid)})" if gid else "")]
+    net = []
+    for p in sorted(d.get("y_acik", []), key=lambda p: p["gun"]):
+        bas = f"{p['sembol']} (👶 {p['gun'][8:10]}.{p['gun'][5:7]})"
+        gun_ = p.get("cikis_gun") if p.get("bitti") else bugun
+        c = kap(p["sembol"], gun_)
+        c = c if c is not None else p.get("cikis")
+        if c is None:
+            sat.append(f"• {bas}: bugünkü kapanış alınamadı")
+            continue
+        r = (c / p["giris"] - 1) * 100
+        if not p.get("bitti"):
+            sat.append(f"• {bas}: {_t(p['giris'])} → {_t(c)} ({r:+.1f}%) · seviye {_t(p['seviye'])} {'üstünde' if c >= p['seviye'] else 'ALTINDA'} · "
+                       f"{_isgunu(p['gun'], bugun)}. iş günü (en çok {TUTMA_IS_GUNU})")
+            continue
+        e = xu(p["gun"], gun_)
+        if e is not None:
+            net.append(r - e - MALIYET_GIDIS_DONUS)
+        if _isgunu(gun_, bugun) <= 20:
+            sat.append(f"• kapandı {'🚪' if p.get('neden') == 'seviye' else '⌛'} {bas}: {_t(p['giris'])} → {_t(c)} ({r:+.1f}%)")
+    net = net[:20]
+    sat.append(f"📏 Canlı ölçüt (ilk 20 👶): " + (f"kapanan {len(net)}/20 · işlem başına ort {np.mean(net):+.2f} puan · kazanan {sum(x > 0 for x in net)}/{len(net)}"
+               if net else "henüz kapanan işlem yok"))
+    return sat
+
+
 def portfoy_oku():
     try:
         return [x.split("#")[0].split()[0].strip().upper() for x in PORTFOY_DOSYA.read_text(encoding="utf-8").splitlines() if x.split("#")[0].strip()]
@@ -661,6 +771,20 @@ def giris_mesaji(a, son_gun, ek=()):
             + (f"\n🥇 En güçlü üçte bir (6 ay ≥ +{UST_GUC_ESIK:.0f}): testte işlem başına ~+4,1 puan (diğer 🏔 ~+1,3); öncelik bunda" if ust else "")), *ek])
 
 
+def genc_gecmis(veri, gun_n=300):
+    """Yalnız deneme: 👶 kuralını son gun_n iş gününde bot koduyla geriye doğru çalıştırır (lab listesiyle karşılaştırmak için)."""
+    xu = veri["XU100"]
+    son, out = {}, []
+    for g in xu.index[-gun_n:]:
+        kes = {s_: df.loc[:g] for s_, df in veri.items() if (s_ == "XU100" or df.index[0] > xu.index[10]) and df.index[0] <= g}
+        aday, f = tara_genc(kes, g.date())
+        for a in aday:
+            if a["likit"] and not a["bozuk"] and a["degisim"] < TAVAN_ESIK and not (a["sembol"] in son and _isgunu(son[a["sembol"]], str(g.date())) <= SOGUMA_IS_GUNU):
+                son[a["sembol"]] = str(g.date())
+                out.append((str(g.date()), a))
+    return out, sorted(f)
+
+
 def calistir(gonder=None, simdi=None, deneme=False):
     simdi = simdi or dt.datetime.now(TR)
     bugun = simdi.date()
@@ -671,7 +795,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
     veri = indir(semboller + ["XU100"])
     uyari = None
     if not deneme:
-        takip = {p["sembol"] for k in ("acik", "g_acik") for p in d.get(k, []) if not p.get("bitti")}
+        takip = {p["sembol"] for k in ("acik", "g_acik", "y_acik") for p in d.get(k, []) if not p.get("bitti")}
         eksik = eksik_tamamla(veri, bugun, {"XU100"} | takip | set(portfoy_oku()))
         if "XU100" in eksik and (simdi.hour, simdi.minute) < SON_DENEME:
             return f"⏳ BIST100'ün bugünkü verisi yok ({simdi:%H:%M}); tarama YAPILDI SAYILMADI, sonraki turda yeniden denenecek"
@@ -680,7 +804,24 @@ def calistir(gonder=None, simdi=None, deneme=False):
                      + ("📈 (göreli zirve) giriş ve çıkış kontrolü YAPILAMADI. " if "XU100" in eksik else "")
                      + "Bu hisselerin çıkış seviyelerini kapanıştan önce kendin kontrol et ya da Claude'a sor.")
     aday, fiyat, xu_g = tara(veri, bugun)
+    g_aday, gfiyat = [], {}
+    if GENC_SINYAL:   # 27 Ara: 👶; hata 🏔'yi etkilemez
+        try:
+            g_aday, gfiyat = tara_genc(veri, bugun)
+        except Exception as e:  # noqa: BLE001
+            print(f"👶 genç tarama hata: {e!r}")
     cikti = [f"🏔 zirve taraması {simdi:%Y-%m-%d %H:%M} · veri {len(veri)} hisse · bugün fiyatı olan {len(fiyat)} · aday {len(aday)}"]
+    if deneme and GENC_SINYAL and "XU100" in veri:   # 27 Ara: 👶 geçmiş denetimi
+        try:
+            gl, gh = genc_gecmis(veri)
+            cikti.append(f"👶 son 300 iş gününde bot kuralıyla {len(gl)} sinyal: " + ", ".join(f"{a['sembol']} {g}" for g, a in gl))
+            cikti.append(f"👶 şu an taranan genç hisse ({len(gh)}): " + " ".join(gh))
+            yk = sorted(((veri[h].Close.iloc[-1] / veri[h].High.iloc[:-1].max() - 1) * 100, h) for h in gh)[::-1]
+            cikti.append("👶 zirvesine en yakın: " + ", ".join(f"{h} %{x:+.1f}" for x, h in yk[:8]))
+            if gl:
+                cikti += ["👶 örnek mesaj:", genc_mesaj(gl[-1][1], _son_gun(gl[-1][0]))]
+        except Exception as e:  # noqa: BLE001
+            cikti.append(f"👶 deneme hata: {e!r}")
     if len(fiyat) < 50:
         cikti.append("⚠️ bugünkü veri yetersiz; tarama yapılmadı")
         if deneme and ZAYIF_UYARI:   # 20 Ara: hafta sonu denemesi → zayıf kontrolü son işlem gününün verisiyle
@@ -780,6 +921,13 @@ def calistir(gonder=None, simdi=None, deneme=False):
             cikti += gc
         except Exception as e:  # noqa: BLE001
             cikti.append(f"📈 göreli hata: {e!r}")
+    if GENC_SINYAL:   # 27 Ara: 👶 ayrı bölüm; hata 🏔'yi etkilemez
+        try:
+            ym_, yc_ = genc_calistir(d, veri, bugun, len(gfiyat), g_aday)
+            mesajlar += ym_
+            cikti += yc_
+        except Exception as e:  # noqa: BLE001
+            cikti.append(f"👶 genç hata: {e!r}")
     if ZAYIF_UYARI:   # 20 Ara: ayrı bölüm; hata 🏔'yi etkilemez
         try:
             zm, zs, zk = zayif_kontrol(veri, bugun, xu_g)
@@ -791,7 +939,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
             cikti.append(f"⚠️ zayıf kontrolü hata: {e!r}")
     if YILDIZ_CIKIS:   # 24 Ara: ayrı bölüm; hata 🏔'yi etkilemez
         try:
-            ym, ys = yildiz_cikis_kontrol(fiyat, bugun)
+            ym, ys = yildiz_cikis_kontrol({**fiyat, **gfiyat}, bugun)   # 27 Ara: 1 yıldan yeni ⭐ hisseler de kontrol edilsin
             ozel += ym
             cikti.append("⭐ çıkış kontrolü (portföy): " + (" · ".join(ys) if ys else "—"))
         except Exception as e:  # noqa: BLE001
