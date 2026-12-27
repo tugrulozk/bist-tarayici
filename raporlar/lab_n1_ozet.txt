@@ -1,0 +1,27 @@
+🧪🆕 lab-n1 · altı yeni bakış açısı (27 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-25 · ön kayıt raporlar/lab_n1_plan.txt
+X = işlem başına, piyasaya göre puan, maliyet dahil. t = gün/ay kümeli, küçük olanı.
+
+N1 👶 genç hisse zirvesi: 281 işlem · 126 hisse · 2019-03-26 → 2026-07-08 · ayda ~3
+  X +4,11 (t +3,1) · kazanan %35 · ort. tutma 10.0 gün · en kötü %10 -13,9 · dönemler +2,09 / +4,80 / +5,13 · son 12 ay +2,07 · plasebo ort -0,26 (%95 +0,86) · mevcut sinyallerle örtüşme %0
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem · son 12 ay · plasebo · n ≥ 150): ✅ ✅ ✅ ✅ ✅ ✅ → ✅ GEÇTİ
+
+N2 📢 olağandışı hacim: 8209 işlem · 538 hisse · 2019-01-09 → 2026-11-27 · ayda ~87
+  X -0,87 (t -4,2) · kazanan %33 · ort. tutma 15.3 gün · en kötü %10 -19,3 · dönemler -0,45 / -1,17 / -0,83 · son 12 ay -0,76 · plasebo ort -0,31 (%95 -0,02) · mevcut sinyallerle örtüşme %22
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem · son 12 ay · plasebo · n ≥ 150): ❌ ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+
+N3 🔒 ilk tavan sonrası tutunma: 1079 işlem · 444 hisse · 2019-03-13 → 2026-11-24 · ayda ~12
+  X -1,08 (t -1,9) · kazanan %34 · ort. tutma 15.6 gün · en kötü %10 -19,6 · dönemler -2,69 / -0,95 / +0,21 · son 12 ay +0,15 · plasebo ort -0,28 (%95 +0,55) · mevcut sinyallerle örtüşme %27
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem · son 12 ay · plasebo · n ≥ 150): ❌ ❌ ❌ ✅ ❌ ✅ → GEÇMEDİ
+
+N4 🌙 gece gücü (aylık ilk 10): 882 işlem · 370 hisse · 2019-02-01 → 2026-11-02 · ayda ~9
+  X -0,50 (t -0,6) · kazanan %38 · ort. tutma 20.0 gün · en kötü %10 -26,7 · dönemler +0,68 / -2,66 / +0,46 · son 12 ay -0,89 · plasebo ort -0,27 (%95 +0,74) · mevcut sinyallerle örtüşme %20
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem · son 12 ay · plasebo · n ≥ 150): ❌ ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+
+N5 🌍 yabancı payı aylık: 880 işlem · 218 hisse · 2025-02-03 → 2026-11-25 · ayda ~41
+  X -0,13 (t -0,2) · kazanan %42 · ort. tutma 20.0 gün · en kötü %10 -24,8 · dönemler -2,07 / -0,78 / +2,54 · son 12 ay +1,54 · plasebo ort -0,32 (%95 +0,71) · mevcut sinyallerle örtüşme %31
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem · son 12 ay · plasebo · n ≥ 150): ❌ ❌ ❌ ✅ ❌ ✅ → GEÇMEDİ
+
+N6 📊 kârı büyüyen zirve (🏔 + 📈): büyüyen +1,62 (n 800) · diğer +3,11 (n 825) · fark -1,48 (t -1,5) · dönemler -1,16 / -0,73 / -2,92 · 2025-04-29 → 2026-11-27 → GEÇMEDİ
+
+ÖZET: N1 ✅ GEÇTİ · N2 GEÇMEDİ · N3 GEÇMEDİ · N4 GEÇMEDİ · N5 GEÇMEDİ · N6 GEÇMEDİ
