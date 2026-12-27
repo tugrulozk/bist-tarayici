@@ -1,0 +1,23 @@
+🧪🌆 lab-ks1 · kapanışta geçen zirveler, ertesi açılıştan giriş (27 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-25 · ön kayıt raporlar/lab_ks1_plan.txt
+
+A) Bütün sinyaller, ertesi açılıştan giriş (X, işlem başına puan):
+  🏔: açılıştan +0,95 (t +3,0) · kapanıştan +2,11 · n 3877 (alınamayan %6: açılış tavan ya da seviye altı) · dönemler +1,43 / +0,39 / +1,32 · son 12 ay +1,06 → ❌
+  📈: açılıştan +0,97 (t +2,4) · kapanıştan +1,93 · n 2151 (alınamayan %10: açılış tavan ya da seviye altı) · dönemler +0,27 / +0,83 / +1,63 · son 12 ay +1,86 → ❌
+
+Saatlik veri: 465 seri · mum saatleri [9, 10, 11, 12, 13, 14, 15, 16, 17]
+
+B) 17:00'deki duruma göre (ertesi açılıştan giriş):
+  🏔 ERKEN: +1,20 (n 1205, kazanan %30) · kapanıştan alınsaydı +1,89
+  🏔 GEÇ: -0,00 (n 289, kazanan %20) · kapanıştan alınsaydı +0,34
+  📈 ERKEN: +0,90 (n 724, kazanan %24) · kapanıştan alınsaydı +1,36
+  📈 GEÇ: +1,46 (n 236, kazanan %24) · kapanıştan alınsaydı +1,51
+  GEÇ toplam: +0,65 (t +0,9, n 525) · GEÇ payı %21 · GEÇ − ERKEN -0,43 (t -0,5) → ✅
+
+KARAR: 🏔 GEÇMEDİ · 📈 GEÇMEDİ
+
+C) Bilgi · 5 dakikalık veri, 60 gün (2026-10-02 → 2026-12-25), soğuma öncesi:
+  🏔: 17:40'ta ve kapanışta üstte 11 · yalnız kapanışta geçen 3 · 17:40'ta üstte, kapanışta altta 0
+     yalnız kapanışta: RYGYO 06.10, ENERY 07.10, DOCO 21.12
+  📈: 17:40'ta ve kapanışta üstte 115 · yalnız kapanışta geçen 25 · 17:40'ta üstte, kapanışta altta 7
+     yalnız kapanışta: ENERY 02.10, RGYAS 05.10, INVES 12.10, KLSYN 14.10, RYSAS 15.10, ALARK 22.10, SOKM 22.10, INDES 22.10, KCHOL 23.10, DOCO 23.10, SAHOL 26.10, ALBRK 27.10, RYSAS 02.11, GARAN 05.11, INDES 09.11, ENERY 24.11, CELHA 25.11, CCOLA 30.11, KRPLS 02.12, HKTM 04.12, MPARK 08.12, AHGAZ 10.12, ASELS 11.12, KRPLS 17.12, ISCTR 25.12
