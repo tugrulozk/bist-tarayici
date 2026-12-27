@@ -32,7 +32,7 @@ def main():
         ac = On[i + 1, j]
         xa = (yol[kk] / ac - 1) * 100 - g(i, On[i + 1], i + kk) - MAL if np.isfinite(ac) and ac > 0 else np.nan
         R.append(dict(i=i, j=j, h=C.columns[j], gun=idx[i], kk=kk, yas=yas[i, j], brut=brut, x=x, xa=xa))
-    d = pd.DataFrame(R)
+    d = pd.DataFrame(R).dropna(subset=["x"]).reset_index(drop=True)   # teknik düzeltme: evren ortalaması olmayan 2 işlem (2018) lab-n1'deki gibi dışarıda
     yaz("lab-n1b · 👶 genç hisse zirvesi kontrolleri" + (" · SAHTE" if E.SAHTE else ""))
     m, t = E.temkinli_t(d.x, d.gun)
     yaz(f"Temel: {len(d)} işlem · {d.h.nunique()} hisse · X {v(m)} (t {v(t, 1)}) · ortanca {v(d.x.median())} · mutlak ort {v(d.brut.mean())} ortanca {v(d.brut.median())}")
@@ -45,8 +45,7 @@ def main():
     for r in d.itertuples():
         hv = np.flatnonzero(genc[r.i] & np.isfinite(Cn[r.i + r.kk]))
         hv = hv[hv != r.j]
-        P.append((Cn[r.i + r.kk, rng.choice(hv, 300)] / 1.0, hv) if False else
-                 ([(Cn[r.i + r.kk, q] / Cn[r.i, q] - 1) * 100 - g(r.i, Cn[r.i], r.i + r.kk) - MAL for q in rng.choice(hv, 300)] if len(hv) else [np.nan] * 300))
+        P.append(([(Cn[r.i + r.kk, q] / Cn[r.i, q] - 1) * 100 - g(r.i, Cn[r.i], r.i + r.kk) - MAL for q in rng.choice(hv, 300)] if len(hv) else [np.nan] * 300))
     pl = np.nanmean(np.array(P), axis=0)
     s["K2"] = m > np.percentile(pl, 95)
     yaz(f"K2 rastgele başka genç hisse: ort {v(pl.mean())} · %95 {v(np.percentile(pl, 95))} → {'✅' if s['K2'] else '❌'}")
