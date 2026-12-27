@@ -1,0 +1,9 @@
+LAB-N1B · 👶 GENÇ HİSSE ZİRVESİ SAĞLAM MI? — KONTROLLER (27 Ara 2026; lab-n1 sonucu +4,11 (t 3,1) GÖRÜLDÜKTEN SONRA, bu kontrollerin sonucu görülmeden)
+Kural DEĞİŞMEZ (40-251 gün, ilk kez bütün zamanların zirvesi üstünde kapanış, < +%9,5, likit, 20 gün soğuma; çıkış seviye altı / 20. gün).
+K1 ertesi gün AÇILIŞTAN giriş (geç kalma): X ≥ +1,0 ve t ≥ 2,0
+K2 aynı günlerde rastgele BAŞKA GENÇ likit hisse (aynı tutma süresi, 300 tekrar): gerçek > %95 (etki "genç olmak"tan mı, "zirveyi kırmak"tan mı?)
+K3 herhangi bir takvim yılı çıkarılınca X hep ≥ +1,0
+K4 maliyet iki katı (%0,6): X ≥ +1,0 ve t ≥ 2,0
+K5 en iyi 5 işlem çıkarılınca X > 0 ve en çok katkı veren tek hisse çıkarılınca X ≥ +1,0
+SAĞLAM = beşi de ✅ → canlıda SESSİZ takip adayı (kullanıcıyla karar). Biri ❌ ise açıkça yazılır, sessiz takibe bile kullanıcı kararıyla.
+Bilgi: yıllara göre sonuç, ortanca işlem, her ay taranabilen genç hisse sayısı, en yeni hisselerin borsaya geliş tarihi, son işlemler.
