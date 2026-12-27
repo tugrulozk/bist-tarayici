@@ -1,0 +1,17 @@
+LAB-EK1 · AÇIK POZİSYONA EKLEME YAPMAK İŞE YARIYOR MU? — ÖN KAYIT (27 Ara 2026, sonuç görülmeden)
+
+Gerekçe: kullanıcı bunu sık yapıyor (18-25 Ara: sinyalli hisselerde eklemelerle +1.680 TL, yalnız ilk lotla +357 TL); hiç ölçülmedi.
+  Uygulamacı literatürü (Turtle / trend izleme) kazanana eklemeyi savunur; sağlam akademik kanıt bulunamadı.
+Sinyaller ve çıkışlar canlı kurallarla aynı (lab-t1): ⭐ (kapanış < giriş − 2×ATR), 🏔 (kapanış < seviye), 📈 (hisse/XU100 < göreli seviye), en geç 20. gün.
+Ekleme: ilk kez şart oluşan KAPANIŞTA, ilk alımla AYNI büyüklükte, bir kez; çıkıştan önceki bir gün ve en geç 15. gün; ilk alımla birlikte satılır.
+  E1 kapanış ≥ giriş + 1×ATR · E2 kapanış ≥ giriş + 2×ATR · E3 ertesi gün kapanışı girişin üstünde (hemen ekleme alışkanlığı)
+  E4 kapanış ≤ giriş − 1×ATR ve çıkış gelmemiş (düşene ekleme / maliyet düşürme)
+Ölçü: EKLENEN PARÇANIN kendi sonucu XE = (çıkış/ekleme fiyatı − 1) − aynı süre evren ortalaması − %0,3.
+KARAR (3 sinyal × 4 = 12 karşılaştırma; t = gün ve ay kümeli t'nin küçüğü):
+  YARARLI : XE > 0 · t ≥ 3,0 · 3 dönemin en az 2'sinde XE > 0 · son 12 ay XE > 0
+  ZARARLI : XE < 0 · t ≤ −3,0 · 3 dönemin en az 2'sinde XE < 0
+  aksi BELİRSİZ → canlı öneri (bir hissede tek pay, ekleme yok) kalır. Eşikler (1,5×ATR vb.) DENENMEZ.
+  YARARLI çıkan, ancak portföyde de fark yaratırsa kural adayıdır: simülasyonda (N=10, canlı sıklığı, 200 tekrar, ortanca) yıllık getiri ≥ eklemesiz
+  VE getiri/düşüş oranı ≥ aynı ek parayı baştan büyük pay olarak kullanan eklemesiz N=8.
+Bilgi: tetiklenen %, eklenen parçanın kazanan %'si, ilk parçanın sonucu, portföy simülasyonu E1-E4 (🏔+📈 2019 → · ⭐+🏔+📈 2025-06 →).
+Deneme: SAHTE=1 (XE ≈ −0,3) · ETKI=1 (E1 eklerine +3 puan → yalnız E1 YARARLI bulunmalı).

@@ -1,0 +1,18 @@
+LAB-GA1 · KENDİ HİSSESİNİ GERİ ALAN ŞİRKETLER, AYRI ALIM SİNYALİ OLUR MU? — ÖN KAYIT (27 Ara 2026, sonuç görülmeden)
+
+Gerekçe: fiyat dışı bilgi. lab-kap2 (29 Kas): geri alım haberinden sonraki 10 günde +1,18 puan (t 5,5; iki yarı da artı), AMA yalnız ilk haberde
+  belirsizdi (+0,73, t 1,1) ve o sonuç tek başına işlem kuralı değildi (stop, maliyet, soğuma yok; aynı şirketin art arda haberleri sayılmıştı).
+  Literatür (BIST): Kaya & Öner Kaya 2023, Hacettepe/İşletme Araştırmaları Dergisi 2023 vb. duyuru etkisi buluyor (kısa pencere).
+Veri: raporlar/lab_kap_olaylar.csv.gz (KAP, Ara 2024 → Kas 2026). Sinyal günü = haberin fiyatlandığı seans günü (18:00 sonrası haber → ertesi gün).
+Sinyal (giriş o günün KAPANIŞI; likit; veri temiz; aynı hissede 20 iş günü soğuma):
+  H1 geri alım haberi (hepsi)
+  H2 geri alım + 💪 (6 ay göreli güç ≥ +10)
+  H3 ısrarlı alım: son 10 iş gününde en az 3 ayrı günde geri alım haberi (bugün dahil)
+Çıkış ⭐ ile aynı: kapanış < giriş − 2×ATR14 → o kapanış; en geç 20. iş günü.
+Ölçü: işlem başına X = getiri − aynı süre evren ortalaması − %0,3.
+Plasebo: aynı günlerde aynı sayıda rastgele likit hisse (H2'de rastgele 💪 hisse), aynı çıkış, 300 tekrar.
+KARAR (her H; hepsi birden): X ≥ +1,0 · t ≥ 3,0 (gün ve ay kümeli t'nin küçüğü) · 3 dönemin 3'ünde X > 0 · son 12 ay X > 0 ·
+  plasebonun %95'inden iyi · n ≥ 200 → GEÇTİ (öneri; canlıya almadan önce kullanıcıyla karar). Aksi GEÇMEDİ; eşik/pencere değiştirilip DENENMEZ.
+Bilgi (karar vermez): kazanan %, ort. tutma, en kötü %10, ayda kaç sinyal; mevcut ⭐/🏔/📈 işlemlerinde son 5 iş gününde geri alım VAR / YOK farkı.
+Uyarı: yalnız 2 yıllık veri ve fikir aynı veriden doğdu → geçse bile asıl sınav canlı sessiz takip.
+Deneme: SAHTE=1 (X ≈ −0,3, GEÇMEDİ) · ETKI=1 (sahte olaylara +3 puan → GEÇTİ bulunmalı).
