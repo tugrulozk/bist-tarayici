@@ -1,0 +1,23 @@
+LAB-N1 · ALTI YENİ BAKIŞ AÇISI — ÖN KAYIT (27 Ara 2026, sonuç görülmeden)
+Kullanıcı 19:27: "yeni farklı stratejiler, farklı bakış açıları ... deneyelim. Belki 3. bir bot yaparız."
+Hepsi ayrı ALIM sinyali; giriş sinyal günü KAPANIŞI; likit (20 gün ort. ≥ lab eşiği); veri temiz; |gün| < %9,5 (tavanda alınmaz); aynı hissede 20 gün soğuma.
+
+N1 👶 GENÇ HİSSE ZİRVESİ: borsada 40-251 iş günüdür işlem gören hisse, kapanışta o güne kadarki EN YÜKSEĞİNİ ilk kez geçer.
+   Çıkış: kapanış < kırılan seviye ya da 20. gün (🏔 ile aynı). Gerekçe: bütün sinyallerimiz ≥252 gün geçmiş istiyor, bu hisselere hiç bakmıyoruz;
+   BIST 2010-2024 halka arzları (294 şirket) ilk yılda endeksten iyi, 3 yılda kötü (dergipark 4484131).
+N2 📢 OLAĞANDIŞI HACİM: günün TL hacmi son 50 günün en yükseği. Çıkış: kapanış < giriş − 2×ATR ya da 20. gün.
+   Gerekçe: Gervais-Kaniel-Mingelgrin 2001; Kaniel-Ozoguz-Starks 2012 (41 ülke, gelişen piyasalar dahil).
+N3 🔒 İLK TAVAN SONRASI TUTUNMA: dün ≥ +%9,5 (son 60 günde ilk), bugün 0 < değişim < %9,5. Çıkış: 2×ATR / 20. gün.
+   Gerekçe: fiyat sınırı bilgiyi geciktirir (Bildik-Gülay 2006, İMKB: delayed price discovery). Karşı kanıt: Bildik-Elekdağ 2004 aşırı tepki.
+N4 🌙 GECE GÜCÜ: her ayın ilk iş günü, son 20 günde gece getirisi (açılış / önceki kapanış) toplamı en yüksek 10 likit hisse; 20 gün tut, stop yok.
+   Gerekçe: Lou-Polk-Skouras 2019 (gece getirisi kalıcı). BIST'te sınandığını bulmadık.
+N5 🌍 YABANCI PAYI AYLIK: her 5. iş günü, yabancı payı son 20 günde en çok ARTAN 10 likit hisse; 20 gün tut, stop yok (5 günlük ufuk elenmişti; veri 2025-01 →).
+N6 📊 KÂRI BÜYÜYEN ZİRVE: mevcut 🏔 + 📈 işlemleri; son açıklanmış çeyrek kârı > 0 ve geçen yılın aynı çeyreğinden büyük olanlar − diğerleri (Zhu-Sun-Chen fikri).
+
+Ölçü: X = getiri − aynı süre evren ortalaması − %0,3 (işlem başına). t = gün ve ay kümeli t'nin mutlak değerce küçüğü.
+KARAR N1-N5 (hepsi birden): X ≥ +1,0 · t ≥ 3,0 · 3 dönemin 3'ünde X > 0 · son 12 ay X > 0 · 300 plasebonun (aynı gün, aynı tutma süresi, rastgele likit hisse) %95'inden iyi
+  · n ≥ 150 → GEÇTİ (öneri; canlıya önce SESSİZ takip olarak, kullanıcıyla karar). Aksi GEÇMEDİ; eşik/pencere değiştirilip DENENMEZ.
+KARAR N6: fark ≥ +1,0 · t ≥ 3,0 · 3 dönemin 3'ünde fark > 0 · her grupta n ≥ 100 → bilgi/öncelik adayı.
+Bilgi: kazanan %, ort. tutma, en kötü %10, ayda kaç sinyal, mevcut ⭐/🏔/📈 ile örtüşme (aynı hisse ±5 iş günü).
+Uyarı: bugünkü hisse listesi (borsadan çıkanlar yok) → özellikle N1 biraz iyimser.
+Deneme: SAHTE=1 (GEÇTİ çıkmamalı) · ETKI=1 (N1-N5'e +3 puan, N6 büyüyene +3 → hepsi bulunmalı).
