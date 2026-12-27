@@ -1,0 +1,11 @@
+LAB-KS1 · KAPANIŞTA GEÇEN ZİRVELER: ERTESİ AÇILIŞTAN ALINIR MI? — ÖN KAYIT (27 Ara 2026, sonuç görülmeden)
+Sorun: bot 17:40 fiyatına bakıyor, lab kapanışa (18:10). Son dakikalarda seviyeyi geçen 🏔/📈 bota yakalanmıyor (25 Ara: ISCTR, MHRGY 📈).
+Fikir: kapanıştan sonra ikinci tarama; 17:40'ta gelmemiş ama kapanışta geçmiş sinyal akşam mesajla bildirilir, giriş ERTESİ GÜN AÇILIŞ.
+Giriş şartı: ertesi açılış < kapanış × 1,095 (tavan değil) ve hâlâ seviyenin üstünde (📈: açılış / dünkü BIST100 ≥ göreli seviye). Çıkış canlı kural (seviye altı / 20. gün).
+Ölçü: X = getiri − aynı süre evren ortalaması (açılıştan) − %0,3. t = gün/ay kümeli küçüğü.
+A) Bütün 🏔 ve bütün 📈 sinyalleri (2019 →), ertesi açılıştan giriş: X ≥ +1,0 · t ≥ 3,0 · 3 dönemin 3'ünde > 0 · son 12 ay > 0 (her tür ayrı).
+B) Saatlik veri (~2 yıl): GEÇ = saat 17:00'de seviyenin altında, kapanışta üstünde · ERKEN = 17:00'de zaten üstünde. (17:40 saatlik veride yok; 17:00 yaklaşık ve geniş tanım.)
+   GEÇ grup (🏔 + 📈 birlikte), ertesi açılıştan: X > 0 · n ≥ 30 · GEÇ − ERKEN farkının t'si > −2.
+KARAR: tür A'yı geçer VE B sağlanırsa o tür için akşam taraması önerilir (kullanıcı onayıyla). Aksi GEÇMEDİ; saat/şart değiştirilip DENENMEZ.
+Bilgi: C) son ~60 gün 5 dakikalık veriyle 17:40'ta altta olup kapanışta geçenlerin gerçek sıklığı ve adları; tersine 17:40'ta üstte olup kapanışta altta kalanlar.
+Deneme: SAHTE=1 (GEÇMEDİ) · ETKI=1 (+3 puan → GEÇTİ).
