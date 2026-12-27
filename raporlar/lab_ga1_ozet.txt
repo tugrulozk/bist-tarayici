@@ -1,0 +1,21 @@
+🧪🟢 lab-ga1 · geri alım ayrı sinyal (27 Ara 2026)
+Fiyat: 582 hisse · → 2026-12-25 · ön kayıt raporlar/lab_ga1_plan.txt
+Geri alım haberi: 5570 · gün×hisse 5570 · eşleşmeyen 0 · 2024-12-02 → 2026-11-27
+X = işlem başına, piyasaya göre puan, maliyet dahil. t = gün/ay kümeli, küçük olanı.
+
+H1 geri alım (hepsi): 752 işlem · 202 hisse · 2024-12-02 → 2026-11-27 · ayda ~32
+  X +1,19 (t +2,2) · kazanan %44 · ort. tutma 16.2 gün · en kötü %10 -17,6 · dönemler +0,63 / -0,25 / +2,62 · son 12 ay +1,83 · plasebo ort -0,09 (%95 +0,71)
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem + · son 12 ay + · plasebo · n ≥ 200): ✅ ❌ ❌ ✅ ✅ ✅ → GEÇMEDİ
+
+H2 geri alım + 💪: 344 işlem · 133 hisse · 2024-12-02 → 2026-11-27 · ayda ~14
+  X +2,82 (t +2,7) · kazanan %46 · ort. tutma 15.9 gün · en kötü %10 -16,3 · dönemler +2,39 / -0,28 / +5,38 · son 12 ay +4,03 · plasebo ort +0,77 (%95 +2,45)
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem + · son 12 ay + · plasebo · n ≥ 200): ✅ ❌ ❌ ✅ ✅ ✅ → GEÇMEDİ
+
+H3 ısrarlı alım (10 günde ≥3): 418 işlem · 146 hisse · 2024-12-05 → 2026-11-26 · ayda ~18
+  X -0,19 (t -0,3) · kazanan %40 · ort. tutma 15.9 gün · en kötü %10 -18,1 · dönemler +0,00 / -0,57 / -0,12 · son 12 ay -0,52 · plasebo ort -0,20 (%95 +1,05)
+  şartlar (X ≥ 1 · t ≥ 3 · 3 dönem + · son 12 ay + · plasebo · n ≥ 200): ❌ ❌ ❌ ❌ ❌ ✅ → GEÇMEDİ
+
+Bilgi (karar vermez) · mevcut sinyallerde son 5 iş gününde geri alım VAR / YOK:
+  ⭐: VAR -0,84 (n 100) · YOK +2,40 (n 2533)
+  🏔: VAR +6,32 (n 46) · YOK +2,59 (n 1232)
+  📈: VAR +1,63 (n 53) · YOK +2,54 (n 838)
