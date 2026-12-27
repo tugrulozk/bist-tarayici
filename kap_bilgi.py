@@ -8,7 +8,7 @@ Sinyal çıkan hisse için son günlerin KAP bildirimlerinden kısa BİLGİ sat�
   📉 bedelli     : son 30 günde bedelli sermaye artırımı bildirimi (lab: sonraki 10 günde ort. −2,7 puan)
   ⚡ devre kesici: son 30 günde kaç kez (lab: bu hisselerde sinyaller belirgin daha zayıf)
   📊 bilanço     : son 30 günde açıklandıysa tarih + tepki
-  🟢 geri alım   : son 5 günde şirket kendi payını geri aldı (lab: sonraki 10 günde ort. +1,2 puan)
+  🟢 geri alım   : son 5 günde şirket kendi payını geri aldı (lab: sonraki 10 günde ort. +1,2 puan); 27 Ara: yalnız 🏔 mesajında yazılır
   📰 diğer       : son 7 günün yeni iş / ihale / varlık edinimi / özel durum başlıkları (en fazla 2)
 
 Veri: KAP'ın sitesinin kullandığı sorgu (tek sorguda bir günün tüm bildirimleri). Ek kütüphane gerekmez.
@@ -203,8 +203,10 @@ def _t(x, n=1):
     return f"{x:+.{n}f}".replace(".", ",").replace("-", "−")
 
 
-def bilgi(sembol, kapanis=None, xu_kapanis=None, simdi=None):
+def bilgi(sembol, kapanis=None, xu_kapanis=None, simdi=None, geri_alim_goster=False):
     """(satırlar, kayıt) döner. kapanis / xu_kapanis: hisse ve BIST100 günlük kapanış serileri (bugün dahil olabilir).
+    geri_alim_goster (27 Ara, kullanıcı kararı 20:51): 🟢 geri alım satırı yalnız 🏔 mesajında yazılır (lab-ga1: 🏔 VAR +6,32 n 46;
+    ⭐ VAR −0,84 / YOK +2,40). Kayıt (kap_geri5) her durumda tutulur.
     Hata olursa ([], {"kap_ok": False})."""
     try:
         with _KILIT:
@@ -263,7 +265,8 @@ def bilgi(sembol, kapanis=None, xu_kapanis=None, simdi=None):
         # 🟢 geri alım
         ga = [o for o in ol if o["tur"] == "geri_alim" and gun_once(o) <= 5]
         if ga:
-            satirlar.append(f"🟢 Şirket kendi payını geri alıyor (son {_gg(ga[0]['zaman'])}) · testte sonraki günler ortalama olumlu")
+            if geri_alim_goster:
+                satirlar.append(f"🟢 Şirket kendi payını geri alıyor (son {_gg(ga[0]['zaman'])}) · testte sonraki günler ortalama olumlu")
             kayit["kap_geri5"] = 1
         # 🚫 risk başlıkları
         rk = next((o for o in ol if o["tur"] in ("yakin_izleme", "tedbir") and gun_once(o) <= 30), None)

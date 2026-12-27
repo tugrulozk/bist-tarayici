@@ -155,7 +155,7 @@ def tara(veri, bugun):
 IZLE_BAS = (10, 15)
 
 
-def ek_satirlar(sembol, fiyat, kapanis=None, xu_kapanis=None):
+def ek_satirlar(sembol, fiyat, kapanis=None, xu_kapanis=None, geri_alim=False):
     """📋 temel kart + 🟢/📰 KAP bilgi satırları (kullanıcı isteği 10 Ara 16:11). Hata olursa boş; mesaj yine gider."""
     satir = []
     try:
@@ -167,7 +167,7 @@ def ek_satirlar(sembol, fiyat, kapanis=None, xu_kapanis=None):
         print(f"🏔 temel kart eklenemedi: {sembol} ({type(e).__name__})")
     try:
         import kap_bilgi
-        k, _ = kap_bilgi.bilgi(sembol, kapanis, xu_kapanis)
+        k, _ = kap_bilgi.bilgi(sembol, kapanis, xu_kapanis, geri_alim_goster=geri_alim)
         satir += [x for x in (k or []) if x]
     except Exception as e:  # noqa: BLE001
         print(f"🏔 KAP bilgisi eklenemedi: {sembol} ({type(e).__name__})")
@@ -909,7 +909,8 @@ def calistir(gonder=None, simdi=None, deneme=False):
         son_gun = _son_gun(bugun)
         df_ = veri.get(a["sembol"])
         xu_ = veri.get("XU100")
-        ek = ek_satirlar(a["sembol"], a["fiyat"], None if df_ is None else df_.Close, None if xu_ is None else xu_.Close)
+        ek = ek_satirlar(a["sembol"], a["fiyat"], None if df_ is None else df_.Close, None if xu_ is None else xu_.Close,
+                          geri_alim=True)   # 27 Ara: 🟢 geri alım satırı yalnız 🏔 mesajında
         mesajlar.append(giris_mesaji(a, son_gun, ek))
         d.setdefault("acik", []).append(dict(sembol=a["sembol"], gun=str(bugun), giris=a["fiyat"], seviye=a["seviye"], gg=a["gg"]))
     if len(yeni) > MAX_MESAJ:
