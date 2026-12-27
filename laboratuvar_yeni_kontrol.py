@@ -67,6 +67,7 @@ def main():
     yaz("Taranabilen genç likit hisse (çeyrek ort.): " + " · ".join(f"{k:%Y-%m} {z:.0f}" for k, z in ay.iloc[-14:].items()))
     ilk = pd.Series({c: C[c].first_valid_index() for c in C.columns}).dropna().sort_values()
     yaz("En yeni hisseler: " + " · ".join(f"{k} {z.date()}" for k, z in ilk.iloc[-12:].items()))
+    yaz("Son 15 işlemin borsaya geliş tarihi (yaş): " + " · ".join(f"{r.h} {ilk[r.h].date()} ({r.yas})" for r in d.sort_values("gun").tail(15).itertuples()))
     yaz("Son 15 işlem: " + " · ".join(f"{r.h} {r.gun.date()} {v(r.x, 1)}" for r in d.sort_values("gun").tail(15).itertuples()))
 
 
