@@ -102,6 +102,26 @@ def indir(semboller):
         return {s: d for s, d in ex.map(tek, semboller) if d is not None}
 
 
+SON_DENEME = (17, 55)   # 25 Ara: BIST100'ün bugünkü verisi gelmezse bu saate kadar 5 dk'da bir baştan denenir
+
+
+def eksik_tamamla(veri, bugun, onemli):
+    """25 Ara (HATA DÜZELTMESİ): BIST100 / takipteki / portföydeki hisselerin bugünkü günü inmediyse 3 kez daha ister.
+    (25 Ara 17:40'ta BIST100'ün o günü inmedi; 📈 çıkış kontrolü sessizce atlandı, KRGYO 🚪 mesajı gitmedi.) Döner: hâlâ eksik olanlar."""
+    def eksikler():
+        return sorted(s for s in onemli if s not in veri or veri[s].index[-1].date() != bugun)
+    for k in range(3):
+        e = eksikler()
+        if not e:
+            return []
+        if k:
+            time.sleep(8)
+        for s, df in indir(e).items():
+            if s not in veri or df.index[-1] >= veri[s].index[-1]:
+                veri[s] = df
+    return eksikler()
+
+
 def tara(veri, bugun):
     """Bugünkü (kısmi) gün çubuğuna göre 🏔 adayları ve tüm hisselerin bugünkü fiyatı."""
     xu = veri.get("XU100")
@@ -649,6 +669,16 @@ def calistir(gonder=None, simdi=None, deneme=False):
         return "bugün yapıldı"
     semboller = open("hisseler.txt", encoding="utf-8").read().split()
     veri = indir(semboller + ["XU100"])
+    uyari = None
+    if not deneme:
+        takip = {p["sembol"] for k in ("acik", "g_acik") for p in d.get(k, []) if not p.get("bitti")}
+        eksik = eksik_tamamla(veri, bugun, {"XU100"} | takip | set(portfoy_oku()))
+        if "XU100" in eksik and (simdi.hour, simdi.minute) < SON_DENEME:
+            return f"⏳ BIST100'ün bugünkü verisi yok ({simdi:%H:%M}); tarama YAPILDI SAYILMADI, sonraki turda yeniden denenecek"
+        if eksik:   # yalnız kullanıcıya: sessizce atlanmasın
+            uyari = ("⚠️ VERİ EKSİK: " + ", ".join("BIST100" if s == "XU100" else s for s in eksik) + " için bugünkü fiyat alınamadı. "
+                     + ("📈 (göreli zirve) giriş ve çıkış kontrolü YAPILAMADI. " if "XU100" in eksik else "")
+                     + "Bu hisselerin çıkış seviyelerini kapanıştan önce kendin kontrol et ya da Claude'a sor.")
     aday, fiyat, xu_g = tara(veri, bugun)
     cikti = [f"🏔 zirve taraması {simdi:%Y-%m-%d %H:%M} · veri {len(veri)} hisse · bugün fiyatı olan {len(fiyat)} · aday {len(aday)}"]
     if len(fiyat) < 50:
@@ -695,7 +725,7 @@ def calistir(gonder=None, simdi=None, deneme=False):
         cikti.append("Son 20 gün (dünden geriye) günlük ham 🏔 sayısı (likit, 💪/soğuma öncesi): " + " ".join(map(str, say))
                      + f" · ort {np.mean(say):.1f}")
     mesajlar = []
-    ozel = []   # 24 Ara: portföyü belli eden mesajlar (⚠️ / ⭐ 🛡 ⌛) → gruba DEĞİL, ozel_gonder ile kullanıcıya
+    ozel = [uyari] if uyari else []   # 24 Ara: portföyü belli eden mesajlar (⚠️ / ⭐ 🛡 ⌛) → gruba DEĞİL, ozel_gonder ile kullanıcıya
     # 🚪 çıkış / ⌛ süre
     for p in d.get("acik", []):
         if p.get("bitti"):
