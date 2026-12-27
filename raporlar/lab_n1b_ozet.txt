@@ -1,13 +1,14 @@
 lab-n1b · 👶 genç hisse zirvesi kontrolleri
-Temel: 283 işlem · 127 hisse · X +4,04 (t +3,1) · ortanca -2,83 · mutlak ort +8,49 ortanca -1,97
-K1 ertesi gün açılıştan: X +3,92 (t +3,0) → ✅
-K2 rastgele başka genç hisse: ort +1,24 · %95 +2,59 → ✅
-K3 yıl çıkarınca: 2019 hariç +4,04 · 2020 hariç +4,20 · 2021 hariç +4,24 · 2022 hariç +3,28 · 2023 hariç +4,66 · 2024 hariç +3,78 · 2025 hariç +3,51 · 2026 hariç +4,21 → ✅
-K4 maliyet iki katı: X +3,74 (t +2,9) → ✅
-K5 en iyi 5 işlem hariç +2,17 · PRDGS hariç +3,28 → ✅
+Temel: 282 işlem · 126 hisse · X +4,10 (t +3,2) · ortanca -2,82 · mutlak ort +8,55 ortanca -1,95
+K1 ertesi gün açılıştan: X +3,99 (t +3,1) → ✅
+K2 rastgele başka genç hisse: ort +1,18 · %95 +2,70 → ✅
+K3 yıl çıkarınca: 2019 hariç +4,11 · 2020 hariç +4,27 · 2021 hariç +4,28 · 2022 hariç +3,39 · 2023 hariç +4,69 · 2024 hariç +3,85 · 2025 hariç +3,58 · 2026 hariç +4,28 → ✅
+K4 maliyet iki katı: X +3,80 (t +2,9) → ✅
+K5 en iyi 5 işlem hariç +2,23 · PRDGS hariç +3,34 → ✅
 SONUÇ: K1✅ K2✅ K3✅ K4✅ K5✅ → SAĞLAM
 
-Yıllara göre: 2019: n 2 +3,46 · 2020: n 8 -1,57 · 2021: n 23 +1,73 · 2022: n 128 +4,96 · 2023: n 27 -1,88 · 2024: n 36 +5,83 · 2025: n 51 +6,45 · 2026: n 8 -1,84
+Yıllara göre: 2019: n 2 +3,46 · 2020: n 8 -1,57 · 2021: n 22 +1,96 · 2022: n 128 +4,96 · 2023: n 27 -1,49 · 2024: n 36 +5,83 · 2025: n 51 +6,45 · 2026: n 8 -1,84
 Taranabilen genç likit hisse (çeyrek ort.): 2023-09 25 · 2023-12 28 · 2024-03 25 · 2024-06 33 · 2024-09 56 · 2024-12 56 · 2025-03 55 · 2025-06 32 · 2025-09 22 · 2025-12 16 · 2026-03 12 · 2026-06 18 · 2026-09 24 · 2026-12 37
 En yeni hisseler: METEN 2026-07-29 · ALBTN 2026-07-29 · MASFN 2026-07-30 · KARCL 2026-07-31 · QUICK 2026-08-06 · CITAS 2026-08-18 · TKNKA 2026-08-20 · VEYAS 2026-08-20 · KPEKS 2026-08-21 · INTET 2026-09-01 · BKRGY 2026-09-02 · NETGL 2026-09-17
+Son 15 işlemin borsaya geliş tarihi (yaş): EGEGY 2025-01-14 (151) · BALSU 2025-02-20 (125) · CEMZY 2024-09-10 (247) · DSTKF 2025-02-06 (144) · GLRMK 2025-01-17 (167) · SMRVA 2024-12-23 (219) · ARMGD 2025-01-03 (233) · ZERGY 2025-12-18 (65) · ECOGR 2025-11-03 (99) · ECOGR 2025-11-03 (129) · NETCD 2026-02-05 (65) · ZGYO 2026-01-16 (92) · ECOGR 2025-11-03 (158) · SVGYO 2026-03-06 (78) · AKHAN 2026-02-06 (102)
 Son 15 işlem: EGEGY 2025-08-22 -2,4 · BALSU 2025-08-25 -7,6 · CEMZY 2025-09-03 +9,5 · DSTKF 2025-09-05 -7,9 · GLRMK 2025-09-18 -5,0 · SMRVA 2025-11-06 -8,5 · ARMGD 2025-12-08 +77,8 · ZERGY 2026-03-19 -6,1 · ECOGR 2026-03-23 -8,6 · ECOGR 2026-05-06 -4,3 · NETCD 2026-05-11 -2,5 · ZGYO 2026-06-03 -3,6 · ECOGR 2026-06-22 -0,1 · SVGYO 2026-07-02 -8,2 · AKHAN 2026-07-08 +18,7
