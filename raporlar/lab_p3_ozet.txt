@@ -1,0 +1,19 @@
+lab-p3 · para bütün sinyallere yeter mi? (bilgi) · 2025-06-12 → 2026-11-26 · ⭐ payı %70 · 200 tekrar, ortanca
+
+Ayda ~14 sinyal:
+  6 parça: alınan %51 · para/yer yok %45 · hisse zaten elde %4 · ort. dolu 4.8 · tamamı dolu gün %46 · yıllık +43,4% · en büyük düşüş -25,6%
+  8 parça: alınan %63 · para/yer yok %32 · hisse zaten elde %5 · ort. dolu 5.9 · tamamı dolu gün %31 · yıllık +41,3% · en büyük düşüş -22,0%
+  10 parça: alınan %72 · para/yer yok %22 · hisse zaten elde %6 · ort. dolu 6.8 · tamamı dolu gün %20 · yıllık +39,2% · en büyük düşüş -19,1%
+  15 parça: alınan %85 · para/yer yok %9 · hisse zaten elde %7 · ort. dolu 8.1 · tamamı dolu gün %5 · yıllık +28,8% · en büyük düşüş -14,1%
+
+Ayda ~20 sinyal:
+  6 parça: alınan %39 · para/yer yok %57 · hisse zaten elde %4 · ort. dolu 5.2 · tamamı dolu gün %60 · yıllık +48,7% · en büyük düşüş -27,6%
+  8 parça: alınan %49 · para/yer yok %45 · hisse zaten elde %6 · ort. dolu 6.6 · tamamı dolu gün %47 · yıllık +48,3% · en büyük düşüş -25,1%
+  10 parça: alınan %59 · para/yer yok %35 · hisse zaten elde %6 · ort. dolu 7.9 · tamamı dolu gün %35 · yıllık +46,0% · en büyük düşüş -22,4%
+  15 parça: alınan %75 · para/yer yok %17 · hisse zaten elde %8 · ort. dolu 10.0 · tamamı dolu gün %12 · yıllık +38,2% · en büyük düşüş -17,4%
+
+Ayda ~28 sinyal:
+  6 parça: alınan %29 · para/yer yok %66 · hisse zaten elde %4 · ort. dolu 5.5 · tamamı dolu gün %72 · yıllık +49,0% · en büyük düşüş -30,4%
+  8 parça: alınan %38 · para/yer yok %56 · hisse zaten elde %6 · ort. dolu 7.1 · tamamı dolu gün %61 · yıllık +49,8% · en büyük düşüş -27,7%
+  10 parça: alınan %46 · para/yer yok %47 · hisse zaten elde %7 · ort. dolu 8.6 · tamamı dolu gün %51 · yıllık +51,0% · en büyük düşüş -25,4%
+  15 parça: alınan %62 · para/yer yok %28 · hisse zaten elde %10 · ort. dolu 11.7 · tamamı dolu gün %25 · yıllık +48,4% · en büyük düşüş -20,7%
