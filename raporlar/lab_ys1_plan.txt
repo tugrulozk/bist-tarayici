@@ -1,0 +1,9 @@
+LAB-YS1 · ⭐ ERTESİ SABAH ALINIR MI? — ÖN KAYIT (27 Ara 2026 20:25, sonuç görülmeden)
+Soru: ⭐ (💪 + 🌊 NW, 🚨 yok, ⏳ geçti) sinyal günü kapanışında alınmayıp ERTESİ GÜN AÇILIŞTAN alınırsa kazanç kalır mı? (Kullanıcı PGSUS'u böyle aldı.)
+Veri: lab_destek_sinyaller (2025-06 → 2026-11), lab-kk1/t1 ile aynı ⭐ listesi.
+Temel: kapanıştan giriş, stop = kapanış − 2×ATR, en geç sinyalden 20 iş günü sonra.
+Sabah: açılıştan giriş; açılış tavansa (≥ kapanış × 1,095) ya da kapanış − 2×ATR altındaysa alınmaz; stop = AÇILIŞ − 2×ATR (alış gününün kapanışı dahil bakılır); aynı son gün.
+Ölçü: X = getiri − aynı süre evren ortalaması (açılıştan) − %0,3; t = gün/ay kümeli küçüğü.
+KARAR: X ≥ +1,0 · t ≥ 3,0 · 3 dönemin 3'ünde > 0 · son 12 ay > 0 → "kaçırılan ⭐ ertesi sabah alınabilir". Aksi "alınmaz" (kanıt yetersiz). Şart değiştirilip DENENMEZ.
+Bilgi: aynı işlemlerde sabah − kapanış farkı ve t'si; açılış boşluğuna göre (düşük ≤ 0 / 0-2 / > %2).
+Deneme: SAHTE=1 (alınmaz) · ETKI=1 (+3 puan → alınabilir).
