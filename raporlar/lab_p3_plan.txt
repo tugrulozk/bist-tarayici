@@ -1,0 +1,6 @@
+LAB-P3 · PARA BÜTÜN SİNYALLERE YETER Mİ? — BİLGİ HESABI (27 Ara 2026; karar kuralı YOK, sinyal kuralı test edilmiyor)
+Kullanıcı 18:50: "bir ay içindeki tüm sinyalleri almaya paramız yetmeyecek, sermaye artırmamız gerekecek."
+Canlı 11-25 Ara: 11 iş gününde 10 onaylı sinyal (7 ⭐, 1 🏔, 2 📈) → ~20/ay. lab-p1'de 14/ay varsayılmıştı.
+Hesap: ⭐ + 🏔 + 📈 canlı kurallarla (lab-ek1 sinyal_listesi), 2025-06-12 →; rastgele seyreltme 14 / 20 / 28 sinyal/ay; ⭐ payı canlıdaki gibi %70;
+  N = 6 / 8 / 10 / 15 eşit parça; para yoksa / yer doluysa / hisse zaten eldeyse sinyal atlanır; 200 tekrar, ortanca.
+Çıktı: alınan sinyal %, parasızlıktan atlanan %, aynı hisse diye atlanan %, ort. dolu parça, hiç nakit kalmayan gün %, yıllık getiri, en büyük düşüş.
