@@ -1,0 +1,25 @@
+LAB-AS1 · GÖSTERGE AŞIRILIĞINDA KÂR ALMA (NW üst bant / RSI) — ÖN KAYIT (28 Ara 2026, sonuç görülmeden yazıldı)
+
+Kullanıcı 18:54: "Nadaraya-Watson'da üst çizgiyi aşmış, bir tersine dönüş sinyali vermiş hisse daha ne kadar gidebilir ki? Bir geri çekilme olmaz mı,
+  orada kâr almak düşünülse? Bunu tespit edebiliyor muyuz?" · 18:43: "sattığımı alttan yerine koysam".
+Önceki bilgi: sabit kâr hedefi / +%9,5 günde yarısını satma ZARARLI (lab-kk1). Gösterge tepe verdiğinde satma ve satılanı alttan geri alma HİÇ denenmedi.
+Sinyaller ve temel çıkış canlıyla aynı (⭐ 2×ATR stop · 🏔 seviye altı · 📈 göreli seviye altı · en geç 20. iş günü); kütüphane laboratuvar_ekleme.sinyal_listesi.
+GÜNLÜK mumlar (uzun geçmiş yalnız günlükte var; kullanıcının 4 saatlik grafiği sınanamaz). NW: bant 8, çarpan 3, son 500 kapanış, repainting açık.
+  Her gün YALNIZ o güne kadarki kapanışlarla yeniden hesaplanır (geçmişe sonradan çizilen işaretler kullanılmaz).
+Tetikler (açık pozisyonda, girişten sonra, temel çıkıştan ÖNCEKİ ilk kapanış; kapanış > giriş olmalı):
+  A  NW ▼ işareti o gün belirdi (dünkü kapanış üst bandın üstünde, önceki gün altında; bant = bugünkü)
+  B  NW üst bandını aşıp içeri dönüş (dün kapanış ≥ dünkü üst bant, bugün < bugünkü üst bant)
+  C  RSI(14, Wilder) 70 üstünden 70 altına dönüş
+Eylemler: 1) tetik kapanışında YARISINI sat, kalan temel kurala göre · 2) aynı + satılan yarıyı, temel çıkıştan önceki ilk
+  "kapanış ≤ satış − 1×ATR(giriş günü)" kapanışında GERİ AL (bir kez, ek maliyet), o da temel kurala göre çıkar; gerçekleşmezse nakitte kalır.
+  ("Tamamını sat" ayrıca denenmez: farkı tam olarak yarısının 2 katıdır.)
+Ölçü: işlem başına X = getiri − aynı süre evren ortalaması − %0,3 (nakitteki parça 0). Fark = varyant − temel, aynı işlemler.
+t = gün ve ay kümeli t'nin mutlak değerce küçüğü. Son 3 dönem = gün sayısına göre 3 eşit parça.
+KARAR (3 sinyal × 3 tetik × 2 eylem = 18 karşılaştırma):
+  ÜSTÜN    : fark > 0 · t ≥ 3,0 · 3 dönemin en az 2'si > 0 · son 12 ay > 0 → kural adayı
+  ZARARSIZ : fark ≥ −0,25 ve 3 dönemin en az 2'sinde fark ≥ −0,25 ve yalnız tetiklenenlerde fark ≥ −0,50 (seyrek tetik sonucu gizlemesin) → "içi rahat etsin" diye yarı satış burada kullanılabilir
+  ZARARLI  : diğer
+  Tetiklenen işlem < 100 ise karar yok. Başka bant / RSI eşiği / geri alma mesafesi DENENMEZ.
+Bilgi (karar vermez): tetikten sonraki 5 ve 10 günde piyasaya göre getiri; 10 gün içinde 1×ATR aşağıda / yukarıda kapanış görme oranı ve hangisinin önce
+  geldiği — aynı pozisyonların kârda ama tetiksiz günleriyle karşılaştırmalı; karşılaştırma için "+2×ATR'de yarısı" (lab-kk1 H1).
+Deneme: SAHTE=1 (ÜSTÜN çıkmamalı) · ETKI=1 sahte veride A tetiğinde satılan yarıya +4 puan (A1 ve A2 ÜSTÜN bulunmalı).
