@@ -1,0 +1,61 @@
+🧪🎈 lab-as1 · gösterge aşırılığında kâr alma (28 Ara 2026)
+Veri: 582 hisse · 2018-01-01 → 2026-12-28 · günlük mum · ön kayıt raporlar/lab_as1_plan.txt
+Puan = piyasaya (evren ortalamasına) göre, maliyet dahil, işlem başına. Fark = varyant − bugünkü kural (aynı işlemler). t = gün/ay kümeli, küçük olanı.
+
+⭐: 2633 işlem · 2025-06-12 → 2026-11-27 · TEMEL X +2,28
+  A NW ▼ (üst bant aşıldı): tetiklenen 1218 (%46) · geri alınabilen %50
+     yarısını sat: X +1,67 · fark -0,61 (t -3,8) · yalnız tetiklenenlerde -1,33 · dönemler -0,54 / -0,60 / -0,74 · son 12 ay -0,69 → ❌ ZARARLI
+     yarısını sat + 1×ATR alttan geri al: X +1,64 · fark -0,65 (t -3,9) · yalnız tetiklenenlerde -1,40 · dönemler -0,67 / -0,49 / -0,73 · son 12 ay -0,63 → ❌ ZARARLI
+  B NW üst banttan içeri dönüş: tetiklenen 1140 (%43) · geri alınabilen %47
+     yarısını sat: X +2,21 · fark -0,07 (t -0,6) · yalnız tetiklenenlerde -0,16 · dönemler -0,04 / -0,19 / -0,00 · son 12 ay -0,06 → 🟡 ZARARSIZ
+     yarısını sat + 1×ATR alttan geri al: X +2,20 · fark -0,09 (t -0,8) · yalnız tetiklenenlerde -0,20 · dönemler -0,13 / -0,01 / -0,08 · son 12 ay -0,02 → 🟡 ZARARSIZ
+  C RSI 70 altına dönüş: tetiklenen 701 (%27) · geri alınabilen %49
+     yarısını sat: X +2,26 · fark -0,02 (t -0,2) · yalnız tetiklenenlerde -0,09 · dönemler -0,06 / +0,02 / -0,01 · son 12 ay +0,00 → 🟡 ZARARSIZ
+     yarısını sat + 1×ATR alttan geri al: X +2,19 · fark -0,09 (t -0,9) · yalnız tetiklenenlerde -0,35 · dönemler -0,04 / -0,08 / -0,19 · son 12 ay -0,16 → 🟡 ZARARSIZ
+  H karşılaştırma: +2×ATR kâr: tetiklenen 1060 (%40) · geri alınabilen %48
+     yarısını sat: X +1,69 · fark -0,59 (t -3,9) · yalnız tetiklenenlerde -1,46 · dönemler -0,55 / -0,54 / -0,70 · son 12 ay -0,62 → (bilgi)
+     yarısını sat + 1×ATR alttan geri al: X +1,63 · fark -0,65 (t -4,6) · yalnız tetiklenenlerde -1,61 · dönemler -0,66 / -0,65 / -0,63 · son 12 ay -0,62 → (bilgi)
+
+🏔: 4109 işlem · 2019-01-15 → 2026-11-27 · TEMEL X +2,12
+  A NW ▼ (üst bant aşıldı): tetiklenen 2145 (%52) · geri alınabilen %32
+     yarısını sat: X +1,75 · fark -0,37 (t -3,1) · yalnız tetiklenenlerde -0,71 · dönemler -0,51 / +0,00 / -0,75 · son 12 ay -0,55 → ❌ ZARARLI
+     yarısını sat + 1×ATR alttan geri al: X +1,69 · fark -0,43 (t -4,0) · yalnız tetiklenenlerde -0,82 · dönemler -0,47 / -0,12 / -0,79 · son 12 ay -0,62 → ❌ ZARARLI
+  B NW üst banttan içeri dönüş: tetiklenen 1682 (%41) · geri alınabilen %30
+     yarısını sat: X +2,04 · fark -0,08 (t -1,1) · yalnız tetiklenenlerde -0,19 · dönemler +0,02 / -0,10 / -0,12 · son 12 ay -0,05 → 🟡 ZARARSIZ
+     yarısını sat + 1×ATR alttan geri al: X +2,01 · fark -0,11 (t -1,7) · yalnız tetiklenenlerde -0,28 · dönemler -0,00 / -0,15 / -0,14 · son 12 ay -0,04 → 🟡 ZARARSIZ
+  C RSI 70 altına dönüş: tetiklenen 1724 (%42) · geri alınabilen %33
+     yarısını sat: X +2,17 · fark +0,04 (t +0,5) · yalnız tetiklenenlerde +0,10 · dönemler +0,12 / +0,14 / -0,14 · son 12 ay -0,16 → 🟡 ZARARSIZ
+     yarısını sat + 1×ATR alttan geri al: X +2,14 · fark +0,01 (t +0,2) · yalnız tetiklenenlerde +0,03 · dönemler +0,13 / +0,07 / -0,15 · son 12 ay -0,13 → 🟡 ZARARSIZ
+  H karşılaştırma: +2×ATR kâr: tetiklenen 1623 (%39) · geri alınabilen %51
+     yarısını sat: X +1,44 · fark -0,69 (t -4,4) · yalnız tetiklenenlerde -1,74 · dönemler -0,95 / -0,34 / -0,92 · son 12 ay -0,69 → (bilgi)
+     yarısını sat + 1×ATR alttan geri al: X +1,39 · fark -0,73 (t -5,7) · yalnız tetiklenenlerde -1,85 · dönemler -0,92 / -0,52 / -0,85 · son 12 ay -0,74 → (bilgi)
+
+📈: 2383 işlem · 2019-01-03 → 2026-11-30 · TEMEL X +1,94
+  A NW ▼ (üst bant aşıldı): tetiklenen 892 (%37) · geri alınabilen %33
+     yarısını sat: X +1,29 · fark -0,65 (t -3,7) · yalnız tetiklenenlerde -1,73 · dönemler -0,62 / -0,51 / -0,79 · son 12 ay -0,61 → ❌ ZARARLI
+     yarısını sat + 1×ATR alttan geri al: X +1,29 · fark -0,64 (t -3,9) · yalnız tetiklenenlerde -1,71 · dönemler -0,62 / -0,54 / -0,74 · son 12 ay -0,65 → ❌ ZARARLI
+  B NW üst banttan içeri dönüş: tetiklenen 702 (%29) · geri alınabilen %32
+     yarısını sat: X +1,82 · fark -0,11 (t -1,2) · yalnız tetiklenenlerde -0,38 · dönemler -0,02 / -0,24 / -0,08 · son 12 ay +0,11 → 🟡 ZARARSIZ
+     yarısını sat + 1×ATR alttan geri al: X +1,88 · fark -0,06 (t -0,7) · yalnız tetiklenenlerde -0,19 · dönemler -0,04 / -0,16 / +0,02 · son 12 ay +0,03 → 🟡 ZARARSIZ
+  C RSI 70 altına dönüş: tetiklenen 670 (%28) · geri alınabilen %38
+     yarısını sat: X +1,96 · fark +0,03 (t +0,2) · yalnız tetiklenenlerde +0,09 · dönemler +0,36 / -0,09 / -0,12 · son 12 ay -0,12 → 🟡 ZARARSIZ
+     yarısını sat + 1×ATR alttan geri al: X +1,99 · fark +0,05 (t +0,5) · yalnız tetiklenenlerde +0,18 · dönemler +0,27 / +0,02 / -0,09 · son 12 ay -0,32 → 🟡 ZARARSIZ
+  H karşılaştırma: +2×ATR kâr: tetiklenen 630 (%26) · geri alınabilen %46
+     yarısını sat: X +1,18 · fark -0,75 (t -4,2) · yalnız tetiklenenlerde -2,85 · dönemler -0,68 / -0,63 / -0,91 · son 12 ay -0,76 → (bilgi)
+     yarısını sat + 1×ATR alttan geri al: X +1,28 · fark -0,65 (t -3,9) · yalnız tetiklenenlerde -2,46 · dönemler -0,60 / -0,55 / -0,78 · son 12 ay -0,78 → (bilgi)
+
+BİLGİ · tetikten SONRA ne oluyor? (pozisyon kuralından bağımsız; f5/f10 = sonraki 5/10 gün piyasaya göre, %)
+  ⭐ A NW ▼ (üst bant aşıldı): n 1218 · 5 gün +0,62 (t +1,3) · 10 gün +1,99 (t +2,5) · 10 günde 1×ATR aşağı kapanış gören %52 · yukarı gören %52 · önce aşağı %45 / önce yukarı %47
+  ⭐ B NW üst banttan içeri dönüş: n 1140 · 5 gün -0,25 (t -0,6) · 10 gün -0,12 (t -0,2) · 10 günde 1×ATR aşağı kapanış gören %53 · yukarı gören %46 · önce aşağı %47 / önce yukarı %40
+  ⭐ C RSI 70 altına dönüş: n 701 · 5 gün -0,21 (t -0,3) · 10 gün -0,32 (t -0,3) · 10 günde 1×ATR aşağı kapanış gören %54 · yukarı gören %50 · önce aşağı %47 / önce yukarı %44
+  ⭐ tetiksiz kârlı günler (karşılaştırma): n 20275 · 5 gün +0,77 (t +3,0) · 10 gün +1,23 (t +2,8) · 10 günde 1×ATR aşağı kapanış gören %46 · yukarı gören %51 · önce aşağı %40 / önce yukarı %47
+  🏔 A NW ▼ (üst bant aşıldı): n 2145 · 5 gün +0,40 (t +1,5) · 10 gün +0,19 (t +0,6) · 10 günde 1×ATR aşağı kapanış gören %50 · yukarı gören %62 · önce aşağı %41 / önce yukarı %54
+  🏔 B NW üst banttan içeri dönüş: n 1682 · 5 gün -0,04 (t -0,2) · 10 gün +0,17 (t +0,4) · 10 günde 1×ATR aşağı kapanış gören %50 · yukarı gören %62 · önce aşağı %43 / önce yukarı %52
+  🏔 C RSI 70 altına dönüş: n 1724 · 5 gün -0,61 (t -1,8) · 10 gün -0,41 (t -1,1) · 10 günde 1×ATR aşağı kapanış gören %52 · yukarı gören %59 · önce aşağı %45 / önce yukarı %50
+  🏔 tetiksiz kârlı günler (karşılaştırma): n 22687 · 5 gün +0,69 (t +3,9) · 10 gün +1,15 (t +3,6) · 10 günde 1×ATR aşağı kapanış gören %50 · yukarı gören %65 · önce aşağı %40 / önce yukarı %55
+  📈 A NW ▼ (üst bant aşıldı): n 891 · 5 gün +1,17 (t +2,9) · 10 gün +1,48 (t +2,4) · 10 günde 1×ATR aşağı kapanış gören %50 · yukarı gören %58 · önce aşağı %41 / önce yukarı %52
+  📈 B NW üst banttan içeri dönüş: n 701 · 5 gün -0,25 (t -0,6) · 10 gün -0,04 (t -0,1) · 10 günde 1×ATR aşağı kapanış gören %50 · yukarı gören %56 · önce aşağı %45 / önce yukarı %47
+  📈 C RSI 70 altına dönüş: n 669 · 5 gün -1,05 (t -2,1) · 10 gün -0,97 (t -1,4) · 10 günde 1×ATR aşağı kapanış gören %59 · yukarı gören %52 · önce aşağı %50 / önce yukarı %44
+  📈 tetiksiz kârlı günler (karşılaştırma): n 9627 · 5 gün +0,95 (t +3,9) · 10 gün +1,60 (t +3,3) · 10 günde 1×ATR aşağı kapanış gören %50 · yukarı gören %59 · önce aşağı %41 / önce yukarı %52
+
+ÖZET: ⭐ A1 ❌ ZARARLI · ⭐ A2 ❌ ZARARLI · ⭐ B1 🟡 ZARARSIZ · ⭐ B2 🟡 ZARARSIZ · ⭐ C1 🟡 ZARARSIZ · ⭐ C2 🟡 ZARARSIZ · 🏔 A1 ❌ ZARARLI · 🏔 A2 ❌ ZARARLI · 🏔 B1 🟡 ZARARSIZ · 🏔 B2 🟡 ZARARSIZ · 🏔 C1 🟡 ZARARSIZ · 🏔 C2 🟡 ZARARSIZ · 📈 A1 ❌ ZARARLI · 📈 A2 ❌ ZARARLI · 📈 B1 🟡 ZARARSIZ · 📈 B2 🟡 ZARARSIZ · 📈 C1 🟡 ZARARSIZ · 📈 C2 🟡 ZARARSIZ
