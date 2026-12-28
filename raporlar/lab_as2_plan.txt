@@ -1,0 +1,16 @@
+LAB-AS2 · AŞIRILIKTA YARISINI SAT, AŞIRILIK BİTİNCE GERİ AL — ÖN KAYIT (28 Ara 2026, sonuç görülmeden yazıldı)
+
+Kullanıcı 19:04: "bantın üstündeyken sat, bantın içine dönünce yerine koy: maliyet düşmez mi?" · "aşırılıkların işe yaradığı bir indikatör bulabilir miyiz,
+  örneğin Bollinger?" Bu, lab-as1'in ayarı değildir: lab-as1 geri almayı sabit mesafede (1×ATR) sınadı; kullanıcının sorduğu döngü (banda göre sat/al) hiç denenmedi.
+Sinyaller ve temel çıkış canlıyla aynı (laboratuvar_ekleme.sinyal_listesi). Günlük mum; her gün yalnız o güne kadarki veriyle.
+Göstergeler (yaygın standart ayarlar; başka ayar DENENMEZ). Aşırı = günün kapanışında:
+  NW   kapanış > NW üst bant (8, 3, 500; canlı son değer)   · BB   kapanış > Bollinger üst bant (20, 2)
+  RSI  RSI(14) > 70                                          · MFI  MFI(14) > 80
+  WT   WaveTrend wt1 (10, 21) > 60                           · SRSI Stoch RSI K (14, 14, 3) > 80
+Döngü: pozisyon açık + kapanış > giriş + aşırı → YARISI o kapanışta satılır. Sonra aşırılığın bittiği ilk kapanışta GERİ ALINIR. Temel çıkıştan önce
+  tekrarlanabilir. Temel çıkış günü elde ne varsa çıkar; o ana dek geri alınmamışsa yarı nakitte kalmıştır.
+Ölçü: X = getiri − aynı süre evren ortalaması − maliyet (işlem %0,3; her sat-geri al turu yarı için ek %0,3). Nakitteki yarı 0. Fark = varyant − temel.
+KARAR (3 sinyal × 6 gösterge = 18): ÜSTÜN fark > 0 · t ≥ 3,0 (gün/ay kümeli, küçük olan) · 3 dönemin ≥ 2'si > 0 · son 12 ay > 0.
+  ZARARSIZ fark ≥ −0,25, ≥ 2 dönem ≥ −0,25 ve tetiklenenlerde ≥ −0,50. Aksi ZARARLI. Tetiklenen < 100 → karar yok.
+Bilgi: geri alış fiyatı satıştan düşük olan turların oranı, geri alış/satış ortalama farkı (%), hiç geri alınamayan tur oranı, ek maliyetsiz fark (Midas komisyonsuz).
+Deneme: SAHTE=1 (ÜSTÜN çıkmamalı) · ETKI=1 sahte veride BB dışarıda geçen süreye tur başına +4 puan (yalnız BB ÜSTÜN bulunmalı).
