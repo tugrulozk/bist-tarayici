@@ -425,7 +425,7 @@ def goreli_mesaj(a, son_gun, x):
     return (f"📈 GÖRELİ ZİRVE · {a['sembol']} {_t(a['fiyat'])} TL (bugün %{_t(a['degisim'], 1)})\n"
             f"Hisse, endekse (BIST100) göre son 1 yılın en güçlü noktasını kırdı (ilk gün) · fiyat 52 haftalık zirvenin "
             f"%{_t((1 - a['fiyat'] / a['z']) * 100, 1)} altında · 💪 güçlü: 6 ay endeksten {a['gg']:+.0f} puan\n"
-            f"⏳ Giriş (kapanış kontrolü): kapanış seansında al\n"
+            f"⏳ Giriş: kapanışta hâlâ ~{_t(esik)} üstündeyse kapanış seansında al, altındaysa ALMA (18:00'e doğru bak)\n"   # 30 Ara (GÖRÜNÜM, kullanıcı onayı 20:50): şart yazıya eklendi; lab-g2 girişi zaten kapanışa göre
             f"🚪 Çıkış (sat): hisse endekse göre bu seviyenin altına inerse bot 17:40'ta 🚪 mesajı atar, o gün kapanışta sat. "
             f"BIST100 bugünkü seviyesinde kalırsa bu ~{_t(esik)} TL demek (endeks düşerse eşik de düşer) · "
             f"inmezse en geç {son_gun:%d.%m} kapanışı (⌛ süre doldu)\n"
