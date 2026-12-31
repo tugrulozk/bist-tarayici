@@ -1,0 +1,16 @@
+LAB-K1 · BÜYÜK KAZANANLAR ÖNCEDEN SEÇİLEBİLİR Mİ? (çok özelliği birlikte kullanan sıralama) — ÖN KAYIT (1 Oca 2027 ~01:05, sonuç görülmeden)
+
+Neden: kullanıcı 00:57: "20 günde %40 yapan hisseler yakalanabilir olmalı". Bugüne kadar özellikler TEK TEK süzgeç olarak sınandı; birlikte, geçmişten öğrenip GÖRÜLMEMİŞ yıllarda
+  sınanan bir sıralama hiç denenmedi. Dayanak: Gu-Kelly-Xiu 2020 (makine öğrenmesiyle hisse sıralama; ABD). BIST'te bu biçimde sınandığı bilinmiyor.
+Evren: likit (20 gün ort. işlem ≥ 10 mn TL, ≥ 260 gün geçmiş), sinyal günü tavanda (≥ +%9,5) değil. Örnekleme: her 5 iş gününde bir.
+Hedef: 20 iş günü sonrası; giriş kapanış, çıkış 20. gün kapanışı (tabandaysa en çok 5 gün ertelenir). XE = hisse − BIST100 − %0,3.
+Özellikler (17; hepsi o gün kapanışta bilinen, gün içinde hisseler arası sıraya çevrilir): getiri 1/5/21/63/126/252−21 gün · 52h zirveye uzaklık · oynaklık 21 ve 63 ·
+  son 21 günün en büyük günü · son 21 günde tavan sayısı · hacim 5/63 oranı · işlem tutarı düzeyi · Amihud likidite · 50 ve 200 gün ortalamaya uzaklık · 126 günlük beta.
+Model: (M1) HistGradientBoosting (derinlik 4, öğrenme 0,05, 200 ağaç, yaprak ≥ 200, l2 1) · (M2) doğrusal Ridge (alfa 10). Öğrenilen: 20 günlük getirinin gün içi sırası. AYAR DENEMESİ YOK.
+Yürüyen sınama: test yılı 2021…2026; her yıl yalnız ÖNCEKİ verilerle eğitilir (test başından en az 26 iş günü önce biten hedefler). ASIL skor = M1 ve M2 sıralarının ortalaması.
+BÖLÜM A (bilgi): likit hisselerin yüzde kaçı 20 günde ≥ +%30 yapıyor (yıl yıl), kaçı ≤ −%20; aynı oran 🏔/📈/⭐ sinyallerinde ve modelin seçtiklerinde.
+BÖLÜM B (KARAR): her örnek günde en yüksek skorlu 10 hisse. GEÇER: XE ort ≥ +1,0 · t ≥ 3,0 (ay kümeli) · üç dönemin üçünde > 0 · en az 4/6 test yılında > 0
+  VE en düşük skorlu 10'dan iyi (fark > 0, t ≥ 3).
+  Portföy (bilgi): N=10, boşalan yere o günkü en yüksek skorlu; yıllık getiri, BIST100, nema, en büyük düşüş.
+Bilgi: M1 ve M2 ayrı ayrı; hangi özellikler önemli (Ridge katsayıları). Bir kez çalıştırılır; geçmezse özellik/ayar değiştirip yeniden DENENMEZ (yalnız yeni TÜR bilgi, ör. KAP, eklenirse yeni ön kayıtla).
+Deneme: SAHTE=1 (XE ≈ −0,3) · ETKI=1 (63 günlük getirisi en yüksek %20'ye 20 günde +4 puan → bulunmalı).
