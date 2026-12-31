@@ -1,0 +1,16 @@
+LAB-H1 · FİYAT DIŞI İKİ BİLGİ: BÜYÜK SÖZLEŞME ve ENDEKSE GİRİŞ — ÖN KAYIT (1 Oca 2027 ~00:20, veri toplanırken, hiçbir getiri görülmeden)
+
+Neden: lab-e2/e3: fiyata dayalı sinyaller gerçekçi ölçüyle BIST100'ü ~+1 puan geçiyor, kanıtlanmadı. lab-kap (Kasım 2026, 2024-12 →) bütün 'yeni iş' haberleri: haberden sonra
+  5 günde −0,30, 10 günde +0,07 → işe yaramıyor; içeriden ALIM (n 200) 5 günde +0,01, 10 günde +0,71 (t 0,9) → işe yaramıyor, TEKRAR DENENMEZ. Sınanmamış olan: sözleşmenin şirkete göre BÜYÜKLÜĞÜ ve endekse giriş.
+Kullanıcı sınırı: en uzun tutma 20 iş günü. Ölçü gerçekçi (lab-e2): tavanda (≥ +%9,5) giriş yok, tabanda (≤ −%9,5) kapanışta satılamaz. XE = hisse − BIST100 − %0,3.
+Veri: raporlar/veri_kap_sozlesme.csv.gz, veri_kap_endeks.csv.gz (2019 →). Likit hisse (önceki 20 gün ort. işlem ≥ 10 mn TL), aynı hissede 20 iş günü soğuma.
+Giriş günü: haber seans içinde/öncesinde ise aynı gün, 18:00'den sonra ya da tatilde ise ilk işlem günü; o günün KAPANIŞI (haberi görüp gün sonunda almak).
+
+BÖLÜM 1 (KARAR) büyük sözleşme: metindeki en büyük para tutarı (dövizse o günün kuruyla TL) / o günkü piyasa değeri (düzeltilmiş kapanış × son bilinen sermaye) ≥ %5; düzeltme bildirimleri hariç.
+  Çıkış: kapanış < giriş − 2×ATR14, en geç 20. iş günü (⭐ ile aynı).
+  GEÇER: XE ort ≥ +1,0 · t ≥ 3,0 (gün ve ay kümeli t'nin küçüğü) · 3/3 dönem > 0 · n ≥ 150 · oranı %5'in altında kalan sözleşmelerden de iyi (fark > 0).
+  Tutar metinden otomatik okunur: çalıştırmadan önce rastgele 40 bildirim elle denetlenir (yalnız tutar doğru mu diye; getiriye bakılmaz). Doğruluk < %85 ise okuma düzeltilir. %3, %10 gibi başka eşik DENENMEZ.
+BÖLÜM 2 (KARAR) BIST 100'e dönemsel giriş (üç ayda bir duyuru): giriş duyurudan sonraki ilk işlem gününün kapanışı; çıkış yürürlük tarihinden önceki son işlem gününün kapanışı (~6-9 iş günü).
+  GEÇER: XE ort ≥ +1,0 · t ≥ 3,0 (DÖNEM kümeli; aynı duyurudaki hisseler tek küme) · üç zaman diliminde de > 0 · n ≥ 100.
+  Bilgi: BIST 30 / BIST 50 girişleri, endeksten çıkanlar (ters yön), yürürlükten sonraki 20 gün.
+Toplam 2 karar testi. Geçen olursa: önce plasebo (aynı gün rastgele likit hisse, 300 tekrar, %95) ve canlıda kâğıt üzerinde izleme; doğrudan canlıya alınmaz.
