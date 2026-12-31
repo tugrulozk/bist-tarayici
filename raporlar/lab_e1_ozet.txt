@@ -1,0 +1,78 @@
+🧪🏁 lab-e1 · endeksi ve nemayı geçme (31 Ara 2026) · ön kayıt raporlar/lab_e1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+
+━━ DÖNEM A (🏔 + 📈) · 2019-02-01 → 2026-12-02 · laboratuvarda günde 3.29 sinyal → canlı hızı 0.87 (alınma olasılığı %26)
+  Kıyas · hep BIST100: yıllık +35,5% · en büyük düşüş -31,8%
+  Kıyas · hep nema (net): yıllık +20,3% · en büyük düşüş +0,0%
+  Kıyas · sinyalsiz B2 (yalnız zamanlama): yıllık +31,2% · en büyük düşüş -24,2%
+  B0 · N=10 canlı hızı: yıllık +92,3% [+75,4 – +107,6] · en büyük düşüş -19,5% · getiri/düşüş 4.68 · endeksi geçen tekrar %100 · üç dilim +61,9 / +128,6 / +85,6
+  B1 · N=10 canlı hızı: yıllık +85,5% [+68,9 – +100,1] · en büyük düşüş -33,4% · getiri/düşüş 2.57 · endeksi geçen tekrar %100 · üç dilim +51,6 / +158,4 / +55,6
+  B2 · N=10 canlı hızı: yıllık +84,9% [+68,2 – +100,4] · en büyük düşüş -25,3% · getiri/düşüş 3.35 · endeksi geçen tekrar %100 · üç dilim +44,1 / +153,4 / +66,0
+  BIST100 üç dilim +13,6 / +105,7 / +5,3 · nema +11,9 / +14,7 / +35,5
+  B0 · bütün laboratuvar sinyalleri (bilgi): yıllık +172,6% · en büyük düşüş -26,3%
+     yıllara göre: 2019 +24% (XU +11%) · 2020 +271% (XU +27%) · 2021 +95% (XU +24%) · 2022 +340% (XU +186%) · 2023 +132% (XU +32%) · 2024 +183% (XU +29%) · 2025 +276% (XU +13%) · 2026 +155% (XU -3%)
+  B1 · bütün laboratuvar sinyalleri (bilgi): yıllık +145,9% · en büyük düşüş -35,1%
+  B2 · bütün laboratuvar sinyalleri (bilgi): yıllık +149,0% · en büyük düşüş -26,7%
+
+  BÖLÜM 1 · 15 iş günlük pencereler, BIST100 getirisine göre (canlı hızı, 200 tekrarın ortalaması)
+   endeks ≤ −%8: pencerelerin %8'i · BIST100 ort -11,1% · B0 -0,3% (endeksi geçme %95) · B1 -7,4% (endeksi geçme %66) · B2 -4,6% (endeksi geçme %83)
+   −%8…−%3: pencerelerin %15'i · BIST100 ort -5,2% · B0 +0,6% (endeksi geçme %87) · B1 -2,4% (endeksi geçme %63) · B2 -2,0% (endeksi geçme %67)
+   −%3…+%3: pencerelerin %34'i · BIST100 ort +0,0% · B0 +2,4% (endeksi geçme %64) · B1 +1,9% (endeksi geçme %56) · B2 +1,8% (endeksi geçme %55)
+   +%3…+%8: pencerelerin %24'i · BIST100 ort +5,3% · B0 +5,9% (endeksi geçme %41) · B1 +7,5% (endeksi geçme %52) · B2 +7,0% (endeksi geçme %48)
+   ≥ +%8: pencerelerin %20'i · BIST100 ort +12,3% · B0 +9,9% (endeksi geçme %34) · B1 +13,5% (endeksi geçme %52) · B2 +12,6% (endeksi geçme %47)
+   1 ay: B0 endeksi geçme %60, nemayı geçme %61 · B1 endeksi geçme %58, nemayı geçme %62 · B2 endeksi geçme %57, nemayı geçme %60 · BIST100'ün nemayı geçmesi %53
+   3 ay: B0 endeksi geçme %67, nemayı geçme %74 · B1 endeksi geçme %68, nemayı geçme %70 · B2 endeksi geçme %66, nemayı geçme %67 · BIST100'ün nemayı geçmesi %56
+   6 ay: B0 endeksi geçme %76, nemayı geçme %85 · B1 endeksi geçme %79, nemayı geçme %78 · B2 endeksi geçme %75, nemayı geçme %77 · BIST100'ün nemayı geçmesi %60
+   12 ay: B0 endeksi geçme %83, nemayı geçme %96 · B1 endeksi geçme %89, nemayı geçme %90 · B2 endeksi geçme %86, nemayı geçme %88 · BIST100'ün nemayı geçmesi %69
+   B0 günlük: endeks yükselirken +0,64% (endeks +1,22%) · düşerken -0,18% (endeks -1,21%)
+   B1 günlük: endeks yükselirken +1,10% (endeks +1,22%) · düşerken -0,77% (endeks -1,21%)
+   B2 günlük: endeks yükselirken +0,98% (endeks +1,22%) · düşerken -0,62% (endeks -1,21%)
+
+━━ DÖNEM B (⭐ + 🏔 + 📈) · 2025-06-12 → 2026-11-27 · laboratuvarda günde 11.63 sinyal → canlı hızı 0.87 (alınma olasılığı %7)
+  Kıyas · hep BIST100: yıllık +10,2% · en büyük düşüş -29,6%
+  Kıyas · hep nema (net): yıllık +31,7% · en büyük düşüş +0,0%
+  Kıyas · sinyalsiz B2 (yalnız zamanlama): yıllık +25,5% · en büyük düşüş -13,3%
+  B0 · N=10 canlı hızı: yıllık +61,3% [+29,7 – +99,0] · en büyük düşüş -19,2% · getiri/düşüş 3.13 · endeksi geçen tekrar %98 · üç dilim +97,4 / +102,2 / -4,2
+  B1 · N=10 canlı hızı: yıllık +38,7% [+11,1 – +73,6] · en büyük düşüş -32,5% · getiri/düşüş 1.22 · endeksi geçen tekrar %92 · üç dilim +77,6 / +111,0 / -35,7
+  B2 · N=10 canlı hızı: yıllık +53,8% [+23,4 – +91,7] · en büyük düşüş -22,0% · getiri/düşüş 2.50 · endeksi geçen tekrar %98 · üç dilim +77,3 / +111,0 / -12,8
+  BIST100 üç dilim +33,1 / +55,0 / -39,1 · nema +35,0 / +30,3 / +29,8
+  B0 · bütün laboratuvar sinyalleri (bilgi): yıllık +127,7% · en büyük düşüş -39,3%
+     yıllara göre: 2025 +74% (XU +18%) · 2026 +86% (XU -5%)
+  B1 · bütün laboratuvar sinyalleri (bilgi): yıllık +110,5% · en büyük düşüş -41,4%
+  B2 · bütün laboratuvar sinyalleri (bilgi): yıllık +117,1% · en büyük düşüş -39,7%
+
+  BÖLÜM 1 · 15 iş günlük pencereler, BIST100 getirisine göre (canlı hızı, 200 tekrarın ortalaması)
+   endeks ≤ −%8: pencerelerin %8'i · BIST100 ort -10,5% · B0 -5,0% (endeksi geçme %90) · B1 -9,3% (endeksi geçme %54) · B2 -6,0% (endeksi geçme %84)
+   −%8…−%3: pencerelerin %20'i · BIST100 ort -5,5% · B0 -0,1% (endeksi geçme %83) · B1 -2,1% (endeksi geçme %68) · B2 -1,2% (endeksi geçme %78)
+   −%3…+%3: pencerelerin %31'i · BIST100 ort +0,2% · B0 +2,9% (endeksi geçme %63) · B1 +2,4% (endeksi geçme %59) · B2 +2,4% (endeksi geçme %60)
+   +%3…+%8: pencerelerin %27'i · BIST100 ort +5,2% · B0 +6,2% (endeksi geçme %50) · B1 +6,6% (endeksi geçme %52) · B2 +6,4% (endeksi geçme %52)
+   ≥ +%8: pencerelerin %14'i · BIST100 ort +11,1% · B0 +7,0% (endeksi geçme %21) · B1 +8,9% (endeksi geçme %31) · B2 +8,7% (endeksi geçme %30)
+   1 ay: B0 endeksi geçme %63, nemayı geçme %57 · B1 endeksi geçme %56, nemayı geçme %55 · B2 endeksi geçme %62, nemayı geçme %55 · BIST100'ün nemayı geçmesi %45
+   3 ay: B0 endeksi geçme %73, nemayı geçme %65 · B1 endeksi geçme %66, nemayı geçme %63 · B2 endeksi geçme %72, nemayı geçme %63 · BIST100'ün nemayı geçmesi %41
+   6 ay: B0 endeksi geçme %79, nemayı geçme %75 · B1 endeksi geçme %77, nemayı geçme %71 · B2 endeksi geçme %79, nemayı geçme %73 · BIST100'ün nemayı geçmesi %57
+   12 ay: B0 endeksi geçme %93, nemayı geçme %85 · B1 endeksi geçme %89, nemayı geçme %74 · B2 endeksi geçme %92, nemayı geçme %82 · BIST100'ün nemayı geçmesi %31
+   B0 günlük: endeks yükselirken +0,65% (endeks +1,17%) · düşerken -0,27% (endeks -1,10%)
+   B1 günlük: endeks yükselirken +0,89% (endeks +1,17%) · düşerken -0,62% (endeks -1,10%)
+   B2 günlük: endeks yükselirken +0,79% (endeks +1,17%) · düşerken -0,45% (endeks -1,10%)
+
+━━ BÖLÜM 2 KARARI (boş para)
+  B1: ❌ ❌ ✅ ❌ ❌ → ❌ GEÇMEDİ  (getiri +3 · getiri/düşüş · endeksi geçme %95 · üç dilim · B dönemi)
+  B2: ❌ ❌ ✅ ❌ ❌ → ❌ GEÇMEDİ  (getiri +3 · getiri/düşüş · endeksi geçme %95 · üç dilim · B dönemi)
+
+━━ BÖLÜM 3 · işlem başına BIST100'e göre (XE, puan, maliyet dahil)
+  ⭐: n 2633 · mutlak ort +2,71% · XE +1,79 (t +2,7) · ortanca -2,95 · endeksi geçen işlem %42 · dönemler +1,88 / +2,93 / +0,68 → ❌ KANITLANMADI
+     yıllar: 2025 +1,7 (n 1354) · 2026 +1,9 (n 1279)
+  🏔: n 4106 · mutlak ort +4,81% · XE +2,86 (t +6,5) · ortanca -2,66 · endeksi geçen işlem %33 · dönemler +3,78 / +2,29 / +2,89 → ✅ GEÇİYOR
+     yıllar: 2019 -0,0 (n 98) · 2020 +6,1 (n 371) · 2021 +3,0 (n 309) · 2022 +1,1 (n 811) · 2023 +3,4 (n 693) · 2024 +2,2 (n 582) · 2025 +3,9 (n 671) · 2026 +2,3 (n 571)
+  📈: n 2384 · mutlak ort +3,00% · XE +2,19 (t +5,0) · ortanca -2,82 · endeksi geçen işlem %21 · dönemler +2,38 / +1,82 / +2,34 → ✅ GEÇİYOR
+     yıllar: 2019 +0,3 (n 84) · 2020 +3,0 (n 358) · 2021 +2,4 (n 231) · 2022 +0,7 (n 194) · 2023 +1,6 (n 303) · 2024 +2,2 (n 346) · 2025 +2,9 (n 553) · 2026 +1,9 (n 315)
+
+━━ BÖLÜM 4 · büyük hisse (işlem tutarı ilk 100) − diğerleri
+  ⭐: büyük n 699 XE +1,96 · diğer n 1934 XE +1,73 · fark +0,23 (t +0,2) · dönemler -2,27 / +2,48 / +1,68 → ❌ GEÇMEDİ
+  🏔: büyük n 1206 XE +2,41 · diğer n 2900 XE +3,04 · fark -0,62 (t -0,8) · dönemler -3,56 / -0,47 / +1,42 → ❌ GEÇMEDİ
+  📈: büyük n 837 XE +1,27 · diğer n 1547 XE +2,68 · fark -1,42 (t -1,5) · dönemler -4,78 / -1,43 / +1,52 → ❌ GEÇMEDİ
+
+━━ BÖLÜM 5 · laboratuvar kuralı bugün ne diyor (ileriye bakan hiçbir şart yok)
+  Aylık sinyal (🏔/📈): 2025-01 35/31 · 2025-02 23/27 · 2025-03 43/32 · 2025-04 46/76 · 2025-05 51/64 · 2025-06 41/48 · 2025-07 90/28 · 2025-08 95/36 · 2025-09 94/79 · 2025-10 63/73 · 2025-11 39/34 · 2025-12 57/33 · 2026-01 100/9 · 2026-02 75/23 · 2026-03 66/49 · 2026-04 96/20 · 2026-05 69/35 · 2026-06 60/32 · 2026-07 34/39 · 2026-08 47/24 · 2026-09 16/28 · 2026-10 3/35 · 2026-11 5/20 · 2026-12 6/18
+  🏔 10 Ara 2026 →: 21.12 OZYSR (%10.0), 23.12 ENERY (%1.9), 24.12 AHGAZ (%1.1), 31.12 KLSYN (%8.2), 31.12 RTALB (%9.9)
+  📈 10 Ara 2026 →: 10.12 TOASO (%8.1), 11.12 THYAO (%6.4), 14.12 BIMAS (%3.3), 15.12 DZGYO (%1.3), 16.12 OZYSR (%1.1), 16.12 ETILR (%9.9), 22.12 FLAP (%5.4), 24.12 KRGYO (%6.2), 25.12 ISCTR (%4.8), 25.12 MHRGY (%4.2), 25.12 RTALB (%9.8), 28.12 KRONT (%1.2), 31.12 ANGEN (%10.0)
