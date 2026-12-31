@@ -1,0 +1,12 @@
+LAB-K2 · KÖTÜ HİSSEYİ ELEME: MODELİN EN DÜŞÜK BULDUĞU SİNYALLERİ ALMAMAK — ÖN KAYIT (1 Oca 2027 ~01:12, sonuç görülmeden)
+
+Neden: lab-k1 (4d34184) modelin en yüksek 10 hissesi çıtayı geçmedi (+0,89, t 1,5), ama EN DÜŞÜK 10 hisse görülmemiş yıllarda 6/6 yıl kötü: 20 günde XE −5,32 (t −4,9),
+  ≤−%20 yapan %15,9 (genel %5,7). Bu fikir lab-k1 sonucu görülerek doğdu; bu yüzden burada SİNYALLER üzerinde ayrı bir kararla sınanır (sinyaller k1'de kullanılmadı).
+Model, özellikler, ayarlar ve yürüyen eğitim lab-k1 ile AYNI (değişmez). Fark: skor her sinyal gününde, o günün bütün likit hisseleri içindeki sıradır (yalnız geçmiş veriyle).
+Sinyaller: canlı kuralla, gerçekçi ölçü (lab-e3): ⭐ (2025-06 →), 🏔, 📈; 2021 → (modelin test yılları). Çıkışlar bugünkü kural.
+Kural: skoru o günkü likit hisselerin en düşük %20'sinde olan sinyal ALINMAZ. (%10, %30, %50 DENENMEZ.)
+KARAR (tek, üç sinyal birlikte): (kalan − elenen) XE farkı ≥ +1,0 · t ≥ 3,0 (gün ve ay kümeli t'nin küçüğü) · 3/3 dönem > 0 · elenenler toplamın en az %5'i
+  VE portföyde (2021 →, N=10, 0,87 sinyal/gün, boş para nemada, 200 tekrar) ortanca yıllık ≥ bugünkü ve en büyük düşüş daha kötü değil → KURAL ADAYI.
+Bilgi: sinyal türüne göre; kalanların XE'si endeksi geçiyor mu (≥ +1,0, t ≥ 3, 3/3); yıllar; ≤−%20 yapan oranı.
+Aday çıkarsa: canlıda önce yalnız KAYIT (mesaj değişmez), 🏔 kuralı 30 sinyal dolana kadar dokunulmaz.
+Deneme: SAHTE=1 (fark ≈ 0) · ETKI=1 (63 günlük getirisi en düşük %20'deki hisselere 20 günde −4 puan; sinyaller güçlü hisse olduğundan etki sınırlı) .
