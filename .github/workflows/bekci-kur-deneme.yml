@@ -1,0 +1,42 @@
+name: Bekçi Kurulum Deneme
+
+# Fiyat bekçisinin kurulumu: açık anahtarı yazar, adında "Orta Vade" geçen yeni Telegram grubunu bulur, kurulum mesajı atar.
+# .github/tetik/bekci-kur-deneme.txt ile başlatılır.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bekci-kur
+  cancel-in-progress: false
+
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pynacl
+      - name: Kur
+        env:
+          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
+          DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
+        run: python fiyat_bekcisi.py kur
+      - name: Sonucu depoya yaz
+        run: |
+          git config user.name "bist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bekci
+          if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
+          git commit -q -m "Fiyat bekçisi kurulum"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then echo "Yazıldı."; exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

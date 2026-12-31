@@ -1,0 +1,55 @@
+name: Fiyat bekçisi
+
+# 1 Oca 2027 (kullanıcı onayı 01:01): orta vade planındaki hisselerin fiyatı seviyeye gelince ayrı Telegram grubuna mesaj.
+# Kırılım ve destek botlarından bağımsızdır; onların dosyalarına dokunmaz.
+# Her çalışma TEK turdur (~1 dk). Zincir nöbetçisi seans içinde 20 dakikada bir çalıştığı için
+# onun bitişine bağlanır; GitHub zamanlayıcısı ek güvencedir (gecikebilir ya da hiç gelmeyebilir).
+
+on:
+  workflow_run:
+    workflows: ["Zincir nöbetçisi"]
+    types: [completed]
+  schedule:
+    - cron: "13,43 7-14 * * 1-5"      # UTC; TR 10:13-17:43
+    - cron: "17 15 * * 1-5"           # UTC; TR 18:17 (kapanış sonrası)
+  workflow_dispatch:
+    inputs:
+      zorla:
+        description: "true: seans dışında da son fiyatlarla tek tur"
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fiyat-bekcisi
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q yfinance pandas numpy pynacl
+      - uses: actions/cache/restore@v4
+        with:
+          path: durum_bekci
+          key: bekci-durum-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bekci-durum-
+      - name: Tek tur
+        env:
+          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
+          ZORLA: ${{ inputs.zorla }}
+        run: python fiyat_bekcisi.py tara
+      - name: Kaydı sakla
+        if: ${{ !cancelled() && hashFiles('durum_bekci/durum.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: durum_bekci
+          key: bekci-durum-${{ github.run_id }}-${{ github.run_attempt }}
