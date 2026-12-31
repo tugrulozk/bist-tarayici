@@ -260,6 +260,17 @@ def kaydet(durum):
         json.dump(durum, f, ensure_ascii=False)
 
 
+def emtia_dene():
+    import yfinance as yf
+    for s in ("BZ=F", "GC=F", "CL=F", "XAUUSD=X", "BNO", "GLD"):
+        for donem, aralik in (("5d", "5m"), ("5d", "1h"), ("1mo", "1d")):
+            try:
+                x = yf.Ticker(s).history(period=donem, interval=aralik, auto_adjust=False)
+                print("emtia", s, aralik, len(x), x.index[-1] if len(x) else "", round(float(x["Close"].iloc[-1]), 2) if len(x) else "")
+            except Exception as e:
+                print("emtia", s, aralik, type(e).__name__, str(e)[:120])
+
+
 def kontrol():
     """Kuru deneme: mesaj atmaz, kayıt yazmaz. Günlük herkese açık olduğu için hisse adı yazdırılmaz."""
     liste = json.loads(coz(LISTE))["liste"]
@@ -325,4 +336,4 @@ if __name__ == "__main__":
             sifrele(json.dumps(json.load(f), ensure_ascii=False), LISTE)
         print("Liste şifrelendi.")
     else:
-        {"tara": tara, "kur": kur, "kontrol": kontrol}[mod]()
+        {"tara": tara, "kur": kur, "kontrol": kontrol, "emtia": emtia_dene}[mod]()

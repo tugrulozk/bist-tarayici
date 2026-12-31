@@ -29,7 +29,7 @@ jobs:
           DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
         run: |
           python fiyat_bekcisi.py kur
-          if [ -f bekci/liste.enc ]; then python fiyat_bekcisi.py kontrol; fi
+          if [ -f bekci/liste.enc ]; then python fiyat_bekcisi.py kontrol; python fiyat_bekcisi.py emtia; fi
       - name: Sonucu depoya yaz
         run: |
           git config user.name "bist-bot"
