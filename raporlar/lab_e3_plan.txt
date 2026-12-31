@@ -1,0 +1,15 @@
+LAB-E3 · GERÇEKÇİ ÖLÇÜYLE YENİDEN: ⭐ DENETİMİ + SÜZGEÇLER — ÖN KAYIT (31 Ara 2026 ~23:30, sonuç görülmeden)
+
+Neden: lab-e2 (8578048) gösterdi ki tavanda giriş ve tabanda satış varsayımı 🏔/📈 sonuçlarını şişirmiş (🏔 XE +2,87 → +0,98; 📈 +2,18 → +0,96).
+  Süzgeç testleri (likidite, 🎰, piyasa yönü, 🥇) eski ölçüyle yapılmıştı → aynı süzgeçler GERÇEKÇİ ölçüyle bir kez yeniden sınanır.
+Gerçekçi ölçü (lab-e2 V3): tavanda (≥ +%9,5) giriş yok · 💪 BIST100'e göre ve soğuma canlıdaki gibi · çıkış günü tabanda (≤ −%9,5) kapanan hisse satılamaz, tabanda olmayan ilk kapanışta (en çok 5 gün).
+Ölçü: XE = hisse − BIST100 − %0,3; t = gün ve ay kümeli t'nin küçüğü.
+BÖLÜM 1 (KARAR): ⭐ gerçekçi ölçüyle BIST100'ü geçiyor mu? (⏳ geçen, stop 2×ATR, en geç 20. gün; 2025-06 →): ort ≥ +1,0 · t ≥ 3,0 · 3/3 dönem > 0.
+BÖLÜM 2 (KARAR, 4 süzgeç × 3 sinyal = 12): (süzgeçte KALAN) − (ELENEN) farkı ≥ +1,0 · t ≥ 3,0 · 3/3 dönem > 0 VE kalanların kendi XE'si ≥ +1,0 → KURAL ADAYI.
+  S1 büyük hisse: 20 günlük ort. işlem tutarı o gün ilk 100
+  S2 🎰 değil: son 21 iş gününde (sinyal günü hariç) ≥ +%9,5 günü YOK
+  S3 piyasa: BIST100 200 günlük ortalamasının üstünde
+  S4 çok güçlü: 6 ay gücü (BIST100'e göre) canlı 🥇 eşiği (🏔/📈 ≥ 79, ⭐ ≥ 66)
+  Ters yön (elenenler ≥ +1,0 ve t ≥ 3,0 daha iyi) de yalnız BİLGİ olarak yazılır. Başka eşik DENENMEZ.
+BÖLÜM 3 (bilgi): portföy 2025-06 → (⭐+🏔+📈, N=10, 0,87/gün, boş para nemada) gerçekçi ölçüyle; tabanda kalan çıkışların payı ve maliyeti.
+Deneme: SAHTE=1 (XE ≈ −0,3 … −1) · ETKI=1 (S1'de kalanlara +3 puan → yalnız S1 bulunmalı).
