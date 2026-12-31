@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -168,28 +169,46 @@ def karar(k, son, dusuk, yuksek, eski, bugun):
 
 
 # ---------- fiyat ----------
-def fiyatlar(liste, bugun, zorla):
-    """{sembol: (son, bugün en düşük, bugün en yüksek)}; bugüne ait mum yoksa hisse atlanır."""
+def mumlar(sembol, donem, aralik):
     import yfinance as yf
+    for deneme in range(3):
+        try:
+            x = yf.Ticker(sembol).history(period=donem, interval=aralik, auto_adjust=False)[["High", "Low", "Close"]].dropna()
+            if not x.empty:
+                return x, x.index[-1].tz_convert(TR).date() if aralik != "1d" else x.index[-1].date()
+        except Exception:
+            pass
+        time.sleep(2 * (deneme + 1))
+    return None, None
+
+
+def fiyatlar(liste, bugun, zorla):
+    """{sembol: (son, bugün en düşük, bugün en yüksek)}; bugüne ait fiyat yoksa hisse atlanır.
+    Günlük mum kapanış seansını da içerir; 5 dakikalık mum yedek ve gün içi içindir. İkisi de bugünse
+    son fiyat olarak seans içinde 5 dakikalık, 18:10'dan sonra günlük kapanış alınır."""
     sonuc = {}
-    for k in liste:
+    kapandi = zorla or d.datetime.now(TR).strftime("%H:%M") >= "18:10"
+    for no, k in enumerate(liste, 1):
         s = k.get("sembol") or k["hisse"] + ".IS"
         if s in sonuc:
             continue
-        for deneme in range(3):
-            try:
-                x = yf.Ticker(s).history(period="5d", interval="5m", auto_adjust=False)[["High", "Low", "Close"]].dropna()
-                if x.empty:
-                    raise ValueError("boş")
-                g = x.index[-1].tz_convert(TR).date()
-                x = x[[i.tz_convert(TR).date() == g for i in x.index]]
-                if g.isoformat() != bugun and not zorla:
-                    break
-                sonuc[s] = (float(x["Close"].iloc[-1]), float(x["Low"].min()), float(x["High"].max()))
-                break
-            except Exception as e:
-                if deneme == 2:
-                    print("Fiyat alınamayan bir satır var:", type(e).__name__)
+        x5, g5 = mumlar(s, "5d", "5m")
+        x1, g1 = mumlar(s, "5d", "1d")
+        gun = max([g for g in (g5, g1) if g], default=None)
+        if gun is None:
+            print(f"Fiyat alınamadı: satır {no}")
+            continue
+        if gun.isoformat() != bugun and not zorla:
+            continue
+        var5, var1 = g5 == gun, g1 == gun
+        if var5:
+            x5 = x5[[i.tz_convert(TR).date() == gun for i in x5.index]]
+        if zorla:
+            print(f"satır {no}: 5dk={'var' if var5 else 'yok'} günlük={'var' if var1 else 'yok'}")
+        son = float(x1["Close"].iloc[-1]) if var1 and (kapandi or not var5) else float(x5["Close"].iloc[-1])
+        dusuk = min([float(x5["Low"].min())] * var5 + [float(x1["Low"].iloc[-1])] * var1)
+        yuksek = max([float(x5["High"].max())] * var5 + [float(x1["High"].iloc[-1])] * var1)
+        sonuc[s] = (son, min(dusuk, son), max(yuksek, son))
     return sonuc
 
 
