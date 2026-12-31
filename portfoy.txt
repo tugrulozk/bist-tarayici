@@ -8,4 +8,4 @@ ASELS                      # 📈 22 Ara (bot takibinde)
 KLSYN                      # 📈 30 Ara (bot takibinde)
 ENKAI                      # orta vade planı
 AGESA                      # orta vade planı
-AKSEN                      # 31 Ara; bot sinyali yok
+AKSEN                      # orta vade planı
