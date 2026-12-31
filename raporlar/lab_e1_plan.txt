@@ -1,0 +1,25 @@
+LAB-E1 · ENDEKSİ (VE NEMAYI) GEÇİYOR MUYUZ, NASIL GEÇERİZ? — ÖN KAYIT (31 Ara 2026 ~23:05, sonuç görülmeden)
+
+Gerekçe: kullanıcı 31 Ara 22:52: "endeksi geçmenin, nema getirisini de geçmenin yolunu bulmalıyız". Canlıda 10-31 Ara BIST100 +%8,5, kurala tam uyan
+  gölge portföy ~+%9,5, gerçek +%6,6; paranın ~yarısı boşta (nemada). Önceki testler sinyali EVREN ORTALAMASINA göre ölçtü, BIST100'e göre işlem bazında hiç ölçülmedi.
+Sinyaller ve çıkışlar canlı kuralla aynı (lab-p1 `islemler`): ⭐ stop giriş − 2×ATR · 🏔 seviye altı · 📈 göreli seviye altı · en geç 20. gün. Giriş kapanış.
+Portföy: N=10, pay = toplam/10, 6 ay gücü yüksek olan önce, açık hisseye ekleme yok, hisse alış/satış %0,15. Kural DEĞİŞMEZ; yalnız BOŞTA duran para değişir.
+Sıklık: canlı ~0,87 onaylı sinyal/gün (11-31 Ara: 15 iş gününde 13); laboratuvar sinyalleri rastgele bu hıza seyreltilir, 200 tekrar, ortanca. Aynı seyreltme bütün seçeneklere uygulanır (eşli).
+Dönem A: 2019-02 → (🏔+📈) · Dönem B: 2025-06 → (⭐+🏔+📈).
+Nema (net) = TCMB politika faizi × 0,71 (31 Ara 2026'da ölçülen: politika %36, Midas %31 brüt, hesaba geçen ~%25,6 net).
+
+BÖLÜM 1 (bilgi): düşen / yükselen piyasada ne oluyor? 15 iş günlük pencereler BIST100 getirisine göre ayrılır (≤−8, −8…−3, −3…+3, +3…+8, ≥+8):
+  sistemin ortalaması, endeksi geçme oranı. Ayrıca 1/3/6/12 aylık pencerelerde endeksi ve nemayı geçme oranı.
+BÖLÜM 2 (KARAR): boş para nerede dursun?
+  B0 nemada (bugünkü durum) · B1 hep BIST100 fonunda · B2 BIST100 dünkü kapanışta 200 günlük ortalamasının üstündeyse endeks fonunda, altındaysa nemada (Faber 2007 fikri)
+  Endeks fonuna giriş-çıkış %0,15 tek yön. Kıyas: hep BIST100, hep nema, sinyalsiz B2 (yalnız zamanlama).
+  B1 / B2 ÖNERİLİR (hepsi gerekli): 1) A'da yıllık ortanca ≥ B0 + 3 puan · 2) A'da yıllık getiri / en büyük düşüş oranı ≥ B0'ınki ·
+    3) A'da tekrarların ≥ %95'inde yıllık getiri > BIST100 · 4) A'nın üç zaman diliminde: B0'dan iyi ≥ 2/3 ve BIST100'den iyi 3/3 · 5) B döneminde ortanca ≥ B0.
+  İkisi de geçerse getiri/düşüş oranı yüksek olan. Başka ortalama uzunluğu (50, 100…) DENENMEZ.
+BÖLÜM 3 (KARAR): her sinyal BIST100'ü işlem başına geçiyor mu? XE = hisse getirisi − aynı günlerde BIST100 − %0,3.
+  GEÇİYOR: ort ≥ +1,0 · t ≥ 3,0 (gün ve ay kümeli t'nin küçüğü) · üç dönemin üçünde > 0. Aksi: KANITLANMADI.
+BÖLÜM 4 (KARAR, tek deneme): büyük hisse önceliği. O gün 20 günlük ort. işlem tutarında ilk 100'deki hisse sinyalleri − diğerleri (XE farkı), ⭐ / 🏔 / 📈.
+  KURAL ADAYI: fark ≥ +1,0 · t ≥ 3,0 · üç dönemin üçünde > 0. (İlk 50, ilk 30 vb. DENENMEZ.)
+BÖLÜM 5 (kontrol): laboratuvar kuralının Aralık 2026'da verdiği 🏔/📈 sinyalleri canlı botla aynı mı; aylık sinyal sayısı (canlı sıklığı düşüklüğü dönemden mi).
+Bilinen eksikler: hisse listesi bugünkü liste (borsadan çıkanlar yok → sonuç bir miktar iyimser) · hisse fiyatları temettü dahil, BIST100 hariç (~yılda 2-3 puan endeks aleyhine) · 📈/🏔 girişinde kapanış fiyatı varsayılır.
+Deneme: SAHTE=1 (rastgele yürüyüş: XE ≈ −0,3) · ETKI=1 (sahte veride ilk 100 hissenin sinyaline +3 puan → Bölüm 4 bulmalı).
