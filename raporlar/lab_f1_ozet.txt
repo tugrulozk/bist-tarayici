@@ -1,0 +1,39 @@
+🧪🛑 lab-f1 · stopu gün içinde çalıştırmak (31 Ara 2026) · ön kayıt raporlar/lab_f1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+Kontrol: C0 lab-e3 gerçekçi çıkışla aynı mı? aynı gün %100.00
+
+━━ Portföy (N=10, 0,87 sinyal/gün, boş para nemada)
+  A) 🏔+📈 · 2019-02-01 → 2026-11-24 · BIST100 +35,4% · nema +20,3%
+    C0: yıllık +52,5% [+44,3 – +63,9] · en büyük düşüş -29,2% · endeksi geçen tekrar %99 · nemayı geçen %100
+    C1: yıllık +37,0% [+28,9 – +45,6] · en büyük düşüş -16,5% · endeksi geçen tekrar %62 · nemayı geçen %100
+    C2: yıllık +58,1% [+50,6 – +67,0] · en büyük düşüş -16,4% · endeksi geçen tekrar %100 · nemayı geçen %100
+  B) ⭐+🏔+📈 · 2025-06-12 → 2026-11-24 · BIST100 +10,2% · nema +31,7%
+    C0: yıllık +28,6% [+5,9 – +62,2] · en büyük düşüş -27,1% · endeksi geçen tekrar %85 · nemayı geçen %42
+    C1: yıllık +28,3% [+7,7 – +58,1] · en büyük düşüş -23,0% · endeksi geçen tekrar %88 · nemayı geçen %44
+    C2: yıllık +35,7% [+18,0 – +57,2] · en büyük düşüş -16,2% · endeksi geçen tekrar %96 · nemayı geçen %60
+
+━━ İşlem başına (XE, BIST100'e göre)
+  ⭐: n 2493
+    C0: XE +0,85 (t +1,1) · mutlak +1,71% · kazanan %45 · ort. tutma 17.2 gün · dönemler +0,79 / +2,84 / -0,72 · endeksi geçiyor mu ❌
+    C1: XE +0,51 (t +0,8) · mutlak +1,46% · kazanan %42 · ort. tutma 15.9 gün · dönemler +0,72 / +1,77 / -0,87 · endeksi geçiyor mu ❌
+        fark -0,34 (t -1,7) · mutlak fark -0,25 · dönemler -0,07 / -1,07 / -0,15 · stop çalışan %39 · bunların %58'inde kapanış daha yukarıda → BELİRSİZ
+    C2: XE +0,07 (t +0,2) · mutlak +1,07% · kazanan %43 · ort. tutma 12.8 gün · dönemler -0,30 / +0,75 / +0,11 · endeksi geçiyor mu ❌
+        fark -0,77 (t -1,5) · mutlak fark -0,64 · dönemler -1,09 / -2,09 / +0,83 · stop çalışan %50 · bunların %59'inde kapanış daha yukarıda → BELİRSİZ
+  🏔: n 2519
+    C0: XE +0,97 (t +2,5) · mutlak +2,77% · kazanan %30 · ort. tutma 9.0 gün · dönemler +0,60 / +1,28 / +0,94 · endeksi geçiyor mu ❌
+    C1: XE +0,15 (t +0,7) · mutlak +1,33% · kazanan %15 · ort. tutma 5.3 gün · dönemler -0,01 / -0,18 / +0,66 · endeksi geçiyor mu ❌
+        fark -0,82 (t -3,1) · mutlak fark -1,44 · dönemler -0,61 / -1,45 / -0,28 · stop çalışan %84 · bunların %58'inde kapanış daha yukarıda → ❌ ZARARLI
+    C2: XE +1,07 (t +3,5) · mutlak +2,79% · kazanan %32 · ort. tutma 7.3 gün · dönemler +0,84 / +1,11 / +1,21 · endeksi geçiyor mu ✅
+        fark +0,10 (t +0,4) · mutlak fark +0,02 · dönemler +0,25 / -0,16 / +0,27 · stop çalışan %36 · bunların %55'inde kapanış daha yukarıda → BELİRSİZ
+  📈: n 2115
+    C0: XE +0,95 (t +2,1) · mutlak +1,75% · kazanan %30 · ort. tutma 7.2 gün · dönemler +1,74 / +1,04 / +0,21 · endeksi geçiyor mu ❌
+    C1: XE +0,33 (t +0,9) · mutlak +0,92% · kazanan %17 · ort. tutma 3.9 gün · dönemler +0,36 / +0,85 / -0,11 · endeksi geçiyor mu ❌
+        fark -0,62 (t -2,7) · mutlak fark -0,82 · dönemler -1,38 / -0,19 / -0,32 · stop çalışan %91 · bunların %54'inde kapanış daha yukarıda → BELİRSİZ
+    C2: XE +0,65 (t +2,2) · mutlak +1,44% · kazanan %33 · ort. tutma 5.5 gün · dönemler +0,91 / +0,02 / +0,93 · endeksi geçiyor mu ❌
+        fark -0,30 (t -1,0) · mutlak fark -0,30 · dönemler -0,82 / -1,02 / +0,72 · stop çalışan %33 · bunların %55'inde kapanış daha yukarıda → BELİRSİZ
+  hepsi: n 7127
+    C0: XE +0,92 (t +2,4) · mutlak +2,10% · kazanan %35 · ort. tutma 11.4 gün · dönemler +1,08 / +1,30 / +0,73 · endeksi geçiyor mu ❌
+    C1: XE +0,33 (t +1,1) · mutlak +1,25% · kazanan %25 · ort. tutma 8.6 gün · dönemler +0,04 / +0,33 / +0,42 · endeksi geçiyor mu ❌
+        fark -0,59 (t -3,6) · mutlak fark -0,84 · dönemler -1,03 / -0,97 / -0,31 · stop çalışan %70 · bunların %56'inde kapanış daha yukarıda
+    C2: XE +0,60 (t +2,5) · mutlak +1,79% · kazanan %36 · ort. tutma 8.7 gün · dönemler +0,78 / +0,81 / +0,46 · endeksi geçiyor mu ❌
+        fark -0,32 (t -1,3) · mutlak fark -0,31 · dönemler -0,30 / -0,49 / -0,27 · stop çalışan %40 · bunların %57'inde kapanış daha yukarıda
