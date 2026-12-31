@@ -1,0 +1,36 @@
+🧪⚖️ lab-e3 · gerçekçi ölçü: ⭐ denetimi + süzgeçler (31 Ara 2026) · ön kayıt raporlar/lab_e3_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+
+━━ BÖLÜM 1 · ⭐ (XE, işlem başına BIST100'e göre)
+    eski ölçü: n 2633 · mutlak +2,71% · XE +1,79 (t +2,7) · ortanca -2,95 · endeksi geçen %42 · dönemler +1,88 / +2,93 / +0,68
+    tavanda giriş yok: n 2498 · mutlak +2,41% · XE +1,55 (t +2,4) · ortanca -2,83 · endeksi geçen %42 · dönemler +1,36 / +3,07 / +0,56
+    GERÇEKÇİ (tabanda satılamaz): n 2498 · mutlak +1,71% · XE +0,84 (t +1,1) · ortanca -2,97 · endeksi geçen %42 · dönemler +0,78 / +2,70 / -0,66 → ❌
+       yıllar: 2025 +0,7 (n 1289) · 2026 +1,0 (n 1209)
+
+━━ BÖLÜM 2 · süzgeçler (kalan − elenen)
+  S1 büyük hisse (ilk 100)
+    ⭐: kalan n 666 XE +0,88 · elenen n 1832 XE +0,83 · fark +0,06 (t +0,0) · dönemler -2,33 / +2,62 / +1,06 → ❌
+    🏔: kalan n 843 XE +0,50 · elenen n 1677 XE +1,19 · fark -0,70 (t -1,1) · dönemler -0,63 / -1,43 / +0,35 → ❌
+    📈: kalan n 782 XE +0,99 · elenen n 1337 XE +0,94 · fark +0,06 (t +0,1) · dönemler -2,51 / -0,30 / +2,40 → ❌
+  S2 🎰 değil
+    ⭐: kalan n 1221 XE +1,15 · elenen n 1277 XE +0,54 · fark +0,61 (t +0,7) · dönemler +0,20 / +0,41 / +1,48 → ❌
+    🏔: kalan n 1680 XE +1,18 · elenen n 840 XE +0,53 · fark +0,65 (t +0,9) · dönemler -1,06 / -0,49 / +3,57 → ❌
+    📈: kalan n 1228 XE +0,81 · elenen n 891 XE +1,17 · fark -0,36 (t -0,4) · dönemler +1,54 / -1,87 / -0,65 → ❌
+  S3 BIST100 200 gün üstünde
+    ⭐: kalan n 2279 XE +0,88 · elenen n 219 XE +0,48 · fark +0,40 (t +0,4) · dönemler -0,87 / — / -0,29 → ❌
+    🏔: kalan n 2300 XE +1,04 · elenen n 220 XE +0,17 · fark +0,87 (t +0,8) · dönemler +0,11 / +7,73 / +0,94 → ❌
+    📈: kalan n 1645 XE +0,75 · elenen n 474 XE +1,68 · fark -0,93 (t -0,7) · dönemler -2,98 / -0,68 / -0,71 → ❌
+  S4 çok güçlü 🥇
+    ⭐: kalan n 853 XE +2,12 · elenen n 1645 XE +0,18 · fark +1,94 (t +1,2) · dönemler -0,63 / +5,11 / +3,78 → ❌
+    🏔: kalan n 736 XE +1,65 · elenen n 1784 XE +0,68 · fark +0,97 (t +1,1) · dönemler +0,15 / +1,16 / +1,31 → ❌
+    📈: kalan n 744 XE +0,78 · elenen n 1375 XE +1,05 · fark -0,27 (t -0,3) · dönemler -1,81 / +0,37 / +0,41 → ❌
+  Aday: yok
+
+━━ BÖLÜM 3 · tabanda kalan çıkışlar ve portföy (bilgi)
+  ⭐: çıkışı tabanda yakalanan işlem %7.4 · işlem başına maliyeti -0,70 puan
+  🏔: çıkışı tabanda yakalanan işlem %8.5 · işlem başına maliyeti -0,59 puan
+  📈: çıkışı tabanda yakalanan işlem %6.6 · işlem başına maliyeti -0,43 puan
+  2025-06-12 → 2026-11-25 · BIST100 yıllık +8,1% · nema +31,7%
+  ⭐+🏔+📈: 0,87/gün: yıllık +30,0% [+4,3 – +64,5] · en büyük düşüş -26,7% · endeksi geçen tekrar %85 · nemayı geçen %46
+  yalnız ⭐: 0,87/gün: yıllık +32,9% [+8,2 – +64,4] · en büyük düşüş -26,7% · endeksi geçen tekrar %90 · nemayı geçen %50
+  yalnız 🏔+📈: 0,87/gün: yıllık +24,0% [+1,9 – +45,5] · en büyük düşüş -24,9% · endeksi geçen tekrar %85 · nemayı geçen %36
