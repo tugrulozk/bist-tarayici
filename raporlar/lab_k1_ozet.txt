@@ -1,0 +1,23 @@
+🧪🏆 lab-k1 · büyük kazananlar önceden seçilebilir mi (1 Oca 2027) · ön kayıt raporlar/lab_k1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+Örnek: 114098 hisse×gün · 379 gün · 2018-12-31 → 2026-11-20
+
+━━ BÖLÜM A · 20 iş gününde ≥ +%30 yapanlar
+  Yıl yıl, likit hisselerin ≥+%30 / ≤−%20 yapanı: 2018 %2.0 / %0.0 · 2019 %2.4 / %0.6 · 2020 %10.4 / %3.3 · 2021 %4.1 / %4.1 · 2022 %11.2 / %2.7 · 2023 %9.6 / %7.3 · 2024 %5.0 / %3.3 · 2025 %4.7 / %3.2 · 2026 %3.8 / %11.5
+  Tümü: ≥+%30 %6.4 · ≥+%40 %3.4 · ≤−%20 %5.4 · herhangi bir günde likit hisse ort. 301, bunlardan ≥+%30 yapan ort. 19.3
+  ⭐ sinyali (n 2498): 20. günde ≥+%30 olan %7.4 · bizim çıkış kuralıyla ≥+%30 kazanan %7.3 · 20. günde ≤−%20 %9.1
+  🏔 sinyali (n 2523): 20. günde ≥+%30 olan %9.8 · bizim çıkış kuralıyla ≥+%30 kazanan %6.9 · 20. günde ≤−%20 %7.1
+  📈 sinyali (n 2118): 20. günde ≥+%30 olan %9.3 · bizim çıkış kuralıyla ≥+%30 kazanan %5.1 · 20. günde ≤−%20 %7.4
+
+━━ BÖLÜM B · model (test 2021 →, yalnız geçmişten öğrenir)
+  Bütün likit hisseler: n 102494 · 20 günde ort +2,40% · XE -0,43 (t -0,9) · ortanca -2,41 · endeksi geçen %41 · ≥+%30 %6.2 · ≤−%20 %5.7 · dönemler -0,84 / +0,76 / -1,07 · yıllar 2021:-1,9 2022:-0,4 2023:+1,2 2024:+0,7 2025:+0,1 2026:-2,4
+  En yüksek 10 (ASIL): n 2940 · 20 günde ort +4,23% · XE +0,89 (t +1,5) · ortanca -1,36 · endeksi geçen %45 · ≥+%30 %5.7 · ≤−%20 %2.1 · dönemler +0,77 / +2,46 / -0,54 · yıllar 2021:-0,0 2022:+1,4 2023:+3,6 2024:+1,5 2025:+0,0 2026:-1,3
+  En düşük 10: n 2940 · 20 günde ort -1,98% · XE -5,32 (t -4,9) · ortanca -6,57 · endeksi geçen %33 · ≥+%30 %7.1 · ≤−%20 %15.9 · dönemler -4,66 / -5,08 / -6,22 · yıllar 2021:-1,8 2022:-7,6 2023:-5,1 2024:-5,1 2025:-3,8 2026:-8,8
+  Fark (en yüksek − en düşük): +6,22 (t +5,4)
+  şartlar (XE ≥ 1 · t ≥ 3 · 3/3 dönem · ≥ 4 yıl + · en düşükten iyi): ❌ ❌ ❌ ✅ ✅ → ❌ GEÇMEDİ
+  yalnız M1 ağaç en yüksek 10 (bilgi): n 2940 · 20 günde ort +4,25% · XE +0,90 (t +1,7) · ortanca -1,09 · endeksi geçen %46 · ≥+%30 %6.0 · ≤−%20 %3.3 · dönemler -0,24 / +2,85 / +0,08 · yıllar 2021:-1,6 2022:+0,8 2023:+3,8 2024:+2,4 2025:+0,3 2026:-0,4
+  yalnız M2 doğrusal en yüksek 10 (bilgi): n 2940 · 20 günde ort +4,19% · XE +0,84 (t +1,6) · ortanca -1,30 · endeksi geçen %45 · ≥+%30 %5.6 · ≤−%20 %2.4 · dönemler +0,72 / +1,68 / +0,11 · yıllar 2021:-0,5 2022:+1,7 2023:+2,3 2024:+1,4 2025:+0,5 2026:-0,5
+  Doğrusal modelde ağırlıklar (+ iyi, − kötü): tutar63 -10,4 · hacim5_63 -6,0 · zirve52 +5,9 · beta126 +5,3 · oynaklik63 -4,1 · tavan21 -3,8 · oynaklik21 -3,6 · getiri126 +3,4 · amihud21 -2,7 · ort200 -2,0 · enbuyuk21 +1,3 · getiri21 +0,9 · getiri63 -0,8 · getiri252_21 +0,4 · getiri1 -0,3 · getiri5 -0,1 · ort50 -0,1
+  Portföy (N=10): yıllık +67,4% · en büyük düşüş -28,7% · BIST100 +40,5% (düşüş -29,6%) · nema +23,5%
+    yıllar: 2021 +40% (XU +23%) · 2022 +287% (XU +186%) · 2023 +109% (XU +32%) · 2024 +55% (XU +29%) · 2025 +8% (XU +13%) · 2026 +6% (XU +0%)
+  Son örnek gün 2026-11-20 en yüksek 10 (bilgi): OZKGY (-12%), ASGYO (-7%), ISGYO (-9%), BNTAS (-5%), AFYON (-12%), LIDFA (-7%), DEVA (-4%), INVES (+0%), KLYPV (-8%), ALBRK (-20%)
