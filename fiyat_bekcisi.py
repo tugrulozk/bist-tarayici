@@ -192,13 +192,15 @@ def fiyatlar(liste, bugun, zorla):
         s = k.get("sembol") or k["hisse"] + ".IS"
         if s in sonuc:
             continue
-        x5, g5 = mumlar(s, "5d", "5m")
-        x1, g1 = mumlar(s, "5d", "1d")
+        emtia = s.endswith("=F")                  # vadeli petrol/altın: Yahoo yalnız günlük mum veriyor
+        x5, g5 = (None, None) if emtia else mumlar(s, "5d", "5m")
+        x1, g1 = mumlar(s, "1mo", "1d")
         gun = max([g for g in (g5, g1) if g], default=None)
         if gun is None:
             print(f"Fiyat alınamadı: satır {no}")
             continue
-        if gun.isoformat() != bugun and not zorla:
+        eski = (d.datetime.now(TR).date() - gun).days
+        if not zorla and (eski > 4 if emtia else gun.isoformat() != bugun):
             continue
         var5, var1 = g5 == gun, g1 == gun
         if var5:
@@ -258,17 +260,6 @@ def kaydet(durum):
     os.makedirs(os.path.dirname(DURUM), exist_ok=True)
     with open(DURUM, "w", encoding="utf-8") as f:
         json.dump(durum, f, ensure_ascii=False)
-
-
-def emtia_dene():
-    import yfinance as yf
-    for s in ("BZ=F", "GC=F", "CL=F", "XAUUSD=X", "BNO", "GLD"):
-        for donem, aralik in (("5d", "5m"), ("5d", "1h"), ("1mo", "1d")):
-            try:
-                x = yf.Ticker(s).history(period=donem, interval=aralik, auto_adjust=False)
-                print("emtia", s, aralik, len(x), x.index[-1] if len(x) else "", round(float(x["Close"].iloc[-1]), 2) if len(x) else "")
-            except Exception as e:
-                print("emtia", s, aralik, type(e).__name__, str(e)[:120])
 
 
 def kontrol():
@@ -336,4 +327,4 @@ if __name__ == "__main__":
             sifrele(json.dumps(json.load(f), ensure_ascii=False), LISTE)
         print("Liste şifrelendi.")
     else:
-        {"tara": tara, "kur": kur, "kontrol": kontrol, "emtia": emtia_dene}[mod]()
+        {"tara": tara, "kur": kur, "kontrol": kontrol}[mod]()
