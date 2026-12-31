@@ -1,0 +1,21 @@
+🧪🚫 lab-k2 · kötü hisseyi eleme (1 Oca 2027) · ön kayıt raporlar/lab_k2_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+Sinyal: 6237 · skoru olmayan 160 (alınır sayılır) · skor ortancası 0.49
+
+━━ İşlem başına (XE, BIST100'e göre)
+  ÜÇÜ BİRLİKTE (KARAR): bugün n 6237 XE +0,85 · KALAN n 5221 XE +0,82 (t +2,3; dönemler +0,25 / +1,02 / +0,90; endeksi geçiyor ❌) · ELENEN n 1016 (%16) XE +1,03 · fark -0,21 (t -0,2) · dönemler -0,52 / -3,56 / +0,45 · ≤−%20 kapanan işlem: kalan %2.9, elenen %6.9 → ❌
+  ⭐: bugün n 2498 XE +0,84 · KALAN n 1981 XE +0,98 (t +1,6; dönemler +0,71 / +2,98 / -0,30; endeksi geçiyor ❌) · ELENEN n 517 (%21) XE +0,29 · fark +0,69 (t +0,5) · dönemler -0,29 / +1,59 / +2,12 · ≤−%20 kapanan işlem: kalan %4.6, elenen %11.6
+  🏔: bugün n 2113 XE +1,02 · KALAN n 1887 XE +0,99 (t +2,2; dönemler +0,19 / +1,45 / +1,26; endeksi geçiyor ❌) · ELENEN n 226 (%11) XE +1,27 · fark -0,29 (t -0,2) · dönemler -1,26 / +1,19 / -0,64 · ≤−%20 kapanan işlem: kalan %1.7, elenen %3.1
+  📈: bugün n 1626 XE +0,64 · KALAN n 1353 XE +0,33 (t +0,8; dönemler +0,66 / +0,88 / -0,45; endeksi geçiyor ❌) · ELENEN n 273 (%17) XE +2,20 · fark -1,88 (t -1,2) · dönemler +0,07 / -7,54 / -0,37 · ≤−%20 kapanan işlem: kalan %2.1, elenen %1.1
+  yıllar (kalan / elenen): 2021 +0,1 / +1,5 · 2022 +0,2 / +0,2 · 2023 +1,8 / +0,4 · 2024 +1,0 / +4,3 · 2025 +0,7 / +1,2 · 2026 +1,0 / +0,2
+  (bilgi) skor beşte birlerine göre XE: (0.0, 0.2]: +1,03 (n 1016) · (0.2, 0.4]: +0,96 (n 1413) · (0.4, 0.6]: +0,90 (n 1325) · (0.6, 0.8]: +0,37 (n 1210) · (0.8, 1.0]: +0,79 (n 1113)
+
+━━ Portföy (N=10, 0,87 sinyal/gün, boş para nemada, 200 tekrar)
+  1) 2021 → hepsi · 2021-01-04 → 2026-11-24 · BIST100 +40,3% · nema +23,4%
+    bugünkü: yıllık +43,8% [+32,2 – +56,2] · en büyük düşüş -34,3% · endeksi geçen tekrar %66 · nemayı geçen %100
+    elemeli: yıllık +39,7% [+29,5 – +50,0] · en büyük düşüş -30,3% · endeksi geçen tekrar %48 · nemayı geçen %98
+  2) son dönem, ⭐ dahil · 2025-06-12 → 2026-11-24 · BIST100 +10,2% · nema +31,7%
+    bugünkü: yıllık +29,8% [+6,1 – +55,1] · en büyük düşüş -27,5% · endeksi geçen tekrar %84 · nemayı geçen %46
+    elemeli: yıllık +32,4% [+6,3 – +63,1] · en büyük düşüş -23,1% · endeksi geçen tekrar %86 · nemayı geçen %52
+
+KARAR: işlem şartı ❌ · portföy şartı ❌ → ❌ GEÇMEDİ
