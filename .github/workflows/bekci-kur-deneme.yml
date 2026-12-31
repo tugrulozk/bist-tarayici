@@ -22,12 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q pynacl
+      - run: pip install -q pynacl yfinance pandas numpy
       - name: Kur
         env:
           DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
           DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
-        run: python fiyat_bekcisi.py kur
+        run: |
+          python fiyat_bekcisi.py kur
+          if [ -f bekci/liste.enc ]; then python fiyat_bekcisi.py kontrol; fi
       - name: Sonucu depoya yaz
         run: |
           git config user.name "bist-bot"

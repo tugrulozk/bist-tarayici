@@ -11,6 +11,7 @@ bekci/anahtar.txt sadece ŞİFRELEMEYE yarar.
 Modlar:
   python fiyat_bekcisi.py tara                 tek tur (Actions çağırır)
   python fiyat_bekcisi.py kur                  açık anahtarı yazar, yeni grubu bulur, kurulum mesajı atar
+  python fiyat_bekcisi.py kontrol              fiyat verisini sınar, mesaj atmaz
   python fiyat_bekcisi.py sifrele liste.json   listeyi bekci/liste.enc olarak yazar (gizli anahtar gerekmez)
 """
 import datetime as d
@@ -240,6 +241,22 @@ def kaydet(durum):
         json.dump(durum, f, ensure_ascii=False)
 
 
+def kontrol():
+    """Kuru deneme: mesaj atmaz, kayıt yazmaz. Günlük herkese açık olduğu için hisse adı yazdırılmaz."""
+    liste = json.loads(coz(LISTE))["liste"]
+    f = fiyatlar(liste, "", True)
+    sembol = lambda k: k.get("sembol") or k["hisse"] + ".IS"
+    print(f"Kontrol: {len(liste)} satırdan {sum(sembol(k) in f for k in liste)} fiyat geldi.")
+    fark = [abs(f[sembol(k)][0] / k["bas"] - 1) * 100 for k in liste if k.get("bas") and sembol(k) in f]
+    print("Bilinen son kapanıştan en büyük sapma: %" + f"{max(fark, default=-1):.2f}")
+    n = {}
+    for k in liste:
+        if sembol(k) in f:
+            for m in karar(k, *f[sembol(k)], {}, "2027-01-04")[0]:
+                n[m[0]] = n.get(m[0], 0) + 1
+    print("Bu fiyatlarla gidecek mesajlar:", n)
+
+
 # ---------- kurulum ----------
 def izinli_mi(kisi, ana):
     """Grubu kuran kişi, destek botunun mevcut sohbetinin sahibi ya da yöneticisi mi?"""
@@ -289,4 +306,4 @@ if __name__ == "__main__":
             sifrele(json.dumps(json.load(f), ensure_ascii=False), LISTE)
         print("Liste şifrelendi.")
     else:
-        {"tara": tara, "kur": kur}[mod]()
+        {"tara": tara, "kur": kur, "kontrol": kontrol}[mod]()
