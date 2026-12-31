@@ -1,0 +1,15 @@
+LAB-E2 · DENETİM: ÖNCEKİ 🏔/📈 SONUÇLARI CANLI KURALLA AYNI MI? — ÖN KAYIT (31 Ara 2026 ~23:20, sonuç görülmeden)
+
+Neden: lab-e1 çok yüksek getiri verdi (yıllık +%92). Kod incelemesinde laboratuvar ile canlı bot arasında iki fark bulundu:
+  (a) laboratuvar, sinyal günü TAVANDA (≥ +%9,5) kapanan hisseyi de o kapanıştan almış sayıyor; canlı bot elemiş oluyor, zaten tavanda alınamaz.
+  (b) 💪 ölçüsü: laboratuvar 6 ay getirisi − EVREN MEDYANI ≥ +10; canlı bot 6 ay getirisi − BIST100 ≥ +10.
+  Etkilenen testler: lab-z*, g2, kk1, p1, t1, ek1, c2, e1 (🏔/📈 kısımları).
+Basamaklar (her biri öncekinin üstüne):
+  V0 laboratuvarın bugüne kadarki hali · V1 tavanda (≥ +%9,5) giriş yok · V2 + 💪 BIST100'e göre ve soğuma canlıdaki gibi (elenen kırılım da soğumayı başlatır)
+  V3 + çıkış günü hisse tabanda (≤ −%9,5) kapanmışsa satılamaz, tabanda olmayan ilk kapanışta satılır (en çok 5 gün ertelenir)
+Ölçü: XE = hisse − BIST100 − %0,3 (lab-e1 ile aynı); t = gün ve ay kümeli t'nin küçüğü. Portföy: N=10, boş para nemada, 0,87 sinyal/gün (200 tekrar) ve bütün sinyaller.
+KARAR 1 (sinyal BIST100'ü geçiyor mu, GERÇEKÇİ V3): ort ≥ +1,0 · t ≥ 3,0 · üç dönemin üçünde > 0 → GEÇİYOR. Aksi: KANITLANMADI; önceki sonuç düzeltilir.
+KARAR 2 (💪 ölçüsü; tek deneme): V1 kurallarıyla, medyana göre güçlü OLAN ama BIST100'e göre güçlü OLMAYAN sinyaller (canlıda elenenler) XE:
+  ort ≥ +1,0 · t ≥ 3,0 · 3/3 dönem > 0 → canlıda da alınması KURAL ADAYI (daha çok sinyal, daha az boş para). Aksi: canlı kural doğru, değişmez.
+Bilgi: tavanda girişlerin tek başına XE'si · yıllar · V3 aylık sinyal sayısı.
+Deneme: SAHTE=1 (XE ≈ −0,3 civarı) .
