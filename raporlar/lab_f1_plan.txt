@@ -1,0 +1,21 @@
+LAB-F1 · STOPU GÜN İÇİNDE ÇALIŞTIRMAK — ÖN KAYIT (31 Ara 2026 ~23:58, sonuç görülmeden)
+
+Neden: kullanıcı 30 Ara 20:47: "pozisyonu açtığımız gibi hemen stopa da girmek gerekiyor" (KLSYN); hiç sınanmamıştı. lab-e2/e3: çıkışların %7-8'i tabanda
+  yakalanıyor, işlem başına 0,4-0,7 puan götürüyor; gün içi emir hisse tabana kilitlenmeden satabilir. Karşı risk: gün içi sarkmada erken satılmak.
+Girişler lab-e3 ile aynı (gerçekçi; ⭐ 2025-06 →, 🏔/📈 2019 →). En geç 20. iş günü. Kullanıcının sınırı: 20 iş gününden uzun tutma YOK.
+C0 bugünkü kural: kapanış seviyenin altındaysa kapanışta sat; tabanda kapandıysa satılamaz, tabanda olmayan ilk kapanışta (en çok 5 gün).
+C1 stop emri aynı seviyede, gün içinde: ⭐ giriş − 2×ATR · 🏔 kırılan seviye · 📈 göreli seviye × DÜNKÜ BIST100 kapanışı (emir sabah girilir).
+C2 bugünkü kural + ACİL STOP emri: gün içinde dünkü kapanışın %7 altına inerse hemen sat (tabana kilitlenmeden).
+Dolum: açılış seviyenin altındaysa açılıştan; değilse gün içinde seviyeye değerse seviye − %0,3 kayma; açılış tabanda (≤ −%9,5) ve gün boyu tabandan çıkmadıysa
+  satılamaz, ertesi gün açılıştan denenir. 20. gün kapanışı tabandaysa C0'daki gibi ertelenir.
+Ölçü: XE = hisse − BIST100 − %0,3; gün içi satışta BIST100 = o günün kapanışı ile önceki kapanışın ortası. Fark = aynı işlemde C1/C2 − C0. t = gün ve ay kümeli t'nin küçüğü.
+KARAR (3 sinyal × 2 = 6): KURAL ADAYI: fark ≥ +0,30 · t ≥ 3,0 · 3/3 dönem > 0 VE portföyde (2019 →, 🏔+📈, N=10, 0,87/gün, 200 tekrar) ortanca yıllık ≥ C0 ve en büyük düşüş C0'dan kötü değil.
+  ZARARLI: fark ≤ −0,30 ve t ≤ −3,0. Aksi: BELİRSİZ, kural değişmez. Başka yüzde (%5, %6, %8) DENENMEZ.
+Ayrıca (KARAR): aday çıkarsa o kuralla sinyal BIST100'ü geçiyor mu (ort ≥ +1,0 · t ≥ 3,0 · 3/3)?
+Bilgi: üç sinyal birlikte XE; tetiklenme oranı; tetiklenenlerin kaçında kapanış satış fiyatının üstünde (boşuna satış); son 17 ay portföyü.
+Bilinen eksik: günlük mum; gün içi sıra bilinmez. C2'de aynı gün hem acil stop hem kapanış şartı oluşursa acil stop önce gelir (gün içi olduğu için doğru sıra).
+Deneme: SAHTE=1 (C1/C2 farkı ≈ 0 ya da hafif eksi) · ETKI=1 (rastgele günlere −%10 kilit + ertesi gün −%6 konur → C2 bulunmalı).
+Not (gerçek sonuçtan ÖNCE, 1 Ocak ~00:02): ilk sahte denemede gün içi yol tutarsız olduğu için C1 rastgele veride de iyi göründü (+0,56). Sahte veri gerçek gün içi yürüyüşle
+  yeniden kuruldu; boş hipotezde C1/C2 farkı ≤ 0 çıkmadan gerçek veri çalıştırılmaz. Kurallar ve eşikler DEĞİŞMEDİ.
+Not 2 (gerçek sonuçtan ÖNCE): düzgün sahte veride MUTLAK fark C1 −0,02 / −0,16 / −0,09, C2 ~0 → boş hipotez doğru. XE farkı ise erken satışta hafif şişiyor (+0,03…+0,22; endeks yükselirken
+  az tutmak endekse göre iyi görünür). Bu yüzden KURAL ADAYI şartına bir ek (yalnız sıkılaştırma): mutlak fark (C1/C2 − C0) da ≥ 0 olmalı.
