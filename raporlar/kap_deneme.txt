@@ -1,0 +1,193 @@
+
+### 2026-11-02→2026-11-06 {'disclosureClass': 'ODA'}: 843 bildirim, 2.4 sn, yeni iş/ihale 0
+
+### 2021-03-01→2021-03-05 {'disclosureClass': 'ODA'}: 657 bildirim, 0.9 sn, yeni iş/ihale 0
+
+### 2019-05-06→2019-05-10 {'disclosureClass': 'ODA'}: 534 bildirim, 0.7 sn, yeni iş/ihale 0
+
+### ENDEKS 2026-12-14→2026-12-23: 3753 bildirim, 8 sn, 'endeks' geçen 14
+  1712029 | 15.12.2026 20:44:13 | AK YATIRIM MENKUL DEĞERLER A.Ş. | AKM, AKMEN | Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim | 15.12.2026 Vadeli BIST30 Endeksi ve Pay Senedi Dayanak Varlıklı Varantların İtfası | ek 1
+  1711625 | 15.12.2026 12:35:53 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  1712603 | 16.12.2026 17:46:15 | TÜRKİYE İŞ BANKASI A.Ş. | ISATR, ISBTR, ISCTR, ISKUR, TIB | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Finansman Bonosu kupon oranı açıklaması  | ek 0
+  1712979 | 17.12.2026 10:41:47 | TÜRKİYE İŞ BANKASI A.Ş. | ISATR, ISBTR, ISCTR, ISKUR, TIB | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi  | ek 0
+  1713585 | 18.12.2026 11:50:50 | BORSA İSTANBUL A.Ş. | None | Endeks Şirketlerinde Değişiklik | - | ek 0
+  1713970 | 19.12.2026 00:13:59 | BORSA İSTANBUL A.Ş. | None | BIST Pay Endeksleri | BIST Pay Endeksleri Dönemsel Değişiklikleri | ek 2
+  1713977 | 20.12.2026 20:04:55 | ASTOR ENERJİ A.Ş. | ASTOR | Özel Durum Açıklaması | BIST Pay Endeksleri Dönemsel Değişiklikleri ve Kurumsal Bilgilendirme Hk. | ek 0
+  1714512 | 21.12.2026 18:04:16 | MİA TEKNOLOJİ A.Ş. | MIATK | Özel Durum Açıklaması | BIST Pay Endeksleri Dönemsel Değişiklikleri ile İlgili Yıldız Pazar?a Geçiş Talebi Hakkında | ek 0
+  1714017 | 21.12.2026 09:58:36 | ODAŞ ELEKTRİK ÜRETİM SANAYİ TİCARET A.Ş. | ODAS | Özel Durum Açıklaması | BIST Sürdürülebilirlik Endeksi?ne Dahil Olunması | ek 0
+  1715437 | 22.12.2026 20:13:09 | ASTOR ENERJİ A.Ş. | ASTOR | Özel Durum Açıklaması | BIST Pay Endeksleri Dönemsel Değişikliklerine İlişkin Başvurumuz Hk.  | ek 0
+  1714905 | 22.12.2026 12:42:24 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  1716179 | 23.12.2026 18:37:25 | RAİNBOW POLİKARBONAT SANAYİ TİCARET A.Ş. | RNPOL | Özel Durum Açıklaması | GREENDEKS ESG SERTİFİKASI ALINMASI | ek 1
+  1715955 | 23.12.2026 17:16:32 | İNFO YATIRIM MENKUL DEĞERLER A.Ş. | INFO, IYF | Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim | Endeks Sertifikaları Sıralarının Kapatılması | ek 1
+  1715518 | 23.12.2026 09:36:46 | MİA TEKNOLOJİ A.Ş. | MIATK | Özel Durum Açıklaması | BIST Pay Endeksleri Dönemsel Değişikliklerine İlişkin Başvurumuz Hk. | ek 0
+--- 1711625 546 harf
+İlgili Şirketler | [KGYO, POLHO, SUNTK]
+İlgili Fonlar | []
+Türkçe
+ | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+ | Açıklamalar
+ | -
+Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+Pay Adı | FDPO (%) | Geçerlilik Tarihi
+KORAY GMYO | 36 | 16/12/2026
+POLISAN HOLDING | 10 | 16/12/2026
+SUN TEKSTIL | 23 | 16/12/2026
+--- 1713585 936 harf
+İlgili Şirketler | [IZINV]
+İlgili Fonlar | []
+Türkçe
+ | Endeks Şirketlerinde Değişiklik
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Endeks Şirketlerinde Değişiklik
+ | Açıklamalar
+ | İZ YATIRIM HOLDİNG A.Ş.'nin 15.12.2026 günü saat 19:36'da KAP'ta yayınladığı bildirim (https://www.kap.org.tr/tr/Bildirim/1712020) dikkate alınarak, BIST Piyasa Değeri Ağırlıklı Pay Endeksleri Kural Seti'nin 8.7 maddesi uyarınca 21/12/2026 tarihinden itibaren endekslerde aşağıdaki tabloda belirtilen değişiklikler yapılacaktır.
+Endeks Şirketlerinde Değişiklik
+Pay Adı | Kapsamına Dahil Edildiği Endeks | Kapsamından Çıkarıldığı Endeks | Geçerlilik Tarihi
+IZ YATIRIM HOLDING | XUMAL |  | 21/12/2026
+IZ YATIRIM HOLDING | XHOLD |  | 21/12/2026
+IZ YATIRIM HOLDING |  | XUSIN | 21/12/2026
+IZ YATIRIM HOLDING |  | XSINS | 21/12/2026
+IZ YATIRIM HOLDING |  | XKOBI | 21/12/2026
+
+### ENDEKS 2026-09-16→2026-09-24: 3312 bildirim, 8 sn, 'endeks' geçen 8
+  1664318 | 16.09.2026 19:13:20 | AK YATIRIM MENKUL DEĞERLER A.Ş. | AKM, AKMEN | Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim | 16.09.2026 Vadeli BIST30 Endeksi ve Pay Senedi Dayanak Varlıklı Varantların İtfası | ek 1
+  1664135 | 16.09.2026 17:15:56 | TÜRKİYE İŞ BANKASI A.Ş. | ISATR, ISBTR, ISCTR, ISKUR, TIB | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Finansman Bonosu kupon oranı açıklaması  | ek 0
+  1664072 | 16.09.2026 16:04:33 | BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI | None | EBDK (Endekse Bağlı Devre Kesici) Seans Durdurma Bildirimi | Endekse Bağlı Devre Kesici (EBDK) Sistemi devreye girmiştir | ek 0
+  1663800 | 16.09.2026 12:11:48 | BORSA İSTANBUL A.Ş. | None | Endeks Şirketlerinde Değişiklik | - | ek 0
+  1664530 | 17.09.2026 12:02:52 | TÜRKİYE İŞ BANKASI A.Ş. | ISATR, ISBTR, ISCTR, ISKUR, TIB | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono kupon ödemesi  | ek 0
+  1666347 | 21.09.2026 22:09:24 | BORSA İSTANBUL A.Ş. | None | BIST Pay Endeksleri | BIST Pay Endeksleri Dönemsel Değişiklikleri | ek 2
+  1666484 | 22.09.2026 11:51:13 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  1666393 | 22.09.2026 09:52:47 | TR ANADOLU METAL MADENCİLİK İŞLETMELERİ A.Ş. | TRMET | Özel Durum Açıklaması | Şirketimizin BIST 30 Endeksi?ne Dâhil Edilmesi Hakkında | ek 0
+--- 1663800 1286 harf
+İlgili Şirketler | [NETGL]
+İlgili Fonlar | []
+Türkçe
+ | Endeks Şirketlerinde Değişiklik
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Endeks Şirketlerinde Değişiklik
+ | Açıklamalar
+ | NET GLOBAL ENDUSTRIYEL YAT. payları, 17/09/2026 tarihinden itibaren Borsa İstanbul Yıldız Pazar'da işlem görmeye başlayacağından, söz konusu tarihten itibaren BIST Tüm, BIST Tüm-100, BIST Yıldız, BIST Halka Arz, BIST Katılım Tüm, BIST Sınai, BIST Sınai Ağırlık Sınırlamalı ve BIST Kimya Petrol Plastik endeksleri kapsamına dahil edilecek olup, endekslerin hesaplanmasında şirketin paylarının sayısı 312.500.000 ve fiili dolaşımdaki pay oranı ise %28 olarak dikkate alınacaktır.
+Endeks Şirketlerinde Değişiklik
+Pay Adı | Kapsamına Dahil Edildiği Endeks | Kapsamından Çıkarıldığı Endeks | Geçerlilik Tarihi
+NET GLOBAL ENDUSTRIYEL YAT. | XUTUM |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XTUMY |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XYLDZ |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XHARZ |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XKTUM |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XUSIN |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XSINS |  | 17/09/2026
+NET GLOBAL ENDUSTRIYEL YAT. | XKMYA |  | 17/09/2026
+--- 1666347 1435 harf
+İlgili Şirketler | [AGHOL, AHGAZ, AKCNS, AKFYE, ALBRK, ALBTN, ANHYT, ARCLK, AYGAZ, BALSU, BETAE, BIMAS, BINHO, BOSSA, BRISA, BSOKE, BTCIM, CEOEM, CITAS, CVKMD, CWENE, DAPGM, DESA, DNISI, DOAS, DOKTA, DSTKF, DURDO, ECZYT, EFOR, EGEEN, EGGUB, EKGYO, EKIM, ENERY, ENTRA, ESEN, ETILR, EUPWR, FADE, GENIL, GESAN, GLYHO, GOLDA, GRSEL, GRTHO, GSRAY, GWIND, HALKB, HATEK, IEYHO, ISDMR, ISVEA, IZENR, KARCL, KARSN, KATMR, KCAER, KLGYO, KLRHO, KORDS, KPEKS, KRPLS, KTLEV, KUYAS, LMKDC, MAGEN, MASFN, MAVI, MEDTR, METEN, MIATK, MNDTR, MPARK, NETAS, ODINE, ORZAX, OTKAR, OYAKC, OYYAT, PAGYO, PASEU, PATEK, PRZMA, PSGYO, QUAGR, QUICK, RALYH, REEDR, RGYAS, RYGYO, RYSAS, SAHOL, SARAE, SARKY, SKBNK, SKYMD, SNGYO, SOHOE, SOKM, SSAAT, TABGD, TCELL, TCKRC, TKNKA, TLMAN, TMSN, TOASO, TRGYO, TRMET, TSKB, TTRAK, TURSG, VAKBN, VEYAS, YKSLN]
+İlgili Fonlar | []
+Türkçe
+ | BIST Pay Endeksleri
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Açıklamalar
+ | BIST 30, BIST 50, BIST 100, BIST 500, BIST Likit Banka, BIST Banka Dışı Likit 10, BIST Sürdürülebilirlik ve BIST Sürdürülebilirlik 25 endekslerinin kapsamında yer alacak payların belirlenmesine ilişkin dönemsel değerleme çalışması, BIST Piyasa Değeri Ağırlıklı Pay Endeksleri Kural Seti'ne uygun olarak tamamlanmıştır. 01.10.2026-31.12.2026 dönemi için ekli tabloda yer alan değişikliklerin yapılmasına karar verilmiştir.
+
+### ENDEKS 2021-06-14→2021-06-25: 1802 bildirim, 9 sn, 'endeks' geçen 23
+  942220 | 14.06.2021 16:48:58 | YAPI VE KREDİ BANKASI A.Ş. | YKB, YKBNK | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Nitelikli yatırımcılara BİST Türk Lirası Gecelik Referans Faiz Oranı (TLREF) endeksinin getirisine dayalı finansman bono | ek 0
+  942133 | 14.06.2021 11:38:08 | YAPI VE KREDİ BANKASI A.Ş. | YKB, YKBNK | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Nitelikli yatırımcılara ihraç edilen BİST Türk Lirası Gecelik Referans Faiz Oranı (TLREF) endeksinin getirisine dayalı f | ek 0
+  942442 | 15.06.2021 17:28:40 | BORSA İSTANBUL A.Ş. | None | Endeks Şirketlerinde Değişiklik | - | ek 0
+  942351 | 15.06.2021 12:50:20 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  943188 | 18.06.2021 20:11:07 | DENİZBANK A.Ş. | DENIZ, DNZ | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TRFDZBKA2117 ISIN Kodlu TLREF Faiz Oranına Endeksli Finansman Bonosunun Satışının Tamamlanması | ek 0
+  943164 | 18.06.2021 18:28:23 | BORSA İSTANBUL A.Ş. | None | BIST Pay Endeksleri | BIST 30, BIST 50, BIST 100, BIST Likit Banka, BIST Banka Dışı Likit 10 Dönemsel Endeks Değişiklikleri | ek 2
+  943106 | 18.06.2021 16:30:30 | YAPI VE KREDİ BANKASI A.Ş. | YKB, YKBNK | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Nitelikli yatırımcılara BİST Türk Lirası Gecelik Referans Faiz Oranı (TLREF) endeksinin getirisine dayalı finansman bono | ek 0
+  943575 | 22.06.2021 16:55:59 | YAPI VE KREDİ BANKASI A.Ş. | YKB, YKBNK | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Nitelikli yatırımcılara ihraç edilen BİST Türk Lirası Gecelik Referans Faiz Oranı (TLREF) endeksinin getirisine dayalı f | ek 0
+  943552 | 22.06.2021 14:32:32 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  943744 | 23.06.2021 14:10:31 | YAPI VE KREDİ BANKASI A.Ş. | YKB, YKBNK | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Nitelikli yatırımcılara ihraç edilen BİST Türk Lirası Gecelik Referans Faiz Oranı (TLREF) endeksinin getirisine dayalı f | ek 0
+  944026 | 24.06.2021 18:38:48 | BORSA İSTANBUL A.Ş. | None | Endeks Şirketlerinde Değişiklik | - | ek 0
+  944023 | 24.06.2021 18:28:08 | MİGROS TİCARET A.Ş. | MGROS | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TRSMGTI62319 ISIN kodlu, 728 gün vadeli, TLREF endeksi üzerine değişken faizli tahvil ihracı | ek 0
+  943996 | 24.06.2021 17:35:28 | DENİZBANK A.Ş. | DENIZ, DNZ | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TRFDZBK72151 ISIN Kodlu TLREF TL Gecelik Referans Faiz Oranına Endeksli Finansman Bonosunun 2. Kupon Oranı | ek 0
+  943995 | 24.06.2021 17:35:19 | DENİZBANK A.Ş. | DENIZ, DNZ | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TRFDZBK82150 ISIN Kodlu TLREF TL Gecelik Referans Faiz Oranına Endeksli Finansman Bonosunun 2. Kupon Oranı | ek 0
+  943994 | 24.06.2021 17:35:07 | DENİZBANK A.Ş. | DENIZ, DNZ | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | TRFDZBK62194 ISIN Kodlu TLREF TL Gecelik Referans Faiz Oranına Endeksli Finansman Bonosunun 3. Kupon Oranı | ek 0
+--- 942442 1587 harf
+İlgili Şirketler | [BAGFS, ECZYT]
+İlgili Fonlar | []
+Türkçe
+ | Endeks Şirketlerinde Değişiklik
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Endeks Şirketlerinde Değişiklik
+ | Açıklamalar
+ | Bagfaş payları, 16/06/2021 tarihinden itibaren Yakın İzleme Pazarı'nda işlem göreceğinden, BIST Piyasa Değeri Ağırlıklı Pay Endeksleri Temel Kuralları 7.1 maddesi gereğince söz konusu tarihten itibaren aşağıdaki tabloda belirtilen endekslerden çıkarılacaktır. Bagfaş'ın BIST 100 endeksinden çıkarılması nedeniyle, BIST Piyasa Değeri Ağırlıklı Pay Endeksleri Temel Kuralları 7.1 maddesi gereğince, yerine 2021 yılı ikinci üç aylık döneminde (01.04.2021 - 30.06.2021) BIST 100 endeksi için 1. yedek olarak belirlenmiş olan Eczacıbaşı Yatırım, 16.06.2021 tarihinden itibaren BIST 100, BIST 100 Ağırlık Sınırlamalı 10, BIST 100 Ağırlık Sınırlamalı 25, BIST 100-30 endekslerine dahil edilecek ve BIST Tüm-100 endeksinden çıkarılacaktır.
+Endeks Şirketlerinde Değişiklik
+Pay Adı | Kapsamına Dahil Edildiği Endeks | Kapsamından Çıkarıldığı Endeks | Geçerlilik Tarihi
+BAGFAS |  | XU100 | 16/06/2021
+BAGFAS |  | XYUZO | 16/06/2021
+BAGFAS |  | XUTUM | 16/06/2021
+BAGFAS |  | XSBAL | 16/06/2021
+BAGFAS |  | XKMYA | 16/06/2021
+BAGFAS |  | XUSIN | 16/06/2021
+BAGFAS |  | XYLDZ | 16/06/2021
+BAGFAS |  | X100C | 16/06/2021
+BAGFAS |  | X100S | 16/06/2021
+ECZACIBASI YATIRIM | XU100 | XTUMY | 16/06/2021
+ECZACIBASI YATIRIM | XYUZO |  | 16/06/2021
+ECZACIBASI YATIRIM | X100C |  | 16/06/2021
+ECZACIBASI YATIRIM | X100S |  | 16/06/2021
+--- 942351 473 harf
+İlgili Şirketler | [TKURU]
+İlgili Fonlar | []
+Türkçe
+ | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+ | Açıklamalar
+ | -
+Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+Pay Adı | FDPO (%) | Geçerlilik Tarihi
+TAZE KURU GIDA | 38 | 16/06/2021
+
+### ENDEKS 2019-06-14→2019-06-28: 1957 bildirim, 12 sn, 'endeks' geçen 12
+  768790 | 18.06.2019 17:49:11 | TÜRKİYE HALK BANKASI A.Ş. | HALKB, THL | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Repo Endeksli-Getiri Korumalı Kuponlu Finansman Bonosu Kupon Oranı | ek 0
+  768680 | 18.06.2019 13:43:01 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  768933 | 19.06.2019 14:49:39 | TÜRKİYE HALK BANKASI A.Ş. | HALKB, THL | Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren) | Repo Endeksli-Getiri Korumalı Kuponlu Finansman Bonosu Kupon İtfası | ek 0
+  769426 | 21.06.2019 19:30:04 | BORSA İSTANBUL A.Ş. | None | BIST Pay Endeksleri | BIST 30, BIST 50, BIST 100 Dönemsel Endeks Değişiklikleri | ek 2
+  769542 | 24.06.2019 16:26:31 | BORSA İSTANBUL A.Ş. | None | BIST-KYD Endeksleri | BIST-KYD ÖSBA Eurobond Endeksleri Dönemsel Değişiklikleri | ek 2
+  769732 | 25.06.2019 16:42:54 | BORSA İSTANBUL A.Ş. | None | BIST-KYD Endeksleri | BIST-KYD Fon Endeksleri Dönemsel Değişiklikleri | ek 2
+  769693 | 25.06.2019 12:25:10 | BORSA İSTANBUL A.Ş. | None | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri | - | ek 0
+  769913 | 26.06.2019 15:42:33 | BİZİM MENKUL DEĞERLER A.Ş. | BMK | Özel Durum Açıklaması | Katılım Endeksleri 2019 1. Çeyrek Dönemsel Gözden Geçirme | ek 0
+  769847 | 26.06.2019 11:06:31 | ZİRAAT PORTFÖY YÖNETİMİ A.Ş. | ZPY | Genel Açıklama | ZPYKAT Endeksi 2019/1.Çeyrek Gözden Geçirme | ek 1
+  770134 | 27.06.2019 16:56:28 | BORSA İSTANBUL A.Ş. | None | BIST-KYD Endeksleri | BIST-KYD Endeksleri Kapsamında Hesaplanacak T+1 Valörlü Endeksler ve Temel Kuralları'nda Yapılan Değişiklikler | ek 2
+  770430 | 28.06.2019 19:36:45 | BORSA İSTANBUL A.Ş. | None | Endeks Şirketlerinde Değişiklik | - | ek 1
+  770384 | 28.06.2019 18:12:03 | BORSA İSTANBUL A.Ş. | None | Endeks Şirketlerinde Değişiklik | - | ek 0
+--- 768680 507 harf
+İlgili Şirketler | [DERIM, ULUSE]
+İlgili Fonlar | []
+Türkçe
+ | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+ | Açıklamalar
+ | -
+Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri
+Pay Adı | FDPO (%) | Geçerlilik Tarihi
+DERIMOD | 27 | 19/06/2019
+ULUSOY ELEKTRIK | 11 | 19/06/2019
+--- 769426 670 harf
+İlgili Şirketler | [TUKAS, ADESE, KONYA, AVOD, AGHOL, TATGD, GOODY, TSPOR, KARTN, GLYHO, VESBE, HLGYO, KLNMA, TEKTU, VKGYO, ISFIN, VERUS, ALARK, CEMAS, ISDMR, AKSEN, KORDS, KARSN, IHLAS, TSKB, ENJSA, SASA, VESTL]
+İlgili Fonlar | []
+Türkçe
+ | BIST Pay Endeksleri
+ | Yapılan Açıklama Düzeltme mi? | Hayır (No)
+ | Konuya İlişkin Daha Önce Yapılan Açıklamanın Tarihi | -
+ | Bildirim İçeriği
+ | Açıklamalar
+ | BIST Pay Endeksleri Temel Kuralları'nın 8.2. maddesine istinaden Borsa Genel Müdürlüğü'nce; BIST 100, BIST 50 ve BIST 30 endekslerinde 2019 yılı üçüncü üç aylık dönemi için (01.07.2019-30.09.2019) ekli tabloda yer alan değişikliklerin yapılmasına karar verilmiştir.
