@@ -1,6 +1,6 @@
 name: Bekçi Kurulum Deneme
 
-# Fiyat bekçisinin kurulumu: açık anahtarı yazar, adında "Orta Vade" geçen yeni Telegram grubunu bulur, kurulum mesajı atar.
+# Fiyat bekçisinin kurulumu: açık anahtarı yazar, orta vade botundan kurulum mesajı atar.
 # .github/tetik/bekci-kur-deneme.txt ile başlatılır.
 
 on:
@@ -25,8 +25,8 @@ jobs:
       - run: pip install -q pynacl yfinance pandas numpy
       - name: Kur
         env:
-          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
-          DESTEK_TELEGRAM_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}
+          ORTAVADE_TELEGRAM_TOKEN: ${{ secrets.ORTAVADE_TELEGRAM_TOKEN }}
+          ORTAVADE_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}   # yalnız kullanıcının Telegram kimliği; destek botu kullanılmaz
         run: |
           python fiyat_bekcisi.py kur
           if [ -f bekci/liste.enc ]; then python fiyat_bekcisi.py kontrol; fi
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "bist-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bekci
+          if [ -d bekci ]; then git add bekci; fi
           if git diff --cached --quiet; then echo "Değişiklik yok."; exit 0; fi
           git commit -q -m "Fiyat bekçisi kurulum"
           for i in 1 2 3 4 5; do

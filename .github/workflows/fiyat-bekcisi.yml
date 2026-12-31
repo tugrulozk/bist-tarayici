@@ -1,6 +1,6 @@
 name: Fiyat bekçisi
 
-# 1 Oca 2027 (kullanıcı onayı 01:01): orta vade planındaki hisselerin fiyatı seviyeye gelince ayrı Telegram grubuna mesaj.
+# 1 Oca 2027 (kullanıcı onayı 01:01): orta vade planındaki hisselerin fiyatı seviyeye gelince ayrı Telegram botundan mesaj.
 # Kırılım ve destek botlarından bağımsızdır; onların dosyalarına dokunmaz.
 # Her çalışma TEK turdur (~1 dk). Zincir nöbetçisi seans içinde 20 dakikada bir çalıştığı için
 # onun bitişine bağlanır; GitHub zamanlayıcısı ek güvencedir (gecikebilir ya da hiç gelmeyebilir).
@@ -44,7 +44,8 @@ jobs:
           restore-keys: bekci-durum-
       - name: Tek tur
         env:
-          DESTEK_TELEGRAM_TOKEN: ${{ secrets.DESTEK_TELEGRAM_TOKEN }}
+          ORTAVADE_TELEGRAM_TOKEN: ${{ secrets.ORTAVADE_TELEGRAM_TOKEN }}
+          ORTAVADE_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}   # yalnız kullanıcının Telegram kimliği; destek botu kullanılmaz
           ZORLA: ${{ inputs.zorla }}
         run: python fiyat_bekcisi.py tara
       - name: Kaydı sakla

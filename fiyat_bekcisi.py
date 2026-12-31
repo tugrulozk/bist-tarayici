@@ -2,15 +2,15 @@
 
 Kırılım ve destek botlarından BAĞIMSIZ. Onların dosyalarını, kurallarını ve kayıtlarını değiştirmez.
 Sinyal üretmez: orta vade planındaki hisselerin fiyatı önceden belirlenen seviyeye gelince
-ayrı bir Telegram grubuna tek mesaj atar. Haber kontrolü sohbette yapılır.
+AYRI bir Telegram botundan tek mesaj atar. Haber kontrolü sohbette yapılır.
 
-Liste depoda şifreli durur (depo herkese açık): bekci/liste.enc. Şifreleme anahtarı destek botunun
+Liste depoda şifreli durur (depo herkese açık): bekci/liste.enc. Şifreleme anahtarı orta vade botunun
 Telegram anahtarından türetilir; gizli yarısı yalnız GitHub Actions içinde oluşur, depoya yazılan
 bekci/anahtar.txt sadece ŞİFRELEMEYE yarar.
 
 Modlar:
   python fiyat_bekcisi.py tara                 tek tur (Actions çağırır)
-  python fiyat_bekcisi.py kur                  açık anahtarı yazar, yeni grubu bulur, kurulum mesajı atar
+  python fiyat_bekcisi.py kur                  açık anahtarı yazar, kurulum mesajı atar
   python fiyat_bekcisi.py kontrol              fiyat verisini sınar, mesaj atmaz
   python fiyat_bekcisi.py sifrele liste.json   listeyi bekci/liste.enc olarak yazar (gizli anahtar gerekmez)
 """
@@ -29,7 +29,6 @@ TR = zoneinfo.ZoneInfo("Europe/Istanbul")
 KOK = os.path.dirname(os.path.abspath(__file__))
 ANAHTAR = os.path.join(KOK, "bekci", "anahtar.txt")
 LISTE = os.path.join(KOK, "bekci", "liste.enc")
-SOHBET = os.path.join(KOK, "bekci", "sohbet.enc")
 DURUM = os.path.join("durum_bekci", "durum.json")
 
 YAKIN = 1.015          # alım seviyesine %1,5 kala 🟡
@@ -42,7 +41,7 @@ BAS_DK, BIT_DK = 10 * 60 + 5, 18 * 60 + 30
 # ---------- şifreleme ----------
 def gizli_anahtar():
     from nacl.public import PrivateKey
-    token = os.environ.get("DESTEK_TELEGRAM_TOKEN", "")
+    token = os.environ.get("ORTAVADE_TELEGRAM_TOKEN", "")
     if not token:
         raise SystemExit("Telegram anahtarı yok.")
     return PrivateKey(hashlib.sha256(b"fiyat-bekcisi-v1|" + token.encode()).digest())
@@ -66,7 +65,7 @@ def coz(yol):
 
 # ---------- Telegram ----------
 def tg(metot, **veri):
-    url = f"https://api.telegram.org/bot{os.environ['DESTEK_TELEGRAM_TOKEN']}/{metot}"
+    url = f"https://api.telegram.org/bot{os.environ['ORTAVADE_TELEGRAM_TOKEN']}/{metot}"
     try:
         with urllib.request.urlopen(url, urllib.parse.urlencode(veri).encode(), timeout=30) as y:
             return json.load(y)
@@ -226,10 +225,11 @@ def tara():
     if not zorla and (simdi.weekday() > 4 or not BAS_DK <= dk <= BIT_DK):
         print("Seans dışı, bakılmadı.")
         return
-    if not os.path.exists(LISTE) or not os.path.exists(SOHBET):
-        print("Liste ya da grup henüz kurulmamış.")
+    sohbet = os.environ.get("ORTAVADE_SOHBET", "")
+    if not os.path.exists(LISTE) or not os.environ.get("ORTAVADE_TELEGRAM_TOKEN") or not sohbet:
+        print("Orta vade botu henüz kurulmamış, bakılmadı.")
         return
-    veri, sohbet = json.loads(coz(LISTE)), coz(SOHBET)
+    veri = json.loads(coz(LISTE))
     bugun = simdi.date().isoformat()
     try:
         with open(DURUM, encoding="utf-8") as f:
@@ -284,45 +284,25 @@ def kontrol():
 
 
 # ---------- kurulum ----------
-def izinli_mi(kisi, ana):
-    """Grubu kuran kişi, destek botunun mevcut sohbetinin sahibi ya da yöneticisi mi?"""
-    if not str(ana).startswith("-"):
-        return str(kisi) == str(ana)
-    y = tg("getChatAdministrators", chat_id=ana)
-    return any(str(u["user"]["id"]) == str(kisi) for u in y.get("result", []))
-
-
 def kur():
     from nacl.encoding import Base64Encoder
+    if not os.environ.get("ORTAVADE_TELEGRAM_TOKEN"):
+        print("ORTAVADE_TELEGRAM_TOKEN henüz GitHub'a girilmemiş.")
+        return
+    ben = tg("getMe")
+    print("Anahtar geçerli mi:", bool(ben.get("ok")))
+    if not ben.get("ok"):
+        return
     os.makedirs(os.path.dirname(ANAHTAR), exist_ok=True)
     with open(ANAHTAR, "w", encoding="utf-8") as f:
         f.write(gizli_anahtar().public_key.encode(Base64Encoder).decode() + "\n")
     print("Açık anahtar yazıldı.")
-    ana = os.environ.get("DESTEK_TELEGRAM_SOHBET", "")
-    print("Mevcut destek sohbetinin türü:", (tg("getChat", chat_id=ana).get("result") or {}).get("type"))
-    if os.path.exists(SOHBET):
-        print("Grup zaten kurulu.")
-        return
-    y = tg("getUpdates", limit=100, allowed_updates=json.dumps(["message", "my_chat_member", "channel_post"]))
-    print("Güncelleme okuma:", "tamam" if y.get("ok") else f"hata {y.get('error_code')}", "| adet:", len(y.get("result", [])))
-    bulunan = {}
-    for u in y.get("result", []):
-        o = u.get("my_chat_member") or u.get("message") or u.get("channel_post") or {}
-        c, kisi = o.get("chat") or {}, (o.get("from") or {}).get("id")
-        ad = (c.get("title") or "").lower().replace("i̇", "i")
-        if c.get("type") in ("group", "supergroup", "channel") and "orta vade" in ad and str(c["id"]) != str(ana):
-            if kisi and izinli_mi(kisi, ana):
-                bulunan[c["id"]] = True
-    print("Uygun yeni grup sayısı:", len(bulunan))
-    if len(bulunan) != 1:
-        return
-    kimlik = str(next(iter(bulunan)))
-    if gonder("📌 ORTA VADE\n✅ Fiyat bekçisi bu gruba bağlandı.\n\n"
-              "🟡 alım fiyatına yaklaştı\n🟢 alım fiyatına geldi\n🟠 alamadan yükseliyor\n"
-              "🔴 elindeki hisse satış seviyesinde\n💰 elindeki hisse kâr seviyesinde\n🌍 petrol, altın, borsa\n\n"
-              "🟢 gelince hemen alma; mesajı Claude'a at.", kimlik):
-        sifrele(kimlik, SOHBET)
-        print("Grup kaydedildi.")
+    tamam = gonder("📌 ORTA VADE\n✅ Orta vade fiyat botu çalışıyor.\n\n"
+                   "🟡 alım fiyatına yaklaştı\n🟢 alım fiyatına geldi\n🟠 alamadan yükseliyor\n"
+                   "⛔ plan bozuldu, alma\n⚠️ elindeki hisse uyarı seviyesinde\n🔴 elindeki hisse satış seviyesinde\n"
+                   "💰 elindeki hisse kâr seviyesinde\n🌍 petrol, altın, borsa\n\n"
+                   "🟢 gelince hemen alma; mesajı Claude'a at.", os.environ.get("ORTAVADE_SOHBET", ""))
+    print("Kurulum mesajı gitti mi:", tamam)
 
 
 if __name__ == "__main__":
