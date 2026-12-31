@@ -1,0 +1,41 @@
+🧪🔎 lab-e2 · laboratuvar / canlı kural denetimi (31 Ara 2026) · ön kayıt raporlar/lab_e2_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+Kontrol: V0 eski kodla aynı mı? 6490 / 6490 işlem → ✅
+
+━━ İşlem başına BIST100'e göre (XE)
+  🏔
+    V0 eski laboratuvar: n 4107 · mutlak +4,82% · XE +2,87 (t +6,5) · ortanca -2,66 · endeksi geçen %33 · dönemler +3,81 / +2,27 / +2,93
+    V1 tavanda giriş yok: n 2742 · mutlak +3,45% · XE +1,51 (t +4,2) · ortanca -2,45 · endeksi geçen %31 · dönemler +0,96 / +1,61 / +1,80
+    V2 + canlı 💪 ve soğuma: n 2520 · mutlak +3,36% · XE +1,59 (t +4,2) · ortanca -2,46 · endeksi geçen %31 · dönemler +0,75 / +1,65 / +2,21
+    V3 + tabanda satılamaz (GERÇEKÇİ): n 2520 · mutlak +2,77% · XE +0,98 (t +2,5) · ortanca -2,46 · endeksi geçen %31 · dönemler +0,65 / +1,25 / +0,95 → ❌
+       yıllar: 2019 +0,1 (n 118) · 2020 +0,9 (n 292) · 2021 -0,0 (n 182) · 2022 +0,2 (n 465) · 2023 +2,6 (n 324) · 2024 +1,1 (n 386) · 2025 +1,0 (n 458) · 2026 +1,3 (n 295)
+    (bilgi) yalnız tavanda girişler: n 1365 · mutlak +7,57% · XE +5,60 (t +5,9) · ortanca -3,62 · endeksi geçen %36 · dönemler +8,13 / +3,65 / +5,66
+  📈
+    V0 eski laboratuvar: n 2383 · mutlak +2,99% · XE +2,18 (t +5,0) · ortanca -2,83 · endeksi geçen %21 · dönemler +2,35 / +1,82 / +2,34
+    V1 tavanda giriş yok: n 1983 · mutlak +2,22% · XE +1,42 (t +3,2) · ortanca -2,71 · endeksi geçen %20 · dönemler +1,95 / +1,34 / +1,10
+    V2 + canlı 💪 ve soğuma: n 2118 · mutlak +2,19% · XE +1,40 (t +3,3) · ortanca -2,64 · endeksi geçen %20 · dönemler +1,84 / +1,42 / +1,00
+    V3 + tabanda satılamaz (GERÇEKÇİ): n 2118 · mutlak +1,75% · XE +0,96 (t +2,2) · ortanca -2,64 · endeksi geçen %21 · dönemler +1,74 / +0,99 / +0,25 → ❌
+       yıllar: 2019 +0,5 (n 101) · 2020 +2,4 (n 392) · 2021 +1,1 (n 187) · 2022 +0,1 (n 177) · 2023 +0,4 (n 228) · 2024 +1,6 (n 296) · 2025 +0,7 (n 472) · 2026 -0,3 (n 265)
+    (bilgi) yalnız tavanda girişler: n 400 · mutlak +6,80% · XE +5,94 (t +4,0) · ortanca -4,23 · endeksi geçen %26 · dönemler +4,06 / +3,46 / +10,46
+
+━━ KARAR 2 · medyana göre güçlü ama BIST100'e göre değil (canlıda elenenler, V1 kuralları)
+    🏔: n 360 · mutlak +2,32% · XE +0,18 (t +0,2) · ortanca -2,29 · endeksi geçen %31 · dönemler +0,27 / +0,90 / -0,51 → ❌
+    📈: n 18 (az)
+
+━━ Portföy (N=10, boş para nemada)
+  2019-02-01 → 2026-11-25 · BIST100 yıllık +34,9% · üç dilim +14,9 / +109,1 / +3,7
+  V0 eski laboratuvar: günde 3.30 sinyal · 0,87/gün: yıllık +91,7% [+74,8 – +107,0] · en büyük düşüş -19,4% · üç dilim +57,6 / +128,2 / +90,7 · endeksi geçen tekrar %100 · hepsi: yıllık +171,0%, düşüş -26,0%
+  V1 tavanda giriş yok: günde 2.40 sinyal · 0,87/gün: yıllık +67,7% [+56,9 – +80,1] · en büyük düşüş -19,4% · üç dilim +30,1 / +114,0 / +67,4 · endeksi geçen tekrar %100 · hepsi: yıllık +92,1%, düşüş -22,6%
+  V2 + canlı 💪 ve soğuma: günde 2.35 sinyal · 0,87/gün: yıllık +68,0% [+56,2 – +80,6] · en büyük düşüş -18,4% · üç dilim +35,5 / +104,4 / +70,2 · endeksi geçen tekrar %100 · hepsi: yıllık +99,1%, düşüş -23,0%
+  V3 + tabanda satılamaz (GERÇEKÇİ): günde 2.35 sinyal · 0,87/gün: yıllık +51,8% [+41,5 – +63,9] · en büyük düşüş -29,5% · üç dilim +35,0 / +91,6 / +34,6 · endeksi geçen tekrar %98 · hepsi: yıllık +72,5%, düşüş -43,1%
+     hepsi, yıllara göre: 2019 +18% (XU +11%) · 2020 +81% (XU +27%) · 2021 +43% (XU +24%) · 2022 +251% (XU +186%) · 2023 +83% (XU +32%) · 2024 +68% (XU +29%) · 2025 +36% (XU +13%) · 2026 +50% (XU -7%)
+     15 günlük pencere, endeks < −%3: BIST100 -7,3% · sistem -1,5% · endeksi geçme %84
+     15 günlük pencere, −%3…+%3: BIST100 +0,0% · sistem +1,5% · endeksi geçme %60
+     15 günlük pencere, +%3…+%8: BIST100 +5,3% · sistem +4,4% · endeksi geçme %35
+     15 günlük pencere, ≥ +%8: BIST100 +12,3% · sistem +7,7% · endeksi geçme %22
+     1 ay: ort +3,9% · endeksi geçme %52 · nemayı geçme %57
+     3 ay: ort +12,8% · endeksi geçme %54 · nemayı geçme %65
+     6 ay: ort +28,5% · endeksi geçme %60 · nemayı geçme %74
+     12 ay: ort +65,8% · endeksi geçme %63 · nemayı geçme %84
+
+Canlı kuralla aylık sinyal (🏔/📈; son ay ileri şart nedeniyle eksik olabilir): 2025-01 30/28 · 2025-02 20/27 · 2025-03 34/28 · 2025-04 31/58 · 2025-05 36/49 · 2025-06 27/32 · 2025-07 59/26 · 2025-08 71/33 · 2025-09 57/70 · 2025-10 32/59 · 2025-11 24/31 · 2025-12 37/31 · 2026-01 45/7 · 2026-02 31/20 · 2026-03 34/41 · 2026-04 47/13 · 2026-05 27/27 · 2026-06 33/24 · 2026-07 26/35 · 2026-08 35/19 · 2026-09 10/27 · 2026-10 2/32 · 2026-11 5/19 · 2026-12 4/13
