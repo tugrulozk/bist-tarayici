@@ -208,9 +208,14 @@ def fiyatlar(liste, bugun, zorla):
         if zorla:
             print(f"satır {no}: 5dk={'var' if var5 else 'yok'} günlük={'var' if var1 else 'yok'}")
         son = float(x1["Close"].iloc[-1]) if var1 and (kapandi or not var5) else float(x5["Close"].iloc[-1])
-        dusuk = min([float(x5["Low"].min())] * var5 + [float(x1["Low"].iloc[-1])] * var1)
-        yuksek = max([float(x5["High"].max())] * var5 + [float(x1["High"].iloc[-1])] * var1)
-        sonuc[s] = (son, min(dusuk, son), max(yuksek, son))
+        dusukler, yuksekler = [son], [son]
+        if var5:
+            dusukler.append(float(x5["Low"].min()))
+            yuksekler.append(float(x5["High"].max()))
+        if var1:
+            dusukler.append(float(x1["Low"].iloc[-1]))
+            yuksekler.append(float(x1["High"].iloc[-1]))
+        sonuc[s] = (son, min(dusukler), max(yuksekler))
     return sonuc
 
 
