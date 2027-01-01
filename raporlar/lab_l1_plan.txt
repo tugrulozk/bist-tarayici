@@ -1,0 +1,13 @@
+LAB-L1 · HALKA ARZDA ORTAKLARIN SATIŞ YASAĞI BİTİNCE — ÖN KAYIT (1 Oca 2027 ~13:35, sonuç görülmeden)
+
+Fikir: halka arzdan sonra ortaklar payını belli süre satamaz (çoğunda 1 yıl, bazısında 180 gün). Süre dolarken satış baskısı beklenir; bu (a) öncesinde/o sırada uzak durma, (b) sonrasında toparlanma fırsatı verir mi?
+Veri: KAP'a gidilmez. Borsadaki ilk gün = fiyat verisinin başladığı gün (2018-01 sonrası başlayanlar). Bitiş T = ilk gün + 365 takvim günü; ayrıca + 180. Taahhüdü farklı olan şirketler ayıklanamaz (etkiyi sulandırır, yön değiştirmez).
+Pencereler: ÖNCE = T−20 → T kapanışı · SONRA = T+5 → T+25 kapanışı (20 iş günü; kullanıcı sınırı). Girişte likit (20 gün ort. ≥ bottaki sınır), tavanda değil, pencerede |değişim| ≤ %11.
+Ölçü: XE = hisse − BIST100 − %0,3; t = gün ve ay kümelinin küçüğü.
+KARAR (2 süre × 2 pencere = 4):
+  ALIM ADAYI: XE ≥ +1,0 · t ≥ 3,0 · 3/3 dönem > 0 · kıyastan (aynı hisseler, T ± 60 iş günü) en az +1,0 iyi.
+  UZAK DUR UYARISI ADAYI: XE ≤ −1,0 · t ≤ −3,0 · 3/3 dönem < 0 · kıyastan en az 1,0 kötü.
+  Aksi: GEÇMEDİ. Başka gün/pencere DENENMEZ.
+Uyarı (önceden): olay sayısı ~150-250, hisseler oynak → yalnız ~4-5 puanlık etkiyi yakalayabilir; küçük etki "yok" değil "görülemedi" demektir.
+BEDELLİ: bu testte YOK. Elimizde yalnız 27 tarih duyurusu var (< 150); dış kaynak (Endeks24, 45 artırım) 20 ve 60 seansta hissenin tipik olarak endeksin gerisinde kaldığını veriyor → toparlanma fikri desteklenmiyor, KAP'tan veri toplamaya değmez.
+Deneme: SAHTE=1 (≈ 0) · ETKI=1 (SONRA penceresine +%8 → yakalanmalı).
