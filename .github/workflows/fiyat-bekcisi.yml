@@ -1,24 +1,19 @@
 name: Fiyat bekçisi
 
-# 1 Oca 2027 (kullanıcı onayı 01:01): orta vade planındaki hisselerin fiyatı seviyeye gelince ayrı Telegram botundan mesaj.
-# Kırılım ve destek botlarından bağımsızdır; onların dosyalarına dokunmaz.
-# Her çalışma TEK turdur (~1 dk). Zincir nöbetçisi seans içinde 20 dakikada bir çalıştığı için
-# onun bitişine bağlanır; GitHub zamanlayıcısı ek güvencedir (gecikebilir ya da hiç gelmeyebilir).
+# 1 Oca 2027 (kullanıcı onayı 01:01 ve 01:27): orta vade planındaki hisselerin fiyatı seviyeye gelince AYRI Telegram botundan mesaj.
+# Kırılım botu, destek botu, nöbetçi ve gece bekçisinden tamamen bağımsızdır; onlara dokunmaz, onlara bağlı değildir.
+# Kendi zinciri: her iş başlarken halefini sıraya koyar (tek çalışan + tek bekleyen), seansta 30 dakikada bir bakar, dışında uyur.
+# GitHub zamanlayıcısı ve workflow_run 1 Oca'da denendi, tetiklenmedi; bu yüzden kullanılmıyor.
+# Zincir koparsa: bekci/baslat.txt değiştirilip main'e gönderilince ya da Actions > Fiyat bekçisi > Run workflow ile yeniden başlar.
 
 on:
-  workflow_run:
-    workflows: ["Zincir nöbetçisi"]
-    types: [completed]
-  schedule:
-    - cron: "13,43 7-14 * * 1-5"      # UTC; TR 10:13-17:43
-    - cron: "17 15 * * 1-5"           # UTC; TR 18:17 (kapanış sonrası)
+  push:
+    branches: [main]
+    paths: ["bekci/baslat.txt"]
   workflow_dispatch:
-    inputs:
-      zorla:
-        description: "true: seans dışında da son fiyatlarla tek tur"
-        default: "false"
 
 permissions:
+  actions: write          # yalnız kendi halefini başlatmak için
   contents: read
 
 concurrency:
@@ -26,9 +21,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  tara:
+  nobet:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,14 +37,16 @@ jobs:
           path: durum_bekci
           key: bekci-durum-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: bekci-durum-
-      - name: Tek tur
+      - name: Nöbet
         env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          PYTHONUNBUFFERED: "1"
           ORTAVADE_TELEGRAM_TOKEN: ${{ secrets.ORTAVADE_TELEGRAM_TOKEN }}
           ORTAVADE_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}   # yalnız kullanıcının Telegram kimliği; destek botu kullanılmaz
-          ZORLA: ${{ inputs.zorla }}
-        run: python fiyat_bekcisi.py tara
+        run: python fiyat_bekcisi.py nobet
       - name: Kaydı sakla
-        if: ${{ !cancelled() && hashFiles('durum_bekci/durum.json') != '' }}
+        if: ${{ always() && hashFiles('durum_bekci/durum.json') != '' }}
         uses: actions/cache/save@v4
         with:
           path: durum_bekci
