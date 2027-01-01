@@ -1,0 +1,15 @@
+🧪🔓 lab-l1 · halka arzda ortak satış yasağı bitişi (1 Oca 2027) · ön kayıt raporlar/lab_l1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31 · sonradan işlem görmeye başlayan 254 hisse
+İlk gün yılları: 2018: 9 · 2019: 5 · 2020: 8 · 2021: 51 · 2022: 35 · 2023: 32 · 2024: 59 · 2025: 19 · 2026: 36
+
+━━ İlk işlem gününden 365 gün sonra
+  ÖNCE (T−20 → T): n 190 · mutlak +5,72% · XE +2,14 (t +1,2) · ortanca -2,06 · endeksi geçen %47 · dönemler +8,99 / -0,96 / -0,45 · kıyas +0,89 (ortanca -1,58, n 372) → GEÇMEDİ
+     yıllar: 2020 +6,8 (n 5) · 2021 -9,9 (n 8) · 2022 +11,9 (n 44) · 2023 -1,9 (n 33) · 2024 +0,8 (n 24) · 2025 +1,5 (n 60) · 2026 -7,3 (n 16)
+  SONRA (T+5 → T+25): n 194 · mutlak +3,53% · XE +0,14 (t +0,1) · ortanca -2,59 · endeksi geçen %43 · dönemler +0,51 / -0,76 / +0,49 · kıyas +1,24 (ortanca -1,52, n 369) → GEÇMEDİ
+     yıllar: 2019 -2,6 (n 1) · 2020 +3,5 (n 4) · 2021 -5,1 (n 8) · 2022 +1,1 (n 43) · 2023 +1,9 (n 32) · 2024 -4,2 (n 31) · 2025 +1,3 (n 57) · 2026 +0,2 (n 18)
+
+━━ İlk işlem gününden 180 gün sonra
+  ÖNCE (T−20 → T): n 206 · mutlak +5,10% · XE +1,20 (t +0,8) · ortanca -1,52 · endeksi geçen %46 · dönemler +2,56 / +0,34 / +0,86 · kıyas +2,49 (ortanca -0,67, n 417) → GEÇMEDİ
+     yıllar: 2018 -2,4 (n 3) · 2020 +8,8 (n 4) · 2021 +2,1 (n 29) · 2022 +4,9 (n 39) · 2023 -4,2 (n 27) · 2024 +1,2 (n 60) · 2025 +4,7 (n 23) · 2026 -4,9 (n 21)
+  SONRA (T+5 → T+25): n 206 · mutlak -0,02% · XE -1,30 (t -0,7) · ortanca -2,99 · endeksi geçen %41 · dönemler -2,50 / +1,82 / -2,73 · kıyas -0,44 (ortanca -2,42, n 410) → GEÇMEDİ
+     yıllar: 2018 +3,2 (n 2) · 2020 -0,3 (n 5) · 2021 -8,7 (n 20) · 2022 +5,8 (n 45) · 2023 +1,2 (n 26) · 2024 -0,9 (n 61) · 2025 +0,3 (n 25) · 2026 -15,7 (n 22)
