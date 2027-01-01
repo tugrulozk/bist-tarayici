@@ -1,19 +1,19 @@
-🏔 zirve taraması 2026-12-27 20:00 · veri 583 hisse · bugün fiyatı olan 0 · aday 0
+🏔 zirve taraması 2027-01-01 13:16 · veri 583 hisse · bugün fiyatı olan 0 · aday 0
 👶 son 300 iş gününde bot kuralıyla 8 sinyal: ZERGY 2026-03-19, ECOGR 2026-03-23, ECOGR 2026-05-06, NETCD 2026-05-11, ZGYO 2026-06-03, ECOGR 2026-06-22, SVGYO 2026-07-02, AKHAN 2026-07-08
 👶 şu an taranan genç hisse (36): AAGYO AKHAN ALBTN ARFYE ATATR BESTE BETAE BKRGY CITAS EKDMR EKIM EMPAE FRMPL GENKM GOLDA INTET ISVEA KARCL KPEKS LXGYO MASFN MCARD METEN MEYSU NETCD NETGL ORZAX QUICK SARAE SOHOE SSAAT SVGYO TKNKA UCAYM VEYAS ZGYO
-👶 zirvesine en yakın: NETGL %-32.6, QUICK %-33.2, METEN %-35.5, ORZAX %-40.5, MASFN %-45.7, VEYAS %-48.1, AKHAN %-49.7, CITAS %-50.1
+👶 zirvesine en yakın: METEN %-26.7, QUICK %-27.1, MASFN %-42.1, AKHAN %-43.1, NETGL %-44.2, CITAS %-45.1, ORZAX %-45.1, VEYAS %-47.5
 👶 örnek mesaj:
 👶 GENÇ ZİRVE · AKHAN 35,60 TL (bugün %5,0)
 Yeni hisse (102 iş günüdür borsada) işlem gördüğünden beri en yüksek fiyatını aştı: 35,50 TL (ilk gün)
 ⏳ Giriş: kapanışta hâlâ 35,50 üstündeyse kapanış seansında
 🚪 Çıkış: herhangi bir gün kapanış 35,50 altına inerse sat · inmezse en geç 05.08 kapanışı
-🧪 Testte (2019-26, 281 sinyal): işlem başına ~+4,1 puan (piyasaya göre, maliyet dahil), ama kazanan yalnız ~%35 ve 2026'nın ilk 8 sinyali ort. −1,8. Yeni sinyal, canlıda henüz kanıtlanmadı; oynak hisse → küçük pozisyon.
+🧪 Testte (2019-26, 249 sinyal): işlem başına BIST100'den ~+3,9 puan iyi (maliyet dahil), ama kesin kanıtlanmış değil: endeksi geçen işlem ~%38, 2026'daki 7 sinyal ort. −5,3. Oynak hisse → küçük pozisyon.
 ⚠️ bugünkü veri yetersiz; tarama yapılmadı
-⚠️ zayıf kontrolü (deneme, 2026-12-25): DOCO: 6 ay gücü +36.7 · güç sırası %97 · DZGYO: 6 ay gücü +12.1 · güç sırası %88 · ENERY: 6 ay gücü +79.6 · güç sırası %99 · POLHO: 6 ay gücü +27.9 · güç sırası %94 · KRGYO: 6 ay gücü +58.9 · güç sırası %99 · PGSUS: 6 ay gücü +15.2 · güç sırası %90 · ASELS: 6 ay gücü +27.3 · güç sırası %94 · AGESA: 6 ay gücü +5.8 · güç sırası %85
-📈 göreli adaylar (deneme, 2026-12-25): ISCTR gg +13 likit, MHRGY gg +29 likit, RTALB gg +31 likit
+⚠️ zayıf kontrolü (deneme, 2026-12-31): DOCO: 6 ay gücü +33.5 · güç sırası %95 · DZGYO: 6 ay gücü +28.9 · güç sırası %94 · THYAO: 6 ay gücü +17.6 · güç sırası %90 · ASELS: 6 ay gücü +19.8 · güç sırası %92 · KLSYN: 6 ay gücü +37.8 · güç sırası %96 · ENKAI: 6 ay gücü +9.0 · güç sırası %85 · AGESA: 6 ay gücü +9.9 · güç sırası %85 · AKSEN: 6 ay gücü -0.7 · güç sırası %75
+📈 göreli adaylar (deneme, 2026-12-31): MHRGY gg +40 likit, ANGEN gg +39 likit
 Örnek mesaj:
-📈 GÖRELİ ZİRVE · ISCTR 13,60 TL (bugün %4,8)
-Hisse, endekse (BIST100) göre son 1 yılın en güçlü noktasını kırdı (ilk gün) · fiyat 52 haftalık zirvenin %22,1 altında · 💪 güçlü: 6 ay endeksten +13 puan
-⏳ Giriş (kapanış kontrolü): kapanış seansında al
-🚪 Çıkış (sat): hisse endekse göre bu seviyenin altına inerse bot 17:40'ta 🚪 mesajı atar, o gün kapanışta sat. BIST100 bugünkü seviyesinde kalırsa bu ~13,59 TL demek (endeks düşerse eşik de düşer) · inmezse en geç 25.01 kapanışı (⌛ süre doldu)
-🧪 Testte (2019-26, 2.399 sinyal): işlem başına ~+1,9 puan (piyasaya göre, maliyet dahil); düşen piyasada ~+2,3. Kazanan ~%25, ort. 7 gün. Art arda küçük zararlar normal; kâr birkaç büyük hareketten gelir, kurala sadık kal.
+📈 GÖRELİ ZİRVE · MHRGY 2,99 TL (bugün %2,8)
+Hisse, endekse (BIST100) göre son 1 yılın en güçlü noktasını kırdı (ilk gün) · fiyat 52 haftalık zirvenin %12,4 altında · 💪 güçlü: 6 ay endeksten +40 puan
+⏳ Giriş: kapanışta hâlâ ~2,98 üstündeyse kapanış seansında al, altındaysa ALMA (18:00'e doğru bak)
+🚪 Çıkış (sat): hisse endekse göre bu seviyenin altına inerse bot 17:40'ta 🚪 mesajı atar, o gün kapanışta sat. BIST100 bugünkü seviyesinde kalırsa bu ~2,98 TL demek (endeks düşerse eşik de düşer) · inmezse en geç 29.01 kapanışı (⌛ süre doldu)
+🧪 Testte (2019-26, 2.118 sinyal): işlem başına BIST100'den ~+1,0 puan iyi (maliyet dahil), kesin kanıtlanmış değil. Endeksi geçen işlem ~%21, ort. 7 gün. Art arda küçük zararlar normal; kâr birkaç büyük hareketten gelir, kurala sadık kal.
