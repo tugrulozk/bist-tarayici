@@ -1,0 +1,13 @@
+LAB-M1 · ÇIKIŞ KURALLARI VE 👶 GERÇEKÇİ ÖLÇÜYLE YENİDEN — ÖN KAYIT (1 Oca 2027 ~13:10, sonuç görülmeden)
+
+Neden: lab-e2 (31 Ara) eski ölçünün tavanda giriş / tabanda satış varsayımıyla şiştiğini gösterdi. lab-t1 (kaç gün), lab-c2 (stop yeri) ve lab-n1 (👶) eski ölçüyle yapılmıştı; hâlâ geçerli mi?
+Girişler lab-e3 ile aynı (gerçekçi; ⭐ 2025-06 →, 🏔/📈 2019 →). Tabanda (≤ −%9,5) kapanışta satılamaz, en çok 5 gün ertelenir. Kullanıcı sınırı: en geç 20. iş günü (daha uzunu DENENMEZ).
+BÖLÜM 1 · 👶 (KARAR): borsada 40-251 iş günü, kapanış ilk kez o güne kadarki en yükseğin üstünde, likit, tavanda değil, soğuma 20; çıkış kapanış < seviye / 20. gün.
+  GEÇİYOR: XE (BIST100'e göre, maliyet dahil) ≥ +1,0 · t ≥ 3,0 (gün ve ay kümelinin küçüğü) · 3/3 dönem > 0. Aksi: KANITLANMADI → mesajdaki "+4,1" rakamı düzeltilir, sinyal canlıda küçük pozisyon/izleme olarak kalır.
+BÖLÜM 2 · KAÇ GÜN TUTMALI (4 × 3 = 12): en geç 5 / 7 / 10 / 15. gün, bugünkü 20'ye karşı (stop kuralı aynı).
+BÖLÜM 3 · STOP NEREDE (3 + 3 + 1 = 7): 🏔/📈: S1 2×ATR14 sabit · S2 seviye − 1×ATR · S0 stop yok; ⭐: S0 stop yok. Bugünküne karşı.
+Karşılaştırma ölçüsü (erken satışı haksız ödüllendirmemek için EŞİT SÜRE): her işlem 25 iş günü sonunda değerlendirilir; satıştan sonra para nemada bekler. Fark = seçenek − bugünkü, puan.
+  DEĞİŞİKLİK ADAYI: fark ≥ +0,30 · t ≥ 3,0 · 3/3 dönem > 0 VE portföyde (N=10, 0,87 sinyal/gün, boş para nemada, 200 tekrar; 🏔/📈 için 2019 →, ⭐ için 2025-06 →) ortanca yıllık ≥ bugünkü ve en büyük düşüş daha kötü değil.
+  ZARARLI: fark ≤ −0,30 ve t ≤ −3,0. Aksi BELİRSİZ → bugünkü kural kalır. Başka gün/çarpan DENENMEZ.
+Bilgi: portföyde seçeneklerin yıllık getirisi ve düşüşü; en kötü %10 işlem; enflasyon kıyası yalnız anlatımda.
+Deneme: SAHTE=1 (farklar ≈ 0) · ETKI=1 (girişten sonraki 11-20. günlere günde +%0,4 eklenir → 20 gün açıkça iyi, 5/7/10 ZARARLI çıkmalı).
