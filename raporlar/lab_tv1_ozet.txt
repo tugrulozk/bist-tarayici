@@ -1,0 +1,26 @@
+🧪🔒 lab-tv1 · tavan yaparak zirveyi kıranı ertesi gün almak (1 Oca 2027) · ön kayıt raporlar/lab_tv1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+
+━━ 🏔 · tavanda kıran 1235 sinyal (veri eksik/bozuk atlanan 29) · ertesi açılış boşluğu ort +2,89%
+    (bilgi) tavandan alınabilseydi: n 1235 · mutlak +7,95% · XE +6,01 (t +6,1) · ortanca -3,36 · endeksi geçen %37 · dönemler +8,29 / +4,13 / +5,79
+    A · ertesi AÇILIŞ: n 1133 · mutlak +3,92% · XE +2,01 (t +2,1) · ortanca -5,50 · endeksi geçen %30 · dönemler +3,53 / +1,02 / +1,52
+       yıllar: 2019 +0,2 (n 7) · 2020 +4,3 (n 201) · 2021 +3,7 (n 99) · 2022 +0,6 (n 162) · 2023 +0,8 (n 235) · 2024 +1,0 (n 138) · 2025 +4,4 (n 188) · 2026 -2,0 (n 103)
+       en iyi 5 hariç +0,82 · son 12 ay -2,01 (n 103) · en kötü %10 -18,7% · alınamayan %8 (alınabilseydi XE +21,18) · ayda ~13.3
+       şartlar (≥ +2 · t ≥ 3 · 3 dönem · en iyi 5 hariç · son 12 ay): ✅ ❌ ✅ ✅ ❌ → ❌ GEÇMEDİ
+    B · ertesi KAPANIŞ: n 704 · mutlak +3,59% · XE +1,59 (t +1,8) · ortanca -4,16 · endeksi geçen %33 · dönemler +2,73 / +0,65 / +1,62
+       yıllar: 2019 +1,5 (n 5) · 2020 +5,1 (n 107) · 2021 -1,2 (n 53) · 2022 +1,0 (n 122) · 2023 -0,0 (n 143) · 2024 +1,9 (n 98) · 2025 +3,8 (n 108) · 2026 -1,2 (n 68)
+       en iyi 5 hariç +0,43 · son 12 ay -1,16 (n 68) · en kötü %10 -17,7% · alınamayan %43 (alınabilseydi XE +9,59) · ayda ~8.6
+       şartlar (≥ +2 · t ≥ 3 · 3 dönem · en iyi 5 hariç · son 12 ay): ❌ ❌ ✅ ✅ ❌ → ❌ GEÇMEDİ
+
+━━ 📈 · tavanda kıran 406 sinyal (veri eksik/bozuk atlanan 22) · ertesi açılış boşluğu ort +2,86%
+    (bilgi) tavandan alınabilseydi: n 406 · mutlak +7,49% · XE +6,52 (t +4,1) · ortanca -4,14 · endeksi geçen %28 · dönemler +5,87 / +3,30 / +10,39
+    A · ertesi AÇILIŞ: n 361 · mutlak +2,61% · XE +1,81 (t +1,2) · ortanca -5,74 · endeksi geçen %24 · dönemler +2,30 / -1,94 / +4,95
+       yıllar: 2019 -6,3 (n 1) · 2020 +1,9 (n 95) · 2021 +0,2 (n 45) · 2022 +2,0 (n 13) · 2023 -0,5 (n 62) · 2024 -1,8 (n 36) · 2025 +6,5 (n 74) · 2026 +1,8 (n 35)
+       en iyi 5 hariç -0,63 · son 12 ay +1,85 (n 35) · en kötü %10 -19,8% · alınamayan %11 (alınabilseydi XE +24,84) · ayda ~5.0
+       şartlar (≥ +2 · t ≥ 3 · 3 dönem · en iyi 5 hariç · son 12 ay): ❌ ❌ ❌ ❌ ✅ → ❌ GEÇMEDİ
+    B · ertesi KAPANIŞ: n 181 · mutlak +3,85% · XE +2,82 (t +1,3) · ortanca -4,93 · endeksi geçen %24 · dönemler +1,33 / +2,43 / +4,83
+       yıllar: 2019 -7,8 (n 1) · 2020 +5,7 (n 35) · 2021 -6,5 (n 19) · 2022 +3,4 (n 10) · 2023 +0,9 (n 34) · 2024 +0,9 (n 18) · 2025 +8,5 (n 42) · 2026 +0,3 (n 22)
+       en iyi 5 hariç -1,14 · son 12 ay +0,30 (n 22) · en kötü %10 -17,3% · alınamayan %55 (alınabilseydi XE +7,91) · ayda ~2.9
+       şartlar (≥ +2 · t ≥ 3 · 3 dönem · en iyi 5 hariç · son 12 ay): ✅ ❌ ✅ ❌ ✅ → ❌ GEÇMEDİ
+
+KARAR: 🏔 A: ❌ GEÇMEDİ · 🏔 B: ❌ GEÇMEDİ · 📈 A: ❌ GEÇMEDİ · 📈 B: ❌ GEÇMEDİ
