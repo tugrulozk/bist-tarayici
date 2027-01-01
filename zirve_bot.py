@@ -371,7 +371,7 @@ def rapor_satirlari(bugun, veri=None):
         ort = float(np.mean([x[3] for x in olc]))
         kaz = sum(1 for x in olc if x[3] > 0)
         sat.append(f"📏 Canlı ölçüt (ilk 30 💪 🏔): kapanan {len(olc)}/30 · işlem başına ort {'+' if ort >= 0 else ''}{_t(ort, 2)} puan "
-                   f"(piyasaya göre, maliyet dahil) · kazanan {kaz}/{len(olc)} · test beklentisi ~+2,2, kazanan ~%30"
+                   f"(piyasaya göre, maliyet dahil) · kazanan {kaz}/{len(olc)} · test beklentisi ~+1,0, endeksi geçen ~%31"
                    + (" · 30'a ulaşınca karar" if len(olc) < 30 else (" → SÜRER" if ort > 0 else " → hafta sonu gözden geçir")))
     else:
         sat.append("📏 Canlı ölçüt (ilk 30 💪 🏔): henüz kapanan işlem yok")
@@ -381,7 +381,7 @@ def rapor_satirlari(bugun, veri=None):
         o = [x[3] for x in olc if (x[0].get("gg") or 0) < UST_GUC_ESIK]
         f = lambda xs: (f"{'+' if np.mean(xs) >= 0 else ''}{_t(float(np.mean(xs)), 2)}" if xs else "—")
         sat.append(f"🥇 ayrımı (aynı 30 içinde): 🥇 🏔 {len(u)} işlem ort {f(u)} · diğer 💪 🏔 {len(o)} işlem ort {f(o)} "
-                   f"(test: 🥇 ~+4,1 / diğer ~+1,3)")
+                   f"(test: 🥇 ~+1,7 / diğer ~+0,7, kanıtlanmadı)")
     if GORELI_SINYAL:
         try:
             sat += goreli_rapor(d, bugun, kap, xu)
@@ -429,8 +429,8 @@ def goreli_mesaj(a, son_gun, x):
             f"🚪 Çıkış (sat): hisse endekse göre bu seviyenin altına inerse bot 17:40'ta 🚪 mesajı atar, o gün kapanışta sat. "
             f"BIST100 bugünkü seviyesinde kalırsa bu ~{_t(esik)} TL demek (endeks düşerse eşik de düşer) · "
             f"inmezse en geç {son_gun:%d.%m} kapanışı (⌛ süre doldu)\n"
-            f"🧪 Testte (2019-26, 2.399 sinyal): işlem başına ~+1,9 puan (piyasaya göre, maliyet dahil); düşen piyasada ~+2,3. "
-            f"Kazanan ~%25, ort. 7 gün. Art arda küçük zararlar normal; kâr birkaç büyük hareketten gelir, kurala sadık kal.")
+            f"🧪 Testte (2019-26, 2.118 sinyal): işlem başına BIST100'den ~+1,0 puan iyi (maliyet dahil), kesin kanıtlanmış değil. "   # 1 Oca (GÖRÜNÜM, kullanıcı onayı 13:15): gerçekçi ölçü lab-e2
+            f"Endeksi geçen işlem ~%21, ort. 7 gün. Art arda küçük zararlar normal; kâr birkaç büyük hareketten gelir, kurala sadık kal.")
 
 
 def goreli_calistir(d, veri, bugun, xu_g, fiyat):
@@ -532,7 +532,7 @@ def goreli_rapor(d, bugun, kap, xu):
     if olc:
         ort = float(np.mean([x[3] for x in olc]))
         sat.append(f"📏 Canlı ölçüt (ilk 30 📈): kapanan {len(olc)}/30 · işlem başına ort {'+' if ort >= 0 else ''}{_t(ort, 2)} puan · "
-                   f"kazanan {sum(1 for x in olc if x[3] > 0)}/{len(olc)} · test beklentisi ~+1,9, kazanan ~%25"
+                   f"kazanan {sum(1 for x in olc if x[3] > 0)}/{len(olc)} · test beklentisi ~+1,0, endeksi geçen ~%21"
                    + (" · 30'a ulaşınca karar" if len(olc) < 30 else (" → SÜRER" if ort > 0 else " → hafta sonu gözden geçir")))
     else:
         sat.append("📏 Canlı ölçüt (ilk 30 📈): henüz kapanan işlem yok")
@@ -571,8 +571,8 @@ def genc_mesaj(a, son_gun, ek=()):
             f"Yeni hisse ({a['yas']} iş günüdür borsada) işlem gördüğünden beri en yüksek fiyatını aştı: {_t(a['seviye'])} TL (ilk gün)\n"
             f"⏳ Giriş: kapanışta hâlâ {_t(a['seviye'])} üstündeyse kapanış seansında\n"
             f"🚪 Çıkış: herhangi bir gün kapanış {_t(a['seviye'])} altına inerse sat · inmezse en geç {son_gun:%d.%m} kapanışı\n"
-            f"🧪 Testte (2019-26, 281 sinyal): işlem başına ~+4,1 puan (piyasaya göre, maliyet dahil), ama kazanan yalnız ~%35 ve "
-            f"2026'nın ilk 8 sinyali ort. −1,8. Yeni sinyal, canlıda henüz kanıtlanmadı; oynak hisse → küçük pozisyon.", *ek])
+            f"🧪 Testte (2019-26, 249 sinyal): işlem başına BIST100'den ~+3,9 puan iyi (maliyet dahil), ama kesin kanıtlanmış değil: endeksi geçen işlem "   # 1 Oca (GÖRÜNÜM, kullanıcı onayı 13:15): gerçekçi ölçü lab-m1
+            f"~%38, 2026'daki 7 sinyal ort. −5,3. Oynak hisse → küçük pozisyon.", *ek])
 
 
 def genc_calistir(d, veri, bugun, taranan, aday):
@@ -766,9 +766,9 @@ def giris_mesaji(a, son_gun, ek=()):
             f"52 haftalık zirve {_t(a['seviye'])} aşıldı (ilk gün) · 💪 6 ay: endeksten {a['gg']:+.0f} puan\n"
             f"⏳ Giriş: kapanışta hâlâ {_t(a['seviye'])} üstündeyse kapanış seansında al (testte gün içi giriş daha kötü)\n"
             f"🚪 Çıkış: herhangi bir gün kapanış {_t(a['seviye'])} altına inerse sat · inmezse en geç {son_gun:%d.%m} kapanışı\n"
-            f"🧪 Testte (2019-26, ~5.000 sinyal): işlem başına ~+2,2 puan (piyasaya göre, maliyet dahil); "
-            f"kazanan ~%30, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal."
-            + (f"\n🥇 En güçlü üçte bir (6 ay ≥ +{UST_GUC_ESIK:.0f}): testte işlem başına ~+4,1 puan (diğer 🏔 ~+1,3); öncelik bunda" if ust else "")), *ek])
+            f"🧪 Testte (2019-26, 2.520 sinyal): işlem başına BIST100'den ~+1,0 puan iyi (maliyet dahil), kesin kanıtlanmış değil; "   # 1 Oca (GÖRÜNÜM, kullanıcı onayı 13:15): gerçekçi ölçü lab-e2
+            f"endeksi geçen işlem ~%31, ort. 9-10 gün. Art arda zararlar normal; kurala sadık kal."
+            + (f"\n🥇 En güçlü üçte bir (6 ay ≥ +{UST_GUC_ESIK:.0f}): testte ~+1,7 puan (diğer 🏔 ~+0,7); üstünlüğü kanıtlanmadı" if ust else "")), *ek])
 
 
 def genc_gecmis(veri, gun_n=300):
