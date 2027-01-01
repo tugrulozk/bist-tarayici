@@ -785,7 +785,25 @@ def genc_gecmis(veri, gun_n=300):
     return out, sorted(f)
 
 
+VERI_YOK_SAAT = (17, 50)   # 1 Oca: bu saatten sonra hâlâ hiç veri yoksa kullanıcı uyarılır (kapanış seansından önce yetişsin)
+
+
+def veri_yok_uyar(d, bugun, simdi, sayi, gonder):
+    """1 Oca 2027 (HATA DÜZELTMESİ, kullanıcı onayı 17:25): hisselerin bugünkü fiyatı hiç gelmezse tarama sessizce atlanıyordu.
+    Yalnız kullanıcıya, günde bir kez; tatilde ve hafta sonu gönderilmez. Tarama yapılmış SAYILMAZ, sonraki turlar denemeye devam eder."""
+    if (gonder is None or sayi >= 50 or (simdi.hour, simdi.minute) < VERI_YOK_SAAT or _isgunu(str(bugun), str(bugun + dt.timedelta(days=1))) == 0
+            or d.get("veri_yok_uyari") == str(bugun)):
+        return False
+    if not ozel_gonder("⚠️ VERİ EKSİK: bugün hisse fiyatları alınamadı. 🚪 / ⌛ / 🛡 çıkış kontrolleri ve 🏔 / 📈 / 👶 taraması YAPILAMADI. "
+                       "Elindeki hisselerin çıkış seviyelerini kapanıştan önce kendin kontrol et ya da Claude'a sor. Veri gelirse normal mesajlar ayrıca gelir."):
+        gonder("⚠️ Bot: bir bilgi mesajı iletilemedi, kayıtlara bakılmalı.")   # gruba portföy bilgisi YAZILMAZ
+    d["veri_yok_uyari"] = str(bugun)
+    yaz(d)
+    return True
+
+
 def calistir(gonder=None, simdi=None, deneme=False):
+    bas_ = time.monotonic()
     simdi = simdi or dt.datetime.now(TR)
     bugun = simdi.date()
     d = oku()
@@ -797,6 +815,11 @@ def calistir(gonder=None, simdi=None, deneme=False):
     if not deneme:
         takip = {p["sembol"] for k in ("acik", "g_acik", "y_acik") for p in d.get(k, []) if not p.get("bitti")}
         eksik = eksik_tamamla(veri, bugun, {"XU100"} | takip | set(portfoy_oku()))
+        try:   # veri indirme uzun sürebilir: saat, indirme bittikten sonraki saattir
+            veri_yok_uyar(d, bugun, simdi + dt.timedelta(seconds=time.monotonic() - bas_),
+                          sum(1 for s, df in veri.items() if s != "XU100" and df.index[-1].date() == bugun), gonder)
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ veri yok uyarısı hata: {e!r}")
         if "XU100" in eksik and (simdi.hour, simdi.minute) < SON_DENEME:
             return f"⏳ BIST100'ün bugünkü verisi yok ({simdi:%H:%M}); tarama YAPILDI SAYILMADI, sonraki turda yeniden denenecek"
         if eksik:   # yalnız kullanıcıya: sessizce atlanmasın
