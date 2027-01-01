@@ -1,0 +1,4 @@
+1) Endeks: 18 çeyrek, 53 satır · 1827 sn
+2) Liste: 198 pencere (en eski 2024-01-25), 2507 sözleşme/ihale · 3008 sn
+3) Metin: 40 çekildi, 2467 kaldı · tutar bulunan 37 · 4104 sn
+KAP uyarıları: {'sinir': 0, 'zaman': 0, 'ag': 366} · hata 121: detay 1527602 KapError: KAP request failed after 3 attempts | detay 1528220 KapError: KAP request failed after 3 attempts | detay 1490058 KapError: KAP request failed after 3 attempts | detay 1493516 KapError: KAP request failed after 3 attempts | detay 1450711 KapError: KAP request failed after 3 attempts | 2025-06-24 KapError: KAP request failed after 3 attempts | 2025-06-25 KapError: KAP request failed after 3 attempts | 2025-06-26 KapError: KAP request failed after 3 attempts
