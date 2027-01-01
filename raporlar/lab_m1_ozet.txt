@@ -1,0 +1,37 @@
+🧪🚪 lab-m1 · çıkış kuralları ve 👶, gerçekçi ölçüyle (1 Oca 2027) · ön kayıt raporlar/lab_m1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+
+━━ BÖLÜM 1 · 👶 genç zirve (XE, BIST100'e göre)
+    👶 gerçekçi: n 249 · mutlak +7,46% · XE +3,91 (t +2,3) · ortanca -2,25 · endeksi geçen %38 · dönemler +0,86 / +5,57 / +4,79 → ❌
+       yıllar: 2018 -0,8 (n 1) · 2019 +6,5 (n 2) · 2020 +0,6 (n 6) · 2021 -4,3 (n 17) · 2022 +5,9 (n 114) · 2023 -1,2 (n 22) · 2024 +4,4 (n 35) · 2025 +5,9 (n 45) · 2026 -5,3 (n 7)
+       nemaya göre +6,74 · kazanan %39 · en iyi 5 işlem hariç XE +1,77
+Kontrol: 'bugün' çıkışı lab-e3 ile aynı %100.00
+
+━━ BÖLÜM 2 · en geç kaçıncı gün (stop aynı) — eşit süre (25 gün, satıştan sonra nemada), puan
+  ⭐ (n 2489) bugünkü: eşit süre +2,43% · XE +0,75 · en kötü %10 -25,7% · portföy yıllık +31,4%, düşüş -26,5%
+    5 gün: fark +0,11 (t +0,1) · dönemler -0,12 / -3,11 / +3,14 · XE +0,03 · en kötü %10 -15,9% · portföy +25,4%, düşüş -14,3% → BELİRSİZ
+    7 gün: fark +0,06 (t +0,1) · dönemler -0,06 / -3,23 / +2,97 · XE -0,03 · en kötü %10 -18,6% · portföy +23,3%, düşüş -17,1% → BELİRSİZ
+    10 gün: fark +0,27 (t +0,3) · dönemler +0,46 / -2,31 / +2,09 · XE +0,25 · en kötü %10 -20,7% · portföy +24,3%, düşüş -20,9% → BELİRSİZ
+    15 gün: fark +0,05 (t +0,1) · dönemler +0,14 / -0,88 / +0,67 · XE +0,38 · en kötü %10 -23,6% · portföy +24,0%, düşüş -25,4% → BELİRSİZ
+  🏔 (n 2509) bugünkü: eşit süre +4,00% · XE +0,94 · en kötü %10 -15,1% · portföy yıllık +50,4%, düşüş -27,3%
+    5 gün: fark -1,48 (t -3,1) · dönemler -0,78 / -3,16 / -0,16 · XE +0,11 · en kötü %10 -11,5% · portföy +32,8%, düşüş -15,0% → ❌ ZARARLI
+    7 gün: fark -1,22 (t -2,8) · dönemler -0,59 / -2,83 / +0,07 · XE +0,29 · en kötü %10 -12,1% · portföy +38,4%, düşüş -16,6% → BELİRSİZ
+    10 gün: fark -0,87 (t -2,4) · dönemler -0,42 / -2,16 / +0,19 · XE +0,59 · en kötü %10 -13,2% · portföy +44,5%, düşüş -18,4% → BELİRSİZ
+    15 gün: fark -0,24 (t -1,1) · dönemler +0,03 / -0,78 / +0,13 · XE +0,91 · en kötü %10 -14,3% · portföy +56,6%, düşüş -21,1% → BELİRSİZ
+  📈 (n 2085) bugünkü: eşit süre +3,23% · XE +1,00 · en kötü %10 -14,3% · portföy yıllık +42,4%, düşüş -33,5%
+    5 gün: fark -0,73 (t -1,7) · dönemler -1,17 / -1,61 / +0,34 · XE +0,36 · en kötü %10 -10,6% · portföy +29,1%, düşüş -14,6% → BELİRSİZ
+    7 gün: fark -0,52 (t -1,4) · dönemler -0,69 / -1,53 / +0,43 · XE +0,53 · en kötü %10 -11,2% · portföy +33,7%, düşüş -15,4% → BELİRSİZ
+    10 gün: fark -0,41 (t -1,3) · dönemler -0,75 / -1,27 / +0,56 · XE +0,51 · en kötü %10 -12,0% · portföy +34,5%, düşüş -22,3% → BELİRSİZ
+    15 gün: fark -0,17 (t -0,9) · dönemler -0,29 / -0,52 / +0,20 · XE +0,76 · en kötü %10 -13,5% · portföy +39,6%, düşüş -24,3% → BELİRSİZ
+
+━━ BÖLÜM 3 · stop nerede (en geç 20. gün) — eşit süre (25 gün, satıştan sonra nemada), puan
+  ⭐ (n 2489) bugünkü: eşit süre +2,43% · XE +0,75 · en kötü %10 -25,7% · portföy yıllık +31,4%, düşüş -26,5%
+    S0 stop yok: fark -0,53 (t -1,2) · dönemler +0,08 / -0,16 / -1,81 · XE +0,32 · en kötü %10 -34,6% · portföy +22,2%, düşüş -32,6% → BELİRSİZ
+  🏔 (n 2509) bugünkü: eşit süre +4,00% · XE +0,94 · en kötü %10 -15,1% · portföy yıllık +50,4%, düşüş -27,3%
+    S1 2×ATR: fark +0,78 (t +2,0) · dönemler +1,12 / +1,35 / -0,14 · XE +1,36 · en kötü %10 -20,7% · portföy +49,8%, düşüş -27,7% → BELİRSİZ
+    S2 seviye−1×ATR: fark +0,61 (t +1,8) · dönemler +0,57 / +1,45 / -0,31 · XE +1,19 · en kötü %10 -19,1% · portföy +51,8%, düşüş -27,0% → BELİRSİZ
+    S0 stop yok: fark +0,92 (t +1,7) · dönemler +1,92 / +1,20 / -0,21 · XE +1,17 · en kötü %10 -28,2% · portföy +52,8%, düşüş -31,1% → BELİRSİZ
+  📈 (n 2085) bugünkü: eşit süre +3,23% · XE +1,00 · en kötü %10 -14,3% · portföy yıllık +42,4%, düşüş -33,5%
+    S1 2×ATR: fark +1,47 (t +2,7) · dönemler +2,16 / +1,81 / +0,62 · XE +2,00 · en kötü %10 -20,9% · portföy +64,1%, düşüş -37,8% → BELİRSİZ
+    S2 seviye−1×ATR: fark +1,22 (t +3,0) · dönemler +1,79 / +1,27 / +0,72 · XE +1,80 · en kötü %10 -19,3% · portföy +58,1%, düşüş -36,5% → BELİRSİZ
+    S0 stop yok: fark +1,37 (t +2,2) · dönemler +2,63 / +1,84 / -0,06 · XE +1,66 · en kötü %10 -28,2% · portföy +47,6%, düşüş -49,5% → BELİRSİZ
