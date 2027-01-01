@@ -1,0 +1,13 @@
+LAB-TV1 · TAVAN YAPARAK ZİRVEYİ KIRAN HİSSEYİ ERTESİ GÜN ALMAK — ÖN KAYIT (1 Oca 2027 17:21, sonuç görülmeden)
+
+Neden: lab-e2'de yalnız tavanda (≥ +%9,5) kapanan 🏔/📈 sinyalleri, alınabilmiş sayılsaydı, XE +5,60 (t 5,9) / +5,94 (t 4,0) idi; o gün alınamaz, canlı bot "tavan" diye eler. Üstünlüğün alınabilir kısmı kalıyor mu? (lab-ks1 bütün sinyalleri ertesi açılıştan sınadı, tavanlıları ayırmadı.)
+Sinyal: canlı 🏔 / 📈 kuralının aynısı (likit, 💪 BIST100'e göre ≥ +10, temiz veri, 20 gün soğuma), TEK fark: sinyal günü kapanışı ≥ +%9,5.
+Giriş (kullanıcı tavanda almaz; ertesi gün de tavansa işlem YOK, kovalanmaz):
+  A · ertesi AÇILIŞ: açılış dünkü kapanışın +%9,5 altında ve hâlâ seviyenin üstünde (📈: açılış / sinyal günü BIST100).
+  B · ertesi KAPANIŞ: o gün tavan/taban değil ve kapanış hâlâ seviyenin üstünde.
+Çıkış: canlı kural (kapanış < seviye; A'da giriş gününün kapanışı da sayılır) / girişten 20. iş günü; tabanda satılamaz, en çok 5 gün ertelenir.
+Ölçü: XE = getiri − BIST100 − %0,3. BIST100 açılışı verimizde yok → A'da BIST100 sinyal günü kapanışından ölçülür (yaklaşık).
+GEÇTİ (2 tür × 2 giriş = 4 test): XE ≥ +2,0 · t ≥ 3,0 (gün/ay kümeli küçüğü) · 3/3 dönem > 0 · en iyi 5 işlem hariç XE > 0 · son 12 ay > 0.
+Bilgi: alınamayanların payı ve (alınabilseydi) kazancı; ertesi açılıştaki ortalama boşluk; aylık sayı; en kötü %10.
+Geçmezse: başka gün/eşik/geri çekilme beklemek DENENMEZ. Geçerse yalnız kullanıcı onayıyla canlıya alınır.
+Deneme: SAHTE=1 (GEÇMEDİ) · ETKI=1 (tavandan sonraki 2-11. günlere günde +%0,8 → GEÇTİ).
