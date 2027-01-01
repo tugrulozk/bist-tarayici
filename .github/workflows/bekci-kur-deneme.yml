@@ -28,7 +28,7 @@ jobs:
           ORTAVADE_TELEGRAM_TOKEN: ${{ secrets.ORTAVADE_TELEGRAM_TOKEN }}
           ORTAVADE_SOHBET: ${{ secrets.DESTEK_TELEGRAM_SOHBET }}   # yalnız kullanıcının Telegram kimliği; destek botu kullanılmaz
         run: |
-          python fiyat_bekcisi.py kur
+          if [ ! -f bekci/anahtar.txt ]; then python fiyat_bekcisi.py kur; fi   # anahtar değişirse bu dosya silinip yeniden kurulur
           if [ -f bekci/liste.enc ]; then python fiyat_bekcisi.py kontrol; fi
       - name: Sonucu depoya yaz
         run: |
