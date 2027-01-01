@@ -97,10 +97,10 @@ def tl(x):
 
 
 def fiyat_satiri(k):
-    p = [f"En çok alım {tl(k['alim'])}", f"zarar-kes {tl(k['stop'])} altı kapanış"]
+    p = [f"Alım fiyatı: {tl(k['alim'])} ve altı", f"{tl(k['stop'])} altında kapanırsa sat"]
     if k.get("hedef"):
         p.append(f"hedef {tl(k['hedef'])}")
-    return " · ".join(p)
+    return "\n".join(p)
 
 
 def karar(k, son, dusuk, yuksek, eski, bugun):
@@ -143,7 +143,7 @@ def karar(k, son, dusuk, yuksek, eski, bugun):
         if k.get("bas") and son >= k["bas"] * KACIYOR and kayit.get("kac_bas") != k["bas"]:
             kayit["kac_bas"] = k["bas"]
             yaz("kac", f"🟠 {ad} KAÇIYOR: {tl(son)} (başlangıç {tl(k['bas'])}, %{tl((son / k['bas'] - 1) * 100)} yukarıda)\n"
-                       f"En çok alım {tl(k['alim'])}. Kovalamıyoruz; bu akşam Claude ile karar verilir.")
+                       f"Alım fiyatımız {tl(k['alim'])} idi. Kovalamıyoruz; bu akşam Claude ile karar verilir.")
 
     elif k["tur"] == "elde":
         for ad_s, kosul, metin in (
