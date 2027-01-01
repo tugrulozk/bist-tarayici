@@ -1,0 +1,22 @@
+🧪🏛️ lab-h1 Bölüm 2 · BIST 100'e dönemsel giriş (1 Oca 2027) · ön kayıt raporlar/lab_h1_plan.txt
+Veri: 582 hisse · 2018-01-01 → 2026-12-31
+
+━━ KARAR · BIST 100'e girenler: duyurudan sonraki ilk kapanışta al, yürürlükten önceki son kapanışta sat
+  Dışarıda kalan: {'likit değil': 33, 'fiyatı yok': 8, 'tavanda': 16} · ortalama tutma 6.8 iş günü
+  XE (BIST 100'e göre, maliyet dahil): n 221, 30 dönem · +2,10 puan (t +2,3) · ortanca +1,01 · artıda %55 · dönemler +3,32 / +1,15 / +2,03
+  nemaya göre: n 221, 30 dönem · +0,41 puan (t +0,3) · ortanca -1,26 · artıda %43 · dönemler +1,28 / +0,28 / -0,09
+  mutlak: n 221, 30 dönem · +0,90 puan (t +0,7) · ortanca -0,75 · artıda %46 · dönemler +1,65 / +0,59 / +0,64
+  şartlar (≥ +1,0 · t ≥ 3 · 3/3 dönem · n ≥ 100): ✅ ❌ ✅ ✅ → ❌ GEÇMEDİ
+  yıllar: 2019 +2,9 (n 9) · 2020 +6,1 (n 17) · 2021 +4,2 (n 43) · 2022 -1,5 (n 28) · 2023 +0,3 (n 26) · 2024 +0,0 (n 40) · 2025 +0,8 (n 26) · 2026 +5,2 (n 32)
+  Plasebo (aynı günler, rastgele likit hisse, 300 tekrar): ort +0,47 · %95 +1,51 → gerçek sonuç plasebodan iyi ✅
+
+━━ BİLGİ (karar değil)
+  Girenler, duyuru öncesi 20 gün (BIST 100'e göre): n 230, 32 dönem · -2,93 puan (t -1,7) · ortanca -3,47 · artıda %40 · dönemler -0,07 / -7,06 / -1,14
+  Girenler, duyurudan sonraki ilk gün (almadan önce kaçan): n 230, 32 dönem · +0,34 puan (t +0,6) · ortanca +0,59 · artıda %56 · dönemler -0,07 / +0,71 / +0,30
+  Girenler, yürürlükten sonraki 20 gün: n 223, 31 dönem · +1,06 puan (t +0,7) · ortanca -0,94 · artıda %49 · dönemler +1,77 / -0,19 / +1,55
+  Çıkanlar, aynı pencere: n 225, 29 dönem · +0,20 puan (t +0,2) · ortanca -0,82 · artıda %45 · dönemler +0,83 / +1,87 / -2,33
+  Çıkanlar, duyurudan sonraki ilk gün: n 235, 30 dönem · -0,54 puan (t -1,8) · ortanca -0,78 · artıda %36 · dönemler +0,02 / -0,60 / -1,03
+  Çıkanlar, yürürlükten sonraki 20 gün: n 221, 29 dönem · -1,81 puan (t -1,4) · ortanca -3,34 · artıda %40 · dönemler -1,39 / -1,67 / -2,39
+  BIST 50'ye girenler, aynı pencere: n 93, 30 dönem · +1,60 puan (t +1,6) · ortanca +0,24 · artıda %54 · dönemler +0,05 / +5,55 / -0,81
+  BIST 30'ye girenler, aynı pencere: n 25, 19 dönem · -1,25 puan (t -0,7) · ortanca -3,11 · artıda %48 · dönemler +3,67 / -1,30 / -6,12
+  Son dönem (19 Ara 2026 duyurusu): ARDYZ + — · ATATP + — · GSRAY + — · RYGYO + — · SARKY + — · SKBNK + — · AKCNS − — · ECZYT − — · EGEEN − — · ISDMR − — · KATMR − — · OTKAR − — · VESTL − —
