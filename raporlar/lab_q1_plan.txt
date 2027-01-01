@@ -1,0 +1,14 @@
+LAB-Q1 · KARAR ÇİZGİSİ: KAÇ CANLI SİNYALLE HÜKÜM VERİLEBİLİR — ÖN KAYIT (1 Oca 2027 17:17, sonuç görülmeden)
+
+Neden: "30 canlı sinyal sonuçlanınca BIST100'ü ve nemayı geçmemişse para ayrılmaz" çizgisi şansa ne kadar açık? Bu test yeni bir alım-satım kuralı ARAMAZ, yalnız karar ölçüsünü sınar.
+Veri: gerçekçi işlemler (lab-e3/m1 ile aynı). Havuz A = 🏔+📈, 2019 → · Havuz B = ⭐+🏔+📈, 2025-06 → (kısa, yalnız bilgi).
+Benzetim: 63 iş günlük bloklar rastgele seçilip ardı ardına eklenir (aynı günlerde kümelenen kâr/zarar korunur); sinyaller canlı hıza (0,87/gün) seyreltilir; 4000 tekrar.
+Gerçek üstünlük senaryosu: bütün işlemlere aynı sayı eklenerek havuzun BIST100'e göre ortalaması −2 / 0 / +1 / +2 puan yapılır (+1 = testin bugünkü tahmini, 0 = işe yaramıyor).
+BÖLÜM 1 · tek kontrol, N = 30 / 60 / 100 / 150 / 200 / 300: "geçti" = ortalama XE > 0 (a) ve bugünkü çizgi = XE > 0 VE nemaya göre > 0 (b).
+  Yanlış ret = +1 iken geçememe · yanlış kabul = 0 iken geçme. GÜVENİLİR: ikisi de ≤ %20. YAZI TURA: toplamları ≥ %80.
+  Denetim: gerçek takvimde ardışık pencerelerle (blok karıştırmadan) aynı hesap; 15 puandan çok ayrılırsa blok sonucu kullanılmaz.
+BÖLÜM 2 · aşamalı çizgi: 30/60/100/150/200/300. sinyalde bakılır. Alt sınır: gerçek +1 iken toplam yanlış durma %10; üst sınır: gerçek 0 iken toplam yanlış yükseltme %10. Sınırlar tekrarların yarısında bulunur, diğer yarısında sınanır.
+  KULLANILABİLİR: sınama yarısında iki yanlış da ≤ %13 VE gerçek −2 iken 300 sinyale kadar durdurma ≥ %60. Üst sınır gerçek +2 iken 300'e kadar yakalama < %50 ise "canlı veri tek başına üstünlüğü KANITLAYAMAZ" yazılır.
+BÖLÜM 3 · (bilgi) geçmiş test + canlı birlikte: ön inanç ortalama +0,5 puan, yayılım 1,0 (testin +1'i yarıya indirilmiş). N canlı sinyalin ortalaması −4…+4 iken "üstünlük > 0" olasılığı. Canlı ortalamanın yayılımı Bölüm 1'den.
+Hiçbir sonuç kendiliğinden canlıya geçmez; yeni çizgiyi kullanıcı seçer. Sonuçtan sonra başka eşik DENENMEZ.
+Deneme: SAHTE=1 → bağımsız, dağılımı bilinen uydurma işlemler; yanlış oranları formülle (normal yaklaşım) ±4 puan aynı çıkmalı.
