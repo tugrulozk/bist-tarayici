@@ -1,0 +1,6 @@
+KARAR ÇİZGİSİ (kullanıcı onayı 01.01.2027 17:21) — eski "30 canlı sinyal" çizgisinin yerine geçti. Dayanak: raporlar/lab_q1_ozet.txt
+Ölçü: 11 Ara 2026'dan beri canlı onaylı sinyaller (⭐ 🏔 📈 👶), KURALA TAM UYULSAYDI çıkan sonuç; sinyal başına ortalama, BIST100'e göre, maliyet dahil (XE).
+30. sinyal sonuçlanınca : DUR −4 altı · payı büyütmeyi konuş +7 üstü
+60. sinyal sonuçlanınca : DUR −3 altı · payı büyütmeyi konuş +5 üstü
+100. sinyal sonuçlanınca: DUR −2 altı · payı büyütmeyi konuş +4 üstü
+Arada: pay BÜYÜTÜLMEDEN devam. Her kontrolde nemaya göre sonuç da yazılır. DUR = botlara para ayrılmaz.
