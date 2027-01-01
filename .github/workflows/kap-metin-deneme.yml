@@ -1,7 +1,7 @@
-name: KAP Topla
+name: KAP Metin
 
 # 📰 KAP veri toplama (1 Oca 2027). Tetik ya da elle.
-# Canlı botları etkilemez. Sonuç: raporlar/veri_kap_ozet.txt
+# Canlı botları etkilemez. Sonuç: raporlar/veri_kap_metin_ozet.txt
 
 on:
   workflow_dispatch:
@@ -10,13 +10,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: kap-topla-deneme
+  group: kap-metin-deneme
   cancel-in-progress: false
 
 jobs:
-  kaptopla:
+  kapmetin:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,14 +27,14 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python veri_kap_topla.py
+        run: python veri_kap_metin.py
       - name: Sonuçları depoya kaydet
         if: ${{ always() }}
         run: |
           git config user.name "bist-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add raporlar
-          git commit -q -m "KAP Topla: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
+          git commit -q -m "KAP Metin: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M')" || { echo "Değişiklik yok"; exit 0; }
           for i in 1 2 3 4 5; do
             if git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "Kaydedildi."; break; fi
             sleep $((i * 5))
