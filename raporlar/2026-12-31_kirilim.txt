@@ -719,7 +719,7 @@ Kural sürümüne göre (🚀🔸 bildirilenler):
   ertesi gün açılış (n=497): ort +0,2% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 248/497) · artıda 269/497
   ertesi gün 12:00 (n=497): ort +1,0% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 231/497) · artıda 354/497
   ertesi gün kapanış (n=497): ort +1,1% · endeksten fark -0,1% · tüm hisselere göre +0,1% (geçen 249/497) · artıda 346/497
-  3. gün kapanış (n=282): ort +3,8% · endeksten fark -0,5% · tüm hisselere göre -0,1% (geçen 138/282) · artıda 234/282
+  3. gün kapanış (n=283): ort +3,8% · endeksten fark -0,5% · tüm hisselere göre -0,1% (geçen 138/283) · artıda 235/283
   5. gün kapanış (n=109): ort +4,9% · endeksten fark -0,8% · tüm hisselere göre +0,2% (geçen 51/109) · artıda 91/109
   sinyal anından ertesi kapanışa toplam (n=493): ort +1,3% · artıda 334/493
 🚀 düşen trend kırılımı (5 sinyal):
@@ -740,7 +740,7 @@ Kural sürümüne göre (🚀🔸 bildirilenler):
   ertesi gün açılış (n=489): ort +0,2% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 243/489) · artıda 264/489
   ertesi gün 12:00 (n=489): ort +1,0% · endeksten fark +0,2% · tüm hisselere göre +0,1% (geçen 228/489) · artıda 348/489
   ertesi gün kapanış (n=489): ort +1,1% · endeksten fark -0,1% · tüm hisselere göre +0,1% (geçen 244/489) · artıda 340/489
-  3. gün kapanış (n=278): ort +3,8% · endeksten fark -0,5% · tüm hisselere göre -0,1% (geçen 136/278) · artıda 230/278
+  3. gün kapanış (n=279): ort +3,8% · endeksten fark -0,5% · tüm hisselere göre -0,1% (geçen 136/279) · artıda 231/279
   5. gün kapanış (n=107): ort +4,9% · endeksten fark -0,8% · tüm hisselere göre +0,2% (geçen 50/107) · artıda 89/107
   sinyal anından ertesi kapanışa toplam (n=485): ort +1,3% · artıda 328/485
 📡 radar gönderilen (k10, 6 ay ≥ +40) (8 sinyal):
@@ -771,7 +771,7 @@ Açık takip: 4
 • ANGEN (📈 31.12): 12,05 → 12,59 (+4,5%) · çıkış eşiği bugün ~11,74 TL (üstünde) · 0. iş günü (en çok 20)
 Kapanan (son 20 iş günü):
 • 🚪 KRGYO: 3,78 → 3,62 (-4,2%; piyasaya göre, maliyet dahil -4,1 puan)
-📏 Canlı ölçüt (ilk 30 📈): kapanan 1/30 · işlem başına ort -4,07 puan · kazanan 0/1 · test beklentisi ~+1,9, kazanan ~%25 · 30'a ulaşınca karar
+📏 Canlı ölçüt (ilk 30 📈): kapanan 1/30 · işlem başına ort -4,07 puan · kazanan 0/1 · test beklentisi ~+1,0, endeksi geçen ~%21 · 30'a ulaşınca karar
 
 👶 GENÇ ZİRVE (y1-27Ara)
 Bugünkü adaylar: 0 · gönderilen 👶 0
