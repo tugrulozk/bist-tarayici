@@ -14,3 +14,8 @@ BÖLÜM 2 (KARAR) BIST 100'e dönemsel giriş (üç ayda bir duyuru): giriş duy
   GEÇER: XE ort ≥ +1,0 · t ≥ 3,0 (DÖNEM kümeli; aynı duyurudaki hisseler tek küme) · üç zaman diliminde de > 0 · n ≥ 100.
   Bilgi: BIST 30 / BIST 50 girişleri, endeksten çıkanlar (ters yön), yürürlükten sonraki 20 gün.
 Toplam 2 karar testi. Geçen olursa: önce plasebo (aynı gün rastgele likit hisse, 300 tekrar, %95) ve canlıda kâğıt üzerinde izleme; doğrudan canlıya alınmaz.
+
+DURUM (1 Oca 2027 12:55) — BÖLÜM 2: çalıştı, GEÇMEDİ (raporlar/lab_h1b_ozet.txt: XE +2,10, t 2,3; 3/3 dönem +; plasebo %95 +1,51).
+BÖLÜM 1: ÇALIŞTIRILMADI, getiriye hiç bakılmadı. KAP sık istekte bağlantıyı kesiyor; 2.507 bildirimin 510'u alınabildi (yalnız Nisan-Aralık 2026). Tutar okuma denetimi 40 bildirimde yapıldı, tutarlar
+  metinle uyumlu (ortak girişimlerde payın değil toplamın okunması bilinen kusur: MANAS, MEDTR). Oranı ≥ %5 olan ham bildirim 102 (47 şirket), soğuma ve likidite öncesi → n ≥ 150 şartı sağlanamaz.
+  Veri tamamlanırsa aynı ön kayıtla bir kez çalıştırılır. Okuma kodu: veri_kap_tutar.py (kurlar kaba, yalnız sayım içindir; testte o günün kuru kullanılacak).
