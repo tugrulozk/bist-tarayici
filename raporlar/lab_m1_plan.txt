@@ -1,4 +1,4 @@
-LAB-M1 · ÇIKIŞ KURALLARI VE 👶 GERÇEKÇİ ÖLÇÜYLE YENİDEN — ÖN KAYIT (1 Oca 2027 ~13:10, sonuç görülmeden)
+LAB-M1 · ÇIKIŞ KURALLARI VE 👶 GERÇEKÇİ ÖLÇÜYLE YENİDEN — ÖN KAYIT (1 Oca 2027 13:04, sonuç görülmeden; saat commit kaydından düzeltildi)
 
 Neden: lab-e2 (31 Ara) eski ölçünün tavanda giriş / tabanda satış varsayımıyla şiştiğini gösterdi. lab-t1 (kaç gün), lab-c2 (stop yeri) ve lab-n1 (👶) eski ölçüyle yapılmıştı; hâlâ geçerli mi?
 Girişler lab-e3 ile aynı (gerçekçi; ⭐ 2025-06 →, 🏔/📈 2019 →). Tabanda (≤ −%9,5) kapanışta satılamaz, en çok 5 gün ertelenir. Kullanıcı sınırı: en geç 20. iş günü (daha uzunu DENENMEZ).

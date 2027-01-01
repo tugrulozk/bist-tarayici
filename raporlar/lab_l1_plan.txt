@@ -1,4 +1,4 @@
-LAB-L1 · HALKA ARZDA ORTAKLARIN SATIŞ YASAĞI BİTİNCE — ÖN KAYIT (1 Oca 2027 ~13:35, sonuç görülmeden)
+LAB-L1 · HALKA ARZDA ORTAKLARIN SATIŞ YASAĞI BİTİNCE — ÖN KAYIT (1 Oca 2027 13:06, sonuç görülmeden; saat commit kaydından düzeltildi)
 
 Fikir: halka arzdan sonra ortaklar payını belli süre satamaz (çoğunda 1 yıl, bazısında 180 gün). Süre dolarken satış baskısı beklenir; bu (a) öncesinde/o sırada uzak durma, (b) sonrasında toparlanma fırsatı verir mi?
 Veri: KAP'a gidilmez. Borsadaki ilk gün = fiyat verisinin başladığı gün (2018-01 sonrası başlayanlar). Bitiş T = ilk gün + 365 takvim günü; ayrıca + 180. Taahhüdü farklı olan şirketler ayıklanamaz (etkiyi sulandırır, yön değiştirmez).
